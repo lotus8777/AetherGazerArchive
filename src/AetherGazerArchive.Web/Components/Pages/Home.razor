@@ -5,109 +5,113 @@
 
 <PageTitle>深空之眼档案馆</PageTitle>
 
-<div style="background:linear-gradient(135deg,rgba(18,30,51,0.92),rgba(14,22,38,0.95));border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:24px">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px">
-        <div style="max-width:720px">
-            <div style="color:var(--gold);font-size:13px;letter-spacing:3px;font-weight:700;margin-bottom:6px">AETHER GAZER MEMORIAL ARCHIVE</div>
-            <h2 style="margin:0 0 10px;border:none;padding:0;font-size:24px;color:var(--text)">致所有在盖亚世界同行过的管理员</h2>
-            <p style="margin:0;color:#cdd9ec;line-height:1.85;font-size:14.5px">
-                本站为《深空之眼》非官方同人纪念档案馆，旨在完整保存修正者设定、权钥与钥从背景、心链档案、主线剧情、美术立绘、CG 与游戏原声。
-                站点数据整合自 <b>深空之眼 BWIKI</b> 与客户端 <b>v5.3.6</b> 原生资源解包，基于 <b>.NET 10 Blazor + SQLite + Nginx</b> 长期托管维护。
-            </p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-            <a href="/modifiers" style="background:linear-gradient(90deg,#f5d67b,#57c7e3);color:#081120;font-weight:700;text-decoration:none;padding:9px 18px;border-radius:999px;font-size:14px">浏览修正者图鉴 →</a>
-            <a href="/guestbook" style="border:1px solid var(--gold);color:var(--gold);text-decoration:none;padding:8px 16px;border-radius:999px;font-size:14px">管理员留言墙 (@GuestbookCount)</a>
-        </div>
-    </div>
-</div>
-
-<h2>本站馆藏与资料信息</h2>
-<div class="grid" style="margin-bottom:28px">
-    <a href="/modifiers" class="card" style="text-decoration:none">
-        <div class="fbar" style="background:var(--gold)"></div>
-        <div style="font-size:28px;font-weight:800;color:var(--gold)">@Archive.Modifiers.Count</div>
-        <div style="font-weight:700;color:var(--text);margin-top:4px">修正者档案</div>
-        <div class="meta">含 1-5 级心链全文与 @Archive.Modifiers.Sum(m => m.AudioFiles.Count) 条中文语音试听</div>
-    </a>
-    <a href="/story" class="card" style="text-decoration:none">
-        <div class="fbar" style="background:var(--cyan)"></div>
-        <div style="font-size:28px;font-weight:800;color:var(--cyan)">@Archive.StoryChapters.Count</div>
-        <div style="font-weight:700;color:var(--text);margin-top:4px">主线剧情章节</div>
-        <div class="meta">收录 @Archive.StoryChapters.Sum(c => c.Stages.Count) 个关卡与 @Archive.StoryChapters.Sum(c => c.Dialogues.Count) 条对白</div>
-    </a>
-    <a href="/skins" class="card" style="text-decoration:none">
-        <div class="fbar" style="background:var(--pink)"></div>
-        <div style="font-size:28px;font-weight:800;color:var(--pink)">@Archive.Skins.Count</div>
-        <div style="font-weight:700;color:var(--text);margin-top:4px">皮肤与涂装</div>
-        <div class="meta">覆盖六大神系换装与活动限定涂装</div>
-    </a>
-    <a href="/cg" class="card" style="text-decoration:none">
-        <div class="fbar" style="background:var(--purple)"></div>
-        <div style="font-size:28px;font-weight:800;color:var(--purple)">@(Archive.CgCategories.Sum(c => c.Items.Count) + Archive.WallpaperCategories.Sum(w => w.Items.Count))</div>
-        <div style="font-weight:700;color:var(--text);margin-top:4px">CG 与高清立绘壁纸</div>
-        <div class="meta">含 @Archive.CgCategories.Sum(c => c.Items.Count) 张剧情 CG 与 @Archive.WallpaperCategories.Sum(w => w.Items.Count) 张壁纸</div>
-    </a>
-    <a href="/functors" class="card" style="text-decoration:none">
-        <div class="fbar" style="background:var(--teal)"></div>
-        <div style="font-size:28px;font-weight:800;color:var(--teal)">@Archive.Functors.Count / @Archive.Sigils.Count</div>
-        <div style="font-weight:700;color:var(--text);margin-top:4px">权钥与刻印图鉴</div>
-        <div class="meta">@Archive.Functors.Count 件专属权钥钥从 · @Archive.Sigils.Count 套刻印</div>
-    </a>
-    <a href="/world#archives" class="card" style="text-decoration:none">
-        <div class="fbar" style="background:var(--sky)"></div>
-        <div style="font-size:28px;font-weight:800;color:var(--sky)">@Archive.LoreArchives.Count</div>
-        <div style="font-weight:700;color:var(--text);margin-top:4px">官方档案文献</div>
-        <div class="meta">另含 @Archive.World.Glossary.Count 条设定名词与 @Archive.BgmTracks.Count 首原声 BGM</div>
-    </a>
-</div>
-
-<h2>深空之眼（Aether Gazer）组织介绍</h2>
-<div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:28px">
-    <p style="margin:0 0 14px;color:#cdd9ec;line-height:1.85;font-size:14.5px">
-        <b>深空之眼</b>是由原初修正者<b>奥丁</b>创立、<b>休</b>统筹实务管理的修正者核心组织，也是各原质区对抗「视骸」侵蚀的主力防线。
-        为便于修正者在人类社会中行动，奥丁主导设立了同名跨产业公司作为外围掩护，同时依托<b>弥弥尔系统</b>为小队提供「零时空间」等关键作战支援。
-    </p>
-    <div class="grid" style="margin-bottom:16px">
-        <div style="background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px">
-            <div style="color:var(--gold);font-weight:700;margin-bottom:6px">第九部门（总指挥部）</div>
-            <div style="color:var(--muted);font-size:13px;line-height:1.7">位于深空之眼大楼顶层的机密作战中枢，下设<b>领导层、特别作战科、综合科、情报科</b>与<b>隐科组</b>，由管理员与休协同调度各小队应对骸震危机。</div>
-        </div>
-        <div style="background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px">
-            <div style="color:var(--cyan);font-weight:700;margin-bottom:6px">弥弥尔系统（Mimir）</div>
-            <div style="color:var(--muted);font-size:13px;line-height:1.7">由智能终端「弥弥尔」承载的战术支援体系，负责算力协调、吸收移转之花与触发零时空间，是管理员指挥战斗的核心伙伴。</div>
-        </div>
-        <div style="background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px">
-            <div style="color:var(--teal);font-weight:700;margin-bottom:6px">原质区协力势力</div>
-            <div style="color:var(--muted);font-size:13px;line-height:1.7">与虚恒<b>四方院 / 天禄贸易</b>、欧莫菲斯<b>铃兰骑士团 / 缪斯协会</b>、夏什瓦特<b>弥楼衍</b>及<b>科尔盖</b>等机构保持合作或制衡。</div>
+<section class="home-hero">
+    <div class="hh-copy">
+        <div class="hh-kicker">AETHER GAZER MEMORIAL ARCHIVE</div>
+        <h1 class="hh-title">致所有在盖亚世界<br />同行过的管理员</h1>
+        <p class="hh-desc">
+            本站为《深空之眼》非官方同人纪念档案馆，完整保存修正者设定、权钥与钥从背景、心链档案、主线剧情、美术立绘、CG 与游戏原声。
+            数据整合自 <b>深空之眼 BWIKI</b> 与客户端 <b>v5.3.6</b> 原生资源解包。
+        </p>
+        <div class="hh-actions">
+            <a href="/modifiers" class="btn-primary">浏览修正者图鉴 →</a>
+            <a href="/story" class="btn-ghost">阅读主线剧情</a>
+            <a href="/guestbook" class="btn-ghost">留言墙 · @GuestbookCount</a>
         </div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <span style="color:var(--muted);font-size:13px">按组织查看成员：</span>
-        @foreach (var org in FeaturedOrgs)
+    <div class="hh-cast">
+        @foreach (var m in Featured)
         {
-            <a href="/modifiers?org=@Uri.EscapeDataString(org)" class="badge" style="text-decoration:none;color:var(--cyan);padding:4px 10px">@org</a>
+            <a href="/modifiers/@m.Slug" title="@m.Name">
+                <img src="/@m.Portrait" alt="@m.Name" />
+                <span>@m.Name</span>
+            </a>
         }
     </div>
+</section>
+
+<div class="stat-grid">
+    <a href="/modifiers" class="stat-tile" style="--c:var(--gold)">
+        <div class="stat-num">@Archive.Modifiers.Count</div>
+        <div class="stat-label">修正者档案</div>
+        <div class="stat-sub">含心链全文与 @Archive.Modifiers.Sum(m => m.AudioFiles.Count) 条中文语音</div>
+    </a>
+    <a href="/story" class="stat-tile" style="--c:var(--cyan)">
+        <div class="stat-num">@Archive.StoryChapters.Count</div>
+        <div class="stat-label">主线剧情章节</div>
+        <div class="stat-sub">@Archive.StoryChapters.Sum(c => c.Stages.Count) 个关卡 · @Archive.StoryChapters.Sum(c => c.Dialogues.Count) 条对白</div>
+    </a>
+    <a href="/skins" class="stat-tile" style="--c:var(--pink)">
+        <div class="stat-num">@Archive.Skins.Count</div>
+        <div class="stat-label">皮肤与涂装</div>
+        <div class="stat-sub">六大神系换装与活动限定涂装</div>
+    </a>
+    <a href="/cg" class="stat-tile" style="--c:var(--purple)">
+        <div class="stat-num">@(Archive.CgCategories.Sum(c => c.Items.Count) + Archive.WallpaperCategories.Sum(w => w.Items.Count))</div>
+        <div class="stat-label">CG 与壁纸</div>
+        <div class="stat-sub">@Archive.CgCategories.Sum(c => c.Items.Count) 张剧情 CG · @Archive.WallpaperCategories.Sum(w => w.Items.Count) 张壁纸</div>
+    </a>
+    <a href="/functors" class="stat-tile" style="--c:var(--teal)">
+        <div class="stat-num">@Archive.Functors.Count / @Archive.Sigils.Count</div>
+        <div class="stat-label">权钥与刻印</div>
+        <div class="stat-sub">专属权钥钥从 · 刻印套装</div>
+    </a>
+    <a href="/world#archives" class="stat-tile" style="--c:var(--sky)">
+        <div class="stat-num">@Archive.LoreArchives.Count</div>
+        <div class="stat-label">官方档案文献</div>
+        <div class="stat-sub">@Archive.World.Glossary.Count 条设定名词 · @Archive.BgmTracks.Count 首原声</div>
+    </a>
 </div>
 
-<h2>《深空之眼》大事记</h2>
-<p class="count">从初入盖亚世界到终章留存，记录《深空之眼》的重要版本与剧情里程碑</p>
-<div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
-    @foreach (var ev in Chronicle)
-    {
-        <div style="background:var(--panel);border:1px solid var(--line);border-left:4px solid @ev.Color;border-radius:12px;padding:14px 18px">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
-                <strong style="font-size:16px;color:var(--text)">@ev.Title</strong>
-                <span class="badge" style="color:@ev.Color;border-color:@ev.Color">@ev.DateOrVersion</span>
+<div class="two-col">
+    <div>
+        <h2>深空之眼组织介绍</h2>
+        <div class="info-panel">
+            <p>
+                <b>深空之眼</b>是由原初修正者<b>奥丁</b>创立、<b>休</b>统筹实务管理的修正者核心组织，也是各原质区对抗「视骸」侵蚀的主力防线。
+                奥丁主导设立了同名跨产业公司作为外围掩护，同时依托<b>弥弥尔系统</b>为小队提供「零时空间」等关键作战支援。
+            </p>
+            <div class="mini-grid" style="grid-template-columns:1fr">
+                <div class="mini-card" style="--c:var(--gold)">
+                    <h4>第九部门（总指挥部）</h4>
+                    <p>位于深空之眼大楼顶层的机密作战中枢，下设<b>领导层、特别作战科、综合科、情报科</b>与<b>隐科组</b>，由管理员与休协同调度各小队应对骸震危机。</p>
+                </div>
+                <div class="mini-card" style="--c:var(--cyan)">
+                    <h4>弥弥尔系统（Mimir）</h4>
+                    <p>由智能终端「弥弥尔」承载的战术支援体系，负责算力协调、吸收移转之花与触发零时空间，是管理员指挥战斗的核心伙伴。</p>
+                </div>
+                <div class="mini-card" style="--c:var(--teal)">
+                    <h4>原质区协力势力</h4>
+                    <p>与虚恒<b>四方院 / 天禄贸易</b>、欧莫菲斯<b>铃兰骑士团 / 缪斯协会</b>、夏什瓦特<b>弥楼衍</b>及<b>科尔盖</b>等机构保持合作或制衡。</p>
+                </div>
             </div>
-            <div style="color:#cdd9ec;font-size:13.5px;line-height:1.75">@ev.Summary</div>
+            <div class="chip-row">
+                <span class="lbl">按组织查看成员：</span>
+                @foreach (var org in FeaturedOrgs)
+                {
+                    <a href="/modifiers?org=@Uri.EscapeDataString(org)" class="chip">@org</a>
+                }
+            </div>
         </div>
-    }
+    </div>
+    <div>
+        <h2>《深空之眼》大事记</h2>
+        <div class="timeline">
+            @foreach (var ev in Chronicle)
+            {
+                <div class="tl-item" style="--c:@ev.Color">
+                    <div class="tl-date">@ev.DateOrVersion</div>
+                    <div class="tl-title">@ev.Title</div>
+                    <div class="tl-sum">@ev.Summary</div>
+                </div>
+            }
+        </div>
+    </div>
 </div>
 
 @code {
     private int GuestbookCount { get; set; }
+    private List<ModifierInfo> Featured { get; set; } = [];
     private static readonly string[] FeaturedOrgs = ["深空之眼", "四方院", "天禄贸易", "缪斯协会", "科尔盖", "弥楼衍", "灯塔骑士团", "铃兰骑士团", "迷铁之家"];
 
     private sealed record ChronicleItem(string DateOrVersion, string Title, string Summary, string Color);
@@ -136,5 +140,10 @@
     {
         var entries = await Db.GetGuestbookEntriesAsync(1000);
         GuestbookCount = entries.Count;
+        Featured = Archive.Modifiers
+            .Where(m => m.Rarity == "S" && !string.IsNullOrEmpty(m.Portrait))
+            .OrderBy(_ => Random.Shared.Next())
+            .Take(6)
+            .ToList();
     }
 }

@@ -1,34 +1,38 @@
 @inherits LayoutComponentBase
 
-<header>
-    <div class="head-top">
-        <div>
-            <h1>深空之眼档案馆</h1>
-        </div>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="/" class="brand">
+            <span class="brand-mark">◈</span>
+            <span class="brand-text">
+                <b>深空之眼档案馆</b>
+                <small>AETHER GAZER ARCHIVE</small>
+            </span>
+        </a>
+        <nav class="mainnav">
+            <NavLink href="" Match="NavLinkMatch.All" ActiveClass="on">首页</NavLink>
+            <NavLink href="modifiers" ActiveClass="on">修正者</NavLink>
+            <NavLink href="world" ActiveClass="on">世界观</NavLink>
+            <NavLink href="story" ActiveClass="on">剧情</NavLink>
+            <NavLink href="skins" ActiveClass="on">皮肤</NavLink>
+            <NavLink href="sigils" ActiveClass="on">刻印</NavLink>
+            <NavLink href="functors" ActiveClass="on">权钥</NavLink>
+            <NavLink href="wallpapers" ActiveClass="on">壁纸</NavLink>
+            <NavLink href="cg" ActiveClass="on">CG</NavLink>
+            <NavLink href="music" ActiveClass="on">原声</NavLink>
+            <NavLink href="guestbook" ActiveClass="on">留言</NavLink>
+        </nav>
         <div class="head-actions">
-            <button type="button" id="bgm-master-btn" class="gsearch-btn" data-permanent onclick="toggleBgm()" title="开关背景音乐">
-                <span>🎵 背景音乐：<b id="bgm-state">关</b></span>
+            <button type="button" id="bgm-master-btn" class="gsearch-btn icon-btn" data-permanent onclick="toggleBgm()" title="开关背景音乐">
+                <span>🎵 <b id="bgm-state">关</b></span>
             </button>
             <audio id="bgm-audio" data-permanent preload="none"></audio>
-            <button type="button" class="gsearch-btn" onclick="openGlobalSearch()">
-                <span>全站搜索</span>
+            <button type="button" class="gsearch-btn" onclick="openGlobalSearch()" title="全站搜索">
+                <span>🔍 搜索</span>
                 <kbd>Ctrl+K</kbd>
             </button>
         </div>
     </div>
-    <nav>
-        <NavLink href="" Match="NavLinkMatch.All" ActiveClass="on">首页</NavLink>
-        <NavLink href="modifiers" ActiveClass="on">修正者图鉴</NavLink>
-        <NavLink href="world" ActiveClass="on">世界观</NavLink>
-        <NavLink href="story" ActiveClass="on">剧情档案</NavLink>
-        <NavLink href="skins" ActiveClass="on">皮肤画廊</NavLink>
-        <NavLink href="sigils" ActiveClass="on">刻印图鉴</NavLink>
-        <NavLink href="functors" ActiveClass="on">权钥索引</NavLink>
-        <NavLink href="wallpapers" ActiveClass="on">壁纸展示</NavLink>
-        <NavLink href="cg" ActiveClass="on">CG 画廊</NavLink>
-        <NavLink href="music" ActiveClass="on">原声音乐</NavLink>
-        <NavLink href="guestbook" ActiveClass="on">纪念留言</NavLink>
-    </nav>
 </header>
 
 <main>

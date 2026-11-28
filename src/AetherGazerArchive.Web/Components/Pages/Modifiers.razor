@@ -4,7 +4,7 @@
 
 <PageTitle>修正者图鉴 · 深空之眼档案馆</PageTitle>
 
-<h2>修正者多维筛选</h2>
+<h2>修正者图鉴</h2>
 
 <table class="filter-table" id="mod-filter-table">
     <tr>
@@ -87,37 +87,32 @@
     </tr>
 </table>
 
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0">
+<div class="list-toolbar">
     <input type="search" id="q" placeholder="搜索修正者名称、属性、神系、组织…" @bind="Query" @bind:event="oninput" />
     <p class="count" id="count" style="margin:0">共 @FilteredModifiers.Count 名修正者</p>
 </div>
 
-<div class="grid" id="modifier-grid">
+<div class="char-grid" id="modifier-grid">
     @foreach (var m in FilteredModifiers)
     {
         var fColor = ArchiveDataService.GetFactionColor(m.Faction);
         var fIcon = ArchiveDataService.GetFactionIcon(m.Faction);
         var eIcon = ArchiveDataService.GetElementIcon(m.Element);
-        <div class="card">
-            <div class="fbar" style="background:@fColor"></div>
+        <a class="char-card r-@m.Rarity" href="/modifiers/@m.Slug" style="--fc:@fColor" title="@m.Name">
             <img loading="lazy" src="/@m.Portrait" alt="@m.Name" />
-            <a href="/modifiers/@m.Slug">@m.Name</a>
-            <div class="meta">
-                <span class="badge @m.Rarity">@m.Rarity</span>
-                <span class="badge"><img class="ic" src="/@fIcon" alt="@m.Faction" />@m.Faction</span>
-                <span class="badge">
-                    @if (!string.IsNullOrEmpty(eIcon))
-                    {
-                        <img class="ic" src="/@eIcon" alt="@m.Element" />
-                    }
-                    @m.Element
-                </span>
-                @if (!string.IsNullOrEmpty(m.CombatType))
+            <span class="cc-rarity">@m.Rarity</span>
+            <span class="cc-icons">
+                <img src="/@fIcon" alt="@m.Faction" title="@m.Faction" />
+                @if (!string.IsNullOrEmpty(eIcon))
                 {
-                    <span class="badge">@m.CombatType</span>
+                    <img src="/@eIcon" alt="@m.Element" title="@m.Element" />
                 }
-            </div>
-        </div>
+            </span>
+            <span class="cc-foot">
+                <div class="cc-name">@m.Name</div>
+                <div class="cc-sub">@m.Faction · @m.Element@(string.IsNullOrEmpty(m.CombatType) ? "" : " · " + m.CombatType)</div>
+            </span>
+        </a>
     }
 </div>
 
