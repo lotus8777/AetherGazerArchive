@@ -57,7 +57,7 @@ else
                                 }
                                 @if (!string.IsNullOrEmpty(node.Desc))
                                 {
-                                    <div style="font-size:13.5px;line-height:1.75;color:#cdd9ec;white-space:pre-line">@node.Desc</div>
+                                    <div style="font-size:13.5px;line-height:1.75;color:var(--text-body);white-space:pre-line">@node.Desc</div>
                                 }
                                 @if (node.Dialogues.Count > 0)
                                 {
@@ -91,7 +91,7 @@ else
         <div style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px">
             @foreach (var line in Chapter.Dialogues)
             {
-                <div style="font-size:13.5px;line-height:1.8;color:#cdd9ec;border-bottom:1px solid #1a2a47;padding-bottom:6px">
+                <div style="font-size:13.5px;line-height:1.8;color:var(--text-body);border-bottom:1px solid var(--line-soft);padding-bottom:6px">
                     @if (!string.IsNullOrEmpty(line.Speaker))
                     {
                         <span style="color:var(--gold);font-weight:700;margin-right:8px">@line.Speaker：</span>

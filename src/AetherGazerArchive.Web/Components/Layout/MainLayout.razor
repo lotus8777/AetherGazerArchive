@@ -24,6 +24,11 @@
             <NavLink href="guestbook" ActiveClass="on">留言</NavLink>
         </nav>
         <div class="head-actions">
+            <div class="theme-switch" id="theme-switch" data-permanent role="group" aria-label="主题切换">
+                <button type="button" data-theme-opt="auto" onclick="setThemeMode('auto')" title="跟随系统">Auto</button>
+                <button type="button" data-theme-opt="dark" onclick="setThemeMode('dark')" title="深色模式">Dark</button>
+                <button type="button" data-theme-opt="light" onclick="setThemeMode('light')" title="浅色模式">Light</button>
+            </div>
             <button type="button" id="bgm-master-btn" class="gsearch-btn icon-btn" data-permanent onclick="toggleBgm()" title="开关背景音乐">
                 <span>🎵 <b id="bgm-state">关</b></span>
             </button>

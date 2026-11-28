@@ -4,6 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
+    <script>
+        (function () {
+            var m = localStorage.getItem('aether_theme') || 'auto';
+            var eff = (m === 'light' || m === 'dark') ? m : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.dataset.themeMode = m;
+            document.documentElement.dataset.theme = eff;
+        })();
+    </script>
     <link rel="stylesheet" href="@Assets["css/app.css"]" />
     <HeadOutlet />
 </head>

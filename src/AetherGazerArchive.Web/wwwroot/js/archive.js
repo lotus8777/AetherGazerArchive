@@ -1,17 +1,58 @@
 (function () {
+  var currentBgUrl = '';
+
+  function applyBodyBg() {
+    if (!currentBgUrl) return;
+    var isLight = document.documentElement.dataset.theme === 'light';
+    var veil = isLight
+      ? 'linear-gradient(rgba(235,241,249,.88),rgba(241,245,251,.94))'
+      : 'linear-gradient(rgba(7,11,22,.85),rgba(7,11,22,.93))';
+    document.body.style.backgroundImage = veil + ',url(' + currentBgUrl + ')';
+  }
+
   function setRandomBg() {
     var idx = Math.floor(Math.random() * 55) + 1;
     var pad = String(idx).padStart(3, '0');
-    var url = '/images/cg/cg-cut-' + pad + '.webp';
-    document.body.style.backgroundImage =
-      'linear-gradient(rgba(7,11,22,.85),rgba(7,11,22,.93)),url(' + url + ')';
+    currentBgUrl = '/images/cg/cg-cut-' + pad + '.webp';
+    applyBodyBg();
+  }
+
+  var mqDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function resolveTheme(mode) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    return (mqDark && mqDark.matches) ? 'dark' : 'light';
+  }
+
+  function syncThemeUi() {
+    var mode = localStorage.getItem('aether_theme') || 'auto';
+    var eff = resolveTheme(mode);
+    document.documentElement.dataset.themeMode = mode;
+    document.documentElement.dataset.theme = eff;
+    document.querySelectorAll('#theme-switch button[data-theme-opt]').forEach(function (btn) {
+      btn.classList.toggle('on', btn.getAttribute('data-theme-opt') === mode);
+    });
+    applyBodyBg();
+  }
+
+  window.setThemeMode = function (mode) {
+    if (mode !== 'auto' && mode !== 'dark' && mode !== 'light') mode = 'auto';
+    localStorage.setItem('aether_theme', mode);
+    syncThemeUi();
+  };
+
+  if (mqDark && mqDark.addEventListener) {
+    mqDark.addEventListener('change', function () {
+      if ((localStorage.getItem('aether_theme') || 'auto') === 'auto') syncThemeUi();
+    });
   }
 
   window.archiveInitBg = setRandomBg;
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setRandomBg);
+    document.addEventListener('DOMContentLoaded', function () { setRandomBg(); syncThemeUi(); });
   } else {
     setRandomBg();
+    syncThemeUi();
   }
 
   // Multi-row Modifier Filters
@@ -401,6 +442,7 @@
   document.addEventListener('blazor:enhancedload', function () {
     syncMusicDeck();
     updateShowcaseCounters();
+    syncThemeUi();
   });
 
   if (document.readyState === 'loading') {
