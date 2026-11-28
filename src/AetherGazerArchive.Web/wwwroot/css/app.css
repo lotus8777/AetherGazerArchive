@@ -389,9 +389,13 @@ td { padding: 9px 13px; vertical-align: top; border-bottom: 1px solid #1a2a47; l
 tr:last-child td { border-bottom: none; }
 tr td:first-child { color: var(--muted); white-space: nowrap; width: 110px; }
 tr.hd td { background: #16263f; color: var(--cyan); font-weight: 700; }
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
-.gallery figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
-.gallery img { width: 100%; border-radius: 8px; background: #0a1226; display: block; cursor: zoom-in; }
+.gallery { display: block; columns: 260px auto; column-gap: 14px; }
+.gallery figure {
+  break-inside: avoid; -webkit-column-break-inside: avoid;
+  display: inline-block; width: 100%; margin: 0 0 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px;
+}
+.gallery img { width: 100%; height: auto; border-radius: 8px; background: #0a1226; display: block; cursor: zoom-in; }
 figcaption { color: var(--muted); font-size: 12px; margin-top: 6px; }
 h2 {
   position: relative; margin: 36px 0 16px; font-size: 21px; letter-spacing: 2px;
@@ -466,9 +470,16 @@ h2::after {
   .side a { margin: 0; }
   .side .n { float: none; margin-left: 5px; }
 }
-.wpgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-.wpgrid figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.wpgrid img { width: 100%; display: block; background: #0a1226; cursor: zoom-in; }
+.wpgrid { display: block; columns: 300px auto; column-gap: 16px; }
+.wpgrid figure {
+  break-inside: avoid; -webkit-column-break-inside: avoid;
+  display: inline-block; width: 100%; margin: 0 0 16px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  transition: transform .18s, border-color .18s, box-shadow .18s;
+}
+.wpgrid figure:hover { transform: translateY(-2px); border-color: var(--cyan); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25); }
+:root[data-theme="light"] .wpgrid figure:hover { box-shadow: 0 10px 24px rgba(24, 42, 74, 0.14); }
+.wpgrid img { width: 100%; height: auto; display: block; background: #0a1226; cursor: zoom-in; }
 .wpgrid figcaption { padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .wpgrid figcaption a { color: var(--cyan); text-decoration: none; font-size: 13px; white-space: nowrap; }
 .ic { width: 17px; height: 17px; vertical-align: -3px; margin-right: 4px; object-fit: contain; }
@@ -1812,6 +1823,5 @@ body:has(.sc-shell) { padding-bottom: 0; }
 .sc-gh-btn:hover { transform: translateY(-2px); color: #fff; border-color: #ff9ec0; }
 :root[data-theme="light"] .gsearch-item img { background: #e6edf7; }
 
-/* Portrait mobile wallpapers grid */
-#bbs-mobile .wpgrid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-#bbs-mobile .wpgrid img { aspect-ratio: 9 / 16; object-fit: cover; object-position: center 15%; }
+/* Portrait mobile wallpapers masonry */
+#bbs-mobile .wpgrid { columns: 220px auto; }
