@@ -145,6 +145,7 @@
     } else if (e.key === 'Escape') {
       closeGlobalSearch();
       closeLightbox();
+      if (window.closePvModal) window.closePvModal();
     }
   });
 
@@ -358,11 +359,57 @@
     });
   };
 
-  document.addEventListener('blazor:enhancedload', syncMusicDeck);
+  window.openPvModal = function () {
+    var modal = document.getElementById('pv-modal');
+    var video = document.getElementById('pv-video');
+    if (!modal || !video) return;
+    var bgm = document.getElementById('bgm-audio');
+    if (bgm && !bgm.paused) bgm.pause();
+    if (!video.getAttribute('src') && video.dataset && video.dataset.src) {
+      video.src = video.dataset.src;
+    }
+    modal.classList.add('open');
+    var p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+  };
+
+  window.closePvModal = function () {
+    var modal = document.getElementById('pv-modal');
+    var video = document.getElementById('pv-video');
+    if (video) video.pause();
+    if (modal) modal.classList.remove('open');
+  };
+
+  function updateShowcaseCounters() {
+    var launchEl = document.getElementById('sc-launch-days');
+    var compEl = document.getElementById('sc-companion-days');
+    if (!launchEl && !compEl) return;
+    var nowUtc8 = Date.now() + 8 * 3600 * 1000;
+    var d = new Date(nowUtc8);
+    var todayUtc = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    var dayMs = 86400000;
+    if (launchEl) {
+      var launchDays = Math.max(1, Math.floor((todayUtc - Date.UTC(2022, 3, 22)) / dayMs) + 1);
+      launchEl.textContent = String(launchDays);
+    }
+    if (compEl) {
+      var compDays = Math.max(1, Math.floor((todayUtc - Date.UTC(2026, 8, 17)) / dayMs) + 1);
+      compEl.textContent = String(compDays);
+    }
+  }
+
+  document.addEventListener('blazor:enhancedload', function () {
+    syncMusicDeck();
+    updateShowcaseCounters();
+  });
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initBgmPlayer);
+    document.addEventListener('DOMContentLoaded', function () {
+      initBgmPlayer();
+      updateShowcaseCounters();
+    });
   } else {
     initBgmPlayer();
+    updateShowcaseCounters();
   }
 })();

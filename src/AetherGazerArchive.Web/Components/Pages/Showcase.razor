@@ -1,0 +1,75 @@
+@page "/"
+@layout ShowcaseLayout
+@inject ArchiveDataService Archive
+
+<PageTitle>深空之眼档案馆 · 往事如星 爱意永明</PageTitle>
+
+<div class="sc-stage">
+    <header class="sc-header">
+        <div class="sc-brand">
+            <img class="sc-logo" src="/images/showcase/logo.png" alt="深空之眼" />
+            <div class="sc-subbadge">纪念档案馆 · MEMORIAL ARCHIVE</div>
+        </div>
+        <div class="sc-actions">
+            <a href="/modifiers" class="sc-hex-btn">修正者图鉴</a>
+            <a href="/home" class="sc-hex-btn primary">进入档案馆</a>
+        </div>
+    </header>
+
+    <button type="button" class="sc-play-btn" onclick="openPvModal()" aria-label="播放宣传视频" title="播放宣传视频">
+        <img src="/images/showcase/play-btn.png" alt="播放视频" />
+    </button>
+
+    <div class="sc-bottom-left">
+        <img class="sc-chibi" src="/images/showcase/chibi.png" alt="" />
+        <div class="sc-counter-card">
+            <div class="sc-card-hd">AETHER GAZER</div>
+            <div class="sc-counter-row">
+                <div class="sc-counter-col">
+                    <div class="sc-c-label">公测开服已走过</div>
+                    <div class="sc-c-val"><b id="sc-launch-days">@LaunchDays</b><span>天</span></div>
+                    <div class="sc-c-sub">2022.04.22 公测</div>
+                </div>
+                <div class="sc-counter-div"></div>
+                <div class="sc-counter-col">
+                    <div class="sc-c-label">陪伴服已相伴</div>
+                    <div class="sc-c-val"><b id="sc-companion-days">@CompanionDays</b><span>天</span></div>
+                    <div class="sc-c-sub">2026.09.17 上线</div>
+                </div>
+            </div>
+            <div class="sc-card-ft">感谢每一位管理员的支持与陪伴</div>
+        </div>
+        <div class="sc-meta-box">
+            <div>非官方同人纪念档案馆 · 数据版本：v5.3.6 · 收录 @Archive.Modifiers.Count 名修正者 / @Archive.StoryChapters.Count 章主线</div>
+            <div class="sc-quick-links">
+                <a href="/story">剧情档案</a>
+                <span>·</span>
+                <a href="/skins">皮肤画廊</a>
+                <span>·</span>
+                <a href="/music">原声音乐</a>
+                <span>·</span>
+                <a href="/guestbook">留言墙</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="pv-modal" class="pv-modal" onclick="if(event.target===this)closePvModal()" role="dialog" aria-modal="true" aria-label="官方宣传视频">
+    <div class="pv-box">
+        <button type="button" class="pv-close" onclick="closePvModal()" aria-label="关闭视频">✕</button>
+        <video id="pv-video" controls playsinline preload="none" referrerpolicy="no-referrer"
+               data-src="https://web-static.ys4fun.com/game-site/video/97d46ca3-22b1-4b39-8135-n35zgF5uVy.mp4"></video>
+    </div>
+</div>
+
+@code {
+    private int LaunchDays { get; set; }
+    private int CompanionDays { get; set; }
+
+    protected override void OnInitialized()
+    {
+        var today = DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(8)).Date;
+        LaunchDays = Math.Max(1, (today - new DateTime(2022, 4, 22)).Days + 1);
+        CompanionDays = Math.Max(1, (today - new DateTime(2026, 9, 17)).Days + 1);
+    }
+}
