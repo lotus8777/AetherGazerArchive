@@ -1,0 +1,589 @@
+#!/usr/bin/env python3
+"""Migrate all 12 JSON archive datasets into normalized SQLite tables in archive.db."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sqlite3
+from pathlib import Path
+
+SCHEMA_SQL = """
+PRAGMA journal_mode=WAL;
+
+CREATE TABLE IF NOT EXISTS Modifiers (
+    Slug TEXT PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT '',
+    ShortName TEXT NOT NULL DEFAULT '',
+    Portrait TEXT NOT NULL DEFAULT '',
+    Rarity TEXT NOT NULL DEFAULT '',
+    Faction TEXT NOT NULL DEFAULT '',
+    Element TEXT NOT NULL DEFAULT '',
+    CombatType TEXT NOT NULL DEFAULT '',
+    Mechanism TEXT NOT NULL DEFAULT '',
+    Obtain TEXT NOT NULL DEFAULT '',
+    FunctorName TEXT NOT NULL DEFAULT '',
+    FunctorIcon TEXT NOT NULL DEFAULT '',
+    KeyfromName TEXT NOT NULL DEFAULT '',
+    KeyfromIcon TEXT NOT NULL DEFAULT '',
+    Bio TEXT NOT NULL DEFAULT '',
+    OfficialDesc TEXT NOT NULL DEFAULT '',
+    WeaponDesc TEXT NOT NULL DEFAULT '',
+    AnecdoteTitle TEXT NOT NULL DEFAULT '',
+    AnecdoteContent TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS ModifierHeartChains (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ModifierSlug TEXT NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    Title TEXT NOT NULL DEFAULT '',
+    Content TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_ModifierHeartChains_Slug ON ModifierHeartChains(ModifierSlug, SortOrder);
+
+CREATE TABLE IF NOT EXISTS ModifierVoiceLines (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ModifierSlug TEXT NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    Line TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_ModifierVoiceLines_Slug ON ModifierVoiceLines(ModifierSlug, SortOrder);
+
+CREATE TABLE IF NOT EXISTS ModifierAudioFiles (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ModifierSlug TEXT NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    FilePath TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_ModifierAudioFiles_Slug ON ModifierAudioFiles(ModifierSlug, SortOrder);
+
+CREATE TABLE IF NOT EXISTS ModifierSkins (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ModifierSlug TEXT NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    Image TEXT NOT NULL DEFAULT '',
+    Caption TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_ModifierSkins_Slug ON ModifierSkins(ModifierSlug, SortOrder);
+
+CREATE TABLE IF NOT EXISTS ModifierSkills (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ModifierSlug TEXT NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    Slot TEXT NOT NULL DEFAULT '',
+    Icon TEXT NOT NULL DEFAULT '',
+    Name TEXT NOT NULL DEFAULT '',
+    Element TEXT NOT NULL DEFAULT '',
+    Cooldown TEXT NOT NULL DEFAULT '',
+    Cost TEXT NOT NULL DEFAULT '',
+    Description TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_ModifierSkills_Slug ON ModifierSkills(ModifierSlug, SortOrder);
+
+CREATE TABLE IF NOT EXISTS ModifierArchives (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ModifierSlug TEXT NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    Label TEXT NOT NULL DEFAULT '',
+    Value TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_ModifierArchives_Slug ON ModifierArchives(ModifierSlug, SortOrder);
+
+CREATE TABLE IF NOT EXISTS Skins (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT '',
+    Faction TEXT NOT NULL DEFAULT '',
+    Image TEXT NOT NULL DEFAULT '',
+    ModifierName TEXT NOT NULL DEFAULT '',
+    ModifierSlug TEXT NOT NULL DEFAULT '',
+    Obtain TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS Functors (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    SortOrder INTEGER NOT NULL,
+    FunctorName TEXT NOT NULL DEFAULT '',
+    FunctorIcon TEXT NOT NULL DEFAULT '',
+    ModifierName TEXT NOT NULL DEFAULT '',
+    ModifierSlug TEXT NOT NULL DEFAULT '',
+    Faction TEXT NOT NULL DEFAULT '',
+    KeyfromName TEXT NOT NULL DEFAULT '',
+    KeyfromIcon TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS Sigils (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT '',
+    Category TEXT NOT NULL DEFAULT '',
+    Icon TEXT NOT NULL DEFAULT '',
+    Quote TEXT NOT NULL DEFAULT '',
+    Effect TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS SigilBadges (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    SigilId INTEGER NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    Badge TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_SigilBadges_SigilId ON SigilBadges(SigilId, SortOrder);
+
+CREATE TABLE IF NOT EXISTS CgCategories (
+    Id TEXT PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS CgItems (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    CategoryId TEXT NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    Title TEXT NOT NULL DEFAULT '',
+    Image TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_CgItems_CategoryId ON CgItems(CategoryId, SortOrder);
+
+CREATE TABLE IF NOT EXISTS WallpaperCategories (
+    Id TEXT PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS WallpaperItems (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    CategoryId TEXT NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    Title TEXT NOT NULL DEFAULT '',
+    Alt TEXT NOT NULL DEFAULT '',
+    Resolution TEXT NOT NULL DEFAULT '',
+    Image TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_WallpaperItems_CategoryId ON WallpaperItems(CategoryId, SortOrder);
+
+CREATE TABLE IF NOT EXISTS StoryMain (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    SortOrder INTEGER NOT NULL,
+    Chapter TEXT NOT NULL DEFAULT '',
+    Title TEXT NOT NULL DEFAULT '',
+    Version TEXT NOT NULL DEFAULT '',
+    Summary TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS StoryEvents (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    SortOrder INTEGER NOT NULL,
+    Title TEXT NOT NULL DEFAULT '',
+    Version TEXT NOT NULL DEFAULT '',
+    Summary TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS StoryChars (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    SortOrder INTEGER NOT NULL,
+    ModifierName TEXT NOT NULL DEFAULT '',
+    Story TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS WorldFactions (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT '',
+    Color TEXT NOT NULL DEFAULT '',
+    Icon TEXT NOT NULL DEFAULT '',
+    Description TEXT NOT NULL DEFAULT '',
+    SourceName TEXT NOT NULL DEFAULT '',
+    SourceUrl TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS WorldGlossary (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    SortOrder INTEGER NOT NULL,
+    Term TEXT NOT NULL DEFAULT '',
+    Definition TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS WorldTimeline (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    SortOrder INTEGER NOT NULL,
+    Era TEXT NOT NULL DEFAULT '',
+    Event TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS LoreArchives (
+    Id INTEGER PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT '',
+    Content TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS StoryChapters (
+    Id INTEGER PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    ChapterNum TEXT NOT NULL DEFAULT '',
+    Title TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS StoryStages (
+    RowId INTEGER PRIMARY KEY AUTOINCREMENT,
+    StageId INTEGER NOT NULL,
+    ChapterId INTEGER NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    StageNum TEXT NOT NULL DEFAULT '',
+    Name TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_StoryStages_ChapterId ON StoryStages(ChapterId, SortOrder);
+
+CREATE TABLE IF NOT EXISTS StoryNodes (
+    RowId INTEGER PRIMARY KEY AUTOINCREMENT,
+    NodeId INTEGER NOT NULL,
+    StageRowId INTEGER NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT '',
+    Desc TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_StoryNodes_StageRowId ON StoryNodes(StageRowId, SortOrder);
+
+CREATE TABLE IF NOT EXISTS StoryDialogues (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ChapterId INTEGER NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    Speaker TEXT NOT NULL DEFAULT '',
+    Content TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_StoryDialogues_ChapterId ON StoryDialogues(ChapterId, SortOrder);
+
+CREATE TABLE IF NOT EXISTS BgmTracks (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    SortOrder INTEGER NOT NULL,
+    Key TEXT NOT NULL DEFAULT '',
+    Title TEXT NOT NULL DEFAULT '',
+    Category TEXT NOT NULL DEFAULT '',
+    File TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS MusicAlbums (
+    Id INTEGER PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    AlbumName TEXT NOT NULL DEFAULT '',
+    VerName TEXT NOT NULL DEFAULT '',
+    Cover TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS MusicAlbumTracks (
+    RowId INTEGER PRIMARY KEY AUTOINCREMENT,
+    TrackId INTEGER NOT NULL,
+    AlbumId INTEGER NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    Title TEXT NOT NULL DEFAULT '',
+    Author TEXT NOT NULL DEFAULT '',
+    Detail TEXT NOT NULL DEFAULT '',
+    Key TEXT NOT NULL DEFAULT '',
+    File TEXT NOT NULL DEFAULT '',
+    Playable INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS IX_MusicAlbumTracks_AlbumId ON MusicAlbumTracks(AlbumId, SortOrder);
+"""
+
+CATALOG_TABLES = [
+    "MusicAlbumTracks",
+    "MusicAlbums",
+    "BgmTracks",
+    "StoryDialogues",
+    "StoryNodes",
+    "StoryStages",
+    "StoryChapters",
+    "LoreArchives",
+    "WorldTimeline",
+    "WorldGlossary",
+    "WorldFactions",
+    "StoryChars",
+    "StoryEvents",
+    "StoryMain",
+    "WallpaperItems",
+    "WallpaperCategories",
+    "CgItems",
+    "CgCategories",
+    "SigilBadges",
+    "Sigils",
+    "Functors",
+    "Skins",
+    "ModifierArchives",
+    "ModifierSkills",
+    "ModifierSkins",
+    "ModifierAudioFiles",
+    "ModifierVoiceLines",
+    "ModifierHeartChains",
+    "Modifiers",
+]
+
+
+def s(val: object) -> str:
+    return "" if val is None else str(val)
+
+
+def i(val: object) -> int:
+    if val is None or val == "":
+        return 0
+    return int(val)
+
+
+def load_json(data_dir: Path, name: str):
+    with (data_dir / name).open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def migrate(data_dir: Path, db_path: Path) -> None:
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(db_path))
+    try:
+        conn.executescript(SCHEMA_SQL)
+        cur = conn.cursor()
+        cur.execute("BEGIN")
+
+        for tbl in CATALOG_TABLES:
+            cur.execute(f"DELETE FROM {tbl}")
+
+        # 1. modifiers.json
+        for idx, m in enumerate(load_json(data_dir, "modifiers.json")):
+            slug = s(m.get("slug"))
+            cur.execute(
+                """INSERT INTO Modifiers (
+                    Slug, SortOrder, Name, ShortName, Portrait, Rarity, Faction, Element,
+                    CombatType, Mechanism, Obtain, FunctorName, FunctorIcon, KeyfromName, KeyfromIcon,
+                    Bio, OfficialDesc, WeaponDesc, AnecdoteTitle, AnecdoteContent
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    slug, idx, s(m.get("name")), s(m.get("shortName")), s(m.get("portrait")),
+                    s(m.get("rarity")), s(m.get("faction")), s(m.get("element")),
+                    s(m.get("combatType")), s(m.get("mechanism")), s(m.get("obtain")),
+                    s(m.get("functorName")), s(m.get("functorIcon")),
+                    s(m.get("keyfromName")), s(m.get("keyfromIcon")),
+                    s(m.get("bio")), s(m.get("officialDesc")), s(m.get("weaponDesc")),
+                    s(m.get("anecdoteTitle")), s(m.get("anecdoteContent")),
+                ),
+            )
+            for j, hc in enumerate(m.get("heartChains") or []):
+                cur.execute(
+                    "INSERT INTO ModifierHeartChains (ModifierSlug, SortOrder, Title, Content) VALUES (?, ?, ?, ?)",
+                    (slug, j, s(hc.get("title")), s(hc.get("content"))),
+                )
+            for j, line in enumerate(m.get("voiceLines") or []):
+                cur.execute(
+                    "INSERT INTO ModifierVoiceLines (ModifierSlug, SortOrder, Line) VALUES (?, ?, ?)",
+                    (slug, j, s(line)),
+                )
+            for j, af in enumerate(m.get("audioFiles") or []):
+                cur.execute(
+                    "INSERT INTO ModifierAudioFiles (ModifierSlug, SortOrder, FilePath) VALUES (?, ?, ?)",
+                    (slug, j, s(af)),
+                )
+            for j, sk in enumerate(m.get("skins") or []):
+                cur.execute(
+                    "INSERT INTO ModifierSkins (ModifierSlug, SortOrder, Image, Caption) VALUES (?, ?, ?, ?)",
+                    (slug, j, s(sk.get("image")), s(sk.get("caption"))),
+                )
+            for j, skill in enumerate(m.get("skills") or []):
+                cur.execute(
+                    """INSERT INTO ModifierSkills (
+                        ModifierSlug, SortOrder, Slot, Icon, Name, Element, Cooldown, Cost, Description
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        slug, j, s(skill.get("slot")), s(skill.get("icon")), s(skill.get("name")),
+                        s(skill.get("element")), s(skill.get("cooldown")), s(skill.get("cost")),
+                        s(skill.get("description")),
+                    ),
+                )
+            for j, ar in enumerate(m.get("archive") or []):
+                cur.execute(
+                    "INSERT INTO ModifierArchives (ModifierSlug, SortOrder, Label, Value) VALUES (?, ?, ?, ?)",
+                    (slug, j, s(ar.get("label")), s(ar.get("value"))),
+                )
+
+        # 2. skins.json
+        for idx, sk in enumerate(load_json(data_dir, "skins.json")):
+            cur.execute(
+                """INSERT INTO Skins (SortOrder, Name, Faction, Image, ModifierName, ModifierSlug, Obtain)
+                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    idx, s(sk.get("name")), s(sk.get("faction")), s(sk.get("image")),
+                    s(sk.get("modifierName")), s(sk.get("modifierSlug")), s(sk.get("obtain")),
+                ),
+            )
+
+        # 3. functors.json
+        for idx, fn in enumerate(load_json(data_dir, "functors.json")):
+            cur.execute(
+                """INSERT INTO Functors (
+                    SortOrder, FunctorName, FunctorIcon, ModifierName, ModifierSlug, Faction, KeyfromName, KeyfromIcon
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    idx, s(fn.get("functorName")), s(fn.get("functorIcon")),
+                    s(fn.get("modifierName")), s(fn.get("modifierSlug")), s(fn.get("faction")),
+                    s(fn.get("keyfromName")), s(fn.get("keyfromIcon")),
+                ),
+            )
+
+        # 4. sigils.json
+        for idx, sg in enumerate(load_json(data_dir, "sigils.json")):
+            cur.execute(
+                "INSERT INTO Sigils (SortOrder, Name, Category, Icon, Quote, Effect) VALUES (?, ?, ?, ?, ?, ?)",
+                (idx, s(sg.get("name")), s(sg.get("category")), s(sg.get("icon")), s(sg.get("quote")), s(sg.get("effect"))),
+            )
+            sigil_id = cur.lastrowid
+            for j, badge in enumerate(sg.get("badges") or []):
+                cur.execute(
+                    "INSERT INTO SigilBadges (SigilId, SortOrder, Badge) VALUES (?, ?, ?)",
+                    (sigil_id, j, s(badge)),
+                )
+
+        # 5. cg.json
+        for idx, cat in enumerate(load_json(data_dir, "cg.json")):
+            cid = s(cat.get("id"))
+            cur.execute(
+                "INSERT INTO CgCategories (Id, SortOrder, Name) VALUES (?, ?, ?)",
+                (cid, idx, s(cat.get("name"))),
+            )
+            for j, item in enumerate(cat.get("items") or []):
+                cur.execute(
+                    "INSERT INTO CgItems (CategoryId, SortOrder, Title, Image) VALUES (?, ?, ?, ?)",
+                    (cid, j, s(item.get("title")), s(item.get("image"))),
+                )
+
+        # 6. wallpapers.json
+        for idx, cat in enumerate(load_json(data_dir, "wallpapers.json")):
+            cid = s(cat.get("id"))
+            cur.execute(
+                "INSERT INTO WallpaperCategories (Id, SortOrder, Name) VALUES (?, ?, ?)",
+                (cid, idx, s(cat.get("name"))),
+            )
+            for j, item in enumerate(cat.get("items") or []):
+                cur.execute(
+                    "INSERT INTO WallpaperItems (CategoryId, SortOrder, Title, Alt, Resolution, Image) VALUES (?, ?, ?, ?, ?, ?)",
+                    (cid, j, s(item.get("title")), s(item.get("alt")), s(item.get("resolution")), s(item.get("image"))),
+                )
+
+        # 7. story.json
+        story = load_json(data_dir, "story.json")
+        for idx, row in enumerate(story.get("main") or []):
+            cur.execute(
+                "INSERT INTO StoryMain (SortOrder, Chapter, Title, Version, Summary) VALUES (?, ?, ?, ?, ?)",
+                (idx, s(row.get("chapter")), s(row.get("title")), s(row.get("version")), s(row.get("summary"))),
+            )
+        for idx, row in enumerate(story.get("events") or []):
+            cur.execute(
+                "INSERT INTO StoryEvents (SortOrder, Title, Version, Summary) VALUES (?, ?, ?, ?)",
+                (idx, s(row.get("title")), s(row.get("version")), s(row.get("summary"))),
+            )
+        for idx, row in enumerate(story.get("chars") or []):
+            cur.execute(
+                "INSERT INTO StoryChars (SortOrder, ModifierName, Story) VALUES (?, ?, ?)",
+                (idx, s(row.get("modifierName")), s(row.get("story"))),
+            )
+
+        # 8. world.json
+        world = load_json(data_dir, "world.json")
+        for idx, row in enumerate(world.get("factions") or []):
+            cur.execute(
+                """INSERT INTO WorldFactions (SortOrder, Name, Color, Icon, Description, SourceName, SourceUrl)
+                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    idx, s(row.get("name")), s(row.get("color")), s(row.get("icon")),
+                    s(row.get("description")), s(row.get("sourceName")), s(row.get("sourceUrl")),
+                ),
+            )
+        for idx, row in enumerate(world.get("glossary") or []):
+            cur.execute(
+                "INSERT INTO WorldGlossary (SortOrder, Term, Definition) VALUES (?, ?, ?)",
+                (idx, s(row.get("term")), s(row.get("definition"))),
+            )
+        for idx, row in enumerate(world.get("timeline") or []):
+            cur.execute(
+                "INSERT INTO WorldTimeline (SortOrder, Era, Event) VALUES (?, ?, ?)",
+                (idx, s(row.get("era")), s(row.get("event"))),
+            )
+
+        # 9. lore_archives.json
+        for idx, row in enumerate(load_json(data_dir, "lore_archives.json")):
+            cur.execute(
+                "INSERT INTO LoreArchives (Id, SortOrder, Name, Content) VALUES (?, ?, ?, ?)",
+                (i(row.get("id")), idx, s(row.get("name")), s(row.get("content"))),
+            )
+
+        # 10. story_chapters.json
+        for idx, ch in enumerate(load_json(data_dir, "story_chapters.json")):
+            ch_id = i(ch.get("id"))
+            cur.execute(
+                "INSERT INTO StoryChapters (Id, SortOrder, ChapterNum, Title) VALUES (?, ?, ?, ?)",
+                (ch_id, idx, s(ch.get("chapterNum")), s(ch.get("title"))),
+            )
+            for j, st in enumerate(ch.get("stages") or []):
+                cur.execute(
+                    "INSERT INTO StoryStages (StageId, ChapterId, SortOrder, StageNum, Name) VALUES (?, ?, ?, ?, ?)",
+                    (i(st.get("id")), ch_id, j, s(st.get("stageNum")), s(st.get("name"))),
+                )
+                stage_row_id = cur.lastrowid
+                for k, nd in enumerate(st.get("nodes") or []):
+                    cur.execute(
+                        "INSERT INTO StoryNodes (NodeId, StageRowId, SortOrder, Name, Desc) VALUES (?, ?, ?, ?, ?)",
+                        (i(nd.get("id")), stage_row_id, k, s(nd.get("name")), s(nd.get("desc"))),
+                    )
+            for j, dlg in enumerate(ch.get("dialogues") or []):
+                cur.execute(
+                    "INSERT INTO StoryDialogues (ChapterId, SortOrder, Speaker, Content) VALUES (?, ?, ?, ?)",
+                    (ch_id, j, s(dlg.get("speaker")), s(dlg.get("content"))),
+                )
+
+        # 11. bgm.json
+        for idx, tr in enumerate(load_json(data_dir, "bgm.json")):
+            cur.execute(
+                "INSERT INTO BgmTracks (SortOrder, Key, Title, Category, File) VALUES (?, ?, ?, ?, ?)",
+                (idx, s(tr.get("key")), s(tr.get("title")), s(tr.get("category")), s(tr.get("file"))),
+            )
+
+        # 12. music_albums.json
+        for idx, al in enumerate(load_json(data_dir, "music_albums.json")):
+            al_id = i(al.get("id"))
+            cur.execute(
+                "INSERT INTO MusicAlbums (Id, SortOrder, AlbumName, VerName, Cover) VALUES (?, ?, ?, ?, ?)",
+                (al_id, idx, s(al.get("albumName")), s(al.get("verName")), s(al.get("cover"))),
+            )
+            for j, tr in enumerate(al.get("tracks") or []):
+                cur.execute(
+                    """INSERT INTO MusicAlbumTracks (
+                        TrackId, AlbumId, SortOrder, Title, Author, Detail, Key, File, Playable
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        i(tr.get("id")), al_id, j, s(tr.get("title")), s(tr.get("author")),
+                        s(tr.get("detail")), s(tr.get("key")), s(tr.get("file")),
+                        1 if tr.get("playable") else 0,
+                    ),
+                )
+
+        conn.commit()
+
+        print(f"Migrated JSON from {data_dir} into {db_path}:")
+        for tbl in reversed(CATALOG_TABLES):
+            cnt = cur.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
+            print(f"  {tbl}: {cnt}")
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", default="data", help="Directory containing JSON files")
+    parser.add_argument("--db", default=os.path.join("src", "AetherGazerArchive.Web", "Data", "archive.db"), help="Target SQLite database path")
+    args = parser.parse_args()
+    migrate(Path(args.data_dir), Path(args.db))
+
+
+if __name__ == "__main__":
+    main()

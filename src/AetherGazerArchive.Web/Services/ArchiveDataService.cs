@@ -1,16 +1,12 @@
-using System.Text.Json;
 using AetherGazerArchive.Web.Models;
+using Microsoft.Data.Sqlite;
 
 namespace AetherGazerArchive.Web.Services;
 
 public sealed class ArchiveDataService
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNameCaseInsensitive = true
-    };
-
     private readonly Dictionary<string, ModifierInfo> _modifierBySlug;
+    private readonly Dictionary<int, StoryChapter> _chapterById;
 
     public IReadOnlyList<ModifierInfo> Modifiers { get; }
     public IReadOnlyList<SkinItem> Skins { get; }
@@ -24,28 +20,46 @@ public sealed class ArchiveDataService
     public IReadOnlyList<StoryChapter> StoryChapters { get; }
     public IReadOnlyList<BgmTrack> BgmTracks { get; }
     public IReadOnlyList<MusicAlbum> MusicAlbums { get; }
-    private readonly Dictionary<int, StoryChapter> _chapterById;
 
-    public ArchiveDataService(IWebHostEnvironment env)
+    public ArchiveDataService(IWebHostEnvironment env, IConfiguration config)
     {
-        var dataDir = Path.Combine(env.ContentRootPath, "Data");
-        if (!Directory.Exists(dataDir))
+        var dbPath = config["Archive:DbPath"];
+        if (string.IsNullOrWhiteSpace(dbPath))
         {
-            dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
+            if (OperatingSystem.IsLinux())
+            {
+                dbPath = "/opt/aether-archive-data/archive.db";
+            }
+            else
+            {
+                dbPath = Path.Combine(env.ContentRootPath, "Data", "archive.db");
+                if (!File.Exists(dbPath))
+                {
+                    dbPath = Path.Combine(AppContext.BaseDirectory, "Data", "archive.db");
+                }
+            }
         }
 
-        Modifiers = Load<List<ModifierInfo>>(dataDir, "modifiers.json") ?? [];
-        Skins = Load<List<SkinItem>>(dataDir, "skins.json") ?? [];
-        Functors = Load<List<FunctorItem>>(dataDir, "functors.json") ?? [];
-        Sigils = Load<List<SigilItem>>(dataDir, "sigils.json") ?? [];
-        CgCategories = Load<List<CgCategory>>(dataDir, "cg.json") ?? [];
-        WallpaperCategories = Load<List<WallpaperCategory>>(dataDir, "wallpapers.json") ?? [];
-        Story = Load<StoryData>(dataDir, "story.json") ?? new StoryData();
-        World = Load<WorldData>(dataDir, "world.json") ?? new WorldData();
-        LoreArchives = Load<List<LoreArchiveItem>>(dataDir, "lore_archives.json") ?? [];
-        StoryChapters = Load<List<StoryChapter>>(dataDir, "story_chapters.json") ?? [];
-        BgmTracks = Load<List<BgmTrack>>(dataDir, "bgm.json") ?? [];
-        MusicAlbums = Load<List<MusicAlbum>>(dataDir, "music_albums.json") ?? [];
+        if (!File.Exists(dbPath))
+        {
+            throw new FileNotFoundException($"Archive SQLite database not found at '{dbPath}'.", dbPath);
+        }
+
+        using var conn = new SqliteConnection($"Data Source={dbPath}");
+        conn.Open();
+
+        Modifiers = LoadModifiers(conn);
+        Skins = LoadSkins(conn);
+        Functors = LoadFunctors(conn);
+        Sigils = LoadSigils(conn);
+        CgCategories = LoadCgCategories(conn);
+        WallpaperCategories = LoadWallpaperCategories(conn);
+        Story = LoadStory(conn);
+        World = LoadWorld(conn);
+        LoreArchives = LoadLoreArchives(conn);
+        StoryChapters = LoadStoryChapters(conn);
+        BgmTracks = LoadBgmTracks(conn);
+        MusicAlbums = LoadMusicAlbums(conn);
 
         _modifierBySlug = Modifiers.ToDictionary(m => m.Slug, StringComparer.OrdinalIgnoreCase);
         _chapterById = StoryChapters.ToDictionary(c => c.Id);
@@ -174,11 +188,340 @@ public sealed class ArchiveDataService
         _ => ""
     };
 
-    private static T? Load<T>(string dir, string file)
+    private static string Str(SqliteDataReader r, int i) => r.IsDBNull(i) ? "" : r.GetString(i);
+
+    private static List<T> ReadList<T>(SqliteConnection conn, string sql, Func<SqliteDataReader, T> map)
     {
-        var path = Path.Combine(dir, file);
-        if (!File.Exists(path)) return default;
-        var json = File.ReadAllText(path);
-        return JsonSerializer.Deserialize<T>(json, JsonOptions);
+        var list = new List<T>();
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = sql;
+        using var r = cmd.ExecuteReader();
+        while (r.Read()) list.Add(map(r));
+        return list;
+    }
+
+    private static void ReadEach(SqliteConnection conn, string sql, Action<SqliteDataReader> handle)
+    {
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = sql;
+        using var r = cmd.ExecuteReader();
+        while (r.Read()) handle(r);
+    }
+
+    private static List<ModifierInfo> LoadModifiers(SqliteConnection conn)
+    {
+        var list = ReadList(conn, """
+            SELECT Slug, Name, ShortName, Portrait, Rarity, Faction, Element, CombatType,
+                   Mechanism, Obtain, FunctorName, FunctorIcon, KeyfromName, KeyfromIcon,
+                   Bio, OfficialDesc, WeaponDesc, AnecdoteTitle, AnecdoteContent
+            FROM Modifiers ORDER BY SortOrder
+            """, r => new ModifierInfo
+        {
+            Slug = Str(r, 0),
+            Name = Str(r, 1),
+            ShortName = Str(r, 2),
+            Portrait = Str(r, 3),
+            Rarity = Str(r, 4),
+            Faction = Str(r, 5),
+            Element = Str(r, 6),
+            CombatType = Str(r, 7),
+            Mechanism = Str(r, 8),
+            Obtain = Str(r, 9),
+            FunctorName = Str(r, 10),
+            FunctorIcon = Str(r, 11),
+            KeyfromName = Str(r, 12),
+            KeyfromIcon = Str(r, 13),
+            Bio = Str(r, 14),
+            OfficialDesc = Str(r, 15),
+            WeaponDesc = Str(r, 16),
+            AnecdoteTitle = Str(r, 17),
+            AnecdoteContent = Str(r, 18)
+        });
+
+        var map = list.ToDictionary(m => m.Slug, StringComparer.OrdinalIgnoreCase);
+
+        ReadEach(conn, "SELECT ModifierSlug, Title, Content FROM ModifierHeartChains ORDER BY SortOrder", r =>
+        {
+            if (map.TryGetValue(Str(r, 0), out var m))
+                m.HeartChains.Add(new HeartChainItem { Title = Str(r, 1), Content = Str(r, 2) });
+        });
+
+        ReadEach(conn, "SELECT ModifierSlug, Line FROM ModifierVoiceLines ORDER BY SortOrder", r =>
+        {
+            if (map.TryGetValue(Str(r, 0), out var m))
+                m.VoiceLines.Add(Str(r, 1));
+        });
+
+        ReadEach(conn, "SELECT ModifierSlug, FilePath FROM ModifierAudioFiles ORDER BY SortOrder", r =>
+        {
+            if (map.TryGetValue(Str(r, 0), out var m))
+                m.AudioFiles.Add(Str(r, 1));
+        });
+
+        ReadEach(conn, "SELECT ModifierSlug, Image, Caption FROM ModifierSkins ORDER BY SortOrder", r =>
+        {
+            if (map.TryGetValue(Str(r, 0), out var m))
+                m.Skins.Add(new SkinGalleryItem { Image = Str(r, 1), Caption = Str(r, 2) });
+        });
+
+        ReadEach(conn, "SELECT ModifierSlug, Slot, Icon, Name, Element, Cooldown, Cost, Description FROM ModifierSkills ORDER BY SortOrder", r =>
+        {
+            if (map.TryGetValue(Str(r, 0), out var m))
+                m.Skills.Add(new SkillInfo
+                {
+                    Slot = Str(r, 1),
+                    Icon = Str(r, 2),
+                    Name = Str(r, 3),
+                    Element = Str(r, 4),
+                    Cooldown = Str(r, 5),
+                    Cost = Str(r, 6),
+                    Description = Str(r, 7)
+                });
+        });
+
+        ReadEach(conn, "SELECT ModifierSlug, Label, Value FROM ModifierArchives ORDER BY SortOrder", r =>
+        {
+            if (map.TryGetValue(Str(r, 0), out var m))
+                m.Archive.Add(new ArchiveEntry { Label = Str(r, 1), Value = Str(r, 2) });
+        });
+
+        return list;
+    }
+
+    private static List<SkinItem> LoadSkins(SqliteConnection conn) => ReadList(conn,
+        "SELECT Name, Faction, Image, ModifierName, ModifierSlug, Obtain FROM Skins ORDER BY SortOrder",
+        r => new SkinItem
+        {
+            Name = Str(r, 0),
+            Faction = Str(r, 1),
+            Image = Str(r, 2),
+            ModifierName = Str(r, 3),
+            ModifierSlug = Str(r, 4),
+            Obtain = Str(r, 5)
+        });
+
+    private static List<FunctorItem> LoadFunctors(SqliteConnection conn) => ReadList(conn,
+        "SELECT FunctorName, FunctorIcon, ModifierName, ModifierSlug, Faction, KeyfromName, KeyfromIcon FROM Functors ORDER BY SortOrder",
+        r => new FunctorItem
+        {
+            FunctorName = Str(r, 0),
+            FunctorIcon = Str(r, 1),
+            ModifierName = Str(r, 2),
+            ModifierSlug = Str(r, 3),
+            Faction = Str(r, 4),
+            KeyfromName = Str(r, 5),
+            KeyfromIcon = Str(r, 6)
+        });
+
+    private static List<SigilItem> LoadSigils(SqliteConnection conn)
+    {
+        var map = new Dictionary<long, SigilItem>();
+        var list = ReadList(conn, "SELECT Id, Name, Category, Icon, Quote, Effect FROM Sigils ORDER BY SortOrder", r =>
+        {
+            var id = r.GetInt64(0);
+            var item = new SigilItem
+            {
+                Name = Str(r, 1),
+                Category = Str(r, 2),
+                Icon = Str(r, 3),
+                Quote = Str(r, 4),
+                Effect = Str(r, 5)
+            };
+            map[id] = item;
+            return item;
+        });
+
+        ReadEach(conn, "SELECT SigilId, Badge FROM SigilBadges ORDER BY SortOrder", r =>
+        {
+            if (map.TryGetValue(r.GetInt64(0), out var sg))
+                sg.Badges.Add(Str(r, 1));
+        });
+
+        return list;
+    }
+
+    private static List<CgCategory> LoadCgCategories(SqliteConnection conn)
+    {
+        var list = ReadList(conn, "SELECT Id, Name FROM CgCategories ORDER BY SortOrder", r => new CgCategory
+        {
+            Id = Str(r, 0),
+            Name = Str(r, 1)
+        });
+        var map = list.ToDictionary(c => c.Id, StringComparer.Ordinal);
+
+        ReadEach(conn, "SELECT CategoryId, Title, Image FROM CgItems ORDER BY SortOrder", r =>
+        {
+            if (map.TryGetValue(Str(r, 0), out var cat))
+                cat.Items.Add(new CgItem { Title = Str(r, 1), Image = Str(r, 2) });
+        });
+
+        return list;
+    }
+
+    private static List<WallpaperCategory> LoadWallpaperCategories(SqliteConnection conn)
+    {
+        var list = ReadList(conn, "SELECT Id, Name FROM WallpaperCategories ORDER BY SortOrder", r => new WallpaperCategory
+        {
+            Id = Str(r, 0),
+            Name = Str(r, 1)
+        });
+        var map = list.ToDictionary(c => c.Id, StringComparer.Ordinal);
+
+        ReadEach(conn, "SELECT CategoryId, Title, Alt, Resolution, Image FROM WallpaperItems ORDER BY SortOrder", r =>
+        {
+            if (map.TryGetValue(Str(r, 0), out var cat))
+                cat.Items.Add(new WallpaperItem
+                {
+                    Title = Str(r, 1),
+                    Alt = Str(r, 2),
+                    Resolution = Str(r, 3),
+                    Image = Str(r, 4)
+                });
+        });
+
+        return list;
+    }
+
+    private static StoryData LoadStory(SqliteConnection conn) => new()
+    {
+        Main = ReadList(conn, "SELECT Chapter, Title, Version, Summary FROM StoryMain ORDER BY SortOrder", r => new MainStoryItem
+        {
+            Chapter = Str(r, 0),
+            Title = Str(r, 1),
+            Version = Str(r, 2),
+            Summary = Str(r, 3)
+        }),
+        Events = ReadList(conn, "SELECT Title, Version, Summary FROM StoryEvents ORDER BY SortOrder", r => new EventStoryItem
+        {
+            Title = Str(r, 0),
+            Version = Str(r, 1),
+            Summary = Str(r, 2)
+        }),
+        Chars = ReadList(conn, "SELECT ModifierName, Story FROM StoryChars ORDER BY SortOrder", r => new CharStoryItem
+        {
+            ModifierName = Str(r, 0),
+            Story = Str(r, 1)
+        })
+    };
+
+    private static WorldData LoadWorld(SqliteConnection conn) => new()
+    {
+        Factions = ReadList(conn, "SELECT Name, Color, Icon, Description, SourceName, SourceUrl FROM WorldFactions ORDER BY SortOrder", r => new FactionInfo
+        {
+            Name = Str(r, 0),
+            Color = Str(r, 1),
+            Icon = Str(r, 2),
+            Description = Str(r, 3),
+            SourceName = Str(r, 4),
+            SourceUrl = Str(r, 5)
+        }),
+        Glossary = ReadList(conn, "SELECT Term, Definition FROM WorldGlossary ORDER BY SortOrder", r => new GlossaryItem
+        {
+            Term = Str(r, 0),
+            Definition = Str(r, 1)
+        }),
+        Timeline = ReadList(conn, "SELECT Era, Event FROM WorldTimeline ORDER BY SortOrder", r => new TimelineItem
+        {
+            Era = Str(r, 0),
+            Event = Str(r, 1)
+        })
+    };
+
+    private static List<LoreArchiveItem> LoadLoreArchives(SqliteConnection conn) => ReadList(conn,
+        "SELECT Id, Name, Content FROM LoreArchives ORDER BY SortOrder",
+        r => new LoreArchiveItem
+        {
+            Id = r.GetInt32(0),
+            Name = Str(r, 1),
+            Content = Str(r, 2)
+        });
+
+    private static List<StoryChapter> LoadStoryChapters(SqliteConnection conn)
+    {
+        var list = ReadList(conn, "SELECT Id, ChapterNum, Title FROM StoryChapters ORDER BY SortOrder", r => new StoryChapter
+        {
+            Id = r.GetInt32(0),
+            ChapterNum = Str(r, 1),
+            Title = Str(r, 2)
+        });
+        var chMap = list.ToDictionary(c => c.Id);
+        var stageMap = new Dictionary<long, StoryStage>();
+
+        ReadEach(conn, "SELECT RowId, StageId, ChapterId, StageNum, Name FROM StoryStages ORDER BY SortOrder", r =>
+        {
+            var rowId = r.GetInt64(0);
+            var chId = r.GetInt32(2);
+            var stage = new StoryStage
+            {
+                Id = r.GetInt32(1),
+                StageNum = Str(r, 3),
+                Name = Str(r, 4)
+            };
+            stageMap[rowId] = stage;
+            if (chMap.TryGetValue(chId, out var ch))
+                ch.Stages.Add(stage);
+        });
+
+        ReadEach(conn, "SELECT NodeId, StageRowId, Name, Desc FROM StoryNodes ORDER BY SortOrder", r =>
+        {
+            if (stageMap.TryGetValue(r.GetInt64(1), out var stage))
+                stage.Nodes.Add(new StoryNode
+                {
+                    Id = r.GetInt32(0),
+                    Name = Str(r, 2),
+                    Desc = Str(r, 3)
+                });
+        });
+
+        ReadEach(conn, "SELECT ChapterId, Speaker, Content FROM StoryDialogues ORDER BY SortOrder", r =>
+        {
+            if (chMap.TryGetValue(r.GetInt32(0), out var ch))
+                ch.Dialogues.Add(new StoryDialogue
+                {
+                    Speaker = Str(r, 1),
+                    Content = Str(r, 2)
+                });
+        });
+
+        return list;
+    }
+
+    private static List<BgmTrack> LoadBgmTracks(SqliteConnection conn) => ReadList(conn,
+        "SELECT Key, Title, Category, File FROM BgmTracks ORDER BY SortOrder",
+        r => new BgmTrack
+        {
+            Key = Str(r, 0),
+            Title = Str(r, 1),
+            Category = Str(r, 2),
+            File = Str(r, 3)
+        });
+
+    private static List<MusicAlbum> LoadMusicAlbums(SqliteConnection conn)
+    {
+        var list = ReadList(conn, "SELECT Id, AlbumName, VerName, Cover FROM MusicAlbums ORDER BY SortOrder", r => new MusicAlbum
+        {
+            Id = r.GetInt32(0),
+            AlbumName = Str(r, 1),
+            VerName = Str(r, 2),
+            Cover = Str(r, 3)
+        });
+        var map = list.ToDictionary(a => a.Id);
+
+        ReadEach(conn, "SELECT TrackId, AlbumId, Title, Author, Detail, Key, File, Playable FROM MusicAlbumTracks ORDER BY SortOrder", r =>
+        {
+            if (map.TryGetValue(r.GetInt32(1), out var album))
+                album.Tracks.Add(new MusicAlbumTrack
+                {
+                    Id = r.GetInt32(0),
+                    Title = Str(r, 2),
+                    Author = Str(r, 3),
+                    Detail = Str(r, 4),
+                    Key = Str(r, 5),
+                    File = Str(r, 6),
+                    Playable = r.GetInt32(7) != 0
+                });
+        });
+
+        return list;
     }
 }
