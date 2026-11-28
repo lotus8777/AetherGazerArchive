@@ -127,17 +127,59 @@
     if (cntEl) cntEl.textContent = '共 ' + count + ' 名修正者';
   };
 
-  // Client-side tab switching for multi-panel pages
+  // Client-side tab switching for multi-panel pages + top-nav dropdown sync
+  function syncNavDropdownHighlight(activeId) {
+    var curPath = location.pathname.replace(/\/+$/, '').replace(/\.html$/i, '') || '/';
+    document.querySelectorAll('.nav-dd-menu a').forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      var parts = href.split('#');
+      var match = (parts[0] === curPath && parts[1] === activeId);
+      a.classList.toggle('on', match);
+    });
+  }
+
   window.archiveTab = function (id, el) {
     document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('on'); });
     var target = document.getElementById(id);
     if (target) target.classList.add('on');
     document.querySelectorAll('.side a').forEach(function (a) { a.classList.remove('on'); });
     if (el) el.classList.add('on');
+    syncNavDropdownHighlight(id);
     if (history.replaceState) {
       history.replaceState(null, '', '#' + id);
     }
   };
+
+  function syncTabFromHash() {
+    var panels = document.querySelectorAll('.panel[id]');
+    if (!panels || panels.length === 0) {
+      syncNavDropdownHighlight('');
+      return;
+    }
+    var raw = location.hash ? location.hash.slice(1) : '';
+    var id = raw;
+    try { id = decodeURIComponent(raw); } catch (e) {}
+    var target = id ? document.getElementById(id) : null;
+    if (!target || !target.classList.contains('panel')) {
+      target = panels[0];
+      id = target.id;
+    }
+    panels.forEach(function (p) { p.classList.remove('on'); });
+    target.classList.add('on');
+    syncNavDropdownHighlight(id);
+  }
+
+  window.navTabClick = function (route, id, el) {
+    if (el && el.blur) el.blur();
+    var curPath = location.pathname.replace(/\/+$/, '').replace(/\.html$/i, '') || '/';
+    if (curPath === route) {
+      archiveTab(id);
+      return false;
+    }
+    return true;
+  };
+
+  window.addEventListener('hashchange', syncTabFromHash);
 
   // Lightbox modal
   window.openLightbox = function (src, title) {
@@ -464,6 +506,7 @@
     syncThemeUi();
     syncMusicDeck();
     updateShowcaseCounters();
+    syncTabFromHash();
   }
 
   function hookBlazorEvents() {
@@ -482,9 +525,11 @@
       initBgmPlayer();
       updateShowcaseCounters();
       syncThemeUi();
+      syncTabFromHash();
     });
   } else {
     initBgmPlayer();
     updateShowcaseCounters();
+    syncTabFromHash();
   }
 })();

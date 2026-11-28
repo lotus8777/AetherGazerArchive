@@ -4,16 +4,7 @@
 
 <PageTitle>剧情档案 · 深空之眼档案馆</PageTitle>
 
-<div class="layout">
-    <aside class="side">
-        <div class="st">剧情档案</div>
-        <a data-t="chapters" class="on" onclick="archiveTab('chapters',this)">主线章节阅读<span class="n">@Archive.StoryChapters.Count</span></a>
-        <a data-t="main" onclick="archiveTab('main',this)">主线概览<span class="n">@Archive.Story.Main.Count</span></a>
-        <a data-t="events" onclick="archiveTab('events',this)">活动剧情<span class="n">@Archive.Story.Events.Count</span></a>
-        <a data-t="subtitles" onclick="archiveTab('subtitles',this)">过场动画字幕<span class="n">@Archive.StorySubtitles.Count</span></a>
-    </aside>
-
-    <div>
+<div class="page-panels">
         <section class="panel on" id="chapters">
             <h2>主线章节阅读（v5.3.6 客户端全量收录）</h2>
             <p class="count">共 @Archive.StoryChapters.Count 个章节 · 点击进入章节关卡剧情与对话文本</p>
@@ -91,5 +82,4 @@
                 }
             </div>
         </section>
-    </div>
 </div>

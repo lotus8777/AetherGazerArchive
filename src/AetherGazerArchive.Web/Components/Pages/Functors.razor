@@ -4,20 +4,7 @@
 
 <PageTitle>权钥索引 · 深空之眼档案馆</PageTitle>
 
-<div class="layout">
-    <aside class="side">
-        <div class="st">权钥索引</div>
-        <a data-t="all" class="on" onclick="archiveTab('all',this)">全部权钥<span class="n">@Archive.Functors.Count</span></a>
-        @foreach (var f in Factions)
-        {
-            var cnt = Archive.Functors.Count(x => x.Faction == f);
-            <a data-t="@f" onclick="archiveTab('@f',this)">
-                <img class="icb" src="/@ArchiveDataService.GetFactionIcon(f)" alt="@f" />@f<span class="n">@cnt</span>
-            </a>
-        }
-    </aside>
-
-    <div>
+<div class="page-panels">
         <section class="panel on" id="all">
             <h2>全部权钥</h2>
             <p class="count">共 @Archive.Functors.Count 件</p>
@@ -55,7 +42,6 @@
                 </table>
             </section>
         }
-    </div>
 </div>
 
 @code {

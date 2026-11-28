@@ -4,24 +4,7 @@
 
 <PageTitle>壁纸展示 · 深空之眼档案馆</PageTitle>
 
-<div class="layout">
-    <aside class="side">
-        <div class="st">壁纸展示</div>
-        @for (var i = 0; i < Archive.WallpaperCategories.Count; i++)
-        {
-            var cat = Archive.WallpaperCategories[i];
-            var label = cat.Id switch
-            {
-                "official" => "官方壁纸",
-                "art" => "角色立绘",
-                "hd-skins" => "涂装精选",
-                _ => cat.Name
-            };
-            <a data-t="@cat.Id" class="@(i == 0 ? "on" : "")" onclick="archiveTab('@cat.Id',this)">@label<span class="n">@cat.Items.Count</span></a>
-        }
-    </aside>
-
-    <div>
+<div class="page-panels">
         @for (var i = 0; i < Archive.WallpaperCategories.Count; i++)
         {
             var cat = Archive.WallpaperCategories[i];
@@ -50,5 +33,4 @@
                 </div>
             </section>
         }
-    </div>
 </div>

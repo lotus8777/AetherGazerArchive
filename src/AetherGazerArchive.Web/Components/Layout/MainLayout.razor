@@ -1,4 +1,5 @@
 @inherits LayoutComponentBase
+@inject ArchiveDataService Archive
 
 <header class="topbar">
     <div class="topbar-inner">
@@ -13,13 +14,96 @@
             <NavLink href="" Match="NavLinkMatch.All" ActiveClass="on">展示页</NavLink>
             <NavLink href="home" ActiveClass="on">概览</NavLink>
             <NavLink href="modifiers" ActiveClass="on">修正者</NavLink>
-            <NavLink href="world" ActiveClass="on">世界观</NavLink>
-            <NavLink href="story" ActiveClass="on">剧情</NavLink>
-            <NavLink href="skins" ActiveClass="on">皮肤</NavLink>
-            <NavLink href="sigils" ActiveClass="on">刻印</NavLink>
-            <NavLink href="functors" ActiveClass="on">权钥</NavLink>
-            <NavLink href="wallpapers" ActiveClass="on">壁纸</NavLink>
-            <NavLink href="cg" ActiveClass="on">CG</NavLink>
+
+            <div class="nav-dd">
+                <NavLink href="world" ActiveClass="on">世界观<span class="nav-caret">▾</span></NavLink>
+                <div class="nav-dd-menu">
+                    <a href="/world#factions" onclick="return navTabClick('/world','factions',this)"><span>六大神系</span><span class="n">@Archive.World.Factions.Count</span></a>
+                    <a href="/world#glossary" onclick="return navTabClick('/world','glossary',this)"><span>设定名词</span><span class="n">@Archive.World.Glossary.Count</span></a>
+                    <a href="/world#timeline" onclick="return navTabClick('/world','timeline',this)"><span>世界线</span><span class="n">@Archive.World.Timeline.Count</span></a>
+                    <a href="/world#archives" onclick="return navTabClick('/world','archives',this)"><span>档案文献</span><span class="n">@Archive.LoreArchives.Count</span></a>
+                </div>
+            </div>
+
+            <div class="nav-dd">
+                <NavLink href="story" ActiveClass="on">剧情<span class="nav-caret">▾</span></NavLink>
+                <div class="nav-dd-menu">
+                    <a href="/story#chapters" onclick="return navTabClick('/story','chapters',this)"><span>主线章节阅读</span><span class="n">@Archive.StoryChapters.Count</span></a>
+                    <a href="/story#main" onclick="return navTabClick('/story','main',this)"><span>主线概览</span><span class="n">@Archive.Story.Main.Count</span></a>
+                    <a href="/story#events" onclick="return navTabClick('/story','events',this)"><span>活动剧情</span><span class="n">@Archive.Story.Events.Count</span></a>
+                    <a href="/story#subtitles" onclick="return navTabClick('/story','subtitles',this)"><span>过场动画字幕</span><span class="n">@Archive.StorySubtitles.Count</span></a>
+                </div>
+            </div>
+
+            <div class="nav-dd">
+                <NavLink href="skins" ActiveClass="on">皮肤<span class="nav-caret">▾</span></NavLink>
+                <div class="nav-dd-menu">
+                    <a href="/skins#all" onclick="return navTabClick('/skins','all',this)"><span>全部皮肤</span><span class="n">@Archive.Skins.Count</span></a>
+                    @foreach (var f in Factions)
+                    {
+                        var cnt = Archive.Skins.Count(s => s.Faction == f);
+                        <a href="/skins#@f" onclick="return navTabClick('/skins','@f',this)">
+                            <span><img class="ic" src="/@ArchiveDataService.GetFactionIcon(f)" alt="" />@f</span>
+                            <span class="n">@cnt</span>
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <div class="nav-dd">
+                <NavLink href="sigils" ActiveClass="on">刻印<span class="nav-caret">▾</span></NavLink>
+                <div class="nav-dd-menu">
+                    <a href="/sigils#all" onclick="return navTabClick('/sigils','all',this)"><span>全部刻印</span><span class="n">@Archive.Sigils.Count</span></a>
+                    @foreach (var cat in SigilCategories)
+                    {
+                        var cnt = Archive.Sigils.Count(s => s.Category == cat);
+                        <a href="/sigils#@cat" onclick="return navTabClick('/sigils','@cat',this)"><span>@cat</span><span class="n">@cnt</span></a>
+                    }
+                </div>
+            </div>
+
+            <div class="nav-dd">
+                <NavLink href="functors" ActiveClass="on">权钥<span class="nav-caret">▾</span></NavLink>
+                <div class="nav-dd-menu">
+                    <a href="/functors#all" onclick="return navTabClick('/functors','all',this)"><span>全部权钥</span><span class="n">@Archive.Functors.Count</span></a>
+                    @foreach (var f in Factions)
+                    {
+                        var cnt = Archive.Functors.Count(x => x.Faction == f);
+                        <a href="/functors#@f" onclick="return navTabClick('/functors','@f',this)">
+                            <span><img class="ic" src="/@ArchiveDataService.GetFactionIcon(f)" alt="" />@f</span>
+                            <span class="n">@cnt</span>
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <div class="nav-dd">
+                <NavLink href="wallpapers" ActiveClass="on">壁纸<span class="nav-caret">▾</span></NavLink>
+                <div class="nav-dd-menu">
+                    @foreach (var cat in Archive.WallpaperCategories)
+                    {
+                        var label = cat.Id switch
+                        {
+                            "official" => "官方壁纸",
+                            "art" => "角色立绘",
+                            "hd-skins" => "涂装精选",
+                            _ => cat.Name
+                        };
+                        <a href="/wallpapers#@cat.Id" onclick="return navTabClick('/wallpapers','@cat.Id',this)"><span>@label</span><span class="n">@cat.Items.Count</span></a>
+                    }
+                </div>
+            </div>
+
+            <div class="nav-dd">
+                <NavLink href="cg" ActiveClass="on">CG<span class="nav-caret">▾</span></NavLink>
+                <div class="nav-dd-menu">
+                    @foreach (var cat in Archive.CgCategories)
+                    {
+                        <a href="/cg#@cat.Id" onclick="return navTabClick('/cg','@cat.Id',this)"><span>@cat.Name</span><span class="n">@cat.Items.Count</span></a>
+                    }
+                </div>
+            </div>
+
             <NavLink href="music" ActiveClass="on">原声</NavLink>
             <NavLink href="guestbook" ActiveClass="on">留言</NavLink>
         </nav>
@@ -56,3 +140,8 @@
 </main>
 
 <footer>非官方同人资料站 · 《深空之眼》版权归勇仕网络所有 · 数据来源：深空之眼 BWIKI · Powered by .NET 10 Blazor</footer>
+
+@code {
+    private static readonly string[] Factions = ["真樱", "天垣", "众星", "圣树", "尼罗", "奥山"];
+    private static readonly string[] SigilCategories = ["机制值类", "属性类", "特殊", "未标注"];
+}

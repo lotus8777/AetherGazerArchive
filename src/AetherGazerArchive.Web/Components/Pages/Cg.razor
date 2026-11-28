@@ -4,17 +4,7 @@
 
 <PageTitle>CG 画廊 · 深空之眼档案馆</PageTitle>
 
-<div class="layout">
-    <aside class="side">
-        <div class="st">CG 画廊</div>
-        @for (var i = 0; i < Archive.CgCategories.Count; i++)
-        {
-            var cat = Archive.CgCategories[i];
-            <a data-t="@cat.Id" class="@(i == 0 ? "on" : "")" onclick="archiveTab('@cat.Id',this)">@cat.Name<span class="n">@cat.Items.Count</span></a>
-        }
-    </aside>
-
-    <div>
+<div class="page-panels">
         @for (var i = 0; i < Archive.CgCategories.Count; i++)
         {
             var cat = Archive.CgCategories[i];
@@ -37,5 +27,4 @@
                 </div>
             </section>
         }
-    </div>
 </div>

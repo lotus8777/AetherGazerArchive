@@ -4,18 +4,7 @@
 
 <PageTitle>刻印图鉴 · 深空之眼档案馆</PageTitle>
 
-<div class="layout">
-    <aside class="side">
-        <div class="st">刻印图鉴</div>
-        <a data-t="all" class="on" onclick="archiveTab('all',this)">全部刻印<span class="n">@Archive.Sigils.Count</span></a>
-        @foreach (var cat in Categories)
-        {
-            var cnt = Archive.Sigils.Count(s => s.Category == cat);
-            <a data-t="@cat" onclick="archiveTab('@cat',this)">@cat<span class="n">@cnt</span></a>
-        }
-    </aside>
-
-    <div>
+<div class="page-panels">
         <section class="panel on" id="all">
             <h2>全部刻印</h2>
             <p class="count">共 @Archive.Sigils.Count 套（套装效果 3 件触发，Ω 后 2 件）</p>
@@ -67,7 +56,6 @@
                 </div>
             </section>
         }
-    </div>
 </div>
 
 @code {
