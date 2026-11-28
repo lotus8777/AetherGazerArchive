@@ -325,9 +325,19 @@ CREATE TABLE IF NOT EXISTS MusicAlbumTracks (
     Playable INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS IX_MusicAlbumTracks_AlbumId ON MusicAlbumTracks(AlbumId, SortOrder);
+
+CREATE TABLE IF NOT EXISTS Avatars (
+    Id TEXT PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT '',
+    Category TEXT NOT NULL DEFAULT '',
+    Faction TEXT NOT NULL DEFAULT '',
+    Image TEXT NOT NULL DEFAULT ''
+);
 """
 
 CATALOG_TABLES = [
+    "Avatars",
     "MusicAlbumTracks",
     "MusicAlbums",
     "BgmTracks",
@@ -627,6 +637,15 @@ def migrate(data_dir: Path, db_path: Path) -> None:
                         "INSERT INTO StorySubtitleLines (SubtitleId, SortOrder, StartSec, EndSec, Content) VALUES (?, ?, ?, ?, ?)",
                         (sid, j, float(ln.get("startSec") or 0), float(ln.get("endSec") or 0), s(ln.get("content"))),
                     )
+
+        # 14. avatars.json (optional)
+        av_path = data_dir / "avatars.json"
+        if av_path.is_file():
+            for idx, av in enumerate(load_json(data_dir, "avatars.json")):
+                cur.execute(
+                    "INSERT INTO Avatars (Id, SortOrder, Name, Category, Faction, Image) VALUES (?, ?, ?, ?, ?, ?)",
+                    (s(av.get("id")), idx, s(av.get("name")), s(av.get("category")), s(av.get("faction")), s(av.get("image"))),
+                )
 
         conn.commit()
 

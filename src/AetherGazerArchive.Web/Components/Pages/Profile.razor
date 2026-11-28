@@ -1,0 +1,197 @@
+@page "/profile"
+@using System.Text.Json
+@rendermode InteractiveServer
+@inject IHttpContextAccessor HttpCtx
+@inject UserAuthService AuthService
+@inject ArchiveDataService Archive
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+<PageTitle>管理员个人中心 · 深空之眼档案馆</PageTitle>
+
+@if (CurrentUser is null && CheckedClient)
+{
+    <div class="auth-shell">
+        <div class="auth-card" style="text-align:center">
+            <h1 style="margin-top:0">尚未登录档案馆账号</h1>
+            <p class="auth-sub">登录后可设置管理员头像、绑定可选游戏 UID，并在留言墙展示你的专属修正者头像。</p>
+            <div style="display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap">
+                <a href="/auth" class="btn-primary">立即登录</a>
+                <a href="/auth?mode=register" class="btn-ghost">注册新账号</a>
+            </div>
+        </div>
+    </div>
+}
+else if (CurrentUser is not null)
+{
+    <div class="profile-shell">
+        <section class="profile-hero">
+            <div class="profile-hero-left">
+                @if (!string.IsNullOrEmpty(EditAvatar))
+                {
+                    <img class="profile-avatar" src="/@EditAvatar" alt="@CurrentUser.Username" />
+                }
+                <div>
+                    <h1 class="profile-name">@CurrentUser.Username</h1>
+                    <div class="profile-meta">
+                        <span>📧 @CurrentUser.Email</span>
+                        @if (!string.IsNullOrEmpty(CurrentUser.GameId))
+                        {
+                            <span class="profile-uid">游戏 ID：@CurrentUser.GameId</span>
+                        }
+                        <span>加入时间：@CurrentUser.CreatedAt</span>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <a href="/guestbook" class="btn-ghost">前往留言墙</a>
+                <button type="button" class="profile-logout" @onclick="LogoutAsync">退出登录</button>
+            </div>
+        </section>
+
+        <section class="profile-edit-card">
+            <h2>编辑个人资料与头像</h2>
+            @if (!string.IsNullOrEmpty(ErrorMsg))
+            {
+                <div class="auth-alert err">@ErrorMsg</div>
+            }
+            @if (!string.IsNullOrEmpty(SuccessMsg))
+            {
+                <div class="auth-alert ok">@SuccessMsg</div>
+            }
+
+            <form @onsubmit="SaveProfileAsync" @onsubmit:preventDefault>
+                <div class="auth-grid-2">
+                    <div class="auth-field">
+                        <label>用户名 *</label>
+                        <input type="text" required minlength="2" maxlength="24" @bind="EditUsername" />
+                    </div>
+                    <div class="auth-field">
+                        <label>游戏 ID（选填）</label>
+                        <input type="text" maxlength="32" placeholder="深空之眼游戏 UID（可留空）" @bind="EditGameId" />
+                    </div>
+                </div>
+
+                <div class="auth-field" style="margin-top:8px">
+                    <label>切换深空之眼角色头像</label>
+                    <AvatarPicker @bind-SelectedAvatar="EditAvatar" />
+                </div>
+
+                <button type="submit" class="auth-submit" disabled="@Busy" style="max-width:260px">
+                    @(Busy ? "正在保存…" : "保存资料")
+                </button>
+            </form>
+        </section>
+    </div>
+}
+
+@code {
+    private UserProfile? CurrentUser { get; set; }
+    private bool CheckedClient { get; set; }
+    private string EditUsername { get; set; } = "";
+    private string EditGameId { get; set; } = "";
+    private string EditAvatar { get; set; } = "";
+    private bool Busy { get; set; }
+    private string? ErrorMsg { get; set; }
+    private string? SuccessMsg { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var uidStr = HttpCtx.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (long.TryParse(uidStr, out var uid) && uid > 0)
+        {
+            CurrentUser = await AuthService.GetUserByIdAsync(uid);
+            ApplyUser(CurrentUser);
+        }
+        CheckedClient = true;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && CurrentUser is null)
+        {
+            try
+            {
+                var resp = await JS.InvokeAsync<ApiEnvelope>("agAuthGet", "/api/auth/me");
+                if (resp.Ok && resp.Data.ValueKind == JsonValueKind.Object &&
+                    resp.Data.TryGetProperty("authenticated", out var authEl) &&
+                    authEl.ValueKind == JsonValueKind.True &&
+                    resp.Data.TryGetProperty("user", out var uEl))
+                {
+                    CurrentUser = new UserProfile(
+                        uEl.GetProperty("id").GetInt64(),
+                        uEl.GetProperty("email").GetString() ?? "",
+                        uEl.GetProperty("username").GetString() ?? "",
+                        uEl.GetProperty("gameId").GetString() ?? "",
+                        uEl.GetProperty("avatar").GetString() ?? "",
+                        uEl.GetProperty("createdAt").GetString() ?? ""
+                    );
+                    ApplyUser(CurrentUser);
+                    StateHasChanged();
+                }
+            }
+            catch { }
+        }
+    }
+
+    private void ApplyUser(UserProfile? user)
+    {
+        if (user is null) return;
+        EditUsername = user.Username;
+        EditGameId = user.GameId;
+        EditAvatar = string.IsNullOrEmpty(user.Avatar)
+            ? (Archive.Avatars.FirstOrDefault()?.Image ?? "")
+            : user.Avatar;
+    }
+
+    private async Task SaveProfileAsync()
+    {
+        ErrorMsg = null;
+        SuccessMsg = null;
+        Busy = true;
+        try
+        {
+            var resp = await JS.InvokeAsync<ApiEnvelope>("agAuthPost", "/api/auth/profile", new
+            {
+                username = EditUsername,
+                gameId = EditGameId,
+                avatar = EditAvatar
+            });
+            var ok = resp.Ok && resp.Data.ValueKind == JsonValueKind.Object &&
+                     resp.Data.TryGetProperty("success", out var sEl) && sEl.ValueKind == JsonValueKind.True;
+            var msg = resp.Data.ValueKind == JsonValueKind.Object && resp.Data.TryGetProperty("message", out var mEl)
+                ? (mEl.GetString() ?? "")
+                : "";
+            if (!ok)
+            {
+                ErrorMsg = string.IsNullOrEmpty(msg) ? "保存失败" : msg;
+                return;
+            }
+            SuccessMsg = msg;
+            if (CurrentUser is not null)
+            {
+                CurrentUser = CurrentUser with
+                {
+                    Username = EditUsername.Trim(),
+                    GameId = EditGameId.Trim(),
+                    Avatar = EditAvatar
+                };
+            }
+            await JS.InvokeVoidAsync("refreshNavAuth");
+        }
+        finally { Busy = false; }
+    }
+
+    private async Task LogoutAsync()
+    {
+        await JS.InvokeAsync<ApiEnvelope>("agAuthPost", "/api/auth/logout", new { });
+        Navigation.NavigateTo("/", forceLoad: true);
+    }
+
+    private sealed class ApiEnvelope
+    {
+        public bool Ok { get; set; }
+        public int Status { get; set; }
+        public JsonElement Data { get; set; }
+    }
+}

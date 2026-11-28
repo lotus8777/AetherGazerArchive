@@ -1,0 +1,378 @@
+@page "/auth"
+@using System.Text.Json
+@implements IDisposable
+@rendermode InteractiveServer
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+@inject ArchiveDataService Archive
+
+<PageTitle>@(ActiveTab == "register" ? "邮箱注册" : ActiveTab == "reset" ? "找回密码" : "账号登录") · 深空之眼档案馆</PageTitle>
+
+<div class="auth-shell">
+    <div class="auth-card @(ActiveTab == "register" ? "wide" : "")">
+        <div class="auth-header">
+            <div class="auth-kicker">AETHER GAZER ACCOUNT</div>
+            <h1>@(ActiveTab == "register" ? "注册档案馆管理员账号" : ActiveTab == "reset" ? "通过邮箱重置密码" : "登录深空之眼档案馆")</h1>
+            <p class="auth-sub">支持邮箱验证码核实注册、密码登录、免密验证码登录及角色头像定制</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+            <button type="button" class="@(ActiveTab == "pwd" ? "on" : "")" @onclick="@(() => SwitchTab("pwd"))">密码登录</button>
+            <button type="button" class="@(ActiveTab == "code" ? "on" : "")" @onclick="@(() => SwitchTab("code"))">验证码登录</button>
+            <button type="button" class="@(ActiveTab == "register" ? "on" : "")" @onclick="@(() => SwitchTab("register"))">邮箱注册</button>
+            <button type="button" class="@(ActiveTab == "reset" ? "on" : "")" @onclick="@(() => SwitchTab("reset"))">重置密码</button>
+        </div>
+
+        @if (!string.IsNullOrEmpty(ErrorMsg))
+        {
+            <div class="auth-alert err">@ErrorMsg</div>
+        }
+        @if (!string.IsNullOrEmpty(SuccessMsg))
+        {
+            <div class="auth-alert ok">@SuccessMsg</div>
+        }
+        @if (!string.IsNullOrEmpty(DevCode))
+        {
+            <div class="auth-dev-banner">
+                <div>
+                    <div class="dev-title">⚠ 测试兜底验证码：<code>@DevCode</code></div>
+                    <div class="dev-sub">服务器尚未配置 SMTP 环境变量，验证码暂于页面提示；配置 SMTP 后将直接发送真实邮件。</div>
+                </div>
+                <button type="button" class="dev-fill-btn" @onclick="@(() => Code = DevCode!)">一键填入</button>
+            </div>
+        }
+
+        @if (ActiveTab == "pwd")
+        {
+            <form @onsubmit="SubmitPasswordLoginAsync" @onsubmit:preventDefault>
+                <div class="auth-field">
+                    <label>邮箱地址 *</label>
+                    <input type="email" required placeholder="name@example.com" @bind="Email" />
+                </div>
+                <div class="auth-field">
+                    <label>登录密码 *</label>
+                    <input type="password" required placeholder="输入密码" @bind="Password" />
+                </div>
+                <button type="submit" class="auth-submit" disabled="@Busy">
+                    @(Busy ? "正在登录…" : "登录档案馆")
+                </button>
+            </form>
+        }
+        else if (ActiveTab == "code")
+        {
+            <form @onsubmit="SubmitCodeLoginAsync" @onsubmit:preventDefault>
+                <div class="auth-field">
+                    <label>邮箱地址 *</label>
+                    <input type="email" required placeholder="name@example.com" @bind="Email" />
+                </div>
+                <div class="auth-field">
+                    <label>邮箱验证码 *</label>
+                    <div class="auth-code-row">
+                        <input type="text" required maxlength="6" placeholder="6 位数字验证码" @bind="Code" />
+                        <button type="button" class="auth-code-btn" disabled="@(Busy || Cooldown > 0)"
+                                @onclick="@(() => SendCodeAsync("login"))">
+                            @(Cooldown > 0 ? $"{Cooldown}s 后重发" : "获取验证码")
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="auth-submit" disabled="@Busy">
+                    @(Busy ? "正在验证…" : "验证码登录")
+                </button>
+            </form>
+        }
+        else if (ActiveTab == "register")
+        {
+            <form @onsubmit="SubmitRegisterAsync" @onsubmit:preventDefault>
+                <div class="auth-grid-2">
+                    <div class="auth-field">
+                        <label>邮箱地址 *</label>
+                        <input type="email" required placeholder="name@example.com" @bind="Email" />
+                    </div>
+                    <div class="auth-field">
+                        <label>邮箱验证码 *</label>
+                        <div class="auth-code-row">
+                            <input type="text" required maxlength="6" placeholder="6 位数字验证码" @bind="Code" />
+                            <button type="button" class="auth-code-btn" disabled="@(Busy || Cooldown > 0)"
+                                    @onclick="@(() => SendCodeAsync("register"))">
+                                @(Cooldown > 0 ? $"{Cooldown}s 后重发" : "发送验证码")
+                            </button>
+                        </div>
+                    </div>
+                    <div class="auth-field">
+                        <label>用户名 *</label>
+                        <input type="text" required minlength="2" maxlength="24" placeholder="2-24 个字符" @bind="Username" />
+                    </div>
+                    <div class="auth-field">
+                        <label>游戏 ID（选填）</label>
+                        <input type="text" maxlength="32" placeholder="深空之眼 UID（可不填）" @bind="GameId" />
+                    </div>
+                    <div class="auth-field">
+                        <label>登录密码 *</label>
+                        <input type="password" required minlength="6" maxlength="100" placeholder="至少 6 位" @bind="Password" />
+                    </div>
+                    <div class="auth-field">
+                        <label>确认密码 *</label>
+                        <input type="password" required minlength="6" maxlength="100" placeholder="再次输入密码" @bind="ConfirmPassword" />
+                    </div>
+                </div>
+
+                <div class="auth-field" style="margin-top:8px">
+                    <label>选择深空之眼角色头像</label>
+                    <AvatarPicker @bind-SelectedAvatar="SelectedAvatar" />
+                </div>
+
+                <button type="submit" class="auth-submit" disabled="@Busy">
+                    @(Busy ? "正在创建账号…" : "完成验证并注册")
+                </button>
+            </form>
+        }
+        else if (ActiveTab == "reset")
+        {
+            <form @onsubmit="SubmitResetAsync" @onsubmit:preventDefault>
+                <div class="auth-field">
+                    <label>注册邮箱 *</label>
+                    <input type="email" required placeholder="name@example.com" @bind="Email" />
+                </div>
+                <div class="auth-field">
+                    <label>邮箱验证码 *</label>
+                    <div class="auth-code-row">
+                        <input type="text" required maxlength="6" placeholder="6 位数字验证码" @bind="Code" />
+                        <button type="button" class="auth-code-btn" disabled="@(Busy || Cooldown > 0)"
+                                @onclick="@(() => SendCodeAsync("reset"))">
+                            @(Cooldown > 0 ? $"{Cooldown}s 后重发" : "获取验证码")
+                        </button>
+                    </div>
+                </div>
+                <div class="auth-field">
+                    <label>设置新密码 *</label>
+                    <input type="password" required minlength="6" maxlength="100" placeholder="至少 6 位新密码" @bind="Password" />
+                </div>
+                <button type="submit" class="auth-submit" disabled="@Busy">
+                    @(Busy ? "正在重置…" : "确认重置密码")
+                </button>
+            </form>
+        }
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "mode")] public string? ModeParam { get; set; }
+
+    private string ActiveTab { get; set; } = "pwd";
+    private string Email { get; set; } = "";
+    private string Code { get; set; } = "";
+    private string Username { get; set; } = "";
+    private string Password { get; set; } = "";
+    private string ConfirmPassword { get; set; } = "";
+    private string GameId { get; set; } = "";
+    private string SelectedAvatar { get; set; } = "";
+
+    private bool Busy { get; set; }
+    private int Cooldown { get; set; }
+    private string? ErrorMsg { get; set; }
+    private string? SuccessMsg { get; set; }
+    private string? DevCode { get; set; }
+    private CancellationTokenSource? _timerCts;
+
+    protected override void OnInitialized()
+    {
+        if (Archive.Avatars.Count > 0)
+            SelectedAvatar = Archive.Avatars[0].Image;
+
+        if (ModeParam is "register" or "code" or "reset" or "pwd")
+            ActiveTab = ModeParam;
+    }
+
+    private void SwitchTab(string tab)
+    {
+        ActiveTab = tab;
+        ErrorMsg = null;
+        SuccessMsg = null;
+        DevCode = null;
+    }
+
+    private async Task SendCodeAsync(string purpose)
+    {
+        ErrorMsg = null;
+        SuccessMsg = null;
+        DevCode = null;
+        if (string.IsNullOrWhiteSpace(Email))
+        {
+            ErrorMsg = "请先输入邮箱地址";
+            return;
+        }
+
+        Busy = true;
+        try
+        {
+            var resp = await JS.InvokeAsync<ApiEnvelope>("agAuthPost", "/api/auth/send-code", new
+            {
+                email = Email,
+                purpose
+            });
+            var ok = TryBool(resp.Data, "success");
+            var msg = TryStr(resp.Data, "message");
+            if (!ok)
+            {
+                ErrorMsg = string.IsNullOrEmpty(msg) ? "发送失败，请稍后重试" : msg;
+                return;
+            }
+
+            SuccessMsg = msg;
+            if (TryBool(resp.Data, "isDevFallback"))
+            {
+                DevCode = TryStr(resp.Data, "devCode");
+            }
+            StartCooldown();
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+
+    private void StartCooldown()
+    {
+        _timerCts?.Cancel();
+        _timerCts?.Dispose();
+        _timerCts = new CancellationTokenSource();
+        var ct = _timerCts.Token;
+        Cooldown = 60;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                while (Cooldown > 0 && !ct.IsCancellationRequested)
+                {
+                    await Task.Delay(1000, ct);
+                    Cooldown--;
+                    await InvokeAsync(StateHasChanged);
+                }
+            }
+            catch (OperationCanceledException) { }
+        }, ct);
+    }
+
+    private async Task SubmitPasswordLoginAsync()
+    {
+        ErrorMsg = null;
+        SuccessMsg = null;
+        Busy = true;
+        try
+        {
+            var resp = await JS.InvokeAsync<ApiEnvelope>("agAuthPost", "/api/auth/login-password", new
+            {
+                email = Email,
+                password = Password
+            });
+            HandleLoginResponse(resp);
+        }
+        finally { Busy = false; }
+    }
+
+    private async Task SubmitCodeLoginAsync()
+    {
+        ErrorMsg = null;
+        SuccessMsg = null;
+        Busy = true;
+        try
+        {
+            var resp = await JS.InvokeAsync<ApiEnvelope>("agAuthPost", "/api/auth/login-code", new
+            {
+                email = Email,
+                code = Code
+            });
+            HandleLoginResponse(resp);
+        }
+        finally { Busy = false; }
+    }
+
+    private async Task SubmitRegisterAsync()
+    {
+        ErrorMsg = null;
+        SuccessMsg = null;
+        if (Password != ConfirmPassword)
+        {
+            ErrorMsg = "两次输入的密码不一致";
+            return;
+        }
+
+        Busy = true;
+        try
+        {
+            var resp = await JS.InvokeAsync<ApiEnvelope>("agAuthPost", "/api/auth/register", new
+            {
+                email = Email,
+                code = Code,
+                username = Username,
+                password = Password,
+                gameId = GameId,
+                avatar = SelectedAvatar
+            });
+            HandleLoginResponse(resp);
+        }
+        finally { Busy = false; }
+    }
+
+    private async Task SubmitResetAsync()
+    {
+        ErrorMsg = null;
+        SuccessMsg = null;
+        Busy = true;
+        try
+        {
+            var resp = await JS.InvokeAsync<ApiEnvelope>("agAuthPost", "/api/auth/reset-password", new
+            {
+                email = Email,
+                code = Code,
+                newPassword = Password
+            });
+            var ok = resp.Ok && TryBool(resp.Data, "success");
+            var msg = TryStr(resp.Data, "message");
+            if (!ok)
+            {
+                ErrorMsg = string.IsNullOrEmpty(msg) ? "重置失败" : msg;
+                return;
+            }
+            SuccessMsg = msg;
+            Code = "";
+            Password = "";
+            ActiveTab = "pwd";
+        }
+        finally { Busy = false; }
+    }
+
+    private void HandleLoginResponse(ApiEnvelope resp)
+    {
+        var ok = resp.Ok && TryBool(resp.Data, "success");
+        var msg = TryStr(resp.Data, "message");
+        if (!ok)
+        {
+            ErrorMsg = string.IsNullOrEmpty(msg) ? "操作失败，请检查输入信息" : msg;
+            return;
+        }
+        SuccessMsg = msg;
+        Navigation.NavigateTo("/profile", forceLoad: true);
+    }
+
+    private static bool TryBool(JsonElement el, string prop) =>
+        el.ValueKind == JsonValueKind.Object && el.TryGetProperty(prop, out var v) && v.ValueKind == JsonValueKind.True;
+
+    private static string TryStr(JsonElement el, string prop) =>
+        el.ValueKind == JsonValueKind.Object && el.TryGetProperty(prop, out var v) && v.ValueKind == JsonValueKind.String
+            ? (v.GetString() ?? "")
+            : "";
+
+    public void Dispose()
+    {
+        _timerCts?.Cancel();
+        _timerCts?.Dispose();
+    }
+
+    private sealed class ApiEnvelope
+    {
+        public bool Ok { get; set; }
+        public int Status { get; set; }
+        public JsonElement Data { get; set; }
+    }
+}

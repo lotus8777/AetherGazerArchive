@@ -21,6 +21,7 @@ public sealed class ArchiveDataService
     public IReadOnlyList<StorySubtitle> StorySubtitles { get; }
     public IReadOnlyList<BgmTrack> BgmTracks { get; }
     public IReadOnlyList<MusicAlbum> MusicAlbums { get; }
+    public IReadOnlyList<AvatarItem> Avatars { get; }
 
     public ArchiveDataService(IWebHostEnvironment env, IConfiguration config)
     {
@@ -62,6 +63,7 @@ public sealed class ArchiveDataService
         StorySubtitles = LoadStorySubtitles(conn);
         BgmTracks = LoadBgmTracks(conn);
         MusicAlbums = LoadMusicAlbums(conn);
+        Avatars = LoadAvatars(conn);
 
         _modifierBySlug = Modifiers.ToDictionary(m => m.Slug, StringComparer.OrdinalIgnoreCase);
         _chapterById = StoryChapters.ToDictionary(c => c.Id);
@@ -582,5 +584,23 @@ public sealed class ArchiveDataService
         });
 
         return list;
+    }
+
+    private static List<AvatarItem> LoadAvatars(SqliteConnection conn)
+    {
+        using var chk = conn.CreateCommand();
+        chk.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='Avatars' LIMIT 1";
+        if (chk.ExecuteScalar() is null) return [];
+
+        return ReadList(conn,
+            "SELECT Id, Name, Category, Faction, Image FROM Avatars ORDER BY SortOrder",
+            r => new AvatarItem
+            {
+                Id = Str(r, 0),
+                Name = Str(r, 1),
+                Category = Str(r, 2),
+                Faction = Str(r, 3),
+                Image = Str(r, 4)
+            });
     }
 }

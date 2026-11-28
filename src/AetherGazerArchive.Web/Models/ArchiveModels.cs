@@ -268,3 +268,12 @@ public sealed class TimelineItem
 }
 
 public sealed record SearchResult(string Category, string Title, string Subtitle, string Url, string? Image = null);
+
+public sealed class AvatarItem
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Category { get; set; } = "";
+    public string Faction { get; set; } = "";
+    public string Image { get; set; } = "";
+}

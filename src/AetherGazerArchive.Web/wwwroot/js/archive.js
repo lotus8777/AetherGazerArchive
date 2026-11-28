@@ -502,11 +502,62 @@
     }
   }
 
+  window.agAuthGet = async function (url) {
+    var res = await fetch(url, { credentials: 'same-origin' });
+    var data = await res.json().catch(function () { return {}; });
+    return { ok: res.ok, status: res.status, data: data };
+  };
+
+  window.agAuthPost = async function (url, payload) {
+    var res = await fetch(url, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload || {})
+    });
+    var data = await res.json().catch(function () { return {}; });
+    return { ok: res.ok, status: res.status, data: data };
+  };
+
+  window.refreshNavAuth = async function () {
+    var slot = document.getElementById('nav-auth-slot');
+    if (!slot) return;
+    try {
+      var res = await window.agAuthGet('/api/auth/me');
+      if (!res.ok || !res.data) return;
+      slot.textContent = '';
+      if (res.data.authenticated && res.data.user) {
+        var u = res.data.user;
+        var a = document.createElement('a');
+        a.href = '/profile';
+        a.className = 'nav-user-pill';
+        a.title = '个人中心';
+        if (u.avatar) {
+          var img = document.createElement('img');
+          img.src = '/' + String(u.avatar).replace(/^\/+/, '');
+          img.alt = '';
+          a.appendChild(img);
+        }
+        var sp = document.createElement('span');
+        sp.textContent = u.username || '管理员';
+        a.appendChild(sp);
+        slot.appendChild(a);
+      } else {
+        var loginLink = document.createElement('a');
+        loginLink.href = '/auth';
+        loginLink.className = 'nav-auth-btn';
+        loginLink.textContent = '登录 / 注册';
+        slot.appendChild(loginLink);
+      }
+    } catch (_) {}
+  };
+
   function onEnhancedLoad() {
     syncThemeUi();
     syncMusicDeck();
     updateShowcaseCounters();
     syncTabFromHash();
+    window.refreshNavAuth();
   }
 
   function hookBlazorEvents() {
@@ -526,10 +577,12 @@
       updateShowcaseCounters();
       syncThemeUi();
       syncTabFromHash();
+      window.refreshNavAuth();
     });
   } else {
     initBgmPlayer();
     updateShowcaseCounters();
     syncTabFromHash();
+    window.refreshNavAuth();
   }
 })();

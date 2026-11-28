@@ -1,6 +1,8 @@
 @page "/guestbook"
 @inject MemorialDbService Db
 @inject ArchiveDataService Archive
+@inject IHttpContextAccessor HttpCtx
+@inject UserAuthService AuthService
 
 <PageTitle>纪念留言墙 · 深空之眼档案馆</PageTitle>
 
@@ -31,6 +33,21 @@
 
     <div>
         <EditForm Model="Input" OnValidSubmit="HandleSubmit" FormName="guestbook-form" style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:20px">
+            @if (CurrentUser is not null)
+            {
+                <div class="gb-signed-bar">
+                    @if (!string.IsNullOrEmpty(CurrentUser.Avatar))
+                    {
+                        <img class="gb-avatar" src="/@CurrentUser.Avatar" alt="" />
+                    }
+                    <span>当前以管理员 <b>@CurrentUser.Username</b> 身份留言</span>
+                    @if (!string.IsNullOrEmpty(CurrentUser.GameId))
+                    {
+                        <span class="gb-uid">UID: @CurrentUser.GameId</span>
+                    }
+                    <a href="/profile" style="margin-left:auto;color:var(--cyan);font-size:12.5px">个人中心</a>
+                </div>
+            }
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
                 <div>
                     <label style="display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px">署名（选填）</label>
@@ -68,11 +85,19 @@
             {
                 <div style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px">
                     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-                        <div>
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                            @if (!string.IsNullOrEmpty(e.Avatar))
+                            {
+                                <img class="gb-avatar" src="/@e.Avatar" alt="" />
+                            }
                             <strong style="color:var(--cyan)">@e.Author</strong>
+                            @if (!string.IsNullOrEmpty(e.GameId))
+                            {
+                                <span class="gb-uid">UID: @e.GameId</span>
+                            }
                             @if (!string.IsNullOrEmpty(e.FavoriteModifier))
                             {
-                                <span class="badge" style="margin-left:8px">@e.FavoriteModifier</span>
+                                <span class="badge">@e.FavoriteModifier</span>
                             }
                         </div>
                         <span style="color:var(--muted);font-size:12px">@e.CreatedAt</span>
@@ -88,13 +113,25 @@
     [SupplyParameterFromForm]
     private GuestbookInput? Input { get; set; }
 
+    private UserProfile? CurrentUser { get; set; }
     private List<GuestbookEntry> Entries { get; set; } = [];
     private List<TributeRank> TopTributes { get; set; } = [];
     private bool Submitted { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
+        var uidStr = HttpCtx.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (long.TryParse(uidStr, out var uid) && uid > 0)
+        {
+            CurrentUser = await AuthService.GetUserByIdAsync(uid);
+        }
+
         Input ??= new GuestbookInput();
+        if (CurrentUser is not null && string.IsNullOrWhiteSpace(Input.Author))
+        {
+            Input.Author = CurrentUser.Username;
+        }
+
         Entries = await Db.GetGuestbookEntriesAsync();
         TopTributes = await Db.GetTopTributesAsync();
     }
@@ -103,8 +140,17 @@
     {
         if (Input is not null && !string.IsNullOrWhiteSpace(Input.Message))
         {
-            await Db.AddGuestbookEntryAsync(Input.Author ?? "", Input.FavoriteModifier ?? "", Input.Message);
-            Input = new GuestbookInput();
+            var author = string.IsNullOrWhiteSpace(Input.Author) && CurrentUser is not null
+                ? CurrentUser.Username
+                : (Input.Author ?? "");
+            await Db.AddGuestbookEntryAsync(
+                author,
+                Input.FavoriteModifier ?? "",
+                Input.Message,
+                CurrentUser?.Id ?? 0,
+                CurrentUser?.Avatar ?? "",
+                CurrentUser?.GameId ?? "");
+            Input = new GuestbookInput { Author = CurrentUser?.Username ?? "" };
             Submitted = true;
             Entries = await Db.GetGuestbookEntriesAsync();
         }
