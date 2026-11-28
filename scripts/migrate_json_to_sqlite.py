@@ -171,7 +171,9 @@ CREATE TABLE IF NOT EXISTS StoryMain (
     Chapter TEXT NOT NULL DEFAULT '',
     Title TEXT NOT NULL DEFAULT '',
     Version TEXT NOT NULL DEFAULT '',
-    Summary TEXT NOT NULL DEFAULT ''
+    ReleaseDate TEXT NOT NULL DEFAULT '',
+    Summary TEXT NOT NULL DEFAULT '',
+    BbsUrl TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS StoryEvents (
@@ -179,7 +181,9 @@ CREATE TABLE IF NOT EXISTS StoryEvents (
     SortOrder INTEGER NOT NULL,
     Title TEXT NOT NULL DEFAULT '',
     Version TEXT NOT NULL DEFAULT '',
-    Summary TEXT NOT NULL DEFAULT ''
+    ReleaseDate TEXT NOT NULL DEFAULT '',
+    Summary TEXT NOT NULL DEFAULT '',
+    BbsUrl TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS StoryChars (
@@ -225,7 +229,10 @@ CREATE TABLE IF NOT EXISTS StoryChapters (
     Id INTEGER PRIMARY KEY,
     SortOrder INTEGER NOT NULL,
     ChapterNum TEXT NOT NULL DEFAULT '',
-    Title TEXT NOT NULL DEFAULT ''
+    Title TEXT NOT NULL DEFAULT '',
+    Version TEXT NOT NULL DEFAULT '',
+    ReleaseDate TEXT NOT NULL DEFAULT '',
+    BbsUrl TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS StoryStages (
@@ -499,13 +506,13 @@ def migrate(data_dir: Path, db_path: Path) -> None:
         story = load_json(data_dir, "story.json")
         for idx, row in enumerate(story.get("main") or []):
             cur.execute(
-                "INSERT INTO StoryMain (SortOrder, Chapter, Title, Version, Summary) VALUES (?, ?, ?, ?, ?)",
-                (idx, s(row.get("chapter")), s(row.get("title")), s(row.get("version")), s(row.get("summary"))),
+                "INSERT INTO StoryMain (SortOrder, Chapter, Title, Version, ReleaseDate, Summary, BbsUrl) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (idx, s(row.get("chapter")), s(row.get("title")), s(row.get("version")), s(row.get("releaseDate")), s(row.get("summary")), s(row.get("bbsUrl"))),
             )
         for idx, row in enumerate(story.get("events") or []):
             cur.execute(
-                "INSERT INTO StoryEvents (SortOrder, Title, Version, Summary) VALUES (?, ?, ?, ?)",
-                (idx, s(row.get("title")), s(row.get("version")), s(row.get("summary"))),
+                "INSERT INTO StoryEvents (SortOrder, Title, Version, ReleaseDate, Summary, BbsUrl) VALUES (?, ?, ?, ?, ?, ?)",
+                (idx, s(row.get("title")), s(row.get("version")), s(row.get("releaseDate")), s(row.get("summary")), s(row.get("bbsUrl"))),
             )
         for idx, row in enumerate(story.get("chars") or []):
             cur.execute(
@@ -546,8 +553,8 @@ def migrate(data_dir: Path, db_path: Path) -> None:
         for idx, ch in enumerate(load_json(data_dir, "story_chapters.json")):
             ch_id = i(ch.get("id"))
             cur.execute(
-                "INSERT INTO StoryChapters (Id, SortOrder, ChapterNum, Title) VALUES (?, ?, ?, ?)",
-                (ch_id, idx, s(ch.get("chapterNum")), s(ch.get("title"))),
+                "INSERT INTO StoryChapters (Id, SortOrder, ChapterNum, Title, Version, ReleaseDate, BbsUrl) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (ch_id, idx, s(ch.get("chapterNum")), s(ch.get("title")), s(ch.get("version")), s(ch.get("releaseDate")), s(ch.get("bbsUrl"))),
             )
             for j, st in enumerate(ch.get("stages") or []):
                 cur.execute(

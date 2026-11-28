@@ -15,6 +15,12 @@
                     <a class="card chapter-card" href="/story/@ch.Id">
                         <div class="fbar" style="background:linear-gradient(90deg,var(--gold),var(--cyan))"></div>
                         <div class="ch-title">@(string.IsNullOrEmpty(ch.ChapterNum) ? "" : $"第 {ch.ChapterNum} 章 · ")@ch.Title</div>
+                        @if (!string.IsNullOrEmpty(ch.ReleaseDate) || !string.IsNullOrEmpty(ch.Version))
+                        {
+                            <div style="font-size:12px;color:var(--cyan);margin-top:4px;font-variant-numeric:tabular-nums">
+                                @ch.ReleaseDate@(!string.IsNullOrEmpty(ch.Version) ? $" · {ch.Version}" : "")
+                            </div>
+                        }
                         <div class="meta">
                             <span class="badge">@ch.Stages.Count 关卡</span>
                             <span class="badge">@ch.Stages.Sum(s => s.Nodes.Count) 剧情节点</span>
@@ -30,31 +36,45 @@
         </section>
 
         <section class="panel" id="main">
-            <h2>主线剧情概览</h2>
+            <h2>主线剧情概览（官方时间线）</h2>
             <table>
-                <tr class="hd"><td>章节</td><td>标题</td><td>版本</td><td>梗概</td></tr>
+                <tr class="hd"><td>章节</td><td>标题</td><td>上线时间</td><td>版本</td><td>梗概</td></tr>
                 @foreach (var item in Archive.Story.Main)
                 {
                     <tr>
                         <td>@item.Chapter</td>
                         <td>@item.Title</td>
-                        <td>@item.Version</td>
-                        <td>@item.Summary</td>
+                        <td style="white-space:nowrap;font-variant-numeric:tabular-nums">@item.ReleaseDate</td>
+                        <td style="white-space:nowrap">@item.Version</td>
+                        <td>
+                            @item.Summary
+                            @if (!string.IsNullOrEmpty(item.BbsUrl))
+                            {
+                                <a href="@item.BbsUrl" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);margin-left:8px;font-size:12px;white-space:nowrap">官方公告 ↗</a>
+                            }
+                        </td>
                     </tr>
                 }
             </table>
         </section>
 
         <section class="panel" id="events">
-            <h2>活动剧情</h2>
+            <h2>版本与活动历程（共 @Archive.Story.Events.Count 期）</h2>
             <table>
-                <tr class="hd"><td>活动</td><td>版本</td><td>梗概</td></tr>
+                <tr class="hd"><td>版本主题</td><td>版本号</td><td>上线时间</td><td>内容简介</td></tr>
                 @foreach (var item in Archive.Story.Events)
                 {
                     <tr>
-                        <td>@item.Title</td>
-                        <td>@item.Version</td>
-                        <td>@item.Summary</td>
+                        <td><b>@item.Title</b></td>
+                        <td style="white-space:nowrap">@item.Version</td>
+                        <td style="white-space:nowrap;font-variant-numeric:tabular-nums">@item.ReleaseDate</td>
+                        <td>
+                            @item.Summary
+                            @if (!string.IsNullOrEmpty(item.BbsUrl))
+                            {
+                                <a href="@item.BbsUrl" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);margin-left:8px;font-size:12px;white-space:nowrap">官方公告 ↗</a>
+                            }
+                        </td>
                     </tr>
                 }
             </table>

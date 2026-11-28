@@ -470,7 +470,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V1.0 公测首发",
+    "releaseDate": "2022-04-22",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
   },
   {
     "id": 10101,
@@ -2553,7 +2556,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V1.0 公测首发",
+    "releaseDate": "2022-04-22",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
   },
   {
     "id": 10102,
@@ -4109,7 +4115,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V1.0 公测首发",
+    "releaseDate": "2022-04-22",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
   },
   {
     "id": 10103,
@@ -5365,7 +5374,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V1.0 公测首发",
+    "releaseDate": "2022-04-22",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
   },
   {
     "id": 10104,
@@ -7372,7 +7384,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V1.0 公测首发",
+    "releaseDate": "2022-04-22",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
   },
   {
     "id": 10105,
@@ -9450,7 +9465,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V1.0 公测首发",
+    "releaseDate": "2022-04-22",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
   },
   {
     "id": 10106,
@@ -11268,7 +11286,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V1.0 公测首发",
+    "releaseDate": "2022-04-22",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
   },
   {
     "id": 10107,
@@ -12355,7 +12376,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V1.0 公测首发",
+    "releaseDate": "2022-04-22",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
   },
   {
     "id": 10108,
@@ -13278,7 +13302,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V1.0 公测首发",
+    "releaseDate": "2022-04-22",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
   },
   {
     "id": 10109,
@@ -15012,7 +15039,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V1.0 公测首发",
+    "releaseDate": "2022-04-22",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
   },
   {
     "id": 10110,
@@ -19405,7 +19435,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V1.3 铃兰灯下影",
+    "releaseDate": "2022-08-18",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/67430"
   },
   {
     "id": 10111,
@@ -24106,7 +24139,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V1.4 百年盛典",
+    "releaseDate": "2022-09-29",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/80315"
   },
   {
     "id": 10112,
@@ -24486,7 +24522,10 @@
         "speaker": "",
         "content": "乔林忍着疼痛，偻身抱住了地上的智械。"
       }
-    ]
+    ],
+    "version": "V1.6 空白之梦（梦纱篇）",
+    "releaseDate": "2022-12-22",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/99737"
   },
   {
     "id": 11112,
@@ -24879,7 +24918,10 @@
         "speaker": "",
         "content": "走吧！"
       }
-    ]
+    ],
+    "version": "V1.6 空白之梦（游园篇）",
+    "releaseDate": "2023-01-12",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/102594"
   },
   {
     "id": 12112,
@@ -25062,7 +25104,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V1.6 空白之梦（追忆篇）",
+    "releaseDate": "2023-01-12",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/102594"
   },
   {
     "id": 10113,
@@ -25454,7 +25499,10 @@
         "speaker": "",
         "content": "你们几个变脸还真快啊……"
       }
-    ]
+    ],
+    "version": "V2.0 暮起云歌",
+    "releaseDate": "2023-03-30",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/116805"
   },
   {
     "id": 11113,
@@ -25754,7 +25802,10 @@
         "speaker": "",
         "content": "在意识模糊之前，我看见的是海拉与光团一同坠落的画面。"
       }
-    ]
+    ],
+    "version": "V2.0 暮起云歌（二期）",
+    "releaseDate": "2023-04-27",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/123163"
   },
   {
     "id": 12113,
@@ -25846,7 +25897,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V2.0 暮起云歌（后篇）",
+    "releaseDate": "2023-05-16",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/127418"
   },
   {
     "id": 10114,
@@ -26134,7 +26188,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V2.1 赤宵天倾",
+    "releaseDate": "2023-06-08",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/129328"
   },
   {
     "id": 10115,
@@ -26296,7 +26353,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V2.2 龙偃夜明",
+    "releaseDate": "2023-07-20",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/132063"
   },
   {
     "id": 11115,
@@ -26657,7 +26717,10 @@
         "speaker": "",
         "content": "不久后，休带领的支援队伍也赶到了。里应外合之下，我们很快就将这片区域的视骸尽数清除。"
       }
-    ]
+    ],
+    "version": "V2.2 龙偃夜明",
+    "releaseDate": "2023-07-20",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/132063"
   },
   {
     "id": 12115,
@@ -26895,7 +26958,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V2.2 龙偃夜明",
+    "releaseDate": "2023-07-20",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/132063"
   },
   {
     "id": 10116,
@@ -27127,7 +27193,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V2.5 百兽夜行",
+    "releaseDate": "2023-10-12",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/154744"
   },
   {
     "id": 11116,
@@ -27698,7 +27767,10 @@
         "speaker": "",
         "content": "——宛若黑蝶振翅，随后逐渐飘向远方。"
       }
-    ]
+    ],
+    "version": "V2.5 百兽夜行",
+    "releaseDate": "2023-10-12",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/154744"
   },
   {
     "id": 10117,
@@ -28021,7 +28093,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V2.6 鸦杀荧惑",
+    "releaseDate": "2023-11-09",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/156293"
   },
   {
     "id": 11117,
@@ -28564,7 +28639,10 @@
         "speaker": "",
         "content": "现在情况紧急，我就长话短说了。赫尔墨斯，我需要你帮我们做一件事。"
       }
-    ]
+    ],
+    "version": "V2.6 鸦杀荧惑",
+    "releaseDate": "2023-11-09",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/156293"
   },
   {
     "id": 10118,
@@ -28859,7 +28937,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V2.11 人神倾落",
+    "releaseDate": "2024-03-21",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/164492"
   },
   {
     "id": 11118,
@@ -29315,7 +29396,10 @@
         "speaker": "",
         "content": "飒爽的少女拍了拍自己的脸颊，再度迈开了步伐。"
       }
-    ]
+    ],
+    "version": "V2.11 人神倾落",
+    "releaseDate": "2024-03-21",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/164492"
   },
   {
     "id": 10119,
@@ -30889,7 +30973,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V3.0 远遥空庭",
+    "releaseDate": "2024-04-11",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/166550"
   },
   {
     "id": 10120,
@@ -31191,7 +31278,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V3.6 高墙上下事",
+    "releaseDate": "2024-09-26",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/262594"
   },
   {
     "id": 11120,
@@ -31617,7 +31707,10 @@
         "speaker": "",
         "content": "赫尔墨斯！！"
       }
-    ]
+    ],
+    "version": "V3.6 高墙上下事",
+    "releaseDate": "2024-09-26",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/262594"
   },
   {
     "id": 10121,
@@ -31758,7 +31851,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V4.1 苦岸行旅",
+    "releaseDate": "2025-05-08",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/346342"
   },
   {
     "id": 11121,
@@ -32251,7 +32347,10 @@
         "speaker": "",
         "content": "房间中再次迸射出了刺眼的光芒，随后再次归于沉寂，飒爽少女的身影也一同消失了。"
       }
-    ]
+    ],
+    "version": "V4.1 苦岸行旅",
+    "releaseDate": "2025-05-08",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/346342"
   },
   {
     "id": 12121,
@@ -32511,7 +32610,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V4.1 苦岸行旅",
+    "releaseDate": "2025-05-08",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/346342"
   },
   {
     "id": 10122,
@@ -33001,7 +33103,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V4.5 劫乘大千",
+    "releaseDate": "2025-09-25",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/360106"
   },
   {
     "id": 10123,
@@ -33023,7 +33128,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V4.8 知北游",
+    "releaseDate": "2026-02-05",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/372422"
   },
   {
     "id": 11123,
@@ -33956,7 +34064,10 @@
         "speaker": "",
         "content": "没有啊，只是觉得，偶尔这样也不错呢~"
       }
-    ]
+    ],
+    "version": "V4.8 知北游",
+    "releaseDate": "2026-02-05",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/372422"
   },
   {
     "id": 10124,
@@ -34692,7 +34803,10 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V5.0 览宙合",
+    "releaseDate": "2026-04-02",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/376313"
   },
   {
     "id": 10125,
@@ -35378,7 +35492,10 @@
         "nodes": []
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V5.1 入无间",
+    "releaseDate": "2026-05-28",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/421206"
   },
   {
     "id": 10126,
@@ -35820,6 +35937,9 @@
         ]
       }
     ],
-    "dialogues": []
+    "dialogues": [],
+    "version": "V5.3 陪伴服更新",
+    "releaseDate": "2026-11-12",
+    "bbsUrl": "https://bbs.ys4fun.com/posts/430649"
   }
 ]

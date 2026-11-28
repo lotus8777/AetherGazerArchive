@@ -47,6 +47,9 @@ public sealed class StoryChapter
     public int Id { get; set; }
     public string ChapterNum { get; set; } = "";
     public string Title { get; set; } = "";
+    public string Version { get; set; } = "";
+    public string ReleaseDate { get; set; } = "";
+    public string BbsUrl { get; set; } = "";
     public List<StoryStage> Stages { get; set; } = [];
     public List<StoryDialogue> Dialogues { get; set; } = [];
 }
@@ -210,14 +213,18 @@ public sealed class MainStoryItem
     public string Chapter { get; set; } = "";
     public string Title { get; set; } = "";
     public string Version { get; set; } = "";
+    public string ReleaseDate { get; set; } = "";
     public string Summary { get; set; } = "";
+    public string BbsUrl { get; set; } = "";
 }
 
 public sealed class EventStoryItem
 {
     public string Title { get; set; } = "";
     public string Version { get; set; } = "";
+    public string ReleaseDate { get; set; } = "";
     public string Summary { get; set; } = "";
+    public string BbsUrl { get; set; } = "";
 }
 
 public sealed class CharStoryItem

@@ -386,18 +386,22 @@ public sealed class ArchiveDataService
 
     private static StoryData LoadStory(SqliteConnection conn) => new()
     {
-        Main = ReadList(conn, "SELECT Chapter, Title, Version, Summary FROM StoryMain ORDER BY SortOrder", r => new MainStoryItem
+        Main = ReadList(conn, "SELECT Chapter, Title, Version, ReleaseDate, Summary, BbsUrl FROM StoryMain ORDER BY SortOrder", r => new MainStoryItem
         {
             Chapter = Str(r, 0),
             Title = Str(r, 1),
             Version = Str(r, 2),
-            Summary = Str(r, 3)
+            ReleaseDate = Str(r, 3),
+            Summary = Str(r, 4),
+            BbsUrl = Str(r, 5)
         }),
-        Events = ReadList(conn, "SELECT Title, Version, Summary FROM StoryEvents ORDER BY SortOrder", r => new EventStoryItem
+        Events = ReadList(conn, "SELECT Title, Version, ReleaseDate, Summary, BbsUrl FROM StoryEvents ORDER BY SortOrder", r => new EventStoryItem
         {
             Title = Str(r, 0),
             Version = Str(r, 1),
-            Summary = Str(r, 2)
+            ReleaseDate = Str(r, 2),
+            Summary = Str(r, 3),
+            BbsUrl = Str(r, 4)
         }),
         Chars = ReadList(conn, "SELECT ModifierName, Story FROM StoryChars ORDER BY SortOrder", r => new CharStoryItem
         {
@@ -440,11 +444,14 @@ public sealed class ArchiveDataService
 
     private static List<StoryChapter> LoadStoryChapters(SqliteConnection conn)
     {
-        var list = ReadList(conn, "SELECT Id, ChapterNum, Title FROM StoryChapters ORDER BY SortOrder", r => new StoryChapter
+        var list = ReadList(conn, "SELECT Id, ChapterNum, Title, Version, ReleaseDate, BbsUrl FROM StoryChapters ORDER BY SortOrder", r => new StoryChapter
         {
             Id = r.GetInt32(0),
             ChapterNum = Str(r, 1),
-            Title = Str(r, 2)
+            Title = Str(r, 2),
+            Version = Str(r, 3),
+            ReleaseDate = Str(r, 4),
+            BbsUrl = Str(r, 5)
         });
         var chMap = list.ToDictionary(c => c.Id);
         var stageMap = new Dictionary<long, StoryStage>();

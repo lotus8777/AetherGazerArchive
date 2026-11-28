@@ -2,167 +2,647 @@
   "main": [
     {
       "chapter": "序章",
-      "title": "源世界（序章0-2）",
-      "version": "",
-      "summary": "管理员初入盖亚世界，序章关卡以0-2「源世界」开篇，交代视骸与修正者的基本设定。"
+      "title": "源世界",
+      "version": "V1.0 公测首发",
+      "releaseDate": "2022-04-22",
+      "summary": "与盖亚世界源层诞生的名为视骸的怪物作战，默默守护着人类安全的组织——【深空之眼】，在那里新上任的管理员将面对第一次挑战。 针对发生在核心城三号线地铁站的骸震，管理员和新人小队开始执行他们的第一次调查任务。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
     },
     {
-      "chapter": "第一章",
+      "chapter": "第 1 章",
       "title": "智械危机",
-      "version": "",
-      "summary": "第一章围绕智械相关事件展开，1-2名为「智械危机」；玩家评价中1-5章统称智械题材篇章。"
+      "version": "V1.0 公测首发",
+      "releaseDate": "2022-04-22",
+      "summary": "第一章围绕智械相关事件展开，1-2名为「智械危机」；玩家评价中1-5章统称智械题材篇章。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
     },
     {
-      "chapter": "第二章",
+      "chapter": "第 2 章",
       "title": "黑色流水线",
-      "version": "",
-      "summary": "第二章首关2-1为「黑色流水线」，仍属智械题材篇章，延续工厂与智械相关的调查线。"
+      "version": "V1.0 公测首发",
+      "releaseDate": "2022-04-22",
+      "summary": "第二章首关2-1为「黑色流水线」，仍属智械题材篇章，延续工厂与智械相关的调查线。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
     },
     {
-      "chapter": "第三章",
+      "chapter": "第 3 章",
       "title": "赏金猎人",
-      "version": "",
-      "summary": "第三章涉及赏金猎人组织与擂台对垒，3-4名为「赏金猎人」；3-1剧情中出现迷铁之家与伊森等人物。"
+      "version": "V1.0 公测首发",
+      "releaseDate": "2022-04-22",
+      "summary": "第三章涉及赏金猎人组织与擂台对垒，3-4名为「赏金猎人」；3-1剧情中出现迷铁之家与伊森等人物。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
     },
     {
-      "chapter": "第四章",
+      "chapter": "第 4 章",
       "title": "钢铁洪流",
-      "version": "",
-      "summary": "第四章首关4-1为「钢铁洪流」，智械篇章后段，冲突规模升级。"
+      "version": "V1.0 公测首发",
+      "releaseDate": "2022-04-22",
+      "summary": "第四章首关4-1为「钢铁洪流」，智械篇章后段，冲突规模升级。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
     },
     {
-      "chapter": "第五章",
+      "chapter": "第 5 章",
       "title": "孤注一掷",
-      "version": "",
-      "summary": "第五章首关5-1为「孤注一掷」，智械篇章收尾阶段。"
+      "version": "V1.0 公测首发",
+      "releaseDate": "2022-04-22",
+      "summary": "第五章首关5-1为「孤注一掷」，智械篇章收尾阶段。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
     },
     {
-      "chapter": "第六章",
-      "title": "雉鸟夜啼",
-      "version": "",
-      "summary": "第六章进入真樱地界，首关6-1为「雉鸟夜啼」；玩家评价称此章起出现忍者、武士、巫女与五大家主等设定。"
+      "chapter": "第 6 章",
+      "title": "稚鸟夜啼",
+      "version": "V1.0 公测首发",
+      "releaseDate": "2022-04-22",
+      "summary": "古时笹波，有鹤、鸦、鹿、猿、蛇五山神；怒人类之愚昧，山神降下天灾，长达百年。天之子率五神官平息山神之怒，被奉为笹波之尊；五家族轮流治理笹波，开启笹波治世；然而五家逐渐实力失衡，意见失和，笹波暗流涌动，危机四伏……",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
     },
     {
-      "chapter": "第七章",
+      "chapter": "第 7 章",
       "title": "影牙长啸",
-      "version": "",
-      "summary": "第七章首关7-1为「影牙长啸」，延续真樱篇章线。"
+      "version": "V1.0 公测首发",
+      "releaseDate": "2022-04-22",
+      "summary": "第七章首关7-1为「影牙长啸」，延续真樱篇章线。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
     },
     {
-      "chapter": "第八章",
+      "chapter": "第 8 章",
       "title": "歌者孤吟",
-      "version": "",
-      "summary": "第八章首关8-1为「歌者孤吟」。"
+      "version": "V1.0 公测首发",
+      "releaseDate": "2022-04-22",
+      "summary": "第八章首关8-1为「歌者孤吟」。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
     },
     {
-      "chapter": "第九章",
+      "chapter": "第 9 章",
       "title": "岁在龙蛇",
-      "version": "",
-      "summary": "第九章首关9-1为「岁在龙蛇」，为BWIKI关卡导航收录的最后一章（9-8止）。"
+      "version": "V1.0 公测首发",
+      "releaseDate": "2022-04-22",
+      "summary": "第九章首关9-1为「岁在龙蛇」，为BWIKI关卡导航收录的最后一章（9-8止）。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/2725"
     },
     {
-      "chapter": "第十章",
+      "chapter": "第 10 章",
       "title": "铃兰灯下影",
-      "version": "",
-      "summary": "第十章与第十一章同属欧莫菲斯篇，涉及雅典娜、罗恩与智种视骸拉冬的阴谋；BWIKI无10-1关卡页（访问返回403），章节名未在BWIKI确认。"
+      "version": "V1.3 铃兰灯下影",
+      "releaseDate": "2022-08-18",
+      "summary": "第十章与第十一章同属欧莫菲斯篇，涉及雅典娜、罗恩与智种视骸拉冬的阴谋；BWIKI无10-1关卡页（访问返回403），章节名未在BWIKI确认。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/67430"
     },
     {
-      "chapter": "第十一章",
+      "chapter": "第 11 章",
       "title": "百年盛典",
-      "version": "",
-      "summary": "第十一章「百年盛典」为欧莫菲斯篇收尾，雅典娜率众进入源层追击拉冬，阿尔蒂斯盛典同期迎来高潮。"
+      "version": "V1.4 百年盛典",
+      "releaseDate": "2022-09-29",
+      "summary": "第十一章「百年盛典」为欧莫菲斯篇收尾，雅典娜率众进入源层追击拉冬，阿尔蒂斯盛典同期迎来高潮。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/80315"
     },
     {
-      "chapter": "第十二章",
-      "title": "空白之梦（梦纱篇/游园篇/追忆篇）",
-      "version": "1.6",
-      "summary": "第十二章「空白之梦」分梦纱、游园、追忆三篇，围绕实验体0704、修正者被夺权钥事件与少女诗蔻蒂展开。"
+      "chapter": "第 12-1 章",
+      "title": "空白之梦",
+      "version": "V1.6 空白之梦（梦纱篇）",
+      "releaseDate": "2022-12-22",
+      "summary": "科尔盖研究所。拉塔总是会在诗蔻蒂睡觉前为她讲故事，只是她今天没有再来。 由于多次试图逃出研究所，拉塔被下令销毁。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/99737"
     },
     {
-      "chapter": "主线（2.0）",
-      "title": "廊桥话雨·前篇",
-      "version": "2.0 暮起云歌",
-      "summary": "2.0版本「暮起云歌」开启国风原质区虚恒，主线剧情「廊桥话雨·前篇」随青君·孟章登场同步开放。"
+      "chapter": "第 12-2 章",
+      "title": "空白之梦",
+      "version": "V1.6 空白之梦（游园篇）",
+      "releaseDate": "2023-01-12",
+      "summary": "科尔盖研究所。拉塔总是会在诗蔻蒂睡觉前为她讲故事，只是她今天没有再来。 由于多次试图逃出研究所，拉塔被下令销毁。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/102594"
     },
     {
-      "chapter": "主线（2.1）",
+      "chapter": "第 12-3 章",
+      "title": "空白之梦",
+      "version": "V1.6 空白之梦（追忆篇）",
+      "releaseDate": "2023-01-12",
+      "summary": "科尔盖研究所。拉塔总是会在诗蔻蒂睡觉前为她讲故事，只是她今天没有再来。 由于多次试图逃出研究所，拉塔被下令销毁。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/102594"
+    },
+    {
+      "chapter": "第 13 章",
+      "title": "暮起云歌",
+      "version": "V2.0 暮起云歌",
+      "releaseDate": "2023-03-30",
+      "summary": "乌尔德事件结束后，奥丁重返虚恒寻找「灰烬」。管理员与薇儿受「四方院」委托，来到虚恒的浮空城市玉京执行任务。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/116805"
+    },
+    {
+      "chapter": "第 13 章",
+      "title": "廊桥话雨前篇",
+      "version": "V2.0 暮起云歌（二期）",
+      "releaseDate": "2023-04-27",
+      "summary": "静督山归来次日。奥丁批准管理员和薇儿在虚恒休假，庚辰准备设宴招待深空之眼的三人。但管理员明白，自己看到的平静只是虚恒的表象……",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/123163"
+    },
+    {
+      "chapter": "第 13 章",
+      "title": "廊桥话雨后篇",
+      "version": "V2.0 暮起云歌（后篇）",
+      "releaseDate": "2023-05-16",
+      "summary": "庚辰与奥丁来到旧城区，打开进入源层的通道，同时说起寻找灰烬的目的。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/127418"
+    },
+    {
+      "chapter": "第 14 章",
       "title": "赤宵天倾",
-      "version": "2.1 赤宵天倾",
-      "summary": "2.1版本新增主线剧情「赤宵天倾」，太一·庚辰登场。"
+      "version": "V2.1 赤宵天倾",
+      "releaseDate": "2023-06-08",
+      "summary": "2.1版本新增主线剧情「赤宵天倾」，太一·庚辰登场。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/129328"
     },
     {
-      "chapter": "主线（5.0）",
-      "title": "览宙合·前篇",
-      "version": "5.0 览宙合",
-      "summary": "5.0周年庆版本「览宙合」新增主线「览宙合·前篇」，另有支线「洞仙扫花时」。"
+      "chapter": "第 15-1 章",
+      "title": "龙偃夜明",
+      "version": "V2.2 龙偃夜明",
+      "releaseDate": "2023-07-20",
+      "summary": "诺维赫找到了坠落到地面上的管理员和薇儿，准备下杀手的时候，被一位神秘修正者逼退。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/132063"
     },
     {
-      "chapter": "主线（5.1）",
-      "title": "览宙合·后篇",
-      "version": "5.1 入无间",
-      "summary": "5.1版本「入无间」新增主线「览宙合·后篇」，为停更前最后版本的主线更新。"
+      "chapter": "第 15-2 章",
+      "title": "龙偃夜明",
+      "version": "V2.2 龙偃夜明",
+      "releaseDate": "2023-07-20",
+      "summary": "诺维赫找到了坠落到地面上的管理员和薇儿，准备下杀手的时候，被一位神秘修正者逼退。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/132063"
+    },
+    {
+      "chapter": "第 15-3 章",
+      "title": "龙偃夜明",
+      "version": "V2.2 龙偃夜明",
+      "releaseDate": "2023-07-20",
+      "summary": "诺维赫找到了坠落到地面上的管理员和薇儿，准备下杀手的时候，被一位神秘修正者逼退。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/132063"
+    },
+    {
+      "chapter": "第 16 章",
+      "title": "百兽夜行·前篇",
+      "version": "V2.5 百兽夜行",
+      "releaseDate": "2023-10-12",
+      "summary": "从林间蔓延而来的阴影重新笼罩了笹波，管理员不得不与仍旧昏迷的薇儿暂时告别，去迎接新的使命。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/154744"
+    },
+    {
+      "chapter": "第 16 章",
+      "title": "百兽夜行·后篇",
+      "version": "V2.5 百兽夜行",
+      "releaseDate": "2023-10-12",
+      "summary": "遁入某种存在的记忆后，管理员意外遭遇了成为家主之前的秋鹿绯美子。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/154744"
+    },
+    {
+      "chapter": "第 17-1 章",
+      "title": "鸦杀荧惑·前篇",
+      "version": "V2.6 鸦杀荧惑",
+      "releaseDate": "2023-11-09",
+      "summary": "鸦家家主鸦越千堂想让科尔盖停止对鸦家的调查，遭到伊鹤正芳拒绝。 执行奥丁委派任务的月读在鸦家与迦具土交战。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/156293"
+    },
+    {
+      "chapter": "第 17-2 章",
+      "title": "鸦杀荧惑·后篇",
+      "version": "V2.6 鸦杀荧惑",
+      "releaseDate": "2023-11-09",
+      "summary": "被困住的月读与过去的敌人不断战斗，最终再次面临远吕知。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/156293"
+    },
+    {
+      "chapter": "第 18-1 章",
+      "title": "人神倾落·前篇",
+      "version": "V2.11 人神倾落",
+      "releaseDate": "2024-03-21",
+      "summary": "鸦家的事告一段落，不久前还敌对的众人聚齐起来讨论关于天之子的情报。还未得出结论，新的情况便一件件来袭。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/164492"
+    },
+    {
+      "chapter": "第 18-2 章",
+      "title": "人神倾落·后篇",
+      "version": "V2.11 人神倾落",
+      "releaseDate": "2024-03-21",
+      "summary": "休通过奥丁的档案库查到了笹波脱离的相关资料，研究有了进展。 管理员和三名修正者进入光轨广场边缘进行先遣探索。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/164492"
+    },
+    {
+      "chapter": "第 19 章",
+      "title": "远遥空庭",
+      "version": "V3.0 远遥空庭",
+      "releaseDate": "2024-04-11",
+      "summary": "桂花盛开的雨季，一间医院的病房内，格罗娅医生为塔琳娜做了例行检查并让她安心养病，期盼着康复的塔琳娜却似乎接收到了来自某处的感召。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/166550"
+    },
+    {
+      "chapter": "第 20-1 章",
+      "title": "高墙上下-前篇",
+      "version": "V3.6 高墙上下事",
+      "releaseDate": "2024-09-26",
+      "summary": "富人区奢靡的慈善晚会上，俱毗罗见到了无限力量的CEO曼达维亚和生命科技的CEO吉维卡，却在离开时遭到袭击。 与此同时，午夜荆棘劫走了另一个帮派燃烧疤痕从生命科技买来的货。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/262594"
+    },
+    {
+      "chapter": "第 20-2 章",
+      "title": "高墙上下-后篇",
+      "version": "V3.6 高墙上下事",
+      "releaseDate": "2024-09-26",
+      "summary": "投票结果宣告了联合仲裁的胜利，新工业区计划开始推进。加入工厂的帮派领袖被要求加装义体，在手术台上被注射了未知的药剂。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/262594"
+    },
+    {
+      "chapter": "第 21-1 章",
+      "title": "苦岸行旅-前篇",
+      "version": "V4.1 苦岸行旅",
+      "releaseDate": "2025-05-08",
+      "summary": "伊里伽尔前往富人区参加心理互助会，佯装被对方诱骗，顺利找到了奥蒂斯的藏身之处。奥蒂斯匆忙逃窜，伊里伽尔则被视骸所阻挡，此时守在外面的薇儿与奥西里斯也赶来支援。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/346342"
+    },
+    {
+      "chapter": "第 21-2 章",
+      "title": "苦岸行旅-中篇",
+      "version": "V4.1 苦岸行旅",
+      "releaseDate": "2025-05-08",
+      "summary": "奥西里斯从场馆废墟中爬出，发现馆内所有人都已经倒下。场馆外的基维塔巴遇到视骸袭击，情况一片混乱，通讯也彻底断绝。奥西里斯与伽梨汇合后便去抵挡视骸，帮助科尔盖保护民众。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/346342"
+    },
+    {
+      "chapter": "第 21-3 章",
+      "title": "苦岸行旅-后篇",
+      "version": "V4.1 苦岸行旅",
+      "releaseDate": "2025-05-08",
+      "summary": "尽管在众人努力作战过后，算力异常现象有所减弱，但天灾种的威胁仍迫在眉睫。从加尔赶到主城区的执明和马尔杜克等人也突破了城区的数据隔离，赶来支援。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/346342"
+    },
+    {
+      "chapter": "第 22 章",
+      "title": "劫乘大千",
+      "version": "V4.5 劫乘大千",
+      "releaseDate": "2025-09-25",
+      "summary": "黑色太阳升起后，克罗塞尔召集视骸围攻管理员与科尔盖的部队，自己趁乱离开。管理员等人借助翼装撤出生命科技大楼，准备回分部基地商量对策。在无人知晓的城市一角，哈南从昏迷中苏醒。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/360106"
+    },
+    {
+      "chapter": "第 23 章",
+      "title": "知北游-序章",
+      "version": "V4.8 知北游",
+      "releaseDate": "2026-02-05",
+      "summary": "一座塞上边城，大军出征在即，传令官定远将令旗传给徒弟当归。城门大开，钟鸣鼓震，杜仲将军领军出城，踏上又一次征战。另一边正和孟章在旸山中攀爬的管理员恍惚听见了钟声。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/372422"
+    },
+    {
+      "chapter": "第 23 章",
+      "title": "知北游-MQ&SQ",
+      "version": "V4.8 知北游",
+      "releaseDate": "2026-02-05",
+      "summary": "孟章与管理员一边攀登旸山，一边说起了将五岛迁回地面的轩辕计划。管理员这次来，一是为了奥丁有关虚恒和大荒的传讯，二就是来支援轩辕计划。但两人走着走着发现自己步入了机关之中，开始绕起路来。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/372422"
+    },
+    {
+      "chapter": "第 24 章",
+      "title": "览宙合(前篇)",
+      "version": "V5.0 览宙合",
+      "releaseDate": "2026-04-02",
+      "summary": "金乌镇压混沌后，羲和回到旸山，告诉金乌她招来的那把剑是神剑长阳，并说了一些有关九剑的事。随后羲和预备启程去玉京开会，准许金乌下山游玩。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/376313"
+    },
+    {
+      "chapter": "第 25 章",
+      "title": "览宙合(后篇)",
+      "version": "V5.1 入无间",
+      "releaseDate": "2026-05-28",
+      "summary": "剑门关，众人正在商议救援北征军队的计划，最终决定组建一支精锐救援队。管理员邀请武罗同行，武罗自认战斗力不足而婉拒，但提供了自己研发的无人机「报春鸟」。管理员在校场展示实力，证明了加入救援队的资格。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/421206"
+    },
+    {
+      "chapter": "第 26 章",
+      "title": "人间世",
+      "version": "V5.3 陪伴服更新",
+      "releaseDate": "2026-11-12",
+      "summary": "边军退回燕沂城和剑门关，紧锣密鼓筹备下一次北征，众人各自休整。监兵将炎绝交还计蒙。羲和广传天通术，为修正者提供对抗荒兽的手段。管理员则在望舒的提议下准备前往昆仑，正式向长琴学习承钧的调律之法。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/430649"
     }
   ],
   "events": [
     {
       "title": "碧蔷红薇",
-      "version": "",
-      "summary": "2022年5月活动，围绕奥西里斯与体内另一人格冥王的斗争，含梦境连接与心象挑战等玩法。"
+      "version": "V1.0+",
+      "releaseDate": "2022-05-04",
+      "summary": "2022年5月活动，围绕奥西里斯与体内另一人格冥王的斗争，含梦境连接与心象挑战等玩法。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/15278"
     },
     {
-      "title": "谜蝶所归处",
-      "version": "1.1",
-      "summary": "2022年5-7月活动，骸震废墟中黑蝶引路的剧情活动，含葬蝶之墓、营地守卫等玩法。"
+      "title": "迷蝶所归处",
+      "version": "V1.1",
+      "releaseDate": "2022-05-26",
+      "summary": "#深空之眼#   #迷蝶所归处# 亲爱的管理员好呀！《深空之眼》1.1版本「迷蝶所归处」第二期现已开启！ 「瞬息幻光」来袭！S级修正者「黎幻·赫拉」登场，辉光流转，星芒汇聚，于深空见证璀璨降临。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/45671"
     },
     {
-      "title": "逆潮鲸歌（荒岛迷踪）",
-      "version": "1.2",
-      "summary": "1.2夏日版本，活动剧情「荒岛迷踪」讲述出海任务遭遇海难后的海岛之行，斩浪·丝卡蒂登场。"
+      "title": "逆潮鲸歌",
+      "version": "V1.2",
+      "releaseDate": "2022-07-08",
+      "summary": "亲爱的管理员们好呀~ 《深空之眼》全新1.2版本即将于7月8日正式开启！ 本吨整理了一份「逆潮鲸歌」版本一览图文版，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/52125"
     },
     {
-      "title": "空白之梦",
-      "version": "1.6",
-      "summary": "1.6版本活动（2022年12月22日-2023年2月9日），与主线第十二章同名，BWIKI模板文档载有其活动时间。"
+      "title": "铃兰灯下影",
+      "version": "V1.3",
+      "releaseDate": "2022-08-18",
+      "summary": "亲爱的管理员们好呀~ 全新S级修正者操偶师·哈迪斯即将登场~ 本吨整理了一份「铃兰灯下影」版本一览图文版，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/67430"
     },
     {
       "title": "百年盛典",
-      "version": "",
-      "summary": "与主线第十一章同名的版本活动，铃兰之弦·雅典娜登场，含限时换装兑换等内容。"
+      "version": "V1.4",
+      "releaseDate": "2022-09-29",
+      "summary": "与主线第十一章同名的版本活动，铃兰之弦·雅典娜登场，含限时换装兑换等内容。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/80315"
+    },
+    {
+      "title": "荒怒之决",
+      "version": "V1.5",
+      "releaseDate": "2022-11-10",
+      "summary": "亲爱的管理员们好呀~ 1.5版本「荒怒之决」今日开启！ 本吨整理了一份「荒怒之决」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/92034"
+    },
+    {
+      "title": "空白之梦",
+      "version": "V1.6",
+      "releaseDate": "2022-12-22",
+      "summary": "1.6版本活动（2022年12月22日-2023年2月9日），与主线第十二章同名，BWIKI模板文档载有其活动时间。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/99737"
+    },
+    {
+      "title": "暗焰·白夜",
+      "version": "V1.7",
+      "releaseDate": "2023-02-09",
+      "summary": "亲爱的管理员们好呀~ 1.7版本「暗焰·白夜」今日开启！本吨整理了一份「暗焰·白夜」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/108599"
     },
     {
       "title": "暮起云歌",
-      "version": "2.0",
-      "summary": "一周年庆版本，虚恒原质区揭开面纱，含主线「廊桥话雨·前篇」。"
+      "version": "V2.0",
+      "releaseDate": "2023-03-30",
+      "summary": "一周年庆版本，虚恒原质区揭开面纱，含主线「廊桥话雨·前篇」。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/116805"
     },
     {
       "title": "赤宵天倾",
-      "version": "2.1",
-      "summary": "2.1版本活动，含限时玩法「云游品鲜」与主线「赤宵天倾」。"
+      "version": "V2.1",
+      "releaseDate": "2023-05-25",
+      "summary": "2.1版本活动，含限时玩法「云游品鲜」与主线「赤宵天倾」。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/128155"
     },
     {
       "title": "龙偃夜明",
-      "version": "2.2",
-      "summary": "2.2版本，BWIKI活动专题分类中存有其主KV图与插图文件，但专题页本身未找到（访问404）。"
+      "version": "V2.2",
+      "releaseDate": "2023-07-20",
+      "summary": "2.2版本，BWIKI活动专题分类中存有其主KV图与插图文件，但专题页本身未找到（访问404）。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/132063"
     },
     {
-      "title": "枪火剧场（一场好戏）",
-      "version": "4.4",
-      "summary": "4.4版本，支线剧情「一场好戏」以列车与荒原为舞台，黄金与火药交织出狂野演出。"
+      "title": "苍生之重",
+      "version": "V2.3",
+      "releaseDate": "2023-08-17",
+      "summary": "亲爱的管理员们好呀！ 2.3版本「苍生之重」即将于8月17日开启！ 本吨整理了一份「苍生之重」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/133802"
+    },
+    {
+      "title": "秋野鹿鸣",
+      "version": "V2.4",
+      "releaseDate": "2023-09-14",
+      "summary": "亲爱的管理员们好呀！ 2.4版本「秋野鹿鸣」即将于9月14日开启！ 本吨整理了一份「秋野鹿鸣」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/153257"
+    },
+    {
+      "title": "百兽夜行",
+      "version": "V2.5",
+      "releaseDate": "2023-10-12",
+      "summary": "亲爱的管理员们好呀！ 2.5版本「百兽夜行」即将于10月12日正式开启！ 本吨整理了一份「百兽夜行」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/154744"
+    },
+    {
+      "title": "鸦杀荧惑",
+      "version": "V2.6",
+      "releaseDate": "2023-11-09",
+      "summary": "亲爱的管理员们好呀！ 2.6版本「鸦杀荧惑」即将于11月9日正式开启！ 本吨整理了一份「鸦杀荧惑」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/156293"
+    },
+    {
+      "title": "千羽落华",
+      "version": "V2.7",
+      "releaseDate": "2023-12-07",
+      "summary": "亲爱的管理员们好呀！ 2.7版本「千羽落华」即将于12月7日正式开启！ 本吨整理了一份「千羽落华」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/157908"
+    },
+    {
+      "title": "平生意",
+      "version": "V2.8",
+      "releaseDate": "2024-01-05",
+      "summary": "亲爱的管理员们好呀！ 2.8版本「平生意」现已开启！本吨整理了一份「平生意」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/159666"
+    },
+    {
+      "title": "应笑我",
+      "version": "V2.9",
+      "releaseDate": "2024-02-01",
+      "summary": "亲爱的管理员们好呀！ 2.9版本「应笑我」即将于2月1日正式开启~本吨整理了一份「应笑我」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/160792"
+    },
+    {
+      "title": "樱舞鹤归",
+      "version": "V2.10",
+      "releaseDate": "2024-02-29",
+      "summary": "亲爱的管理员们好呀！ 2.10版本「樱舞鹤归」即将于2月29日正式开启！本吨整理了一份「樱舞鹤归」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/162859"
+    },
+    {
+      "title": "人神倾落",
+      "version": "V2.11",
+      "releaseDate": "2024-03-21",
+      "summary": "亲爱的管理员好呀~ 2.11版本「人神倾落」即将于3月21日正式开启！ 本吨整理了一份「人神倾落」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/164492"
+    },
+    {
+      "title": "远遥空庭",
+      "version": "V3.0",
+      "releaseDate": "2024-04-11",
+      "summary": "亲爱的管理员好呀~ 3.0版本「远遥空庭」即将于4月11日正式开启！ 本吨整理了一份「远遥空庭」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/166550"
+    },
+    {
+      "title": "归路余声",
+      "version": "V3.1",
+      "releaseDate": "2024-05-16",
+      "summary": "亲爱的管理员好呀~ 3.1版本「归路余声」即将于5月16日正式开启！ 本吨整理了一份「归路余声」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/249823"
+    },
+    {
+      "title": "甜梦之旅",
+      "version": "V3.2",
+      "releaseDate": "2024-06-20",
+      "summary": "亲爱的管理员好呀~ 3.2版本「甜梦之旅」即将于6月20日正式开启！ 本吨整理了一份「甜梦之旅」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/254376"
+    },
+    {
+      "title": "夏日竞技·启",
+      "version": "V3.3",
+      "releaseDate": "2024-07-04",
+      "summary": "亲爱的管理员好呀~ 3.3版本「夏日竞技·启」即将于7月4日正式开启！ 本吨整理了一份「夏日竞技·启」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/255602"
+    },
+    {
+      "title": "渊海望月",
+      "version": "V3.4",
+      "releaseDate": "2024-07-18",
+      "summary": "亲爱的管理员好呀~ 3.4版本「渊海望月」即将于7月18日正式开启！ 本吨整理了一份「渊海望月」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/256844"
+    },
+    {
+      "title": "拂晓剑歌",
+      "version": "V3.5",
+      "releaseDate": "2024-08-22",
+      "summary": "亲爱的管理员好呀~ 3.5版本「拂晓剑歌」即将于8月22日正式开启！ 本吨整理了一份「拂晓剑歌」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/259853"
+    },
+    {
+      "title": "高墙上下事",
+      "version": "V3.6",
+      "releaseDate": "2024-09-26",
+      "summary": "亲爱的管理员好呀~ 3.6版本「高墙上下事」即将于9月26日正式开启！ 本吨整理了一份「高墙上下事」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/262594"
+    },
+    {
+      "title": "起落皆尘埃",
+      "version": "V3.7",
+      "releaseDate": "2024-10-24",
+      "summary": "亲爱的管理员好呀~ 3.7版本「起落皆尘埃」即将于10月24日正式开启！ 本吨整理了一份「起落皆尘埃」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/264450"
+    },
+    {
+      "title": "偏振理论",
+      "version": "V3.8",
+      "releaseDate": "2024-11-21",
+      "summary": "亲爱的管理员好呀~ 3.8版本「偏振理论」即将于11月21日正式开启！ 本吨整理了一份「偏振理论」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/266467"
+    },
+    {
+      "title": "临界效应",
+      "version": "V3.9",
+      "releaseDate": "2024-12-19",
+      "summary": "亲爱的管理员好呀~ 3.9版本「临界效应」即将于12月19日正式开启！ 本吨整理了一份「临界效应」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/268669"
+    },
+    {
+      "title": "影杀",
+      "version": "V3.10",
+      "releaseDate": "2025-01-16",
+      "summary": "亲爱的管理员好呀~ 3.10版本「影杀」即将于1月16日正式开启！ 本吨整理了一份「影杀」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/270685"
+    },
+    {
+      "title": "雨声",
+      "version": "V3.11",
+      "releaseDate": "2025-02-20",
+      "summary": "亲爱的管理员好呀~ 3.11版本「雨声」即将于2月20日正式开启！ 本吨整理了一份「雨声」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/273510"
+    },
+    {
+      "title": "溯梦之隙",
+      "version": "V4.0",
+      "releaseDate": "2025-03-27",
+      "summary": "亲爱的管理员好呀~ 4.0版本「溯梦之隙」即将于3月27日正式开启！ 本吨整理了一份「溯梦之隙」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/275944"
+    },
+    {
+      "title": "苦岸行旅",
+      "version": "V4.1",
+      "releaseDate": "2025-05-08",
+      "summary": "亲爱的管理员好呀~ 4.1版本「苦岸行旅」即将于5月8日正式开启！ 本吨整理了一份「苦岸行旅」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/346342"
+    },
+    {
+      "title": "神谕绝响",
+      "version": "V4.2",
+      "releaseDate": "2025-06-05",
+      "summary": "亲爱的管理员好呀~ 4.2版本「神谕绝响」即将于6月5日正式开启！ 本吨整理了一份「神谕绝响」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/351335"
+    },
+    {
+      "title": "异世界招聘指南",
+      "version": "V4.3",
+      "releaseDate": "2025-07-03",
+      "summary": "亲爱的管理员好呀~ 4.3版本「异世界招聘指南」即将于7月3日正式开启！ 本吨整理了一份「异世界招聘指南」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/354064"
+    },
+    {
+      "title": "枪火剧场",
+      "version": "V4.4",
+      "releaseDate": "2025-08-14",
+      "summary": "亲爱的管理员好呀~ 4.4版本「枪火剧场」即将于8月14日正式开启！ 本吨整理了一份「枪火剧场」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/357155"
+    },
+    {
+      "title": "劫乘大千",
+      "version": "V4.5",
+      "releaseDate": "2025-09-25",
+      "summary": "亲爱的管理员好呀~ 4.5版本「劫乘大千」即将于9月25日正式开启！ 本吨整理了一份「劫乘大千」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/360106"
+    },
+    {
+      "title": "明日殇歌",
+      "version": "V4.6",
+      "releaseDate": "2025-11-13",
+      "summary": "亲爱的管理员好呀~ 4.6版本「明日殇歌」即将于11月13日正式开启！ 本吨整理了一份「明日殇歌」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/363427"
+    },
+    {
+      "title": "旧时残响",
+      "version": "V4.7",
+      "releaseDate": "2025-12-25",
+      "summary": "亲爱的管理员好呀~ 4.7版本「旧时残响」即将于12月25日正式开启！ 本吨整理了一份「旧时残响」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/366048"
     },
     {
       "title": "知北游",
-      "version": "4.8",
-      "summary": "4.8春节版本，双司镇命·无常与昭阳·金乌登场。"
+      "version": "V4.8",
+      "releaseDate": "2026-02-05",
+      "summary": "4.8春节版本，双司镇命·无常与昭阳·金乌登场。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/372422"
     },
     {
       "title": "览宙合",
-      "version": "5.0",
-      "summary": "5.0周年庆版本，含主线「览宙合·前篇」、支线「洞仙扫花时」及庆典贺礼等活动。"
+      "version": "V5.0",
+      "releaseDate": "2026-04-02",
+      "summary": "5.0周年庆版本，含主线「览宙合·前篇」、支线「洞仙扫花时」及庆典贺礼等活动。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/376313"
     },
     {
       "title": "入无间",
-      "version": "5.1",
-      "summary": "5.1版本，含主线「览宙合·后篇」与锻玉·武罗主题活动「极限机装」。"
+      "version": "V5.1",
+      "releaseDate": "2026-05-28",
+      "summary": "5.1版本，含主线「览宙合·后篇」与锻玉·武罗主题活动「极限机装」。",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/421206"
+    },
+    {
+      "title": "源·世界",
+      "version": "V5.2",
+      "releaseDate": "2026-07-23",
+      "summary": "亲爱的管理员好呀~ 5.2版本「源·世界」即将于7月23日正式开启！ 本吨整理了一份「源·世界」版本一览，请管理员查阅(✪ω✪)",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/425649"
+    },
+    {
+      "title": "与君相伴",
+      "version": "V5.3",
+      "releaseDate": "2026-09-17",
+      "summary": "亲爱的管理员： 弥弥尔系统将于2026年9月17日6:00~12:00进行停机维护。维护期间，将无法登录游戏，为确保您的游戏账号数据安全，请在维护前提前结束游戏。感谢您对本游戏支持，给您带来诸多不便，敬请谅解! 【更新时间】",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/428464"
+    },
+    {
+      "title": "人间世",
+      "version": "V5.3+",
+      "releaseDate": "2026-11-12",
+      "summary": "亲爱的管理员： 弥弥尔系统将于2026年11月12日10:00~15:00进行停机维护。维护期间，将无法登录游戏，为确保您的游戏账号数据安全，请在维护前提前结束游戏。感谢您对本游戏支持，给您带来诸多不便，敬请谅解！ 【更新时间】",
+      "bbsUrl": "https://bbs.ys4fun.com/posts/430649"
     }
   ],
   "chars": [
