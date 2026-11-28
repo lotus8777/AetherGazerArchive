@@ -196,5 +196,179 @@
     "title": "作战胜利 · 结算 II",
     "category": "剧情与战斗",
     "file": "audio/bgm/bgm_victory_count_2.mp3"
+  },
+  {
+    "key": "bgm_login_4_0_s2",
+    "title": "4.0 登录界面主题曲 (变奏 2)",
+    "category": "经典主题",
+    "file": "audio/bgm/bgm_login_4_0_s2.mp3"
+  },
+  {
+    "key": "bgm_login_4_0_s3",
+    "title": "4.0 登录界面主题曲 (变奏 3)",
+    "category": "经典主题",
+    "file": "audio/bgm/bgm_login_4_0_s3.mp3"
+  },
+  {
+    "key": "bgm_login_4_0_s4",
+    "title": "4.0 登录界面主题曲 (变奏 4)",
+    "category": "经典主题",
+    "file": "audio/bgm/bgm_login_4_0_s4.mp3"
+  },
+  {
+    "key": "bgm_story_office_new_s2",
+    "title": "深空之眼事务所 (变奏 2)",
+    "category": "经典主题",
+    "file": "audio/bgm/bgm_story_office_new_s2.mp3"
+  },
+  {
+    "key": "bgm_activity_5_0_ui_s2",
+    "title": "5.0 周年 · 览宙合主界面 (变奏 2)",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_0_ui_s2.mp3"
+  },
+  {
+    "key": "bgm_activity_5_1_battle_jianzhong_s2",
+    "title": "5.1 战斗 · 剑冢 (变奏 2)",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_1_battle_jianzhong_s2.mp3"
+  },
+  {
+    "key": "bgm_activity_5_2_remake_ui_story_s2",
+    "title": "5.2 剧情 · 重逢 (变奏 2)",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_2_remake_ui_story_s2.mp3"
+  },
+  {
+    "key": "bgm_activity_5_2_remake_ui_story_s3",
+    "title": "5.2 剧情 · 重逢 (变奏 3)",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_2_remake_ui_story_s3.mp3"
+  },
+  {
+    "key": "bgm_activity_5_2_remake_ui_story_s4",
+    "title": "5.2 剧情 · 重逢 (变奏 4)",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_2_remake_ui_story_s4.mp3"
+  },
+  {
+    "key": "bgm_activity_5_2_story_remake_daily_s2",
+    "title": "5.2 日常 · 宁静时光 (变奏 2)",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_2_story_remake_daily_s2.mp3"
+  },
+  {
+    "key": "bgm_activity_5_2_story_source_s2",
+    "title": "5.2 源层 · 溯源 (变奏 2)",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_2_story_source_s2.mp3"
+  },
+  {
+    "key": "bgm_activity_5_2_story_nervous_s2",
+    "title": "5.2 剧情 · 暗流涌动 (变奏 2)",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_2_story_nervous_s2.mp3"
+  },
+  {
+    "key": "bgm_activity_5_2_battle_1_s2",
+    "title": "5.2 战斗 · 破晓交锋 I (变奏 2)",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_2_battle_1_s2.mp3"
+  },
+  {
+    "key": "bgm_activity_5_2_battle_2_s2",
+    "title": "5.2 战斗 · 破晓交锋 II (变奏 2)",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_2_battle_2_s2.mp3"
+  },
+  {
+    "key": "bgm_activity_5_3_story_sophia_s2",
+    "title": "5.3 剧情 · 索菲亚 (变奏 2)",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_3_story_sophia_s2.mp3"
+  },
+  {
+    "key": "bgm_activity_5_3_story_wangshu_ms2601_s2",
+    "title": "5.3 剧情 · 望舒 (变奏 2)",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_3_story_wangshu_ms2601_s2.mp3"
+  },
+  {
+    "key": "bgm_battle_revise_aoshan_s2",
+    "title": "神系主题 · 奥山 (变奏 2)",
+    "category": "神系主题",
+    "file": "audio/bgm/bgm_battle_revise_aoshan_s2.mp3"
+  },
+  {
+    "key": "bgm_battle_revise_niluo_s2",
+    "title": "神系主题 · 尼罗 (变奏 2)",
+    "category": "神系主题",
+    "file": "audio/bgm/bgm_battle_revise_niluo_s2.mp3"
+  },
+  {
+    "key": "bgm_battle_revise_zhenying_s2",
+    "title": "神系主题 · 真樱 (变奏 2)",
+    "category": "神系主题",
+    "file": "audio/bgm/bgm_battle_revise_zhenying_s2.mp3"
+  },
+  {
+    "key": "bgm_battle_revise_shengshu_s2",
+    "title": "神系主题 · 圣树 (变奏 2)",
+    "category": "神系主题",
+    "file": "audio/bgm/bgm_battle_revise_shengshu_s2.mp3"
+  },
+  {
+    "key": "bgm_battle_revise_zhongxing_s2",
+    "title": "神系主题 · 众星 (变奏 2)",
+    "category": "神系主题",
+    "file": "audio/bgm/bgm_battle_revise_zhongxing_s2.mp3"
+  },
+  {
+    "key": "bgm_battle_revise_tianyuan_s2",
+    "title": "神系主题 · 天垣 (变奏 2)",
+    "category": "神系主题",
+    "file": "audio/bgm/bgm_battle_revise_tianyuan_s2.mp3"
+  },
+  {
+    "key": "bgm_normal_battle_s2",
+    "title": "常规战斗 · 出击 (变奏 2)",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_normal_battle_s2.mp3"
+  },
+  {
+    "key": "bgm_battle_revise_normal_s2",
+    "title": "修正模式 · 爆发 (变奏 2)",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_battle_revise_normal_s2.mp3"
+  },
+  {
+    "key": "bgm_side_daily01_s2",
+    "title": "日常 · 闲暇时光 I (变奏 2)",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_side_daily01_s2.mp3"
+  },
+  {
+    "key": "bgm_side_daily04_s2",
+    "title": "日常 · 闲暇时光 II (变奏 2)",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_side_daily04_s2.mp3"
+  },
+  {
+    "key": "bgm_side_daily05_s2",
+    "title": "日常 · 闲暇时光 III (变奏 2)",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_side_daily05_s2.mp3"
+  },
+  {
+    "key": "bgm_victory_count_s2",
+    "title": "作战胜利 · 结算 I (变奏 2)",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_victory_count_s2.mp3"
+  },
+  {
+    "key": "bgm_victory_count_2_s2",
+    "title": "作战胜利 · 结算 II (变奏 2)",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_victory_count_2_s2.mp3"
   }
 ]
