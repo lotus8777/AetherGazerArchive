@@ -180,7 +180,15 @@
     return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
   }
 
+  function updateTopPlayerVisibility() {
+    var player = document.getElementById('player');
+    if (!player || bgmTracks.length === 0) return;
+    var path = location.pathname.replace(/\/+$/, '');
+    player.style.display = (path === '/music') ? 'none' : 'flex';
+  }
+
   function syncMusicDeck() {
+    updateTopPlayerVisibility();
     var t = bgmTracks[bgmIndex];
     var audio = document.getElementById('bgm-audio');
     if (!t || !audio) return;
@@ -216,7 +224,6 @@
           }).join('');
           audio.volume = 0.8;
           audio.src = '/' + list[0].file;
-          player.style.display = 'flex';
           syncMusicDeck();
         });
     } else {
