@@ -10,7 +10,6 @@
         <a data-t="chapters" class="on" onclick="archiveTab('chapters',this)">主线章节阅读<span class="n">@Archive.StoryChapters.Count</span></a>
         <a data-t="main" onclick="archiveTab('main',this)">主线概览<span class="n">@Archive.Story.Main.Count</span></a>
         <a data-t="events" onclick="archiveTab('events',this)">活动剧情<span class="n">@Archive.Story.Events.Count</span></a>
-        <a data-t="chars" onclick="archiveTab('chars',this)">个人剧情<span class="n">@Archive.Story.Chars.Count</span></a>
         <a data-t="subtitles" onclick="archiveTab('subtitles',this)">过场动画字幕<span class="n">@Archive.StorySubtitles.Count</span></a>
     </aside>
 
@@ -65,31 +64,6 @@
                         <td>@item.Title</td>
                         <td>@item.Version</td>
                         <td>@item.Summary</td>
-                    </tr>
-                }
-            </table>
-        </section>
-
-        <section class="panel" id="chars">
-            <h2>个人剧情（心链档案）</h2>
-            <p class="count">点击修正者名称可直达详情页阅读完整 1-5 级心链档案</p>
-            <table>
-                <tr class="hd"><td>修正者</td><td>剧情</td></tr>
-                @foreach (var item in Archive.Story.Chars)
-                {
-                    var mod = Archive.Modifiers.FirstOrDefault(m => m.Name == item.ModifierName);
-                    <tr>
-                        <td>
-                            @if (mod is not null)
-                            {
-                                <a href="/modifiers/@mod.Slug" style="color:var(--cyan);text-decoration:none">@item.ModifierName</a>
-                            }
-                            else
-                            {
-                                @item.ModifierName
-                            }
-                        </td>
-                        <td>@item.Story</td>
                     </tr>
                 }
             </table>
