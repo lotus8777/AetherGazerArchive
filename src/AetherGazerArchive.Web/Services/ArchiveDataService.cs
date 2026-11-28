@@ -167,7 +167,8 @@ public sealed class ArchiveDataService
         "风" => "images/icons/element-wind.webp",
         "水" => "images/icons/element-water.webp",
         "光" => "images/icons/element-light.webp",
-        "暗" => "images/icons/element-dark.webp",
+        "暗" => "images/icons/element-shadow.webp",
+        "空白" => "images/icons/element-blank.webp",
         _ => ""
     };
 

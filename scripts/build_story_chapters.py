@@ -37,10 +37,21 @@ def main():
     for p in sw_by_prefix:
         sw_by_prefix[p].sort(key=lambda x: x[0])
 
-    main_ch = sorted(
-        [v for v in ch.values() if isinstance(v, dict) and v.get("type") == 1 and v.get("section_id_list")],
-        key=lambda x: x["id"],
-    )
+    main_ch = [
+        v for v in ch.values()
+        if isinstance(v, dict)
+        and v.get("type") == 1
+        and v.get("difficulty") == 1
+        and v.get("section_id_list")
+        and not (10300 <= int(v.get("id", 0)) <= 10399)
+    ]
+
+    def sort_key(c):
+        eng = str(c.get("english") or "999")
+        parts = [int(p) if p.isdigit() else 999 for p in eng.split("-")]
+        return (parts[0], parts[1] if len(parts) > 1 else 0, c["id"])
+
+    main_ch.sort(key=sort_key)
 
     chapters = []
     total_stages = 0

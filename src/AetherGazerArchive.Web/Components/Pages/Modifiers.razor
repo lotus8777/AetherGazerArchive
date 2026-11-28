@@ -1,4 +1,5 @@
 @page "/modifiers"
+@rendermode InteractiveServer
 @inject ArchiveDataService Archive
 
 <PageTitle>修正者图鉴 · 深空之眼档案馆</PageTitle>
@@ -9,7 +10,7 @@
     <tr>
         <td class="ft-label">查看全部</td>
         <td class="ft-opts">
-            <button type="button" class="ft-btn on" id="ft-reset" onclick="resetModifierFilters()">查看全部</button>
+            <button type="button" class="ft-btn @(HasAnyFilter ? "" : "on")" @onclick="ResetFilters">查看全部</button>
         </td>
     </tr>
     <tr>
@@ -17,7 +18,7 @@
         <td class="ft-opts">
             @foreach (var r in Rarities)
             {
-                <button type="button" class="ft-btn" data-key="rarity" data-val="@r" onclick="toggleModFilter(this)">@r</button>
+                <button type="button" class="ft-btn @(SelRarity == r ? "on" : "")" @onclick="@(() => SelRarity = SelRarity == r ? null : r)">@r</button>
             }
         </td>
     </tr>
@@ -26,7 +27,7 @@
         <td class="ft-opts">
             @foreach (var o in Obtains)
             {
-                <button type="button" class="ft-btn" data-key="obtain" data-val="@o.Val" onclick="toggleModFilter(this)">@o.Label</button>
+                <button type="button" class="ft-btn @(SelObtain == o.Val ? "on" : "")" @onclick="@(() => SelObtain = SelObtain == o.Val ? null : o.Val)">@o.Label</button>
             }
         </td>
     </tr>
@@ -35,7 +36,7 @@
         <td class="ft-opts">
             @foreach (var f in Factions)
             {
-                <button type="button" class="ft-btn" data-key="faction" data-val="@f" onclick="toggleModFilter(this)">
+                <button type="button" class="ft-btn @(SelFaction == f ? "on" : "")" @onclick="@(() => SelFaction = SelFaction == f ? null : f)">
                     <img class="ic" src="/@ArchiveDataService.GetFactionIcon(f)" alt="" />@f
                 </button>
             }
@@ -46,7 +47,7 @@
         <td class="ft-opts">
             @foreach (var c in CombatTypes)
             {
-                <button type="button" class="ft-btn" data-key="combat" data-val="@c" onclick="toggleModFilter(this)">@c</button>
+                <button type="button" class="ft-btn @(SelCombat == c ? "on" : "")" @onclick="@(() => SelCombat = SelCombat == c ? null : c)">@c</button>
             }
         </td>
     </tr>
@@ -55,7 +56,7 @@
         <td class="ft-opts">
             @foreach (var mech in Mechanisms)
             {
-                <button type="button" class="ft-btn" data-key="mech" data-val="@mech" onclick="toggleModFilter(this)">@mech</button>
+                <button type="button" class="ft-btn @(SelMech == mech ? "on" : "")" @onclick="@(() => SelMech = SelMech == mech ? null : mech)">@mech</button>
             }
         </td>
     </tr>
@@ -65,7 +66,7 @@
             @foreach (var el in Elements)
             {
                 var eIcon = ArchiveDataService.GetElementIcon(el);
-                <button type="button" class="ft-btn" data-key="element" data-val="@el" onclick="toggleModFilter(this)">
+                <button type="button" class="ft-btn @(SelElement == el ? "on" : "")" @onclick="@(() => SelElement = SelElement == el ? null : el)">
                     @if (!string.IsNullOrEmpty(eIcon))
                     {
                         <img class="ic" src="/@eIcon" alt="" />
@@ -80,42 +81,37 @@
         <td class="ft-opts">
             @foreach (var org in Orgs)
             {
-                <button type="button" class="ft-btn @(InitialOrg == org ? "on" : "")" data-key="org" data-val="@org" onclick="toggleModFilter(this)">@org</button>
+                <button type="button" class="ft-btn @(SelOrg == org ? "on" : "")" @onclick="@(() => SelOrg = SelOrg == org ? null : org)">@org</button>
             }
         </td>
     </tr>
 </table>
 
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0">
-    <input type="search" id="q" placeholder="搜索修正者名称、属性、神系、组织…" oninput="applyModFilters()" />
-    <p class="count" id="count" style="margin:0">共 @FilteredCount 名修正者</p>
+    <input type="search" id="q" placeholder="搜索修正者名称、属性、神系、组织…" @bind="Query" @bind:event="oninput" />
+    <p class="count" id="count" style="margin:0">共 @FilteredModifiers.Count 名修正者</p>
 </div>
 
 <div class="grid" id="modifier-grid">
-    @foreach (var m in Archive.Modifiers)
+    @foreach (var m in FilteredModifiers)
     {
         var fColor = ArchiveDataService.GetFactionColor(m.Faction);
         var fIcon = ArchiveDataService.GetFactionIcon(m.Faction);
         var eIcon = ArchiveDataService.GetElementIcon(m.Element);
-        var org = m.Archive.FirstOrDefault(a => a.Label == "组织")?.Value ?? "无";
-        var visible = string.IsNullOrEmpty(InitialOrg) || org == InitialOrg;
-        <div class="card"
-             style="@(visible ? "" : "display:none")"
-             data-rarity="@m.Rarity"
-             data-obtain="@m.Obtain"
-             data-faction="@m.Faction"
-             data-combat="@m.CombatType"
-             data-mech="@m.Mechanism"
-             data-element="@m.Element"
-             data-org="@org"
-             data-search="@($"{m.Name} {m.Element} {m.Faction} {m.Mechanism} {m.Rarity} {org}")">
+        <div class="card">
             <div class="fbar" style="background:@fColor"></div>
             <img loading="lazy" src="/@m.Portrait" alt="@m.Name" />
             <a href="/modifiers/@m.Slug">@m.Name</a>
             <div class="meta">
                 <span class="badge @m.Rarity">@m.Rarity</span>
                 <span class="badge"><img class="ic" src="/@fIcon" alt="@m.Faction" />@m.Faction</span>
-                <span class="badge"><img class="ic" src="/@eIcon" alt="@m.Element" />@m.Element</span>
+                <span class="badge">
+                    @if (!string.IsNullOrEmpty(eIcon))
+                    {
+                        <img class="ic" src="/@eIcon" alt="@m.Element" />
+                    }
+                    @m.Element
+                </span>
                 @if (!string.IsNullOrEmpty(m.CombatType))
                 {
                     <span class="badge">@m.CombatType</span>
@@ -129,12 +125,40 @@
     [SupplyParameterFromQuery(Name = "org")]
     public string? InitialOrg { get; set; }
 
+    private string? SelRarity { get; set; }
+    private string? SelObtain { get; set; }
+    private string? SelFaction { get; set; }
+    private string? SelCombat { get; set; }
+    private string? SelMech { get; set; }
+    private string? SelElement { get; set; }
+    private string? SelOrg { get; set; }
+    private string Query { get; set; } = "";
+
     private static readonly string[] Rarities = ["S", "A", "B"];
     private static readonly (string Val, string Label)[] Obtains = [("常驻卡池", "常驻"), ("限定卡池", "限定"), ("联动卡池", "联动")];
     private static readonly string[] Factions = ["真樱", "天垣", "众星", "圣树", "尼罗", "奥山"];
     private static readonly string[] CombatTypes = ["远程", "近战"];
     private static readonly string[] Mechanisms = ["无", "协律", "神能", "能量", "怒气", "印记"];
     private static readonly string[] Elements = ["光", "物理", "火", "暗", "冰", "雷", "水", "风", "空白"];
+
+    protected override void OnParametersSet()
+    {
+        if (!string.IsNullOrEmpty(InitialOrg))
+        {
+            SelOrg = InitialOrg;
+        }
+    }
+
+    private bool HasAnyFilter =>
+        SelRarity is not null || SelObtain is not null || SelFaction is not null ||
+        SelCombat is not null || SelMech is not null || SelElement is not null ||
+        SelOrg is not null || !string.IsNullOrWhiteSpace(Query);
+
+    private void ResetFilters()
+    {
+        SelRarity = SelObtain = SelFaction = SelCombat = SelMech = SelElement = SelOrg = null;
+        Query = "";
+    }
 
     private List<string> Orgs => Archive.Modifiers
         .Select(m => m.Archive.FirstOrDefault(a => a.Label == "组织")?.Value ?? "无")
@@ -143,7 +167,32 @@
         .ThenBy(o => o)
         .ToList();
 
-    private int FilteredCount => string.IsNullOrEmpty(InitialOrg)
-        ? Archive.Modifiers.Count
-        : Archive.Modifiers.Count(m => (m.Archive.FirstOrDefault(a => a.Label == "组织")?.Value ?? "无") == InitialOrg);
+    private List<ModifierInfo> FilteredModifiers
+    {
+        get
+        {
+            var q = Query.Trim();
+            return Archive.Modifiers.Where(m =>
+            {
+                if (SelRarity is not null && m.Rarity != SelRarity) return false;
+                if (SelObtain is not null && m.Obtain != SelObtain) return false;
+                if (SelFaction is not null && m.Faction != SelFaction) return false;
+                if (SelCombat is not null && m.CombatType != SelCombat) return false;
+                if (SelMech is not null && m.Mechanism != SelMech) return false;
+                if (SelElement is not null && m.Element != SelElement) return false;
+                var org = m.Archive.FirstOrDefault(a => a.Label == "组织")?.Value ?? "无";
+                if (SelOrg is not null && org != SelOrg) return false;
+                if (!string.IsNullOrEmpty(q))
+                {
+                    var match = m.Name.Contains(q, StringComparison.OrdinalIgnoreCase)
+                        || m.Faction.Contains(q, StringComparison.OrdinalIgnoreCase)
+                        || m.Element.Contains(q, StringComparison.OrdinalIgnoreCase)
+                        || m.Mechanism.Contains(q, StringComparison.OrdinalIgnoreCase)
+                        || org.Contains(q, StringComparison.OrdinalIgnoreCase);
+                    if (!match) return false;
+                }
+                return true;
+            }).ToList();
+        }
+    }
 }
