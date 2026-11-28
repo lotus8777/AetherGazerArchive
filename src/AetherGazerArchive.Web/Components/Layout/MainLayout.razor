@@ -9,15 +9,7 @@
             <button type="button" id="bgm-master-btn" class="gsearch-btn" data-permanent onclick="toggleBgm()" title="开关背景音乐">
                 <span>🎵 背景音乐：<b id="bgm-state">关</b></span>
             </button>
-            <div id="player" data-permanent style="display:none">
-                <button type="button" onclick="prevBgm()" title="上一首">⏮</button>
-                <button type="button" id="pplay" onclick="toggleBgm()" title="播放/暂停">▶</button>
-                <button type="button" onclick="nextBgm()" title="下一首">⏭</button>
-                <span id="ptime">00:00</span>
-                <select id="pselect" onchange="selectBgm(this.value)" title="选择背景音乐"></select>
-                <a href="/music" class="plink" title="查看全部原声音乐">歌单</a>
-                <audio id="bgm-audio" preload="none"></audio>
-            </div>
+            <audio id="bgm-audio" data-permanent preload="none"></audio>
             <button type="button" class="gsearch-btn" onclick="openGlobalSearch()">
                 <span>全站搜索</span>
                 <kbd>Ctrl+K</kbd>

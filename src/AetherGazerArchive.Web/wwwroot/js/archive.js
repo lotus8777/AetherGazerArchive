@@ -229,19 +229,14 @@
   };
 
   function initBgmPlayer() {
-    var player = document.getElementById('player');
-    var sel = document.getElementById('pselect');
     var audio = document.getElementById('bgm-audio');
-    if (!player || !sel || !audio) return;
+    if (!audio) return;
     if (bgmTracks.length === 0) {
       fetch('/api/bgm')
         .then(function (r) { return r.json(); })
         .then(function (list) {
           if (!list || list.length === 0) return;
           bgmTracks = list;
-          sel.innerHTML = list.map(function (t, i) {
-            return '<option value="' + i + '">' + (i + 1) + '. ' + t.title + '</option>';
-          }).join('');
           var savedKey = localStorage.getItem('aether_default_bgm');
           var startIdx = 0;
           if (savedKey) {
@@ -250,7 +245,6 @@
             }
           }
           bgmIndex = startIdx;
-          sel.value = String(startIdx);
           audio.volume = 0.8;
           audio.src = '/' + list[startIdx].file;
           syncMusicDeck();
