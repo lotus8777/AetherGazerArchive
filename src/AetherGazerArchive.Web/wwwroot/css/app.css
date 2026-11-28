@@ -1217,7 +1217,8 @@ body:has(.sc-shell) { padding-bottom: 0; }
   align-items: flex-end;
   justify-content: center;
 }
-.ag-center.is-skill { justify-content: flex-start; padding-right: 170px; }
+.ag-center.is-skill { justify-content: space-between; align-items: center; padding-right: 0; gap: 0; }
+.ag-center.is-skill .ag-portrait { max-width: calc(100% - 250px); align-self: flex-end; }
 .ag-portrait {
   max-height: 100%;
   max-width: 100%;
@@ -1229,67 +1230,112 @@ body:has(.sc-shell) { padding-bottom: 0; }
 }
 .ag-portrait:hover { transform: scale(1.02); }
 
-/* Curved skill arc */
-.ag-skill-arc {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+/* Dual concentric arc skill wheel (official style) */
+.ag-arc-wrap {
+  position: relative;
+  width: 310px;
+  height: 520px;
+  flex: none;
+  margin-left: -45px;
   z-index: 4;
 }
+.ag-arc-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ag-arc-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1.4;
+}
+.ag-arc-ring.faint { stroke: rgba(255, 255, 255, 0.08); stroke-dasharray: 4 5; }
+.ag-arc-ring.inner { stroke: rgba(255, 255, 255, 0.14); }
+:root[data-theme="light"] .ag-arc-ring { stroke: rgba(58, 78, 112, 0.22); }
+:root[data-theme="light"] .ag-arc-ring.faint { stroke: rgba(58, 78, 112, 0.1); }
+:root[data-theme="light"] .ag-arc-ring.inner { stroke: rgba(58, 78, 112, 0.16); }
+
 .ag-sk-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
-  transition: transform .15s;
+  transition: transform .15s, filter .15s;
 }
-.ag-sk-btn:nth-child(1) { transform: translateX(-34px); }
-.ag-sk-btn:nth-child(2) { transform: translateX(-10px); }
-.ag-sk-btn:nth-child(3) { transform: translateX(0); }
-.ag-sk-btn:nth-child(4) { transform: translateX(4px); }
-.ag-sk-btn:nth-child(5) { transform: translateX(-10px); }
-.ag-sk-btn:nth-child(6) { transform: translateX(-34px); }
-.ag-sk-btn:hover { filter: brightness(1.08); }
+.ag-arc-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.ag-arc-node:hover { transform: translate(-50%, -50%) scale(1.06); }
 .ag-sk-ring {
+  position: relative;
   width: 58px;
   height: 58px;
   border-radius: 50%;
   padding: 5px;
-  background: radial-gradient(circle, rgba(22, 36, 62, 0.92), rgba(14, 22, 38, 0.85));
+  background: radial-gradient(circle, rgba(35, 52, 82, 0.92), rgba(16, 26, 46, 0.88));
   border: 2px solid var(--line);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.26);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
   display: grid;
   place-items: center;
-  overflow: hidden;
   transition: .16s;
 }
-.ag-sk-ring img { width: 100%; height: 100%; object-fit: contain; }
+.ag-sk-ring img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
 .ag-sk-btn.on .ag-sk-ring {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 28%, transparent);
+  border-color: #f3a633;
+  box-shadow: 0 0 0 3px rgba(243, 166, 51, 0.35), 0 0 18px rgba(243, 166, 51, 0.45);
+}
+.ag-sk-cnt {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #081120;
+  background: var(--gold);
+  border-radius: 999px;
+  padding: 1px 5px;
+  line-height: 1.2;
 }
 .ag-sk-label {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--text);
   background: var(--panel);
   border: 1px solid var(--line);
   padding: 1px 8px;
   border-radius: 4px;
-  max-width: 82px;
+  max-width: 86px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.ag-sk-btn.on .ag-sk-label { background: var(--gold); color: #081120; border-color: transparent; }
+.ag-sk-btn.on .ag-sk-label { background: #2d3b4e; color: #fff; border-color: #f3a633; }
+.ag-chain-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.ag-chain-picks button {
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .15s;
+}
+.ag-chain-picks button:hover { color: var(--text); border-color: var(--cyan); }
+.ag-chain-picks button.on { background: var(--gold); color: #081120; border-color: transparent; font-weight: 800; }
 
 /* Weapon showcase */
 .ag-weapon-stage {
@@ -1526,9 +1572,20 @@ body:has(.sc-shell) { padding-bottom: 0; }
   .ag-rail::-webkit-scrollbar { display: none; }
   .ag-tab { flex: none; padding: 6px 12px 6px 6px; font-size: 13px; }
   .ag-center { height: 400px; }
-  .ag-center.is-skill { padding-right: 92px; }
-  .ag-sk-btn:nth-child(n) { transform: none; }
-  .ag-sk-ring { width: 46px; height: 46px; }
+  .ag-center.is-skill { height: auto; flex-direction: column; gap: 12px; }
+  .ag-center.is-skill .ag-portrait { max-width: 100%; max-height: 280px; align-self: center; }
+  .ag-arc-wrap {
+    width: 100%;
+    height: auto;
+    margin-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .ag-arc-svg { display: none; }
+  .ag-arc-node, .ag-arc-node:hover { position: static; transform: none; }
+  .ag-sk-ring { width: 48px; height: 48px; }
   .ag-scroll-box { max-height: none; }
 }
 
@@ -1675,4 +1732,26 @@ body:has(.sc-shell) { padding-bottom: 0; }
 :root[data-theme="light"] .story-line { border-bottom-color: var(--line-soft); }
 :root[data-theme="light"] .gsearch-box { background: #fff; box-shadow: 0 20px 60px rgba(18, 34, 64, 0.22); }
 :root[data-theme="light"] .gsearch-item:hover { background: #edf3fb; }
+.gh-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  justify-content: center;
+  text-decoration: none;
+}
+.sc-gh-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fcebf2;
+  background: rgba(20, 14, 34, 0.78);
+  border: 1px solid rgba(255, 116, 166, 0.65);
+  box-shadow: 0 0 14px rgba(255, 59, 119, 0.25);
+  backdrop-filter: blur(8px);
+  text-decoration: none;
+  transition: .16s;
+}
+.sc-gh-btn:hover { transform: translateY(-2px); color: #fff; border-color: #ff9ec0; }
 :root[data-theme="light"] .gsearch-item img { background: #e6edf7; }

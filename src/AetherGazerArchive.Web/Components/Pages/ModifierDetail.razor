@@ -1,4 +1,5 @@
 @page "/modifiers/{Slug}"
+@using System.Globalization
 @rendermode InteractiveServer
 @inject ArchiveDataService Archive
 @inject MemorialDbService Db
@@ -17,9 +18,11 @@ else
     var eIcon = ArchiveDataService.GetElementIcon(Modifier.Element);
     var org = Modifier.Archive.FirstOrDefault(a => a.Label == "组织")?.Value;
     var desc = !string.IsNullOrEmpty(Modifier.OfficialDesc) ? Modifier.OfficialDesc : Modifier.Bio;
-    var activeSkill = Modifier.Skills.Count > 0
-        ? Modifier.Skills[Math.Clamp(ActiveSkillIndex, 0, Modifier.Skills.Count - 1)]
-        : null;
+    var outerSkills = Modifier.Skills.Where(s => s.Slot != "连携奥义" && s.Slot != "闪避" && s.Slot != "闪避技能").ToList();
+    var chainSkills = Modifier.Skills.Where(s => s.Slot == "连携奥义").ToList();
+    var dodgeSkill = Modifier.Skills.FirstOrDefault(s => s.Slot is "闪避" or "闪避技能");
+    var activeSkill = SelectedSkill ?? outerSkills.FirstOrDefault() ?? Modifier.Skills.FirstOrDefault();
+    var isChainSelected = activeSkill?.Slot == "连携奥义";
 
     <PageTitle>@Modifier.Name · 深空之眼档案馆</PageTitle>
 
@@ -77,12 +80,19 @@ else
                 <img id="ag-main-portrait" class="ag-portrait portrait" src="/@CurrentPortrait" alt="@Modifier.Name" />
                 @if (Modifier.Skills.Count > 0)
                 {
-                    <div class="ag-skill-arc">
-                        @for (var i = 0; i < Modifier.Skills.Count; i++)
+                    <div class="ag-arc-wrap">
+                        <svg class="ag-arc-svg" viewBox="0 0 310 520" aria-hidden="true">
+                            <circle cx="-75" cy="255" r="286" class="ag-arc-ring faint" />
+                            <circle cx="-75" cy="255" r="268" class="ag-arc-ring" />
+                            <circle cx="-75" cy="255" r="166" class="ag-arc-ring inner" />
+                        </svg>
+                        @for (var i = 0; i < outerSkills.Count; i++)
                         {
-                            var idx = i;
-                            var sk = Modifier.Skills[i];
-                            <button type="button" class="ag-sk-btn @(ActiveSkillIndex == idx ? "on" : "")" @onclick="@(() => ActiveSkillIndex = idx)">
+                            var sk = outerSkills[i];
+                            var deg = outerSkills.Count == 1 ? 0.0 : -50.0 + (100.0 * i / (outerSkills.Count - 1));
+                            var pos = ArcPosStyle(-75, 255, 268, deg);
+                            <button type="button" class="ag-sk-btn ag-arc-node @(activeSkill == sk ? "on" : "")"
+                                    style="@pos" @onclick="@(() => SelectedSkill = sk)">
                                 <span class="ag-sk-ring">
                                     @if (!string.IsNullOrEmpty(sk.Icon))
                                     {
@@ -90,6 +100,41 @@ else
                                     }
                                 </span>
                                 <span class="ag-sk-label">@(string.IsNullOrEmpty(sk.Slot) ? sk.Name : sk.Slot)</span>
+                            </button>
+                        }
+                        @if (chainSkills.Count > 0)
+                        {
+                            var deg = dodgeSkill is not null ? -24.0 : 0.0;
+                            var pos = ArcPosStyle(-75, 255, 166, deg);
+                            var c0 = chainSkills[0];
+                            <button type="button" class="ag-sk-btn ag-arc-node @(isChainSelected ? "on" : "")"
+                                    style="@pos" @onclick="@(() => SelectedSkill = c0)">
+                                <span class="ag-sk-ring">
+                                    @if (!string.IsNullOrEmpty(c0.Icon))
+                                    {
+                                        <img src="/@c0.Icon" alt="连携奥义" />
+                                    }
+                                    @if (chainSkills.Count > 1)
+                                    {
+                                        <span class="ag-sk-cnt">×@chainSkills.Count</span>
+                                    }
+                                </span>
+                                <span class="ag-sk-label">连携奥义</span>
+                            </button>
+                        }
+                        @if (dodgeSkill is not null)
+                        {
+                            var deg = chainSkills.Count > 0 ? 24.0 : 0.0;
+                            var pos = ArcPosStyle(-75, 255, 166, deg);
+                            <button type="button" class="ag-sk-btn ag-arc-node @(activeSkill == dodgeSkill ? "on" : "")"
+                                    style="@pos" @onclick="@(() => SelectedSkill = dodgeSkill)">
+                                <span class="ag-sk-ring">
+                                    @if (!string.IsNullOrEmpty(dodgeSkill.Icon))
+                                    {
+                                        <img src="/@dodgeSkill.Icon" alt="@dodgeSkill.Name" />
+                                    }
+                                </span>
+                                <span class="ag-sk-label">闪避</span>
                             </button>
                         }
                     </div>
@@ -154,15 +199,35 @@ else
             {
                 @if (activeSkill is not null)
                 {
+                    var skElem = string.IsNullOrEmpty(activeSkill.Element) ? Modifier.Element : activeSkill.Element;
+                    var skElemIcon = ArchiveDataService.GetElementIcon(skElem);
                     <h2 class="ag-panel-title">@activeSkill.Name</h2>
+                    @if (isChainSelected && chainSkills.Count > 1)
+                    {
+                        <div class="ag-chain-picks">
+                            @foreach (var cs in chainSkills)
+                            {
+                                <button type="button" class="@(activeSkill == cs ? "on" : "")" @onclick="@(() => SelectedSkill = cs)">@cs.Name</button>
+                            }
+                        </div>
+                    }
                     <div class="ag-bar"></div>
                     <div class="ag-stat-banner">
                         <span>@Or(activeSkill.Slot)</span>
-                        <b>@(string.IsNullOrEmpty(activeSkill.Element) ? Modifier.Element : activeSkill.Element)</b>
+                        <b>@skElem</b>
                     </div>
                     <div class="ag-kv-list">
-                        <div class="ag-kv"><span>属性</span><b>@(string.IsNullOrEmpty(activeSkill.Element) ? Modifier.Element : activeSkill.Element)</b></div>
-                        <div class="ag-kv"><span>冷却 (CD)</span><b>@Or(activeSkill.Cooldown)</b></div>
+                        <div class="ag-kv">
+                            <span>属性</span>
+                            <b style="display:inline-flex;align-items:center;gap:5px">
+                                @if (!string.IsNullOrEmpty(skElemIcon))
+                                {
+                                    <img style="width:16px;height:16px;object-fit:contain" src="/@skElemIcon" alt="@skElem" />
+                                }
+                                @skElem
+                            </b>
+                        </div>
+                        <div class="ag-kv"><span>CD</span><b>@Or(activeSkill.Cooldown)</b></div>
                         <div class="ag-kv"><span>消耗</span><b>@Or(activeSkill.Cost)</b></div>
                     </div>
                     <div class="ag-scroll-box">
@@ -304,12 +369,20 @@ else
     private ModifierInfo? Modifier { get; set; }
     private long TributeCount { get; set; }
     private string ActiveTab { get; set; } = "attr";
-    private int ActiveSkillIndex { get; set; }
+    private SkillInfo? SelectedSkill { get; set; }
     private string ActiveArchiveSub { get; set; } = "base";
     private string CurrentPortrait { get; set; } = "";
     private string _loadedSlug = "";
 
     private static string Or(string? v) => string.IsNullOrWhiteSpace(v) ? "—" : v;
+
+    private static string ArcPosStyle(double cx, double cy, double r, double deg)
+    {
+        var rad = deg * Math.PI / 180.0;
+        var x = cx + r * Math.Cos(rad);
+        var y = cy + r * Math.Sin(rad);
+        return string.Format(CultureInfo.InvariantCulture, "left:{0:F1}px;top:{1:F1}px;", x, y);
+    }
 
     protected override async Task OnParametersSetAsync()
     {
@@ -323,7 +396,8 @@ else
             {
                 _loadedSlug = Modifier.Slug;
                 ActiveTab = "attr";
-                ActiveSkillIndex = 0;
+                SelectedSkill = Modifier.Skills.FirstOrDefault(s => s.Slot != "连携奥义" && s.Slot != "闪避" && s.Slot != "闪避技能")
+                    ?? Modifier.Skills.FirstOrDefault();
                 ActiveArchiveSub = "base";
                 CurrentPortrait = Modifier.Portrait;
             }
