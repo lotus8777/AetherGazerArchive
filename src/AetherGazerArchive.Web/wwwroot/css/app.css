@@ -16,7 +16,7 @@
   --sky: #5aa9e6;
   --wrap: 1400px;
 }
-html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+html { scroll-behavior: smooth; scroll-padding-top: 120px; background-color: var(--bg); color-scheme: dark; }
 * { box-sizing: border-box; }
 body {
   font-family: system-ui, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
@@ -1565,6 +1565,7 @@ body:has(.sc-shell) { padding-bottom: 0; }
 }
 
 :root[data-theme="light"] {
+  color-scheme: light;
   --bg: #eef3f9;
   --panel: rgba(255, 255, 255, 0.9);
   --panel2: #f4f7fc;
@@ -1584,10 +1585,21 @@ body:has(.sc-shell) { padding-bottom: 0; }
 
 :root[data-theme="light"] body {
   background: linear-gradient(180deg, #e7eef8 0%, #eef3f9 360px, #eef3f9 100%);
+  background-color: var(--bg);
   background-attachment: fixed;
   background-size: cover;
   background-position: center top;
 }
+:root[data-theme="light"] nav:not(.mainnav) a { background: rgba(255, 255, 255, 0.78); }
+:root[data-theme="light"] #player select { background: #f0f5fb; }
+:root[data-theme="light"] .sec-nav { background: rgba(246, 249, 253, 0.9); }
+:root[data-theme="light"] .sec-nav a:hover { background: #e4ebf5; }
+:root[data-theme="light"] .skill-ic { background: #e6edf7; }
+:root[data-theme="light"] .music-deck { background: linear-gradient(135deg, #ffffff, #edf3fb); }
+:root[data-theme="light"] .jb-disc-frame { background: rgba(255, 255, 255, 0.7); }
+:root[data-theme="light"] .jb-disc { border-color: #b8c8df; box-shadow: 0 8px 24px rgba(24, 42, 74, 0.22); }
+:root[data-theme="light"] .jb-spindle { background: radial-gradient(circle, #eef3f9 36%, rgba(194, 130, 18, 0.75) 38%, rgba(14, 127, 163, 0.5) 100%); }
+:root[data-theme="light"] .modal-backdrop { background: rgba(15, 26, 46, 0.52); }
 :root[data-theme="light"] .topbar {
   background: rgba(246, 249, 253, 0.84);
   border-bottom-color: rgba(14, 127, 163, 0.16);

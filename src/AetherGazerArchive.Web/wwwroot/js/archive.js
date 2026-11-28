@@ -27,12 +27,33 @@
   function syncThemeUi() {
     var mode = localStorage.getItem('aether_theme') || 'auto';
     var eff = resolveTheme(mode);
-    document.documentElement.dataset.themeMode = mode;
-    document.documentElement.dataset.theme = eff;
+    var root = document.documentElement;
+    if (root.dataset.themeMode !== mode) root.dataset.themeMode = mode;
+    if (root.dataset.theme !== eff) root.dataset.theme = eff;
     document.querySelectorAll('#theme-switch button[data-theme-opt]').forEach(function (btn) {
       btn.classList.toggle('on', btn.getAttribute('data-theme-opt') === mode);
     });
     applyBodyBg();
+  }
+
+  // Guard against Blazor enhanced navigation DOM morphing stripping data-theme or body style
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(function () {
+      var mode = localStorage.getItem('aether_theme') || 'auto';
+      var eff = resolveTheme(mode);
+      var root = document.documentElement;
+      if (root.dataset.theme !== eff || root.dataset.themeMode !== mode) {
+        syncThemeUi();
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-theme-mode'] });
+
+    if (document.body) {
+      new MutationObserver(function () {
+        if (currentBgUrl && !document.body.style.backgroundImage) {
+          applyBodyBg();
+        }
+      }).observe(document.body, { attributes: true, attributeFilter: ['style'] });
+    }
   }
 
   window.setThemeMode = function (mode) {
@@ -439,16 +460,28 @@
     }
   }
 
-  document.addEventListener('blazor:enhancedload', function () {
+  function onEnhancedLoad() {
+    syncThemeUi();
     syncMusicDeck();
     updateShowcaseCounters();
-    syncThemeUi();
-  });
+  }
+
+  function hookBlazorEvents() {
+    if (window.Blazor && typeof window.Blazor.addEventListener === 'function' && !window.__aetherBlazorHooked) {
+      window.__aetherBlazorHooked = true;
+      window.Blazor.addEventListener('enhancedload', onEnhancedLoad);
+    }
+  }
+
+  document.addEventListener('blazor:enhancedload', onEnhancedLoad);
+  hookBlazorEvents();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
+      hookBlazorEvents();
       initBgmPlayer();
       updateShowcaseCounters();
+      syncThemeUi();
     });
   } else {
     initBgmPlayer();
