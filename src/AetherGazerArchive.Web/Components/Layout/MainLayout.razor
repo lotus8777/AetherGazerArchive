@@ -6,6 +6,9 @@
             <h1>深空之眼档案馆</h1>
         </div>
         <div class="head-actions">
+            <button type="button" id="bgm-master-btn" class="gsearch-btn" data-permanent onclick="toggleBgm()" title="开关背景音乐">
+                <span>🎵 背景音乐：<b id="bgm-state">关</b></span>
+            </button>
             <div id="player" data-permanent style="display:none">
                 <button type="button" onclick="prevBgm()" title="上一首">⏮</button>
                 <button type="button" id="pplay" onclick="toggleBgm()" title="播放/暂停">▶</button>

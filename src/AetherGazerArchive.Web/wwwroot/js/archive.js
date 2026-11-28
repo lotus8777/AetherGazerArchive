@@ -199,6 +199,10 @@
     var disc = document.getElementById('jb-disc');
     var miniDisc = document.getElementById('jb-mini-disc');
     var setBtn = document.getElementById('jb-set-bgm');
+    var masterState = document.getElementById('bgm-state');
+    var masterBtn = document.getElementById('bgm-master-btn');
+    if (masterState) masterState.textContent = audio.paused ? '关' : '开';
+    if (masterBtn) masterBtn.style.borderColor = audio.paused ? 'var(--line)' : 'var(--gold)';
     if (mpTitle) mpTitle.textContent = t.title;
     if (mpCat) mpCat.textContent = t.category + ' · ' + t.key;
     if (mpDl) mpDl.href = '/' + t.file;
