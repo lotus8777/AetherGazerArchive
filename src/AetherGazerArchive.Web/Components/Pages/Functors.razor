@@ -2,48 +2,62 @@
 @page "/functors.html"
 @inject ArchiveDataService Archive
 
-<PageTitle>权钥索引 · 深空之眼档案馆</PageTitle>
+<PageTitle>权钥图鉴 · 深空之眼档案馆</PageTitle>
 
 <div class="page-panels">
-        <section class="panel on" id="all">
-            <h2>全部权钥</h2>
-            <p class="count">共 @Archive.Functors.Count 件</p>
-            <table>
-                <tr class="hd"><td>权钥</td><td>归属修正者</td><td>神系</td><td>专属钥从</td></tr>
-                @foreach (var item in Archive.Functors)
-                {
-                    <tr>
-                        <td><img class="fnic" src="/@item.FunctorIcon" alt="" />@item.FunctorName</td>
-                        <td><a href="/modifiers/@item.ModifierSlug" style="color:var(--cyan)">@item.ModifierName</a></td>
-                        <td>@item.Faction</td>
-                        <td><img class="kfic" src="/@item.KeyfromIcon" alt="" />@item.KeyfromName</td>
-                    </tr>
-                }
-            </table>
-        </section>
+    <section class="panel on" id="all">
+        <h2>全部权钥</h2>
+        <p class="count">共 @Archive.Functors.Count 件修正者专属权钥</p>
+        <div class="equip-grid">
+            @foreach (var item in Archive.Functors)
+            {
+                @RenderCard(item)
+            }
+        </div>
+    </section>
 
-        @foreach (var f in Factions)
-        {
-            var list = Archive.Functors.Where(x => x.Faction == f).ToList();
-            <section class="panel" id="@f">
-                <h2>@f</h2>
-                <p class="count">共 @list.Count 件</p>
-                <table>
-                    <tr class="hd"><td>权钥</td><td>归属修正者</td><td>神系</td><td>专属钥从</td></tr>
-                    @foreach (var item in list)
-                    {
-                        <tr>
-                            <td><img class="fnic" src="/@item.FunctorIcon" alt="" />@item.FunctorName</td>
-                            <td><a href="/modifiers/@item.ModifierSlug" style="color:var(--cyan)">@item.ModifierName</a></td>
-                            <td>@item.Faction</td>
-                            <td><img class="kfic" src="/@item.KeyfromIcon" alt="" />@item.KeyfromName</td>
-                        </tr>
-                    }
-                </table>
-            </section>
-        }
+    @foreach (var f in Factions)
+    {
+        var list = Archive.Functors.Where(x => x.Faction == f).ToList();
+        <section class="panel" id="@f">
+            <h2>@f · 权钥</h2>
+            <p class="count">共 @list.Count 件</p>
+            <div class="equip-grid">
+                @foreach (var item in list)
+                {
+                    @RenderCard(item)
+                }
+            </div>
+        </section>
+    }
 </div>
 
 @code {
     private static readonly string[] Factions = ["奥山", "尼罗", "真樱", "圣树", "众星", "天垣"];
+
+    private static RenderFragment RenderCard(FunctorItem item) => __builder =>
+    {
+        var fIcon = ArchiveDataService.GetFactionIcon(item.Faction);
+        <article class="equip-card">
+            <img class="equip-thumb" loading="lazy" src="/@item.FunctorIcon" alt="@item.FunctorName" />
+            <div class="equip-body">
+                <div class="equip-title">@item.FunctorName</div>
+                <div class="equip-meta">
+                    <span class="equip-faction">
+                        @if (!string.IsNullOrEmpty(fIcon))
+                        {
+                            <img class="ic" src="/@fIcon" alt="" />
+                        }
+                        @item.Faction
+                    </span>
+                    <span>·</span>
+                    <a href="/modifiers/@item.ModifierSlug?tab=weapon">@item.ModifierName</a>
+                </div>
+                @if (!string.IsNullOrEmpty(item.WeaponDesc))
+                {
+                    <div class="equip-desc">@item.WeaponDesc</div>
+                }
+            </div>
+        </article>
+    };
 }

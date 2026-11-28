@@ -1825,3 +1825,152 @@ body:has(.sc-shell) { padding-bottom: 0; }
 
 /* Portrait mobile wallpapers masonry */
 #bbs-mobile .wpgrid { columns: 220px auto; }
+
+/* Separated Keyfrom & Functor showcase + index cards */
+.ag-keyfrom-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.ag-keyfrom-glow {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--fc) 32%, transparent), rgba(87, 199, 227, 0.14) 50%, transparent 72%);
+  filter: blur(12px);
+}
+.ag-keyfrom-img {
+  position: relative;
+  z-index: 2;
+  width: min(230px, 64%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 6px;
+  background: linear-gradient(145deg, rgba(245, 214, 123, 0.45), rgba(87, 199, 227, 0.4));
+  border: 2px solid color-mix(in srgb, var(--fc) 55%, var(--line));
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42), 0 0 28px color-mix(in srgb, var(--fc) 22%, transparent);
+}
+.ag-keyfrom-quote {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--panel2);
+  border-left: 3px solid var(--gold);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.7;
+  font-style: italic;
+}
+.ag-kv-link {
+  background: none;
+  border: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cyan);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: right;
+  transition: .15s;
+}
+.ag-kv-link:hover { background: rgba(87, 199, 227, 0.12); color: var(--gold); }
+.ag-inline-ic { width: 22px; height: 22px; object-fit: contain; border-radius: 4px; flex: none; }
+.ag-inline-ic.round { border-radius: 50%; object-fit: cover; }
+
+.equip-grid { display: block; columns: 360px auto; column-gap: 16px; }
+.equip-card {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 16px;
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: transform .18s, border-color .18s, box-shadow .18s;
+}
+.equip-card:hover { transform: translateY(-2px); border-color: var(--cyan); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24); }
+.equip-thumb {
+  width: 88px;
+  height: 88px;
+  flex: none;
+  object-fit: contain;
+  background: #0a1226;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 6px;
+}
+.equip-thumb.keyfrom {
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 3px;
+  border: 2px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+}
+.equip-body { flex: 1; min-width: 0; }
+.equip-title { font-size: 17px; font-weight: 800; color: var(--text); line-height: 1.25; }
+.equip-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.equip-meta a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+.equip-meta a:hover { text-decoration: underline; }
+.equip-faction { display: inline-flex; align-items: center; }
+.equip-desc {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text-body);
+  white-space: pre-line;
+}
+.equip-quote {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-body);
+}
+.equip-story {
+  margin-top: 10px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 8px;
+}
+.equip-story summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold);
+  user-select: none;
+}
+.equip-story-body {
+  margin-top: 8px;
+  font-size: 12.8px;
+  line-height: 1.8;
+  color: var(--text-body);
+  white-space: pre-line;
+}
+
+:root[data-theme="light"] .ag-keyfrom-img {
+  box-shadow: 0 14px 28px rgba(28, 44, 70, 0.22);
+}
+:root[data-theme="light"] .equip-card:hover {
+  box-shadow: 0 10px 24px rgba(24, 42, 74, 0.14);
+}
+:root[data-theme="light"] .equip-thumb {
+  background: #eaf0f8;
+}
+:root[data-theme="light"] .equip-story summary {
+  color: var(--cyan);
+}

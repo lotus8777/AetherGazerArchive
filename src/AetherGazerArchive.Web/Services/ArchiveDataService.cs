@@ -103,10 +103,14 @@ public sealed class ArchiveDataService
 
         foreach (var f in Functors)
         {
-            if (f.FunctorName.Contains(q, StringComparison.OrdinalIgnoreCase) ||
-                f.KeyfromName.Contains(q, StringComparison.OrdinalIgnoreCase))
+            if (f.FunctorName.Contains(q, StringComparison.OrdinalIgnoreCase))
             {
-                results.Add(new("权钥", f.FunctorName, $"{f.ModifierName} · {f.KeyfromName}", $"/modifiers/{f.ModifierSlug}", $"/{f.FunctorIcon}"));
+                results.Add(new("权钥", f.FunctorName, $"{f.ModifierName} · {f.Faction}", $"/modifiers/{f.ModifierSlug}?tab=weapon", $"/{f.FunctorIcon}"));
+                if (results.Count >= limit) return results;
+            }
+            if (f.KeyfromName.Contains(q, StringComparison.OrdinalIgnoreCase))
+            {
+                results.Add(new("钥从", f.KeyfromName, $"{f.ModifierName} · {f.Faction}", $"/modifiers/{f.ModifierSlug}?tab=keyfrom", $"/{f.KeyfromIcon}"));
                 if (results.Count >= limit) return results;
             }
         }
@@ -215,7 +219,7 @@ public sealed class ArchiveDataService
         var list = ReadList(conn, """
             SELECT Slug, Name, ShortName, Portrait, Rarity, Faction, Element, CombatType,
                    Mechanism, Obtain, FunctorName, FunctorIcon, KeyfromName, KeyfromIcon,
-                   Bio, OfficialDesc, WeaponDesc, AnecdoteTitle, AnecdoteContent
+                   KeyfromDesc, KeyfromStory, Bio, OfficialDesc, WeaponDesc, AnecdoteTitle, AnecdoteContent
             FROM Modifiers ORDER BY SortOrder
             """, r => new ModifierInfo
         {
@@ -233,11 +237,13 @@ public sealed class ArchiveDataService
             FunctorIcon = Str(r, 11),
             KeyfromName = Str(r, 12),
             KeyfromIcon = Str(r, 13),
-            Bio = Str(r, 14),
-            OfficialDesc = Str(r, 15),
-            WeaponDesc = Str(r, 16),
-            AnecdoteTitle = Str(r, 17),
-            AnecdoteContent = Str(r, 18)
+            KeyfromDesc = Str(r, 14),
+            KeyfromStory = Str(r, 15),
+            Bio = Str(r, 16),
+            OfficialDesc = Str(r, 17),
+            WeaponDesc = Str(r, 18),
+            AnecdoteTitle = Str(r, 19),
+            AnecdoteContent = Str(r, 20)
         });
 
         var map = list.ToDictionary(m => m.Slug, StringComparer.OrdinalIgnoreCase);
@@ -303,7 +309,7 @@ public sealed class ArchiveDataService
         });
 
     private static List<FunctorItem> LoadFunctors(SqliteConnection conn) => ReadList(conn,
-        "SELECT FunctorName, FunctorIcon, ModifierName, ModifierSlug, Faction, KeyfromName, KeyfromIcon FROM Functors ORDER BY SortOrder",
+        "SELECT FunctorName, FunctorIcon, ModifierName, ModifierSlug, Faction, WeaponDesc, KeyfromName, KeyfromIcon, KeyfromDesc, KeyfromStory FROM Functors ORDER BY SortOrder",
         r => new FunctorItem
         {
             FunctorName = Str(r, 0),
@@ -311,8 +317,11 @@ public sealed class ArchiveDataService
             ModifierName = Str(r, 2),
             ModifierSlug = Str(r, 3),
             Faction = Str(r, 4),
-            KeyfromName = Str(r, 5),
-            KeyfromIcon = Str(r, 6)
+            WeaponDesc = Str(r, 5),
+            KeyfromName = Str(r, 6),
+            KeyfromIcon = Str(r, 7),
+            KeyfromDesc = Str(r, 8),
+            KeyfromStory = Str(r, 9)
         });
 
     private static List<SigilItem> LoadSigils(SqliteConnection conn)

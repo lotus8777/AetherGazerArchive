@@ -47,14 +47,15 @@ def main():
         suffix = (h.get("suffix") or "").strip()
         if name and suffix:
             hero_by_fullname[f"{name}·{suffix}"] = h
+            hero_by_fullname[f"{suffix}·{name}"] = h
 
-    servant_by_name = {}
+    servant_by_hero_id = {}
     for sv in servant_cfg.values():
         if not isinstance(sv, dict):
             continue
-        nm = (sv.get("name") or "").strip()
-        if nm:
-            servant_by_name[nm] = sv
+        for eff in sv.get("effect") or []:
+            if isinstance(eff, int) and eff >= 100000:
+                servant_by_hero_id[str(eff // 100)] = sv
 
     voices_by_hero = {}
     for vd in voice_desc.values():
@@ -78,6 +79,7 @@ def main():
     matched_anec = 0
     matched_voice = 0
     matched_kf = 0
+    mod_by_slug = {}
 
     for m in modifiers:
         hero_id = ""
@@ -130,20 +132,29 @@ def main():
             matched_voice += 1
         m["voiceLines"] = v_list[:40]
 
-        # Keyfrom story
-        kf_name = (m.get("keyfromName") or "").strip()
-        sv = servant_by_name.get(kf_name)
-        if isinstance(sv, dict) and sv.get("story"):
-            matched_kf += 1
-            m["keyfromStory"] = clean_text(sv["story"])
+        # Keyfrom desc & story from WeaponServantCfg
+        sv = servant_by_hero_id.get(hero_id) if hero_id else None
+        if isinstance(sv, dict):
+            m["keyfromDesc"] = clean_text(sv.get("desc") or "")
+            m["keyfromStory"] = clean_text(sv.get("story") or "")
+            if m["keyfromStory"]:
+                matched_kf += 1
         else:
+            m["keyfromDesc"] = ""
             m["keyfromStory"] = ""
+        mod_by_slug[m["slug"]] = m
 
-    # Enrich functors.json with keyfromStory
+    # Enrich functors.json with weaponDesc, keyfromDesc and keyfromStory
     for f in functors:
-        kf_name = (f.get("keyfromName") or "").strip()
-        sv = servant_by_name.get(kf_name)
-        f["keyfromStory"] = clean_text(sv["story"]) if isinstance(sv, dict) and sv.get("story") else ""
+        mod = mod_by_slug.get(f.get("modifierSlug") or "")
+        if mod is not None:
+            f["weaponDesc"] = mod.get("weaponDesc", "")
+            f["keyfromDesc"] = mod.get("keyfromDesc", "")
+            f["keyfromStory"] = mod.get("keyfromStory", "")
+        else:
+            f.setdefault("weaponDesc", "")
+            f.setdefault("keyfromDesc", "")
+            f.setdefault("keyfromStory", "")
 
     # Build lore_archives.json from StageArchiveCfg
     lore_archives = []

@@ -78,6 +78,21 @@
             </div>
 
             <div class="nav-dd">
+                <NavLink href="keyfroms" ActiveClass="on">钥从<span class="nav-caret">▾</span></NavLink>
+                <div class="nav-dd-menu">
+                    <a href="/keyfroms#all" onclick="return navTabClick('/keyfroms','all',this)"><span>全部钥从</span><span class="n">@Archive.Functors.Count</span></a>
+                    @foreach (var f in Factions)
+                    {
+                        var cnt = Archive.Functors.Count(x => x.Faction == f);
+                        <a href="/keyfroms#@f" onclick="return navTabClick('/keyfroms','@f',this)">
+                            <span><img class="ic" src="/@ArchiveDataService.GetFactionIcon(f)" alt="" />@f</span>
+                            <span class="n">@cnt</span>
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <div class="nav-dd">
                 <NavLink href="wallpapers" ActiveClass="on">壁纸<span class="nav-caret">▾</span></NavLink>
                 <div class="nav-dd-menu">
                     @foreach (var cat in Archive.WallpaperCategories)

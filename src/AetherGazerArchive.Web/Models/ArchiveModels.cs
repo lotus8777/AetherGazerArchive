@@ -16,6 +16,8 @@ public sealed class ModifierInfo
     public string FunctorIcon { get; set; } = "";
     public string KeyfromName { get; set; } = "";
     public string KeyfromIcon { get; set; } = "";
+    public string KeyfromDesc { get; set; } = "";
+    public string KeyfromStory { get; set; } = "";
     public string Bio { get; set; } = "";
     public string OfficialDesc { get; set; } = "";
     public string WeaponDesc { get; set; } = "";
@@ -159,8 +161,11 @@ public sealed class FunctorItem
     public string ModifierName { get; set; } = "";
     public string ModifierSlug { get; set; } = "";
     public string Faction { get; set; } = "";
+    public string WeaponDesc { get; set; } = "";
     public string KeyfromName { get; set; } = "";
     public string KeyfromIcon { get; set; } = "";
+    public string KeyfromDesc { get; set; } = "";
+    public string KeyfromStory { get; set; } = "";
 }
 
 public sealed class SigilItem

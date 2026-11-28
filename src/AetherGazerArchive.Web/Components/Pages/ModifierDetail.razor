@@ -47,6 +47,9 @@ else
             <button type="button" class="ag-tab @(ActiveTab == "weapon" ? "on" : "")" @onclick="@(() => ActiveTab = "weapon")">
                 <span class="ag-tab-ic">⚔</span><span>权钥</span>
             </button>
+            <button type="button" class="ag-tab @(ActiveTab == "keyfrom" ? "on" : "")" @onclick="@(() => ActiveTab = "keyfrom")">
+                <span class="ag-tab-ic">✦</span><span>钥从</span>
+            </button>
             <button type="button" class="ag-tab @(ActiveTab == "skin" ? "on" : "")" @onclick="@(() => ActiveTab = "skin")">
                 <span class="ag-tab-ic">❖</span><span>换装</span>
             </button>
@@ -67,11 +70,15 @@ else
                     {
                         <img class="ag-weapon-img" src="/@Modifier.FunctorIcon" alt="@Modifier.FunctorName" />
                     }
+                </div>
+            }
+            else if (ActiveTab == "keyfrom")
+            {
+                <div class="ag-keyfrom-stage">
+                    <div class="ag-keyfrom-glow"></div>
                     @if (!string.IsNullOrEmpty(Modifier.KeyfromIcon))
                     {
-                        <div class="ag-keyfrom-orb" title="专属钥从：@Modifier.KeyfromName">
-                            <img src="/@Modifier.KeyfromIcon" alt="@Modifier.KeyfromName" />
-                        </div>
+                        <img class="ag-keyfrom-img" src="/@Modifier.KeyfromIcon" alt="@Modifier.KeyfromName" />
                     }
                 </div>
             }
@@ -183,7 +190,26 @@ else
                     <div class="ag-kv"><span>元素属性</span><b>@Modifier.Element</b></div>
                     <div class="ag-kv"><span>作战类型</span><b>@Or(Modifier.CombatType)</b></div>
                     <div class="ag-kv"><span>机制类型</span><b>@Or(Modifier.Mechanism)</b></div>
-                    <div class="ag-kv"><span>权钥 / 钥从</span><b>@Or(Modifier.FunctorName) / @Or(Modifier.KeyfromName)</b></div>
+                    <div class="ag-kv">
+                        <span>权钥</span>
+                        <button type="button" class="ag-kv-link" @onclick="@(() => ActiveTab = "weapon")">
+                            @if (!string.IsNullOrEmpty(Modifier.FunctorIcon))
+                            {
+                                <img class="ag-inline-ic" src="/@Modifier.FunctorIcon" alt="" />
+                            }
+                            <span>@Or(Modifier.FunctorName)</span>
+                        </button>
+                    </div>
+                    <div class="ag-kv">
+                        <span>专属钥从</span>
+                        <button type="button" class="ag-kv-link" @onclick="@(() => ActiveTab = "keyfrom")">
+                            @if (!string.IsNullOrEmpty(Modifier.KeyfromIcon))
+                            {
+                                <img class="ag-inline-ic round" src="/@Modifier.KeyfromIcon" alt="" />
+                            }
+                            <span>@Or(Modifier.KeyfromName)</span>
+                        </button>
+                    </div>
                     @if (!string.IsNullOrEmpty(org))
                     {
                         <div class="ag-kv"><span>所属组织</span><b>@org</b></div>
@@ -250,18 +276,29 @@ else
                         <div class="ag-skill-desc">@Modifier.WeaponDesc</div>
                     </div>
                 }
-                @if (!string.IsNullOrEmpty(Modifier.KeyfromName))
+                else
                 {
-                    <div class="ag-keyfrom-card">
-                        @if (!string.IsNullOrEmpty(Modifier.KeyfromIcon))
-                        {
-                            <img src="/@Modifier.KeyfromIcon" alt="@Modifier.KeyfromName" />
-                        }
-                        <div>
-                            <div class="k">专属钥从</div>
-                            <div class="v">@Modifier.KeyfromName</div>
-                        </div>
+                    <div class="ag-empty">暂无权钥背景描述</div>
+                }
+            }
+            else if (ActiveTab == "keyfrom")
+            {
+                <h2 class="ag-panel-title">@Or(Modifier.KeyfromName)</h2>
+                <div class="ag-bar"></div>
+                <div class="ag-stat-banner"><span>专属钥从</span><b>@Modifier.Faction</b></div>
+                @if (!string.IsNullOrEmpty(Modifier.KeyfromDesc))
+                {
+                    <div class="ag-keyfrom-quote">@Modifier.KeyfromDesc</div>
+                }
+                @if (!string.IsNullOrEmpty(Modifier.KeyfromStory))
+                {
+                    <div class="ag-scroll-box">
+                        <div class="ag-skill-desc">@Modifier.KeyfromStory</div>
                     </div>
+                }
+                else if (string.IsNullOrEmpty(Modifier.KeyfromDesc))
+                {
+                    <div class="ag-empty">暂无钥从背景故事</div>
                 }
             }
             else if (ActiveTab == "skin")
@@ -367,6 +404,9 @@ else
 
 @code {
     [Parameter] public string Slug { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "tab")] public string? InitialTab { get; set; }
+
+    private static readonly HashSet<string> ValidTabs = ["attr", "skill", "weapon", "keyfrom", "skin", "archive", "voice"];
     private ModifierInfo? Modifier { get; set; }
     private long TributeCount { get; set; }
     private string ActiveTab { get; set; } = "attr";
@@ -374,6 +414,7 @@ else
     private string ActiveArchiveSub { get; set; } = "base";
     private string CurrentPortrait { get; set; } = "";
     private string _loadedSlug = "";
+    private string? _lastQueryTab;
 
     private static string Or(string? v) => string.IsNullOrWhiteSpace(v) ? "—" : v;
 
@@ -396,11 +437,17 @@ else
             if (!string.Equals(_loadedSlug, Modifier.Slug, StringComparison.OrdinalIgnoreCase))
             {
                 _loadedSlug = Modifier.Slug;
-                ActiveTab = "attr";
+                _lastQueryTab = InitialTab;
+                ActiveTab = !string.IsNullOrEmpty(InitialTab) && ValidTabs.Contains(InitialTab) ? InitialTab : "attr";
                 SelectedSkill = Modifier.Skills.FirstOrDefault(s => s.Slot != "连携奥义" && s.Slot != "闪避" && s.Slot != "闪避技能")
                     ?? Modifier.Skills.FirstOrDefault();
                 ActiveArchiveSub = "base";
                 CurrentPortrait = Modifier.Portrait;
+            }
+            else if (!string.IsNullOrEmpty(InitialTab) && InitialTab != _lastQueryTab && ValidTabs.Contains(InitialTab))
+            {
+                _lastQueryTab = InitialTab;
+                ActiveTab = InitialTab;
             }
             TributeCount = await Db.GetTributeCountAsync(Modifier.Slug);
         }
