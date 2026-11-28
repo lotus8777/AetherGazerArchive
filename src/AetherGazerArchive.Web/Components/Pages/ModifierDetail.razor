@@ -1,4 +1,5 @@
 @page "/modifiers/{Slug}"
+@rendermode InteractiveServer
 @inject ArchiveDataService Archive
 @inject MemorialDbService Db
 
@@ -12,208 +13,306 @@
 else
 {
     var fColor = ArchiveDataService.GetFactionColor(Modifier.Faction);
+    var fIcon = ArchiveDataService.GetFactionIcon(Modifier.Faction);
     var eIcon = ArchiveDataService.GetElementIcon(Modifier.Element);
+    var org = Modifier.Archive.FirstOrDefault(a => a.Label == "组织")?.Value;
     var desc = !string.IsNullOrEmpty(Modifier.OfficialDesc) ? Modifier.OfficialDesc : Modifier.Bio;
+    var activeSkill = Modifier.Skills.Count > 0
+        ? Modifier.Skills[Math.Clamp(ActiveSkillIndex, 0, Modifier.Skills.Count - 1)]
+        : null;
+
     <PageTitle>@Modifier.Name · 深空之眼档案馆</PageTitle>
-    <a href="/modifiers" class="back-link">← 返回修正者图鉴</a>
 
-    <section class="char-hero" style="--fc:@fColor" data-en="@Modifier.Name">
-        <div class="char-splash">
-            <img class="portrait" src="/@Modifier.Portrait" alt="@Modifier.Name" />
+    <div class="ag-stage" style="--fc:@fColor">
+        <div class="ag-top-bar">
+            <a href="/modifiers" class="ag-circle-btn" title="返回修正者图鉴">‹</a>
+            <span class="ag-crumb">@Modifier.Faction · @Modifier.Name</span>
         </div>
-        <div class="char-info">
-            <div class="char-name-row">
-                <div>
-                    <h1 class="char-name">@Modifier.Name</h1>
-                    @if (!string.IsNullOrEmpty(Modifier.ShortName))
-                    {
-                        <div class="char-short">@Modifier.ShortName</div>
-                    }
-                    <div class="char-tags">
-                        <span class="badge @Modifier.Rarity" style="font-size:13px;padding:2px 10px">@Modifier.Rarity</span>
-                        <span class="chip"><img class="ic" src="/@ArchiveDataService.GetFactionIcon(Modifier.Faction)" alt="" />@Modifier.Faction</span>
-                        <span class="chip">
-                            @if (!string.IsNullOrEmpty(eIcon))
-                            {
-                                <img class="ic" src="/@eIcon" alt="" />
-                            }
-                            @Modifier.Element
-                        </span>
-                    </div>
-                </div>
-                <button type="button" id="tribute-btn" class="btn-ghost" style="border:none" onclick="sendTribute('@Modifier.Slug')">
-                    ✦ 致敬 (<span id="tribute-cnt">@TributeCount</span>)
-                </button>
-            </div>
 
-            <div class="attr-grid">
-                <div class="attr"><span class="k">作战类型</span><span class="v">@Or(Modifier.CombatType)</span></div>
-                <div class="attr"><span class="k">机制</span><span class="v">@Or(Modifier.Mechanism)</span></div>
-                <div class="attr"><span class="k">获取方式</span><span class="v">@Or(Modifier.Obtain)</span></div>
-                <div class="attr wide">
-                    <span class="k">权钥</span>
-                    <span class="v">
-                        @if (!string.IsNullOrEmpty(Modifier.FunctorIcon))
-                        {
-                            <img class="fnic" src="/@Modifier.FunctorIcon" alt="" />
-                        }
-                        @Or(Modifier.FunctorName)
-                    </span>
+        <aside class="ag-rail" aria-label="修正者详情分页">
+            <button type="button" class="ag-tab @(ActiveTab == "attr" ? "on" : "")" @onclick="@(() => ActiveTab = "attr")">
+                <span class="ag-tab-ic">★</span><span>属性</span>
+            </button>
+            <button type="button" class="ag-tab @(ActiveTab == "skill" ? "on" : "")" @onclick="@(() => ActiveTab = "skill")">
+                <span class="ag-tab-ic">⊕</span><span>技能</span>
+            </button>
+            <button type="button" class="ag-tab @(ActiveTab == "weapon" ? "on" : "")" @onclick="@(() => ActiveTab = "weapon")">
+                <span class="ag-tab-ic">⚔</span><span>权钥</span>
+            </button>
+            <button type="button" class="ag-tab @(ActiveTab == "skin" ? "on" : "")" @onclick="@(() => ActiveTab = "skin")">
+                <span class="ag-tab-ic">❖</span><span>换装</span>
+            </button>
+            <button type="button" class="ag-tab @(ActiveTab == "archive" ? "on" : "")" @onclick="@(() => ActiveTab = "archive")">
+                <span class="ag-tab-ic">☷</span><span>档案</span>
+            </button>
+            <button type="button" class="ag-tab @(ActiveTab == "voice" ? "on" : "")" @onclick="@(() => ActiveTab = "voice")">
+                <span class="ag-tab-ic">♪</span><span>语音</span>
+            </button>
+        </aside>
+
+        <div class="ag-center @(ActiveTab == "skill" ? "is-skill" : "")">
+            @if (ActiveTab == "weapon")
+            {
+                <div class="ag-weapon-stage">
+                    <div class="ag-weapon-glow"></div>
+                    @if (!string.IsNullOrEmpty(Modifier.FunctorIcon))
+                    {
+                        <img class="ag-weapon-img" src="/@Modifier.FunctorIcon" alt="@Modifier.FunctorName" />
+                    }
+                    @if (!string.IsNullOrEmpty(Modifier.KeyfromIcon))
+                    {
+                        <div class="ag-keyfrom-orb" title="专属钥从：@Modifier.KeyfromName">
+                            <img src="/@Modifier.KeyfromIcon" alt="@Modifier.KeyfromName" />
+                        </div>
+                    }
                 </div>
-                <div class="attr">
-                    <span class="k">专属钥从</span>
-                    <span class="v">
+            }
+            else if (ActiveTab == "skill")
+            {
+                <img id="ag-main-portrait" class="ag-portrait portrait" src="/@CurrentPortrait" alt="@Modifier.Name" />
+                @if (Modifier.Skills.Count > 0)
+                {
+                    <div class="ag-skill-arc">
+                        @for (var i = 0; i < Modifier.Skills.Count; i++)
+                        {
+                            var idx = i;
+                            var sk = Modifier.Skills[i];
+                            <button type="button" class="ag-sk-btn @(ActiveSkillIndex == idx ? "on" : "")" @onclick="@(() => ActiveSkillIndex = idx)">
+                                <span class="ag-sk-ring">
+                                    @if (!string.IsNullOrEmpty(sk.Icon))
+                                    {
+                                        <img src="/@sk.Icon" alt="@sk.Name" />
+                                    }
+                                </span>
+                                <span class="ag-sk-label">@(string.IsNullOrEmpty(sk.Slot) ? sk.Name : sk.Slot)</span>
+                            </button>
+                        }
+                    </div>
+                }
+            }
+            else
+            {
+                <img id="ag-main-portrait" class="ag-portrait portrait" src="/@CurrentPortrait" alt="@Modifier.Name" />
+                <div class="ag-quick-col">
+                    <button type="button" class="ag-qbtn @(ActiveTab == "archive" ? "on" : "")" title="档案与心链" @onclick="@(() => ActiveTab = "archive")">📖</button>
+                    <button type="button" class="ag-qbtn @(ActiveTab == "voice" ? "on" : "")" title="语音与台词" @onclick="@(() => ActiveTab = "voice")">🔊</button>
+                    <button type="button" class="ag-qbtn" title="查看大图"
+                            onclick="var p=document.getElementById('ag-main-portrait');if(p)openLightbox(p.getAttribute('src'),p.getAttribute('alt')||'')">⤢</button>
+                    <button type="button" class="ag-qbtn @(ActiveTab == "skin" ? "on" : "")" title="立绘与换装" @onclick="@(() => ActiveTab = "skin")">🧥</button>
+                    <button type="button" class="ag-qbtn tribute" title="向该修正者致敬" @onclick="SendTributeAsync">
+                        <span>✦</span><small id="tribute-cnt">@TributeCount</small>
+                    </button>
+                </div>
+            }
+        </div>
+
+        <section class="ag-right">
+            @if (ActiveTab == "attr")
+            {
+                <div class="ag-head">
+                    @if (!string.IsNullOrEmpty(fIcon))
+                    {
+                        <img class="ag-ficon" src="/@fIcon" alt="@Modifier.Faction" />
+                    }
+                    <div class="ag-titles">
+                        @if (!string.IsNullOrEmpty(Modifier.ShortName))
+                        {
+                            <div class="ag-short">@Modifier.ShortName</div>
+                        }
+                        <h1 class="ag-name">@Modifier.Name</h1>
+                    </div>
+                    <div class="ag-rank r-@Modifier.Rarity">@Modifier.Rarity</div>
+                </div>
+
+                <div class="ag-subline">
+                    <span class="ag-sub-chip">
+                        @if (!string.IsNullOrEmpty(eIcon))
+                        {
+                            <img src="/@eIcon" alt="@Modifier.Element" />
+                        }
+                        @Modifier.Element · @Or(Modifier.CombatType) | @Or(Modifier.Mechanism)
+                    </span>
+                    <span class="ag-sub-obtain">@Or(Modifier.Obtain)</span>
+                </div>
+
+                <div class="ag-bar"></div>
+                <div class="ag-stat-banner"><span>档案概览</span><b>@Modifier.Rarity 级修正者</b></div>
+
+                <div class="ag-kv-list">
+                    <div class="ag-kv"><span>神系</span><b>@Modifier.Faction</b></div>
+                    <div class="ag-kv"><span>元素属性</span><b>@Modifier.Element</b></div>
+                    <div class="ag-kv"><span>作战类型</span><b>@Or(Modifier.CombatType)</b></div>
+                    <div class="ag-kv"><span>机制类型</span><b>@Or(Modifier.Mechanism)</b></div>
+                    <div class="ag-kv"><span>权钥 / 钥从</span><b>@Or(Modifier.FunctorName) / @Or(Modifier.KeyfromName)</b></div>
+                    @if (!string.IsNullOrEmpty(org))
+                    {
+                        <div class="ag-kv"><span>所属组织</span><b>@org</b></div>
+                    }
+                </div>
+
+                @if (!string.IsNullOrEmpty(desc))
+                {
+                    <div class="ag-bio">@desc</div>
+                }
+            }
+            else if (ActiveTab == "skill")
+            {
+                @if (activeSkill is not null)
+                {
+                    <h2 class="ag-panel-title">@activeSkill.Name</h2>
+                    <div class="ag-bar"></div>
+                    <div class="ag-stat-banner">
+                        <span>@Or(activeSkill.Slot)</span>
+                        <b>@(string.IsNullOrEmpty(activeSkill.Element) ? Modifier.Element : activeSkill.Element)</b>
+                    </div>
+                    <div class="ag-kv-list">
+                        <div class="ag-kv"><span>属性</span><b>@(string.IsNullOrEmpty(activeSkill.Element) ? Modifier.Element : activeSkill.Element)</b></div>
+                        <div class="ag-kv"><span>冷却 (CD)</span><b>@Or(activeSkill.Cooldown)</b></div>
+                        <div class="ag-kv"><span>消耗</span><b>@Or(activeSkill.Cost)</b></div>
+                    </div>
+                    <div class="ag-scroll-box">
+                        <div class="ag-skill-desc">@activeSkill.Description</div>
+                    </div>
+                }
+                else
+                {
+                    <div class="ag-empty">暂无技能数据</div>
+                }
+            }
+            else if (ActiveTab == "weapon")
+            {
+                <h2 class="ag-panel-title">@Or(Modifier.FunctorName)</h2>
+                <div class="ag-bar"></div>
+                <div class="ag-stat-banner"><span>权钥档案</span><b>@Modifier.Faction</b></div>
+                @if (!string.IsNullOrEmpty(Modifier.WeaponDesc))
+                {
+                    <div class="ag-scroll-box">
+                        <div class="ag-skill-desc">@Modifier.WeaponDesc</div>
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Modifier.KeyfromName))
+                {
+                    <div class="ag-keyfrom-card">
                         @if (!string.IsNullOrEmpty(Modifier.KeyfromIcon))
                         {
-                            <img class="kfic" src="/@Modifier.KeyfromIcon" alt="" />
+                            <img src="/@Modifier.KeyfromIcon" alt="@Modifier.KeyfromName" />
                         }
-                        @Or(Modifier.KeyfromName)
-                    </span>
-                </div>
-            </div>
-
-            @if (!string.IsNullOrEmpty(desc))
-            {
-                <p class="char-desc">@desc</p>
+                        <div>
+                            <div class="k">专属钥从</div>
+                            <div class="v">@Modifier.KeyfromName</div>
+                        </div>
+                    </div>
+                }
             }
-            @if (!string.IsNullOrEmpty(Modifier.WeaponDesc))
+            else if (ActiveTab == "skin")
             {
-                <div class="lore-box"><b>权钥背景 · @Modifier.FunctorName</b>@Modifier.WeaponDesc</div>
-            }
-        </div>
-    </section>
-
-    <nav class="sec-nav">
-        @if (Modifier.Skins.Count > 0) { <a href="#sec-skins">立绘与皮肤</a> }
-        @if (Modifier.Skills.Count > 0) { <a href="#sec-skills">技能</a> }
-        @if (Modifier.Archive.Count > 0) { <a href="#sec-archive">档案</a> }
-        @if (Modifier.HeartChains.Count > 0) { <a href="#sec-chain">心链</a> }
-        @if (!string.IsNullOrEmpty(Modifier.AnecdoteContent)) { <a href="#sec-anecdote">逸闻</a> }
-        @if (Modifier.AudioFiles.Count > 0 || Modifier.VoiceLines.Count > 0) { <a href="#sec-voice">语音</a> }
-    </nav>
-
-    @if (Modifier.Skins.Count > 0)
-    {
-        <h2 id="sec-skins">立绘与皮肤</h2>
-        <div class="skin-show">
-            @foreach (var skin in Modifier.Skins)
-            {
-                <figure>
-                    <img loading="lazy" src="/@skin.Image" alt="@skin.Caption" />
-                    <figcaption>@skin.Caption</figcaption>
-                </figure>
-            }
-        </div>
-    }
-
-    @if (Modifier.Skills.Count > 0)
-    {
-        <h2 id="sec-skills">技能</h2>
-        <div class="skill-list">
-            @foreach (var sk in Modifier.Skills)
-            {
-                <div class="skill">
-                    <div class="skill-ic">
-                        @if (!string.IsNullOrEmpty(sk.Icon))
+                <h2 class="ag-panel-title">立绘与涂装</h2>
+                <div class="ag-bar"></div>
+                <div class="ag-scroll-box">
+                    <div class="ag-skin-grid">
+                        <button type="button" class="ag-skin-card @(CurrentPortrait == Modifier.Portrait ? "on" : "")"
+                                @onclick="@(() => CurrentPortrait = Modifier.Portrait)">
+                            <img loading="lazy" src="/@Modifier.Portrait" alt="默认立绘" />
+                            <span>默认立绘</span>
+                        </button>
+                        @foreach (var skin in Modifier.Skins)
                         {
-                            <img src="/@sk.Icon" alt="" />
+                            <button type="button" class="ag-skin-card @(CurrentPortrait == skin.Image ? "on" : "")"
+                                    @onclick="@(() => CurrentPortrait = skin.Image)">
+                                <img loading="lazy" src="/@skin.Image" alt="@skin.Caption" />
+                                <span>@skin.Caption</span>
+                            </button>
                         }
                     </div>
-                    <div>
-                        <div class="skill-hd">
-                            @if (!string.IsNullOrEmpty(sk.Slot))
-                            {
-                                <span class="skill-slot">@sk.Slot</span>
-                            }
-                            <b>@sk.Name</b>
-                        </div>
-                        <div class="skill-meta">
-                            @if (!string.IsNullOrEmpty(sk.Element)) { <span>属性：@sk.Element</span> }
-                            @if (!string.IsNullOrEmpty(sk.Cooldown)) { <span>冷却：@sk.Cooldown</span> }
-                            @if (!string.IsNullOrEmpty(sk.Cost)) { <span>消耗：@sk.Cost</span> }
-                        </div>
-                        <div class="skill-desc">@sk.Description</div>
-                    </div>
                 </div>
             }
-        </div>
-    }
-
-    @if (Modifier.Archive.Count > 0)
-    {
-        <h2 id="sec-archive">档案</h2>
-        <div class="attr-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
-            @foreach (var entry in Modifier.Archive)
+            else if (ActiveTab == "archive")
             {
-                <div class="attr" style="background:var(--panel)">
-                    <span class="k">@entry.Label</span>
-                    <span class="v" style="font-weight:600;font-size:14px;line-height:1.6;display:block">@entry.Value</span>
-                </div>
-            }
-        </div>
-    }
-
-    @if (Modifier.HeartChains.Count > 0)
-    {
-        <h2 id="sec-chain">心链档案</h2>
-        <div class="chain-list">
-            @for (var i = 0; i < Modifier.HeartChains.Count; i++)
-            {
-                var hc = Modifier.HeartChains[i];
-                <details open="@(i == 0)">
-                    <summary>@hc.Title</summary>
-                    <div class="read-text">@hc.Content</div>
-                </details>
-            }
-        </div>
-    }
-
-    @if (!string.IsNullOrEmpty(Modifier.AnecdoteContent))
-    {
-        <h2 id="sec-anecdote">角色逸闻 · @Modifier.AnecdoteTitle</h2>
-        <div class="read-panel"><div class="read-text">@Modifier.AnecdoteContent</div></div>
-    }
-
-    @if (Modifier.AudioFiles.Count > 0 || Modifier.VoiceLines.Count > 0)
-    {
-        <h2 id="sec-voice">语音试听与台词</h2>
-        @if (Modifier.AudioFiles.Count > 0)
-        {
-            <div class="read-panel" style="margin-bottom:12px">
-                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px">
-                    <span style="color:var(--gold);font-weight:700;font-size:14px;margin-right:4px">语音试听（中文配音）</span>
-                    @for (var i = 0; i < Modifier.AudioFiles.Count; i++)
+                <h2 class="ag-panel-title">修正者档案</h2>
+                <div class="ag-seg">
+                    <button type="button" class="@(ActiveArchiveSub == "base" ? "on" : "")" @onclick="@(() => ActiveArchiveSub = "base")">基础资料</button>
+                    @if (Modifier.HeartChains.Count > 0)
                     {
-                        var src = "/" + Modifier.AudioFiles[i];
-                        var label = $"语音 {i + 1}";
-                        <button type="button" class="gsearch-btn" style="padding:5px 12px;font-size:12.5px"
-                                onclick="var p=document.getElementById('voice-player');p.src='@src';p.play();">▶ @label</button>
+                        <button type="button" class="@(ActiveArchiveSub == "chain" ? "on" : "")" @onclick="@(() => ActiveArchiveSub = "chain")">心链 (@Modifier.HeartChains.Count)</button>
+                    }
+                    @if (!string.IsNullOrEmpty(Modifier.AnecdoteContent))
+                    {
+                        <button type="button" class="@(ActiveArchiveSub == "anecdote" ? "on" : "")" @onclick="@(() => ActiveArchiveSub = "anecdote")">角色逸闻</button>
                     }
                 </div>
-                <audio id="voice-player" controls preload="none" src="/@Modifier.AudioFiles[0]" style="width:100%;height:38px"></audio>
-            </div>
-        }
-        @if (Modifier.VoiceLines.Count > 0)
-        {
-            <div class="chain-list">
-                <details>
-                    <summary style="color:var(--cyan);font-size:14px">点击展开查看角色语音文本（@Modifier.VoiceLines.Count 条）</summary>
-                    <ul style="margin:12px 0 0;padding-left:18px;line-height:1.8;color:#cdd9ec;font-size:13.5px;display:flex;flex-direction:column;gap:6px">
-                        @foreach (var line in Modifier.VoiceLines)
-                        {
-                            <li>@line</li>
-                        }
-                    </ul>
-                </details>
-            </div>
-        }
-    }
+                <div class="ag-scroll-box">
+                    @if (ActiveArchiveSub == "base")
+                    {
+                        <div class="ag-kv-list">
+                            @foreach (var entry in Modifier.Archive)
+                            {
+                                <div class="ag-kv"><span>@entry.Label</span><b>@entry.Value</b></div>
+                            }
+                        </div>
+                    }
+                    else if (ActiveArchiveSub == "chain")
+                    {
+                        <div class="ag-chain-list">
+                            @for (var i = 0; i < Modifier.HeartChains.Count; i++)
+                            {
+                                var hc = Modifier.HeartChains[i];
+                                <details open="@(i == 0)">
+                                    <summary>@hc.Title</summary>
+                                    <div class="ag-skill-desc">@hc.Content</div>
+                                </details>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="ag-anecdote-title">@Modifier.AnecdoteTitle</div>
+                        <div class="ag-skill-desc">@Modifier.AnecdoteContent</div>
+                    }
+                </div>
+            }
+            else if (ActiveTab == "voice")
+            {
+                <h2 class="ag-panel-title">语音试听与台词</h2>
+                <div class="ag-bar"></div>
+                @if (Modifier.AudioFiles.Count > 0)
+                {
+                    <div class="ag-voice-player">
+                        <audio id="voice-player" controls preload="none" src="/@Modifier.AudioFiles[0]"></audio>
+                        <div class="ag-voice-btns">
+                            @for (var i = 0; i < Modifier.AudioFiles.Count; i++)
+                            {
+                                var src = "/" + Modifier.AudioFiles[i];
+                                var label = $"语音 {i + 1}";
+                                <button type="button" onclick="var p=document.getElementById('voice-player');p.src='@src';p.play();">▶ @label</button>
+                            }
+                        </div>
+                    </div>
+                }
+                @if (Modifier.VoiceLines.Count > 0)
+                {
+                    <div class="ag-scroll-box">
+                        <div class="ag-voice-lines">
+                            @foreach (var line in Modifier.VoiceLines)
+                            {
+                                <div class="ag-voice-line">@line</div>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+        </section>
+    </div>
 }
 
 @code {
     [Parameter] public string Slug { get; set; } = "";
     private ModifierInfo? Modifier { get; set; }
     private long TributeCount { get; set; }
+    private string ActiveTab { get; set; } = "attr";
+    private int ActiveSkillIndex { get; set; }
+    private string ActiveArchiveSub { get; set; } = "base";
+    private string CurrentPortrait { get; set; } = "";
+    private string _loadedSlug = "";
 
     private static string Or(string? v) => string.IsNullOrWhiteSpace(v) ? "—" : v;
 
@@ -225,7 +324,21 @@ else
         Modifier = Archive.GetModifier(cleanSlug);
         if (Modifier is not null)
         {
+            if (!string.Equals(_loadedSlug, Modifier.Slug, StringComparison.OrdinalIgnoreCase))
+            {
+                _loadedSlug = Modifier.Slug;
+                ActiveTab = "attr";
+                ActiveSkillIndex = 0;
+                ActiveArchiveSub = "base";
+                CurrentPortrait = Modifier.Portrait;
+            }
             TributeCount = await Db.GetTributeCountAsync(Modifier.Slug);
         }
+    }
+
+    private async Task SendTributeAsync()
+    {
+        if (Modifier is null) return;
+        TributeCount = await Db.AddTributeAsync(Modifier.Slug);
     }
 }
