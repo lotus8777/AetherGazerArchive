@@ -143,6 +143,12 @@
 
   // Global BGM Player
   var bgmTracks = [];
+  var bgmIndex = 0;
+  function fmtTime(sec) {
+    if (!sec || isNaN(sec)) return '00:00';
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
   function initBgmPlayer() {
     var player = document.getElementById('player');
     var sel = document.getElementById('pselect');
@@ -154,9 +160,8 @@
         if (!list || list.length === 0) return;
         bgmTracks = list;
         sel.innerHTML = list.map(function (t, i) {
-          return '<option value="' + i + '">' + t.title + '</option>';
+          return '<option value="' + i + '">' + (i + 1) + '. ' + t.title + '</option>';
         }).join('');
-        document.getElementById('ptitle').textContent = list[0].title;
         audio.src = '/' + list[0].file;
         player.style.display = 'flex';
       });
@@ -168,6 +173,13 @@
       var btn = document.getElementById('pplay');
       if (btn) btn.textContent = '▶';
     });
+    audio.addEventListener('timeupdate', function () {
+      var fill = document.getElementById('pfill');
+      var tm = document.getElementById('ptime');
+      if (fill && audio.duration) fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      if (tm) tm.textContent = fmtTime(audio.currentTime);
+    });
+    audio.addEventListener('ended', function () { window.nextBgm(); });
   }
 
   window.toggleBgm = function () {
@@ -178,12 +190,42 @@
   };
 
   window.selectBgm = function (idx) {
-    var t = bgmTracks[Number(idx)];
+    bgmIndex = Number(idx) || 0;
+    var t = bgmTracks[bgmIndex];
     var audio = document.getElementById('bgm-audio');
+    var sel = document.getElementById('pselect');
     if (!t || !audio) return;
-    document.getElementById('ptitle').textContent = t.title;
+    if (sel) sel.value = String(bgmIndex);
     audio.src = '/' + t.file;
     audio.play();
+  };
+
+  window.prevBgm = function () {
+    if (!bgmTracks.length) return;
+    selectBgm((bgmIndex - 1 + bgmTracks.length) % bgmTracks.length);
+  };
+
+  window.nextBgm = function () {
+    if (!bgmTracks.length) return;
+    selectBgm((bgmIndex + 1) % bgmTracks.length);
+  };
+
+  window.seekBgm = function (e) {
+    var bar = document.getElementById('pbar');
+    var audio = document.getElementById('bgm-audio');
+    if (!bar || !audio || !audio.duration) return;
+    var rect = bar.getBoundingClientRect();
+    var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    audio.currentTime = ratio * audio.duration;
+  };
+
+  window.playBgmKey = function (key) {
+    for (var i = 0; i < bgmTracks.length; i++) {
+      if (bgmTracks[i].key === key) {
+        selectBgm(i);
+        return;
+      }
+    }
   };
 
   if (document.readyState === 'loading') {

@@ -1,0 +1,68 @@
+@page "/music"
+@inject ArchiveDataService Archive
+
+<PageTitle>原声音乐馆 · 深空之眼档案馆</PageTitle>
+
+<div class="layout">
+    <aside class="side">
+        <div class="st">原声音乐</div>
+        <a data-t="all" class="on" onclick="archiveTab('all',this)">全部曲目<span class="n">@Archive.BgmTracks.Count</span></a>
+        @foreach (var cat in Categories)
+        {
+            var cnt = Archive.BgmTracks.Count(b => b.Category == cat);
+            <a data-t="@cat" onclick="archiveTab('@cat',this)">@cat<span class="n">@cnt</span></a>
+        }
+    </aside>
+
+    <div>
+        <section class="panel on" id="all">
+            <h2>全部原声音乐</h2>
+            <p class="count">共 @Archive.BgmTracks.Count 首（来自游戏客户端提取转码，支持在线播放与下载）</p>
+            <div style="display:flex;flex-direction:column;gap:10px">
+                @foreach (var t in Archive.BgmTracks)
+                {
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px">
+                        <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                            <button type="button" class="gsearch-btn" style="padding:5px 12px;color:var(--gold);border-color:var(--gold)"
+                                    onclick="playBgmKey('@t.Key')">▶ 播放</button>
+                            <div>
+                                <div style="font-weight:700;color:var(--text);font-size:15px">@t.Title</div>
+                                <div style="font-size:12px;color:var(--muted)">@t.Category · @t.Key</div>
+                            </div>
+                        </div>
+                        <a href="/@t.File" download class="gsearch-btn" style="text-decoration:none;padding:5px 12px;font-size:12.5px">下载 MP3</a>
+                    </div>
+                }
+            </div>
+        </section>
+
+        @foreach (var cat in Categories)
+        {
+            var list = Archive.BgmTracks.Where(b => b.Category == cat).ToList();
+            <section class="panel" id="@cat">
+                <h2>@cat</h2>
+                <p class="count">共 @list.Count 首</p>
+                <div style="display:flex;flex-direction:column;gap:10px">
+                    @foreach (var t in list)
+                    {
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px">
+                            <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                                <button type="button" class="gsearch-btn" style="padding:5px 12px;color:var(--gold);border-color:var(--gold)"
+                                        onclick="playBgmKey('@t.Key')">▶ 播放</button>
+                                <div>
+                                    <div style="font-weight:700;color:var(--text);font-size:15px">@t.Title</div>
+                                    <div style="font-size:12px;color:var(--muted)">@t.Key</div>
+                                </div>
+                            </div>
+                            <a href="/@t.File" download class="gsearch-btn" style="text-decoration:none;padding:5px 12px;font-size:12.5px">下载 MP3</a>
+                        </div>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+</div>
+
+@code {
+    private static readonly string[] Categories = ["经典主题", "版本活动", "神系主题", "剧情与战斗"];
+}

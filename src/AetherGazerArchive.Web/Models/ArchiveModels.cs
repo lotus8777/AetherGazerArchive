@@ -76,6 +76,7 @@ public sealed class BgmTrack
 {
     public string Key { get; set; } = "";
     public string Title { get; set; } = "";
+    public string Category { get; set; } = "";
     public string File { get; set; } = "";
 }
 

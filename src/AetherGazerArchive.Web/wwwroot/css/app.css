@@ -39,18 +39,23 @@ body {
   z-index: 50;
   display: flex;
   align-items: center;
-  gap: 10px;
-  background: #0e1626ee;
+  gap: 8px;
+  background: #0e1626f2;
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 8px 16px;
   backdrop-filter: blur(8px);
   box-shadow: 0 8px 30px #00000088;
-  max-width: 94vw;
+  max-width: 96vw;
 }
-#player button { background: none; border: none; color: var(--gold); font-size: 16px; cursor: pointer; padding: 2px 6px; }
-#ptitle { font-size: 13px; color: var(--text); max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#player select { background: #16263f; color: var(--text); border: 1px solid var(--line); border-radius: 8px; font-size: 12.5px; max-width: 180px; padding: 4px 6px; }
+#player button { background: none; border: none; color: var(--gold); font-size: 15px; cursor: pointer; padding: 2px 5px; }
+#player button:hover { color: var(--cyan); }
+#pbar { width: 90px; height: 5px; background: #1a2a47; border-radius: 3px; cursor: pointer; overflow: hidden; flex: none; }
+#pfill { height: 100%; width: 0; background: linear-gradient(90deg, #f5d67b, #57c7e3); border-radius: 3px; }
+#ptime { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+#player select { background: #16263f; color: var(--text); border: 1px solid var(--line); border-radius: 8px; font-size: 13px; max-width: 240px; padding: 4px 8px; }
+#player .plink { color: var(--cyan); font-size: 12.5px; text-decoration: none; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+@media (max-width: 640px) { #pbar, #ptime { display: none; } #player select { max-width: 150px; } }
 header { padding: 34px 20px 6px; max-width: 1160px; margin: auto; }
 .head-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 h1 {

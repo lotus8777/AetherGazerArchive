@@ -32,9 +32,13 @@
     </div>
 
     <div id="player" style="display:none">
+        <button type="button" onclick="prevBgm()" title="上一首">⏮</button>
         <button type="button" id="pplay" onclick="toggleBgm()" title="播放/暂停">▶</button>
-        <span id="ptitle">BGM 播放器</span>
-        <select id="pselect" onchange="selectBgm(this.value)"></select>
+        <button type="button" onclick="nextBgm()" title="下一首">⏭</button>
+        <div id="pbar" onclick="seekBgm(event)" title="拖动进度"><div id="pfill"></div></div>
+        <span id="ptime">00:00</span>
+        <select id="pselect" onchange="selectBgm(this.value)" title="选择 BGM"></select>
+        <a href="/music" class="plink" title="查看全部原声音乐">歌单</a>
         <audio id="bgm-audio" preload="none"></audio>
     </div>
 

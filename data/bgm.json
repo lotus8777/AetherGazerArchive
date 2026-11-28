@@ -1,62 +1,200 @@
 [
   {
+    "key": "bgm_promotion_1_0_promise_long",
+    "title": "主题曲 · Promise (完整版)",
+    "category": "经典主题",
+    "file": "audio/bgm/bgm_promotion_1_0_promise_long.mp3"
+  },
+  {
+    "key": "bgm_login_4_0",
+    "title": "4.0 登录界面主题曲",
+    "category": "经典主题",
+    "file": "audio/bgm/bgm_login_4_0.mp3"
+  },
+  {
+    "key": "bgm_main_01",
+    "title": "主界面 · 经典旋律 I",
+    "category": "经典主题",
+    "file": "audio/bgm/bgm_main_01.mp3"
+  },
+  {
+    "key": "bgm_main_02",
+    "title": "主界面 · 经典旋律 II",
+    "category": "经典主题",
+    "file": "audio/bgm/bgm_main_02.mp3"
+  },
+  {
+    "key": "bgm_story_office_new",
+    "title": "深空之眼事务所",
+    "category": "经典主题",
+    "file": "audio/bgm/bgm_story_office_new.mp3"
+  },
+  {
     "key": "bgm_activity_5_0_ui",
     "title": "5.0 周年 · 览宙合主界面",
+    "category": "版本活动",
     "file": "audio/bgm/bgm_activity_5_0_ui.mp3"
   },
   {
     "key": "bgm_activity_5_1_battle_jianzhong",
     "title": "5.1 战斗 · 剑冢",
+    "category": "版本活动",
     "file": "audio/bgm/bgm_activity_5_1_battle_jianzhong.mp3"
   },
   {
     "key": "bgm_activity_5_2_remake_ui_story",
     "title": "5.2 剧情 · 重逢",
+    "category": "版本活动",
     "file": "audio/bgm/bgm_activity_5_2_remake_ui_story.mp3"
   },
   {
     "key": "bgm_activity_5_2_story_remake_daily",
     "title": "5.2 日常 · 宁静时光",
+    "category": "版本活动",
     "file": "audio/bgm/bgm_activity_5_2_story_remake_daily.mp3"
   },
   {
     "key": "bgm_activity_5_2_story_source",
     "title": "5.2 源层 · 溯源",
+    "category": "版本活动",
     "file": "audio/bgm/bgm_activity_5_2_story_source.mp3"
+  },
+  {
+    "key": "bgm_activity_5_2_story_nervous",
+    "title": "5.2 剧情 · 暗流涌动",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_2_story_nervous.mp3"
+  },
+  {
+    "key": "bgm_activity_5_2_battle_1",
+    "title": "5.2 战斗 · 破晓交锋 I",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_2_battle_1.mp3"
+  },
+  {
+    "key": "bgm_activity_5_2_battle_2",
+    "title": "5.2 战斗 · 破晓交锋 II",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_2_battle_2.mp3"
   },
   {
     "key": "bgm_activity_5_3_story_sophia",
     "title": "5.3 剧情 · 索菲亚",
+    "category": "版本活动",
     "file": "audio/bgm/bgm_activity_5_3_story_sophia.mp3"
   },
   {
     "key": "bgm_activity_5_3_story_wangshu_ms2601",
     "title": "5.3 剧情 · 望舒",
+    "category": "版本活动",
     "file": "audio/bgm/bgm_activity_5_3_story_wangshu_ms2601.mp3"
+  },
+  {
+    "key": "bgm_activity_5_3_story_taize",
+    "title": "5.3 剧情 · 太泽",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_3_story_taize.mp3"
+  },
+  {
+    "key": "bgm_activity_5_3_story_xingxia",
+    "title": "5.3 剧情 · 星夏",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_3_story_xingxia.mp3"
+  },
+  {
+    "key": "bgm_activity_5_3_story_xuheng_intense",
+    "title": "5.3 虚恒 · 激战前夕",
+    "category": "版本活动",
+    "file": "audio/bgm/bgm_activity_5_3_story_xuheng_intense.mp3"
   },
   {
     "key": "bgm_battle_revise_aoshan",
     "title": "神系主题 · 奥山",
+    "category": "神系主题",
     "file": "audio/bgm/bgm_battle_revise_aoshan.mp3"
   },
   {
     "key": "bgm_battle_revise_niluo",
     "title": "神系主题 · 尼罗",
+    "category": "神系主题",
     "file": "audio/bgm/bgm_battle_revise_niluo.mp3"
   },
   {
     "key": "bgm_battle_revise_zhenying",
     "title": "神系主题 · 真樱",
+    "category": "神系主题",
     "file": "audio/bgm/bgm_battle_revise_zhenying.mp3"
   },
   {
     "key": "bgm_battle_revise_shengshu",
     "title": "神系主题 · 圣树",
+    "category": "神系主题",
     "file": "audio/bgm/bgm_battle_revise_shengshu.mp3"
+  },
+  {
+    "key": "bgm_battle_revise_zhongxing",
+    "title": "神系主题 · 众星",
+    "category": "神系主题",
+    "file": "audio/bgm/bgm_battle_revise_zhongxing.mp3"
   },
   {
     "key": "bgm_battle_revise_tianyuan",
     "title": "神系主题 · 天垣",
+    "category": "神系主题",
     "file": "audio/bgm/bgm_battle_revise_tianyuan.mp3"
+  },
+  {
+    "key": "bgm_normal_battle",
+    "title": "常规战斗 · 出击",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_normal_battle.mp3"
+  },
+  {
+    "key": "bgm_boss_battle_01",
+    "title": "强敌讨伐 · Boss 战",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_boss_battle_01.mp3"
+  },
+  {
+    "key": "bgm_battle_revise_normal",
+    "title": "修正模式 · 爆发",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_battle_revise_normal.mp3"
+  },
+  {
+    "key": "bgm_story_quiet_1",
+    "title": "剧情 · 静谧回忆",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_story_quiet_1.mp3"
+  },
+  {
+    "key": "bgm_side_daily01",
+    "title": "日常 · 闲暇时光 I",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_side_daily01.mp3"
+  },
+  {
+    "key": "bgm_side_daily04",
+    "title": "日常 · 闲暇时光 II",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_side_daily04.mp3"
+  },
+  {
+    "key": "bgm_side_daily05",
+    "title": "日常 · 闲暇时光 III",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_side_daily05.mp3"
+  },
+  {
+    "key": "bgm_victory_count",
+    "title": "作战胜利 · 结算 I",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_victory_count.mp3"
+  },
+  {
+    "key": "bgm_victory_count_2",
+    "title": "作战胜利 · 结算 II",
+    "category": "剧情与战斗",
+    "file": "audio/bgm/bgm_victory_count_2.mp3"
   }
 ]
