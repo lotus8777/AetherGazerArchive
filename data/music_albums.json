@@ -1,0 +1,4599 @@
+[
+  {
+    "id": 1,
+    "albumName": "Aether Gazer",
+    "verName": "深空之眼",
+    "cover": "images/cg/cg-cut-001.webp",
+    "tracks": [
+      {
+        "id": 1,
+        "title": "Promise",
+        "author": "祈Inory",
+        "detail": "曲名：Promise\n演唱：祈Inory\n作曲：Polymath9\n编曲：Polymath9×S9ryne\n作词：TetraCalyx\n吉他：绛舞乱丸\n混音：Mr_LTC\n母带：火花声影文化工作室\n制作：Polymath9",
+        "key": "bgm_promotion_1_0_promise_long",
+        "file": "audio/bgm/bgm_promotion_1_0_promise_long.mp3",
+        "playable": true
+      },
+      {
+        "id": 2,
+        "title": "Promise (Short Ver.)",
+        "author": "祈Inory",
+        "detail": "曲名：Promise (Short Ver.)\n演唱：祈Inory\n作曲：Polymath9\n编曲：Polymath9×S9ryne\n作词：TetraCalyx\n吉他：绛舞乱丸\n混音：Mr_LTC\n母带：火花声影文化工作室\n制作：Polymath9",
+        "key": "bgm_promotion_1_0_promise_short",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 3,
+        "title": "Intro",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_login",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 4,
+        "title": "Lobby",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_main_01",
+        "file": "audio/bgm/bgm_main_01.mp3",
+        "playable": true
+      },
+      {
+        "id": 5,
+        "title": "Make a Choice",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_battle_choose_01",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 6,
+        "title": "Neuhansa",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_theme_muluoniya_01",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 7,
+        "title": "Go Ahead",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_normal_battle",
+        "file": "audio/bgm/bgm_normal_battle.mp3",
+        "playable": true
+      },
+      {
+        "id": 8,
+        "title": "Block Off (Phase 1)",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_boss_theme_phase",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 9,
+        "title": "Block Off (Phase 2)",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_boss_theme_phase",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 10,
+        "title": "Bifrons",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_boss_battle_01",
+        "file": "audio/bgm/bgm_boss_battle_01.mp3",
+        "playable": true
+      },
+      {
+        "id": 11,
+        "title": "Spealght",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_battle_sipierte_01",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 12,
+        "title": "Fight For Me",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_battle_xinmo",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 13,
+        "title": "Halphas (Phase 1)",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_boss_battle_02",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 14,
+        "title": "Halphas (Phase 2)",
+        "author": "CoyDe",
+        "detail": "模仿了这么多年人工智能讲话，确实让我有点模糊了……\n你们，应该为自己能成为那位大人霸业的垫脚石而感到荣幸！\n\n作曲：CoyDe",
+        "key": "bgm_boss_battle_02",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 15,
+        "title": "Searching",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_warchess_01_factory",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 16,
+        "title": "Victory",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_victory_count",
+        "file": "audio/bgm/bgm_victory_count.mp3",
+        "playable": true
+      },
+      {
+        "id": 17,
+        "title": "Sasanami Theme",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_theme_yujing_01",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 18,
+        "title": "Fighting in Sasanami 1",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_battle_yujing_01",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 19,
+        "title": "Fighting in Sasanami 2",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_battle_yujing_02",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 20,
+        "title": "Orochi (Phase 1)",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_boss_battle_03",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 21,
+        "title": "Orochi (Phase 2)",
+        "author": "CoyDe",
+        "detail": "我曾被人人尊为神祇，亦遭人人惧之如凶灾。\n凡人皆畏我、敬我、惧我、拜我——\n须臾百年，就叫你们就忘了这片土地原本的主人是谁吗？\n\n作曲：CoyDe",
+        "key": "bgm_boss_battle_03",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 22,
+        "title": "Gaea",
+        "author": "M€I",
+        "detail": "作曲：M€I",
+        "key": "bgm_story_v0_prologue",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 23,
+        "title": "Digofaint Gaea",
+        "author": "M€I",
+        "detail": "作曲：M€I",
+        "key": "bgm_story_v0_battleground",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 24,
+        "title": "Ffatri Wail",
+        "author": "M€I",
+        "detail": "作曲：M€I",
+        "key": "bgm_story_v1_battleground_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 25,
+        "title": "Crisis coming",
+        "author": "M€I",
+        "detail": "作曲：M€I",
+        "key": "bgm_story_v1_battleground_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 26,
+        "title": "Cynllun",
+        "author": "M€I",
+        "detail": "作曲：M€I",
+        "key": "bgm_story_scheme",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 27,
+        "title": "The old man",
+        "author": "M€I",
+        "detail": "未能守护的心血和无法写就的十四行诗。\n\n作曲：M€I",
+        "key": "bgm_story_v1_qiaolin",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 28,
+        "title": "Office",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_story_office",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 29,
+        "title": "Daily",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_story_mood_daily",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 30,
+        "title": "Warmth",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_story_mood_warm",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 201,
+        "title": "Ethereal Aurora",
+        "author": "moto & Haloweak",
+        "detail": "作曲：moto & Haloweak",
+        "key": "bgm_main_02",
+        "file": "audio/bgm/bgm_main_02.mp3",
+        "playable": true
+      },
+      {
+        "id": 202,
+        "title": "Next Victory",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_victory_count_2",
+        "file": "audio/bgm/bgm_victory_count_2.mp3",
+        "playable": true
+      },
+      {
+        "id": 328,
+        "title": "GAEA: Initialization",
+        "author": "VeetaCrush",
+        "detail": "未来的曙光已在远方展现。\n我们将伸手，触碰更美好的希望。\n\n作曲：VeetaCrush",
+        "key": "bgm_login_4_0",
+        "file": "audio/bgm/bgm_login_4_0.mp3",
+        "playable": true
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "albumName": "Elle(s)",
+    "verName": "碧蔷红薇",
+    "cover": "images/cg/cg-cut-002.webp",
+    "tracks": [
+      {
+        "id": 31,
+        "title": "Osiris",
+        "author": "CoyDe",
+        "detail": "那曾经高悬头顶的红蔷薇。\n坠于大地，徒留怨恨，流淌至今。\n\n作曲：CoyDe",
+        "key": "bgm_activity_1_0_1_osiris_ui",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "albumName": "Dancing With Helena",
+    "verName": "迷蝶所归处",
+    "cover": "images/cg/cg-cut-003.webp",
+    "tracks": [
+      {
+        "id": 32,
+        "title": "Dancing With Helena",
+        "author": "CoyDe feat. Polymath9",
+        "detail": "再见，再见，我亲爱的海伦娜。\n\n作曲：CoyDe feat. Polymath9\n编曲：CoyDe",
+        "key": "bgm_activity_1_1_hel_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 33,
+        "title": "Your Love",
+        "author": "M€I",
+        "detail": "作曲：M€I",
+        "key": "bgm_activity_1_1_hel_story_warm",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 34,
+        "title": "Lucid Dreams",
+        "author": "M€I",
+        "detail": "作曲：M€I",
+        "key": "bgm_activity_1_1_hel_story",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 35,
+        "title": "Lose Yourself",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_1_1_hel_warchess",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 36,
+        "title": "Where",
+        "author": "Moto",
+        "detail": "作曲：Moto",
+        "key": "bgm_activity_1_1_hel_battle_city",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 37,
+        "title": "Did You",
+        "author": "Moto",
+        "detail": "作曲：Moto",
+        "key": "bgm_activity_1_1_hel_battle_graveyard",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 38,
+        "title": "Red Light (From WDYG)",
+        "author": "Moto",
+        "detail": "作曲：Moto",
+        "key": "bgm_activity_1_1_hel_battle_lab",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 39,
+        "title": "GOGOGO!Hermes!",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_1_1_1_hermes_parkour",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 40,
+        "title": "Hermes",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_1_1_1_hermes_story",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 41,
+        "title": "Salvatio",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_warchess_02_sasanami",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "albumName": "Ultrasonic Resonance",
+    "verName": "逆潮鲸歌",
+    "cover": "images/cg/cg-cut-004.webp",
+    "tracks": [
+      {
+        "id": 42,
+        "title": "Summer Holiday",
+        "author": "CoyDe",
+        "detail": "曾见过遥远宁静的边界，也战胜过汹涌险恶的风暴，这就是我与雪晶二号的羁绊和奇迹！\n\n作曲：CoyDe",
+        "key": "bgm_activity_1_2_summer1_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 43,
+        "title": "Beach Party",
+        "author": "M€I",
+        "detail": "作曲：M€I",
+        "key": "bgm_activity_1_2_summer1_battle_beach",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 44,
+        "title": "Chasing",
+        "author": "M€I",
+        "detail": "作曲：M€I",
+        "key": "bgm_activity_1_2_summer1_battle_jungle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 45,
+        "title": "Violent Movement",
+        "author": "M€I",
+        "detail": "作曲：M€I",
+        "key": "bgm_activity_1_2_summer1_battle_deck",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 46,
+        "title": "Siren Silence",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_1_2_1_summer2_story_boss1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 47,
+        "title": "Siren Silence Plus",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_1_2_1_summer2_story_boss2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 48,
+        "title": "Siren: Remotum Punctum",
+        "author": "Polymath9/雷声",
+        "detail": "你们拒绝……梦……\n……现实……就是真的吗……？\n\n曲名：Siren: Remotum Punctum\n作曲：Polymath9\n编曲：雷声/Polymath9",
+        "key": "bgm_activity_1_2_1_summer2_battle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 49,
+        "title": "Game Start",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_1_2_summer1_minigame_racing",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 50,
+        "title": "Taste",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_1_2_summer1_minigame_fishing",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 51,
+        "title": "Dream For You",
+        "author": "Moto",
+        "detail": "作曲：Moto",
+        "key": "bgm_activity_1_2_summer1_story_relax",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 52,
+        "title": "Ambush",
+        "author": "Moto",
+        "detail": "作曲：Moto",
+        "key": "bgm_activity_1_2_summer1_story_intense",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 53,
+        "title": "Lullaby, for a stranded heart",
+        "author": "Polymath9",
+        "detail": "跳动的篝火，勾勒出船长和水手的形貌。\n\n曲名：Lullaby, for a stranded heart\n作曲：Polymath9",
+        "key": "bgm_activity_1_2_summer1_story_beach",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 54,
+        "title": "Get spooked!! Wait…",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9\n混音：雷声",
+        "key": "bgm_activity_1_2_summer1_story_ghost",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 55,
+        "title": "Aspire",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_1_2_1_summer2_story_general",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 56,
+        "title": "Break through, and dive deeper (Part 1)",
+        "author": "Polymath9",
+        "detail": "曲名：Break through, and dive deeper (Part 1)\n作曲：Polymath9\n编曲：Polymath9/雷声\n混音：雷声",
+        "key": "bgm_activity_1_2_1_summer2_story_2_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 57,
+        "title": "Break through, and dive deeper (Part 2)",
+        "author": "Polymath9",
+        "detail": "曲名：Break through, and dive deeper (Part 2)\n作曲：Polymath9\n混音：雷声",
+        "key": "bgm_activity_1_2_1_summer2_story_2_1_wave",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "albumName": "May Bell Rings A Bell",
+    "verName": "铃兰灯下影",
+    "cover": "images/cg/cg-cut-005.webp",
+    "tracks": [
+      {
+        "id": 58,
+        "title": "Arena",
+        "author": "Tony Yan",
+        "detail": "万众瞩目之下，一场即将开幕的盛典——\n\n作曲：Tony Yan",
+        "key": "bgm_activity_1_3_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 59,
+        "title": "Gladiatorial Drumming",
+        "author": "Tony Yan",
+        "detail": "作曲：Tony Yan",
+        "key": "bgm_activity_1_3_battle1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 60,
+        "title": "Athena Sonatina",
+        "author": "Tony Yan",
+        "detail": "只要这片土地上还有追求自由和创造的人们，铃兰团就有为之而战的意义。\n\n作曲：Tony Yan",
+        "key": "bgm_activity_1_3_boss_4023",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 61,
+        "title": "Checkerboard Chaconne",
+        "author": "Tony Yan",
+        "detail": "作曲：Tony Yan",
+        "key": "bgm_activity_1_3_warchess",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 62,
+        "title": "Minuet of Art",
+        "author": "Tony Yan",
+        "detail": "作曲：Tony Yan",
+        "key": "bgm_activity_1_3_story_indoor",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 63,
+        "title": "Gigue on the Street",
+        "author": "Tony Yan",
+        "detail": "作曲：Tony Yan",
+        "key": "bgm_activity_1_3_story_outdoor",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 64,
+        "title": "Combat Prelude",
+        "author": "Tony Yan",
+        "detail": "作曲：Tony Yan",
+        "key": "bgm_activity_1_3_story_battle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 65,
+        "title": "Ars Fracta",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_1_3_story_destroyed",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 66,
+        "title": "Zenkibo no Itazura",
+        "author": "雷声",
+        "detail": "作曲：雷声",
+        "key": "bgm_activity_1_3_1_minigame_open",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 67,
+        "title": "Zenkibo no Haisou",
+        "author": "雷声",
+        "detail": "作曲：雷声",
+        "key": "bgm_activity_1_3_1_minigame_main",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "albumName": "Festum Vicensimum",
+    "verName": "百年盛典",
+    "cover": "images/cg/cg-cut-006.webp",
+    "tracks": [
+      {
+        "id": 68,
+        "title": "Theatre Flame",
+        "author": "Tony Yan",
+        "detail": "中止的盛典，反而带来新生的序曲。\n\n作曲：Tony Yan",
+        "key": "bgm_activity_1_4_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 69,
+        "title": "Origin1",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_1_4_battle_source2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 70,
+        "title": "Origin2",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_1_4_battle_source1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 71,
+        "title": "Artistic Danger",
+        "author": "Tony Yan",
+        "detail": "作曲：Tony Yan",
+        "key": "bgm_activity_1_4_boss_4025_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 72,
+        "title": "Monster Within",
+        "author": "Tony Yan",
+        "detail": "你们真的惹恼了拉冬大人…………\n嗯嗯，想让我手下留情？我偏不，那样可就不好玩了~\n\n作曲：Tony Yan",
+        "key": "bgm_activity_1_4_boss_4025_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 73,
+        "title": "Concert in the Dark",
+        "author": "Tony Yan",
+        "detail": "作曲：Tony Yan",
+        "key": "bgm_activity_1_4_story_source",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 74,
+        "title": "Hidden Conflict",
+        "author": "Tony Yan",
+        "detail": "作曲：Tony Yan",
+        "key": "bgm_activity_1_4_story_surface",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 75,
+        "title": "Futuristic Sights",
+        "author": "雷声",
+        "detail": "作曲：雷声",
+        "key": "bgm_side_daily01",
+        "file": "audio/bgm/bgm_side_daily01.mp3",
+        "playable": true
+      },
+      {
+        "id": 76,
+        "title": "Moment of Relaxation",
+        "author": "雷声",
+        "detail": "作曲：雷声",
+        "key": "bgm_side_daily02",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 77,
+        "title": "Digital Heartbeats",
+        "author": "雷声",
+        "detail": "作曲：雷声/Polymath9\n编曲：雷声",
+        "key": "bgm_side_daily03",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 78,
+        "title": "Perceived Crisis",
+        "author": "雷声",
+        "detail": "作曲：雷声",
+        "key": "bgm_side_daily04",
+        "file": "audio/bgm/bgm_side_daily04.mp3",
+        "playable": true
+      },
+      {
+        "id": 79,
+        "title": "Simulated Daylight",
+        "author": "雷声",
+        "detail": "作曲：雷声",
+        "key": "bgm_side_daily05",
+        "file": "audio/bgm/bgm_side_daily05.mp3",
+        "playable": true
+      },
+      {
+        "id": 80,
+        "title": "Information Intermission",
+        "author": "雷声",
+        "detail": "作曲：雷声",
+        "key": "bgm_side_daily06",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "albumName": "Rust-covered Secrets",
+    "verName": "荒怒之决",
+    "cover": "images/cg/cg-cut-007.webp",
+    "tracks": [
+      {
+        "id": 81,
+        "title": "Lost in waves",
+        "author": "直惘",
+        "detail": "黄沙，钢铁，雪茄。一场父与子之间的铜之决。\n\n作曲：雷声\n吉他：张宇煊",
+        "key": "bgm_activity_1_5_login",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 82,
+        "title": "Warning!Warning!",
+        "author": "直惘",
+        "detail": "作曲：雷声\n吉他：张宇煊",
+        "key": "bgm_activity_1_5_battle_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 83,
+        "title": "Modern shuffle slayer",
+        "author": "直惘",
+        "detail": "作曲：雷声\n吉他：张宇煊",
+        "key": "bgm_activity_1_5_battle_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 84,
+        "title": "S.L.A.Y",
+        "author": "直惘",
+        "detail": "借来的秘密武器，潜伏的定时炸弹。\n\n作曲：雷声\n吉他：张宇煊",
+        "key": "bgm_activity_1_5_boss_4029",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 85,
+        "title": "9et 0ut of neuro",
+        "author": "雷声",
+        "detail": "作曲：雷声",
+        "key": "bgm_activity_1_5_story_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 86,
+        "title": "Nomorecrash",
+        "author": "雷声",
+        "detail": "作曲：雷声",
+        "key": "bgm_activity_1_5_story_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 87,
+        "title": "Heavy-Neuro-Pr0gram",
+        "author": "雷声",
+        "detail": "作曲：雷声",
+        "key": "bgm_activity_1_5_story_3",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "albumName": "Avant un rêve",
+    "verName": "空白之梦",
+    "cover": "images/cg/cg-cut-008.webp",
+    "tracks": [
+      {
+        "id": 88,
+        "title": "Avant un rêve",
+        "author": "Polymath9",
+        "detail": "我仍然与小昙相遇。\n在千百个梦中。\n\n作曲：Polymath9\n鼓、混音：雷声",
+        "key": "bgm_activity_1_6_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 89,
+        "title": "Headquarters",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_1_6_battle_skzy",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 90,
+        "title": "Valleyrand Park",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_1_6_battle_park_plaza",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 91,
+        "title": "The Supreme Scheme",
+        "author": "Haloweak",
+        "detail": "作曲：Haloweak",
+        "key": "bgm_activity_1_6_battle_corg",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 92,
+        "title": "Dans mille rêves",
+        "author": "Haloweak",
+        "detail": "神之所以不亲自动手，那是因为对这世间仍抱有仁慈。\n倘若你们因此误会了神不具备征伐之能，那实在是愚昧得令我心痛了……\n\n作曲：Haloweak",
+        "key": "bgm_activity_1_6_boss_4031_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 93,
+        "title": "Après mille rêves",
+        "author": "Haloweak",
+        "detail": "白与金交织连缀——洁白的武神张开她的羽翼。\n\n作曲：Haloweak\n编曲：Haloweak/Moto",
+        "key": "bgm_activity_1_6_boss_4031_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 94,
+        "title": "Rêves de retrouvailles",
+        "author": "Polymath9",
+        "detail": "高墙之外，人海之中。\n\n作曲：Polymath9",
+        "key": "bgm_activity_1_6_story_skuld",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 95,
+        "title": "Rêves d'extérieur",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_1_6_story_story",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 96,
+        "title": "Rêves d'intérieur",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_1_6_story_story",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 97,
+        "title": "Rêves de rêves",
+        "author": "Polymath9",
+        "detail": "铸起高塔，自证存在后，蔑神之人不会就此止步。\n\n作曲：Polymath9",
+        "key": "bgm_activity_1_6_story_story",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 98,
+        "title": "Unsettling Corridor",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_1_6_story_intense",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 99,
+        "title": "Valleyrand Park (Story ver.)",
+        "author": "CoyDe",
+        "detail": "曲名：Valleyrand Park (Story ver.)\n作曲：CoyDe",
+        "key": "bgm_activity_1_6_park_theme",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 100,
+        "title": "金瓯照影",
+        "author": "Xin",
+        "detail": "作曲：Xin",
+        "key": "bgm_activity_1_6_spring_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 101,
+        "title": "且笑桑田 (Ver. 1)",
+        "author": "Xin",
+        "detail": "作曲：Xin",
+        "key": "bgm_activity_1_6_spring_restaurant",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 102,
+        "title": "且笑桑田 (Ver. 2)",
+        "author": "Xin",
+        "detail": "作曲：Xin",
+        "key": "bgm_activity_1_6_spring_restaurant",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 103,
+        "title": "鼓焰鸣夕",
+        "author": "Xin",
+        "detail": "作曲：Xin",
+        "key": "bgm_activity_1_6_spring_boss",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "albumName": "Unexpected Judgement",
+    "verName": "塔列朗往事",
+    "cover": "images/cg/cg-cut-009.webp",
+    "tracks": [
+      {
+        "id": 104,
+        "title": "Ominous Countdown",
+        "author": "CoyDe",
+        "detail": "时钟倒数着火光中的审判。\n\n作曲：CoyDe",
+        "key": "bgm_activity_1_7_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 105,
+        "title": "Trial in Flame",
+        "author": "CoyDe",
+        "detail": "「把你放出来，是因为一份责任；阻止你，也是因为相同的责任。」\n\n作曲：CoyDe",
+        "key": "bgm_activity_1_7_battle_firehouse",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 106,
+        "title": "Imbalanced Revenge",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_1_7_story_firehouse",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "albumName": "What rises with the dusk",
+    "verName": "暮起云歌",
+    "cover": "images/cg/cg-cut-010.webp",
+    "tracks": [
+      {
+        "id": 107,
+        "title": "云歌行",
+        "author": "呦猫UNEKO",
+        "detail": "人间何事无由头，江河水自流。\n\n演唱：呦猫UNEKO\n作曲：Polymath9\n编曲：Polymath9 × VeetaCrush × S9ryne\n作词：大九_LN\n弦乐：国际首席爱乐乐团\n弦乐监制：李朋\n弦乐录音棚：九紫天诚录音棚\n弦乐录音师：刘婉秋\n混音：VeetaCrush\n母带：VeetaCrush\n制作：Polymath9@勇仕网络",
+        "key": "bgm_promotion_2_0_yungexing_full",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 108,
+        "title": "云歌行 (激奏版)",
+        "author": "呦猫UNEKO",
+        "detail": "演唱：呦猫UNEKO\n作曲：Polymath9\n编曲：VeetaCrush × S9ryne feat. Polymath9\n作词：大九_LN\n混音：VeetaCrush\n母带：VeetaCrush\n制作：Polymath9@勇仕网络",
+        "key": "bgm_promotion_2_0_yungexing_game",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 109,
+        "title": "云歌行 (前瞻版)",
+        "author": "呦猫UNEKO",
+        "detail": "演唱：呦猫UNEKO\n作曲：Polymath9\n编曲：Polymath9\n作词：大九_LN\n弦乐：国际首席爱乐乐团\n弦乐监制：李朋\n弦乐录音棚：记忆时刻录音棚\n弦乐录音师：肖广一\n混音：VeetaCrush\n母带：VeetaCrush\n制作：Polymath9@勇仕网络",
+        "key": "bgm_promotion_2_0_yungexing",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 110,
+        "title": "坐看云起",
+        "author": "Xin",
+        "detail": "行到水穷观山色，濛濛。旧事如潮天地中。\n\n作曲：Xin",
+        "key": "bgm_activity_2_0_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 111,
+        "title": "再起尘嚣",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_2_0_battle_oldtown",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 112,
+        "title": "形机变",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_0_battle_jingdu",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 113,
+        "title": "却疾难",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_0_battle_jingdu_boss",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 114,
+        "title": "既醉也",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_0_battle_tianlu",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 115,
+        "title": "问旧年",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_2_0_story_oldtown",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 116,
+        "title": "见青山",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_0_story_jingdu",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 117,
+        "title": "客如云",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_0_story_tianlu",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 118,
+        "title": "自逍遥",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_2_0_warchess",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 119,
+        "title": "A Glimpse of World",
+        "author": "M€I",
+        "detail": "作曲：M€I",
+        "key": "bgm_dorm_01",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "albumName": "What falls below the moon",
+    "verName": "赤宵天倾",
+    "cover": "images/cg/cg-cut-011.webp",
+    "tracks": [
+      {
+        "id": 120,
+        "title": "逆断沧澜",
+        "author": "MeLo",
+        "detail": "洛水宵明坠灵枢，灵枢倾欹人殊途。\n作曲：MeLo",
+        "key": "bgm_activity_2_1_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 121,
+        "title": "衍神工",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_0_battle_source_xuheng",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 122,
+        "title": "镇天阙",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_2_1_battle_city",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 123,
+        "title": "双星·启原 - Binary Birth",
+        "author": "VeetaCrush",
+        "detail": "「染血亦或蒙尘，我名唯此原初。」\n\n曲名：<color=#6567f1>双星·启原</color> - <color=#8e63f5>Binary Birth\n</color>作曲：VeetaCrush",
+        "key": "bgm_activity_2_1_battle_boss_4038_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 124,
+        "title": "双星·轮舞 - Binary Gyration",
+        "author": "S9ryne",
+        "detail": "「所有人都在怀念有机会挽回失败的时候，所有人都对宿命裁定的未来熟视无睹。」\n\n曲名：<color=#6567f1>双星·轮舞</color> - <color=#8e63f5>Binary Gyration</color>\n作曲：S9ryne",
+        "key": "bgm_activity_2_1_battle_boss_4038_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 125,
+        "title": "双星·热寂 - Binary Oblivion",
+        "author": "Nevia feat. Polymath9",
+        "detail": "「我们拥有的选择很多，可最后真正能去做的事却很少。性命相托的坚持，有一个就够了。」\n\n曲名：<color=#6567f1>双星·热寂</color> - <color=#8e63f5>Binary Oblivion</color>\n作曲：Nevia feat. Polymath9\n编曲：Nevia",
+        "key": "bgm_activity_2_1_battle_boss_4038_3",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 126,
+        "title": "涉九渊",
+        "author": "M€I",
+        "detail": "作曲：M€I",
+        "key": "bgm_activity_2_0_story_source_xuheng",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 127,
+        "title": "晏山河",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_2_1_story_sifangyuan",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 128,
+        "title": "越阡陌",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_2_1_story_city",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 129,
+        "title": "胡不归",
+        "author": "Polymath9",
+        "detail": "暮落咫尺斜千里，无言长恨不忍离。\n\n作曲：Polymath9\n弦乐：国际首席爱乐乐团\n乐团艺术总监：李朋\n弦乐录音棚：金田录音棚\n录音师：王小四\n混音：VeetaCrush",
+        "key": "bgm_activity_2_1_story_farewell",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 130,
+        "title": "问终尽",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_2_1_story_beforebattle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 131,
+        "title": "应作吾",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_2_1_story_afterbattle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 132,
+        "title": "万象同鸣",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_1_minigame_connect",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "albumName": "Who departs for the dawn",
+    "verName": "龙偃夜明",
+    "cover": "images/cg/cg-cut-012.webp",
+    "tracks": [
+      {
+        "id": 133,
+        "title": "Promise (2023 Mix)",
+        "author": "祈Inory",
+        "detail": "哪怕只有这一次也好，就让我用上所有力气吧，让我握住你的手，站在你前面，然后……在有你的未来再见吧，约好了。\n\n曲名：Promise (2023 Mix)\n演唱：祈Inory\n作曲：Polymath9\n编曲/人声和声：VeetaCrush\n作词：TetraCalyx",
+        "key": "bgm_activity_2_2_battle_boss_4036_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 134,
+        "title": "Promise (2023 Mix) (Inst. Ver.)",
+        "author": "VeetaCrush",
+        "detail": "曲名：Promise (2023 Mix) (Inst. Ver.)\n作曲：VeetaCrush",
+        "key": "bgm_activity_2_2_battle_boss_4036_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 135,
+        "title": "饮剑重霄",
+        "author": "MeLo",
+        "detail": "重霄一剑斩长夜，破云清光照永劫。\n\n作曲：MeLo",
+        "key": "bgm_activity_2_2_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 136,
+        "title": "通六合",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_2_story_tiantongyinqing",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 137,
+        "title": "揽乾坤",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_2_battle_tiantongyinqing",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 138,
+        "title": "墨下春秋",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_2_2_story_ruomuhuajing",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 139,
+        "title": "太虚淋漓",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_2_2_battle_ruomuhuajing",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 140,
+        "title": "失落彼岸 - Wildered Lycoris",
+        "author": "S9ryne",
+        "detail": "于现实的幻象中迷失的人啊，请聆听终末的寂静，拥抱不协的凋零，等待完美的重生。\n\n曲名：失落彼岸 - Wildered Lycoris\n作曲：S9ryne",
+        "key": "bgm_activity_2_2_battle_boss_4036_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 141,
+        "title": "启示·降临 - Paradoxical Nemesis",
+        "author": "S9ryne feat. Polymath9",
+        "detail": "一切的答案藏于起源，一切的意义来自真相。启示为上，剥夺世界腐朽的伪装。\n\n曲名：启示·降临 - Paradoxical Nemesis\n作曲：S9ryne feat. Polymath9\n编曲：S9ryne",
+        "key": "bgm_activity_2_2_battle_boss_4037_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 142,
+        "title": "启示·混沌 - Unrevealed Chaos",
+        "author": "S9ryne feat. Polymath9",
+        "detail": "曲名：启示·混沌 - Unrevealed Chaos\n作曲：S9ryne feat. Polymath9\n编曲：S9ryne",
+        "key": "bgm_activity_2_2_battle_boss_4037_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 143,
+        "title": "启示·超限 - Transfinite Distance",
+        "author": "HJLL & S9ryne",
+        "detail": "曲名：启示·超限 - Transfinite Distance\n作曲：HJLL & S9ryne",
+        "key": "bgm_activity_2_2_battle_boss_4037_chase",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 144,
+        "title": "Stýri-Maðr Skaði",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_2_minigame_cruise",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 145,
+        "title": "Splash Championship",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_2_minigame_watergun",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 146,
+        "title": "(Un)forgotten Promise",
+        "author": "Polymath9",
+        "detail": "说好了会变得勇敢，说好了永远不会忘记，说好了太多太多的事情……我一直都记得，自己有多么想，多么想要守护……与你的那些约定。\n\n作曲：Polymath9",
+        "key": "bgm_activity_2_2_story_ver_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 147,
+        "title": "(Un)forgotten Promise (Short Ver.)",
+        "author": "Polymath9",
+        "detail": "曲名：(Un)forgotten Promise (Short Ver.)\n作曲：Polymath9",
+        "key": "bgm_activity_2_2_story_ver_1_short",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 148,
+        "title": "Promise (Orgel Ver.)",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_2_2_story_promise_orgel",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 149,
+        "title": "云歌徐行",
+        "author": "Polymath9",
+        "detail": "相遇时远终有别离，前路徐行莫问归期。\n\n作曲：Polymath9",
+        "key": "bgm_activity_2_2_story_ygx",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 150,
+        "title": "Clear NIL Up",
+        "author": "Polymath9",
+        "detail": "坐下来，喝杯茶，算算旧账，换换心情。\n没有不见光的秘密，也没有不能谈的问题。\n——喝了杯茶，一切从头开始，一切还没过去。\n\n作曲：Polymath9",
+        "key": "bgm_activity_2_2_story_meeting",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 151,
+        "title": "Intro: 22A1FB9A",
+        "author": "Polymath9",
+        "detail": "我们都在寻找另一个的自己。\n藏起的、分开的、迷路的、陌生的。\n我们都在寻找完整的自己。\n终究会成长，去补全我们的无能为力。\n我们……永远是我，永远是你。\n\n作曲：Polymath9",
+        "key": "bgm_activity_2_2_story_talk",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "albumName": "Separatio Animae",
+    "verName": "百兽夜行",
+    "cover": "images/cg/cg-cut-013.webp",
+    "tracks": [
+      {
+        "id": 152,
+        "title": "Sequestered Rite",
+        "author": "CoyDe",
+        "detail": "草叶倾折，小鹿远去，脚印无回。\n\n作曲：CoyDe",
+        "key": "bgm_activity_2_4_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 153,
+        "title": "Incessant Contagion",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_2_4_battle_forest",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 154,
+        "title": "Through the Crowd",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_4_battle_xiajingqu",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 155,
+        "title": "We're the Wall",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_2_4_battle_wall",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 156,
+        "title": "Decay Is Thriving",
+        "author": "Nevia",
+        "detail": "在泥土中蔓延，在朽寂中苏生。\n\n作曲：Nevia",
+        "key": "bgm_activity_2_4_battle_boss_4030",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 157,
+        "title": "Germinating Shadow",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_2_4_story_forest",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 158,
+        "title": "Among the Crowd",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_4_story_xiajingqu",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 159,
+        "title": "Watch the Horizon",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_2_4_story_wall",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 160,
+        "title": "Inochi no Hanabi",
+        "author": "Polymath9",
+        "detail": "我想绽放，哪怕只有一瞬。\n\n作曲：Polymath9",
+        "key": "bgm_activity_2_4_story_firework",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "albumName": "Separatio Concepti",
+    "verName": "鸦杀荧惑",
+    "cover": "images/cg/cg-cut-014.webp",
+    "tracks": [
+      {
+        "id": 161,
+        "title": "Spring's Banquet",
+        "author": "小时姑娘",
+        "detail": "孤影独徘，阡陌何尽，春光倾处。\n\n演唱：小时姑娘\n作曲：Polymath9\n编曲：Polymath9 feat. HJLL\n作词：大九_LN\n录音棚：SoundHouse Studio·星光盒子录音室\n录音：杨婉芸\n人声编辑：杨婉芸\n混音：VeetaCrush",
+        "key": "bgm_activity_2_6_ui_vocal",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 162,
+        "title": "Spring's Banquet (Inst. Ver.)",
+        "author": "Polymath9 feat. HJLL",
+        "detail": "曲名：Spring's Banquet (Inst. Ver.)\n作曲：Polymath9\n编曲：Polymath9 feat. HJLL\n混音：VeetaCrush",
+        "key": "bgm_activity_2_6_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 163,
+        "title": "Hamon no Yume",
+        "author": "Xin",
+        "detail": "作曲：Xin",
+        "key": "bgm_activity_2_6_minigame_kagutsuchi",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 164,
+        "title": "Inaudible Crow",
+        "author": "天游",
+        "detail": "作曲：天游",
+        "key": "bgm_activity_2_6_battle_karasugo_garden",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 165,
+        "title": "Deranged Circuit",
+        "author": "Nevia & Project-G",
+        "detail": "你必须了解，你必须无知，你必须找到规则，你必须破坏规则。\n你不能离开。\n\n作曲：Nevia & Project-G",
+        "key": "bgm_activity_2_6_battle_karasugo_tokoyo",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 166,
+        "title": "Blazing",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_6_battle_biwuchang",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 167,
+        "title": "Undying Prophecy",
+        "author": "S9ryne",
+        "detail": "因破碎而塑造，因谎言而真实。\n\n作曲：S9ryne",
+        "key": "bgm_activity_2_6_battle_boss_4039",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 168,
+        "title": "Unfading Mirage",
+        "author": "S9ryne",
+        "detail": "作曲：S9ryne",
+        "key": "bgm_activity_2_6_battle_boss_4039",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 169,
+        "title": "Invisible Plume",
+        "author": "天游",
+        "detail": "作曲：天游",
+        "key": "bgm_activity_2_6_story_karasugo_garden",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 170,
+        "title": "Chaotic Verity",
+        "author": "Nevia",
+        "detail": "作曲：Nevia",
+        "key": "bgm_activity_2_6_story_karasugo_tokoyo",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 171,
+        "title": "Calcining",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_2_6_story_biwuchang",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 172,
+        "title": "Taiyou o Saegiru",
+        "author": "Polymath9 feat. CoyDe",
+        "detail": "作曲：Polymath9 feat. CoyDe\n编曲：Polymath9",
+        "key": "bgm_activity_2_6_story_sasanami_quiet",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 173,
+        "title": "Humanus, Nomen est",
+        "author": "Polymath9",
+        "detail": "「不要祈祷，神明也无法拯救我们。」\n「不要退缩，我们与神明并肩作战。」\n\n作曲：Polymath9\n混音：LousikAEy",
+        "key": "bgm_activity_2_7_story_death",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 174,
+        "title": "Spring's Banquet (Another Ver.)",
+        "author": "Polymath9",
+        "detail": "在某个清晨，女孩主动将自己吊死在集市的入口。\n\n曲名：Spring's Banquet (Another Ver.)\n作曲：Polymath9",
+        "key": "bgm_activity_2_6_story_izanami_piano",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "albumName": "Path we've chosen to go",
+    "verName": "平生意",
+    "cover": "images/cg/cg-cut-015.webp",
+    "tracks": [
+      {
+        "id": 175,
+        "title": "Trudge Up My Creed",
+        "author": "MeLo",
+        "detail": "以能载心，以志劳心，以德守心。夫此三用，再无移易，道心不外如是。\n\n作曲：MeLo",
+        "key": "bgm_activity_2_8_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 176,
+        "title": "Ashen Mud",
+        "author": "D.Yi",
+        "detail": "作曲：D.Yi",
+        "key": "bgm_activity_2_8_battle_jivitabad_slum",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 177,
+        "title": "Jail on Hostility",
+        "author": "天游",
+        "detail": "作曲：天游",
+        "key": "bgm_activity_2_8_battle_tara_garden",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 178,
+        "title": "Degrading Soma",
+        "author": "HJLL",
+        "detail": "作曲：HJLL",
+        "key": "bgm_activity_2_8_battle_tara_building",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 179,
+        "title": "Duellum Zabolicum",
+        "author": "Nevia & S9ryne",
+        "detail": "只有在擂台上，正义与邪恶互道公平。\n\n作曲：Nevia & S9ryne",
+        "key": "bgm_activity_2_8_battle_boss_4032",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 180,
+        "title": "Lotus Illuminat Inanitatem",
+        "author": "D.Yi",
+        "detail": "祂赐予我们花朵，开满太阳与土地，填补创世的缺遗。\n\n曲名：Lotus Illuminat Inanitatem\n作曲：D.Yi",
+        "key": "bgm_activity_2_8_story_meruism",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 181,
+        "title": "Slum Dog",
+        "author": "D.Yi",
+        "detail": "作曲：D.Yi",
+        "key": "bgm_activity_2_8_story_jivitabad_slum",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 182,
+        "title": "Inorganic Swamp",
+        "author": "天游",
+        "detail": "作曲：天游",
+        "key": "bgm_activity_2_8_story_tara_garden",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 183,
+        "title": "Bioenergy Source",
+        "author": "HJLL",
+        "detail": "作曲：HJLL",
+        "key": "bgm_activity_2_8_story_tara_building",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 184,
+        "title": "Dancing to the Moon",
+        "author": "LousikAEy feat. Polymath9",
+        "detail": "作曲：LousikAEy feat. Polymath9\n编曲：LousikAEy",
+        "key": "bgm_activity_2_8_minigame_valentine",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 185,
+        "title": "问雪寻春",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_2_9_minigame_spring",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 186,
+        "title": "Lingering Memories",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9\n混音：LousikAEy",
+        "key": "bgm_side_daily07",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "albumName": "Separatio Iunctionis",
+    "verName": "人神倾落",
+    "cover": "images/cg/cg-cut-016.webp",
+    "tracks": [
+      {
+        "id": 187,
+        "title": "Sakura no Saisei",
+        "author": "Street",
+        "detail": "气移樱动，剑起心归，意至天绝。\n\n作曲：Street",
+        "key": "bgm_activity_2_10_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 188,
+        "title": "Drifting Without Wind",
+        "author": "Street",
+        "detail": "作曲：Street",
+        "key": "bgm_activity_2_10_battle_reiten",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 189,
+        "title": "Mutated Heaven",
+        "author": "Street",
+        "detail": "作曲：Street",
+        "key": "bgm_activity_2_10_battle_sasanamijyou",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 190,
+        "title": "Assembly Darkness",
+        "author": "Street",
+        "detail": "作曲：Street",
+        "key": "bgm_activity_2_10_battle_visbane_factory",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 191,
+        "title": "Penetrating the Crux",
+        "author": "Street",
+        "detail": "作曲：Street",
+        "key": "bgm_activity_2_10_battle_sasanami_photonrail",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 192,
+        "title": "天下独尊 - Tenka Dokuson",
+        "author": "Street",
+        "detail": "「人类总是需要相信些什么才能活下去，脆弱又卑怯地盼望着神明的庇佑。现在，他们渺小的愿望就要实现了。」\n\n曲名：天下独尊 - Tenka Dokuson\n作曲：Street",
+        "key": "bgm_activity_2_10_battle_boss_4022",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 193,
+        "title": "天上诛灭 - Tenjou Chuumetsu",
+        "author": "Street",
+        "detail": "「人类不需要神明来照亮天空。人类，有属于自己的光芒。」\n\n曲名：天上诛灭 - Tenjou Chuumetsu\n作曲：Street",
+        "key": "bgm_activity_2_10_battle_boss_4016",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 194,
+        "title": "Walking Without Path",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_2_10_story_reiten",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 195,
+        "title": "Hidden Heaven",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_2_10_story_sasanamijyou",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 196,
+        "title": "Stationary Darkness",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_2_10_story_visbane_factory",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 197,
+        "title": "Unraveling the Crux",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_2_10_story_sasanami_photonrail",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 198,
+        "title": "Sakura no Saisei (Piano Ver.)",
+        "author": "Street/Polymath9",
+        "detail": "残樱还尘，千年复开。\n\n曲名：Sakura no Saisei (Piano Ver.)\n作曲：Street\n钢琴改编：Polymath9",
+        "key": "bgm_activity_2_10_story_buzenbo",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 199,
+        "title": "Humanus, Nomen erit",
+        "author": "Polymath9/LousikAEy",
+        "detail": "用生命的残响忏悔吧——漠视人类的你，最终败给了人类的力量。\n\n作曲：Polymath9\n编曲：Polymath9/LousikAEy",
+        "key": "bgm_activity_2_10_story_sekhmet",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 200,
+        "title": "Sakura Fubuki",
+        "author": "Street",
+        "detail": "嗨嗨嗨，各位观众都听过楚门娱乐的新专了吗？我的评价是滑坡，继续滑坡，一泻千里！二十四世纪的乐坛真是每况愈下，是时候由本电台带各位重温三百年前的经典了。\n\n作曲：Street",
+        "key": "bgm_activity_2_10_minigame_special",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "albumName": "Ethereal Garden",
+    "verName": "远遥空庭",
+    "cover": "images/cg/cg-cut-017.webp",
+    "tracks": [
+      {
+        "id": 203,
+        "title": "My Precious Friend",
+        "author": "祈Inory",
+        "detail": "愿每个人生命中都能遇见最好的彼此。\n\n曲名：My Precious Friend\n演唱：祈Inory\n作曲：Polymath9\n编曲：VeetaCrush\n作词：大九_LN\n电吉他：Nevia",
+        "key": "bgm_promotion_3_0_mpf",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 204,
+        "title": "My Precious Friend (Inst. Ver.)",
+        "author": "VeetaCrush feat. Polymath9",
+        "detail": "曲名：My Precious Friend (Inst. Ver.)\n作曲：VeetaCrush feat. Polymath9\n编曲：VeetaCrush\n电吉他：Nevia",
+        "key": "bgm_promotion_3_0_mpf_inst",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 205,
+        "title": "Above Sapphire Horizon",
+        "author": "LousikAEy",
+        "detail": "在她澄澈的眼瞳中映出的，是幻象，是过往，还是地平线上升起的稀薄但温暖的曙光。\n\n曲名：Above Sapphire Horizon\n副标题：于蔚蓝的地平线上\n作曲：LousikAEy",
+        "key": "bgm_activity_3_0_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 206,
+        "title": "Inside Slate Bubble",
+        "author": "LousikAEy",
+        "detail": "曲名：Inside Slate Bubble\n作曲：LousikAEy",
+        "key": "bgm_activity_3_0_ui_changable",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 207,
+        "title": "Ruins of the Town",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_3_0_battle_northblock",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 208,
+        "title": "Everlasting-exist Hymn",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_3_0_battle_forbidden_space",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 209,
+        "title": "Remains of the Town",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_3_0_story_northblock",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 210,
+        "title": "Everlasting-void Psalter",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_3_0_story_forbidden_space",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 211,
+        "title": "Vivid Emulation",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_0_battle_south_outside",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 212,
+        "title": "Glassy Reflection",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy/Polymath9\n编曲：LousikAEy",
+        "key": "bgm_activity_3_0_battle_south_inside",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 213,
+        "title": "GAMER NO.10",
+        "author": "S9ryne",
+        "detail": "这场游戏，只有活下来的才是胜者。\n\n作曲：S9ryne",
+        "key": "bgm_activity_3_0_battle_boss_4040",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 214,
+        "title": "Branch Ruler",
+        "author": "HJLL",
+        "detail": "盖亚只有秩序，秩序没有情感，它支配却漠不关心，就像那轮虚幻的太阳。\n\n作曲：HJLL",
+        "key": "bgm_activity_3_0_battle_boss_4041",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 215,
+        "title": "rainy, rainy, osmanthus.",
+        "author": "Polymath9",
+        "detail": "院子里的桂花开在她的每个秋天，落在她的眼里和心里，于是她看见了，金色飘散在有她的每一片天空与大地。\n\n曲名：rainy, rainy, osmanthus.\n副标题：Main Theme: 22A1FB9A\n作曲：Polymath9",
+        "key": "bgm_activity_3_0_story_special_tallina",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 216,
+        "title": "Morland‘s Autumn",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_3_0_story_daily_leisure",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 217,
+        "title": "Sensitive Corner",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_3_0_story_intense_piano",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 218,
+        "title": "Gentle Sidewalk",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_3_0_story_daily_quiet",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 219,
+        "title": "Dream on the Moon",
+        "author": "Polymath9",
+        "detail": "以此挽留书卷和梦里的月光。\n\n曲名：Dream on the Moon\n副标题：月之归处\n作曲：Polymath9",
+        "key": "bgm_activity_3_0_story_moon",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 220,
+        "title": "Protospace",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_0_story_data",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 221,
+        "title": "Our Path to Home",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_0_story_hospital",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 222,
+        "title": "Lost Moments",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_3_0_story_sad",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 223,
+        "title": "Story Flowing to Next Page",
+        "author": "Polymath9",
+        "detail": "曲名：Story Flowing to Next Page\n作曲：Polymath9",
+        "key": "bgm_activity_3_0_story_quiet",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 224,
+        "title": "A Heartbeat Away",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_3_0_story_hospital_room",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 225,
+        "title": "Wordless Song for a Starry Night",
+        "author": "Polymath9",
+        "detail": "这不是故事的起点，也不会被这个世界记住。这只是一个平凡的夜晚中，孩子们将会珍藏一生的小小回忆。\n\n曲名：Wordless Song for a Starry Night\n副标题：星夜下的无词歌\n作曲：Polymath9 feat. LousikAEy\n编曲：Polymath9",
+        "key": "bgm_activity_3_0_story_special_seaside",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 226,
+        "title": "ATTENTION",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_0_story_intense_argue",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 227,
+        "title": "White Annihilation",
+        "author": "Polymath9/LousikAEy",
+        "detail": "生命因坚强而脆弱，又因脆弱而坚强。\n\n作曲：Polymath9\n编曲：Polymath9/LousikAEy",
+        "key": "bgm_activity_3_0_story_special_death",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 228,
+        "title": "Retrograde Raindrop",
+        "author": "LousikAEy",
+        "detail": "在规则与界限当中，一切终将回到它原本的状态。存在归于存在，虚无归于虚无。\n\n作曲：LousikAEy",
+        "key": "bgm_activity_3_0_story_ominous",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 229,
+        "title": "My Precious Friend (Orgel Ver.)",
+        "author": "Polymath9",
+        "detail": "「……想一想，将来还能去做很多开心的事，遇到很多爱你的人和你爱的人。」\n「所有美好的事物都会在未来等你，等你用笑容去珍惜它们。带上我的期盼一起——」\n「请好好生活下去。」\n\n曲名：My Precious Friend (Orgel Ver.)\n作曲：Polymath9",
+        "key": "bgm_activity_3_0_story_theme_orgel",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 230,
+        "title": "Your Fragile Future",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_3_0_story_theme_piano",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 231,
+        "title": "Our Little World",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_3_0_story_theme_piano_orc",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 232,
+        "title": "Rocking Spotlight",
+        "author": "LousikAEy/Polymath9",
+        "detail": "作曲：Polymath9\n编曲：LousikAEy",
+        "key": "bgm_activity_3_0_dorm_idol_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 233,
+        "title": "Sing For You",
+        "author": "「深空之眼」修正者",
+        "detail": "欢迎回来，管理员。\n\n作曲：LousikAEy\nCV列表：\n薇儿丹蒂 – 牛奶君\n奥西里斯 – 皛四白\n利维坦 – 刘雯\n维达尔 – 蟲蟲\n前鬼坊天狗 – 韩娇娇",
+        "key": "bgm_activity_3_0_story_return_song",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "albumName": "Kid's Initial Courage",
+    "verName": "甜梦之旅",
+    "cover": "images/cg/cg-cut-018.webp",
+    "tracks": [
+      {
+        "id": 234,
+        "title": "Read A Dream",
+        "author": "Polymath9/LousikAEy",
+        "detail": "轻飘飘，亮晶晶，遥远模糊又破碎的梦境。\n\n作曲：Polymath9\n编曲：LousikAEy/Polymath9",
+        "key": "bgm_activity_3_2_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 235,
+        "title": "Painted March",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_3_2_battle_corridor_dream",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 236,
+        "title": "Pillow·Window·Rainbow",
+        "author": "Polymath9",
+        "detail": "孩子把所有想象画在纸上，那是他们眼里世界的模样。\n\n作曲：Polymath9",
+        "key": "bgm_activity_3_2_story_corridor_dream",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 237,
+        "title": "Melting Candy",
+        "author": "Polymath9",
+        "detail": "请走上蛋糕的台阶，推开饼干的房门，品尝糖果溶进的梦。\n\n作曲：Polymath9",
+        "key": "bgm_activity_3_2_story_corridor_slow",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 238,
+        "title": "Bitter Candy",
+        "author": "Polymath9/LousikAEy",
+        "detail": "她又一次回到自己家中，可糖果已经不再甜了。\n\n作曲：Polymath9\n编曲：LousikAEy/Polymath9",
+        "key": "bgm_activity_3_2_story_house_nightmare",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 239,
+        "title": "Recess Time",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_minigame_2",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "albumName": "Summer Revelry",
+    "verName": "夏日竞技：热浪狂欢！",
+    "cover": "images/cg/cg-cut-019.webp",
+    "tracks": [
+      {
+        "id": 240,
+        "title": "Summer Revelry",
+        "author": "CoyDe",
+        "detail": "阳光！海滩！音乐！在盛夏的舞动中，让所有的烦恼与忧愁都随汗水被甩脱吧！\n\n作曲：CoyDe",
+        "key": "bgm_activity_3_3_2024summer_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 241,
+        "title": "Delighted Joy",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_3_3_2024summer_game",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 242,
+        "title": "Vibrant Journey",
+        "author": "CoyDe",
+        "detail": "作曲：CoyDe",
+        "key": "bgm_activity_3_3_minigame_warchess",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 243,
+        "title": "Festive Beat",
+        "author": "RabbitJ + Haloweak",
+        "detail": "灯光就位，观众入席，盛大的舞台已经就位！举起双手，挥舞灯牌，迎接夏日最后的狂欢吧！\n\n作曲：RabbitJ + Haloweak",
+        "key": "bgm_activity_3_3_minigame_warchess_stage",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 244,
+        "title": "Bubble Word",
+        "author": "一口井",
+        "detail": "回应着守护安宁的请求，少女的歌声飘扬在海边，休止台下的纷争。\n而与少女的羞涩一同藏于心底的，还有独属一人的旋律。\n\n演唱：一口井\n作曲：Polyblue\n作词：大九_LN\n贝斯：立崎レイン\n其他乐器：Polyblue",
+        "key": "bgm_activity_3_3_promotional_2024summer",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 245,
+        "title": "Flurry Tap",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_minigame_3",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "albumName": "Chords Before Aurora",
+    "verName": "拂晓剑歌",
+    "cover": "images/cg/cg-cut-020.webp",
+    "tracks": [
+      {
+        "id": 246,
+        "title": "Chords Before Aurora",
+        "author": "Polymath9",
+        "detail": "孤舟飘起长歌，破开墨色尽染的渊海。\n剑光照亮极夜，呼唤遥远的晨曦。\n\n作曲：Polymath9\n混音：LousikAEy",
+        "key": "bgm_activity_3_4_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 247,
+        "title": "Harbinger of Torment",
+        "author": "Polymath9/LousikAEy",
+        "detail": "作曲：Polymath9\n编曲：Polymath9/LousikAEy",
+        "key": "bgm_activity_3_4_battle_crete",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 248,
+        "title": "Tide of Calamity",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_4_battle_deck",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 249,
+        "title": "Transcend the Abyss",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_4_battle_seabed",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 250,
+        "title": "Maiden of Brume",
+        "author": "Nevia",
+        "detail": "怨恨与伤痛彼此纠缠，化为不应存在的亡灵。\n它自深渊归来，它向生者宣战。\n\n曲名：Maiden of Brume\n副标题：大雾深处的少女\n作曲：Nevia",
+        "key": "bgm_activity_3_4_battle_boss_4042_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 251,
+        "title": "Knell of Banshee",
+        "author": "VeetaCrush/S9ryne",
+        "detail": "曲名：Knell of Banshee\n副标题：女妖的丧钟\n作曲：VeetaCrush/S9ryne",
+        "key": "bgm_activity_3_4_battle_boss_4042_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 252,
+        "title": "Prelude of Gloaming",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_3_4_story_crete",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 253,
+        "title": "Swaying in the Mist",
+        "author": "Polymath9",
+        "detail": "大海不会遗忘，它铭记着破碎的梦，洒落的泪，以及一切苦涩的回忆。\n\n曲名：Swaying in the Mist\n副标题：雾中摇曳\n作曲：Polymath9",
+        "key": "bgm_activity_3_4_story_deckbridge",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 254,
+        "title": "The Shadow Menace",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_4_story_crete_intense",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 255,
+        "title": "Aqua End",
+        "author": "LousikAEy",
+        "detail": "浸没，沉沦，迷失。深渊已经揭开面纱，欢迎迷途的游魂。\n\n作曲：LousikAEy",
+        "key": "bgm_activity_3_4_story_seabed_short",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 256,
+        "title": "Deeper than Deeper",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_4_story_seabed",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "albumName": "Sarvaloka",
+    "verName": "高墙上下",
+    "cover": "images/cg/cg-cut-021.webp",
+    "tracks": [
+      {
+        "id": 257,
+        "title": "Sarvaloka",
+        "author": "VeetaCrush",
+        "detail": "过往，现在，未来，一切都将于此交汇。\n\n曲名：Sarvaloka\n副标题：森罗万象\n作曲：VeetaCrush/Polymath9\n编曲：VeetaCrush",
+        "key": "bgm_activity_3_6_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 258,
+        "title": "Immotus",
+        "author": "HJLL",
+        "detail": "作曲：HJLL",
+        "key": "bgm_activity_3_6_battle_new_industry",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 259,
+        "title": "Stray into Shrine",
+        "author": "HJLL",
+        "detail": "作曲：HJLL",
+        "key": "bgm_activity_3_6_battle_rich_area",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 260,
+        "title": "Irresistible Change",
+        "author": "LousikAEy/Polymath9/Mudsi",
+        "detail": "作曲：Polymath9/Mudsi\n编曲：LousikAEy/Mudsi",
+        "key": "bgm_activity_3_6_story_new_industry",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 261,
+        "title": "Ab Aeterno",
+        "author": "Polymath9/LousikAEy",
+        "detail": "作曲：Polymath9\n编曲：LousikAEy",
+        "key": "bgm_activity_3_6_story_rich_area",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 262,
+        "title": "Inviolability",
+        "author": "Polymath9",
+        "detail": "她是始，她是终，她是此间的一切。\n除此之外，再无他物。\n\n作曲：Polymath9",
+        "key": "bgm_activity_3_6_story_brahma_enter",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 263,
+        "title": "Kaalasya Nadii",
+        "author": "Polymath9",
+        "detail": "时光悄然流淌，留下名为记忆的沉积。\n\n曲名：Kaalasya Nadii\n副标题：时间的河流\n作曲：Polymath9",
+        "key": "bgm_activity_3_6_story_shashvat_quiet",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 264,
+        "title": "绕重山",
+        "author": "MeLo",
+        "detail": "百转千回，踏过峰峦叠嶂。蓦然回首，坐看过眼云烟。\n\n作曲：MeLo",
+        "key": "bgm_activity_3_6_rogue_xuheng_title",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 265,
+        "title": "卧云烟",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_3_6_rogue_xuheng_rest",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 266,
+        "title": "行路远",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_3_6_rogue_xuheng_NE",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 267,
+        "title": "Happiness in Hand",
+        "author": "Feather7",
+        "detail": "作曲：Feather7\n混音：Mudsi",
+        "key": "bgm_minigame_4",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 268,
+        "title": "Mild in Mind",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_side_daily08",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 269,
+        "title": "Dominant Mutation",
+        "author": "HJLL",
+        "detail": "作曲：HJLL",
+        "key": "bgm_activity_3_6_battle_biotech",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 270,
+        "title": "Molecular Evolution",
+        "author": "Polymath9/LousikAEy",
+        "detail": "作曲：Polymath9/LousikAEy\n编曲：LousikAEy",
+        "key": "bgm_activity_3_6_story_biotech",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 271,
+        "title": "Reversibility",
+        "author": "Polymath9",
+        "detail": "一念成幻，一念成真。\n\n作曲：Polymath9",
+        "key": "bgm_activity_3_6_story_brahma_restore",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 272,
+        "title": "Daitya Karan",
+        "author": "HJLL",
+        "detail": "当你忘记痛苦，也就忘记了为何而活。\n\n作曲：HJLL",
+        "key": "bgm_activity_3_6_battle_boss_4043",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 273,
+        "title": "Murmurs of Nebulae",
+        "author": "Polymath9",
+        "detail": "想念夜风亲吻与你并排的草地，想念星星很远但你很近，想念你悄悄对我说过的话，想念有你也有我们的未来。\n\n曲名：Murmurs of Nebulae\n副标题：星云的低语\n作曲：Polymath9",
+        "key": "bgm_activity_3_7_story_109502_star",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 274,
+        "title": "Morningtime Stories",
+        "author": "Polymath9",
+        "detail": "习惯了起床时的问候，如过去的每一天。\n\n曲名：Morningtime Stories\n副标题：晨间故事\n作曲：Polymath9",
+        "key": "bgm_activity_3_7_scene_109502_day",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 275,
+        "title": "Look, the rain...outside.",
+        "author": "Polymath9",
+        "detail": "习惯了入睡前的道别，如过去的每一天。\n\n曲名：Look, the rain...outside.\n副标题：看……下雨了，外面。\n作曲：Polymath9",
+        "key": "bgm_activity_3_7_scene_109502_night",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "albumName": "Mists Maze",
+    "verName": "雾魇迷途",
+    "cover": "images/cg/cg-cut-022.webp",
+    "tracks": [
+      {
+        "id": 276,
+        "title": "Mists Maze",
+        "author": "Polymath9",
+        "detail": "潮水翻涌，雾中出路难寻。\n失陷深海，虹色筑桥破局。\n\n曲名：Mists Maze\n副标题：雾魇迷途\n作曲：Polymath9\n混音：LousikAEy",
+        "key": "bgm_activity_3_8_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 277,
+        "title": "Warning Line",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_8_battle_northwake",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 278,
+        "title": "Restless Tide",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_3_8_battle_tide",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 279,
+        "title": "Diffusing Mists",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_8_story_northwake_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 280,
+        "title": "The Coast without Lights",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_8_story_northwake_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 281,
+        "title": "Shore Memories",
+        "author": "Polymath9",
+        "detail": "这里似乎从未改变，如同吹拂在脸颊上的风带着的熟悉咸气。\n\n曲名：Shore Memories\n副标题：盐风回忆\n作曲：Polymath9",
+        "key": "bgm_activity_3_8_story_village",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 282,
+        "title": "Line of Defense",
+        "author": "LousikAEy",
+        "detail": "它守护着危险与安全的边界线。\n\n作曲：LousikAEy",
+        "key": "bgm_activity_3_8_story_corg",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 283,
+        "title": "Shadows Behind",
+        "author": "Polymath9",
+        "detail": "雾中暗影隐匿着自己的身形……小心，它们已经盯上了你。\n\n曲名：Shadows Behind\n副标题：身后影\n作曲：Polymath9",
+        "key": "bgm_activity_3_8_story_tide",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 284,
+        "title": "A Swindle",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_3_8_story_tide_battle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 285,
+        "title": "Curtain Unveiled",
+        "author": "HJLL",
+        "detail": "帷幕悄然拉开，演员也已就位。\n这盛大的死亡剧目，没有人可以逃脱。\n\n作曲：HJLL",
+        "key": "bgm_activity_3_9_battle_boss_4044_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 286,
+        "title": "Fatal Trick",
+        "author": "HJLL",
+        "detail": "作曲：HJLL",
+        "key": "bgm_activity_3_9_battle_boss_4044_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 287,
+        "title": "Wander in the Deep Wild",
+        "author": "Feather7",
+        "detail": "作曲：Feather7\n混音：LousikAEy",
+        "key": "bgm_activity_3_9_minigame_ball",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "albumName": "Silence in the Rain",
+    "verName": "雨声",
+    "cover": "images/cg/cg-cut-023.webp",
+    "tracks": [
+      {
+        "id": 288,
+        "title": "Riffle",
+        "author": "Polymath9",
+        "detail": "面对战争，我们只能有一种声音。\n\n作曲：Polymath9\n编曲：Polymath9/Mudsi\n混音：Mudsi",
+        "key": "bgm_activity_3_10_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 289,
+        "title": "Riffle -Pure Version-",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9\n编曲：Polymath9/Mudsi\n混音：Mudsi",
+        "key": "bgm_activity_3_10_ui_clean",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 290,
+        "title": "Unjust Bullet",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_10_battle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 291,
+        "title": "Through the Gloaming",
+        "author": "Polymath9",
+        "detail": "小院就在那儿，一直都在那儿。\n\n作曲：Polymath9",
+        "key": "bgm_activity_3_10_story_yard",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 292,
+        "title": "That's the Way We Survive",
+        "author": "Polymath9",
+        "detail": "曲名：That's the Way We Survive\n作曲：Polymath9",
+        "key": "bgm_activity_3_10_story_daily_acoustic",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 293,
+        "title": "Keep the Shadow Breathing",
+        "author": "Polymath9",
+        "detail": "曲名：Keep the Shadow Breathing\n作曲：Polymath9",
+        "key": "bgm_activity_3_10_story_daily",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 294,
+        "title": "Walled Garden",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_3_10_story_corg_base",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 295,
+        "title": "Final Agenda",
+        "author": "Polymath9",
+        "detail": "能在科尔盖坐到高位的人，谁的信念会动摇呢？\n\n作曲：Polymath9",
+        "key": "bgm_activity_3_10_story_scheme_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 296,
+        "title": "Recesses of Secrets",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_10_story_scheme_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 297,
+        "title": "Silverpine",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_3_10_story_mountain",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 298,
+        "title": "Answer the Choice",
+        "author": "Polymath9",
+        "detail": "谁才是那个罪犯？\n\n作曲：Polymath9",
+        "key": "bgm_activity_3_10_story_prison",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 299,
+        "title": "Divergency",
+        "author": "Polymath9/LousikAEy",
+        "detail": "忘记你不该知道的事情。\n\n作曲：Polymath9\n编曲：LousikAEy/Mudsi",
+        "key": "bgm_activity_3_10_story_dock",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 300,
+        "title": "Our Diaries",
+        "author": "Feather7",
+        "detail": "作曲：Feather7",
+        "key": "bgm_side_daily10",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 301,
+        "title": "画中客",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_10_spring_day_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 302,
+        "title": "不知处",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_10_spring_day_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 303,
+        "title": "天街游",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_3_10_spring_night",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 304,
+        "title": "Tempestuous",
+        "author": "HJLL",
+        "detail": "作曲：HJLL",
+        "key": "bgm_activity_3_11_battle_boss_4046_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 305,
+        "title": "Inertia",
+        "author": "HJLL/Polymath9",
+        "detail": "当我们选择踏入暴风骤雨，就不再有折返的权力，唯一能做的便是向前走，无论穿过它，还是被淹没。\n\n作曲：Polymath9\n编曲：HJLL",
+        "key": "bgm_activity_3_11_battle_boss_4046_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 306,
+        "title": "MUSEDASH!!!!",
+        "author": "暖@よみぃ",
+        "detail": "作曲：暖@よみぃ",
+        "key": "bgm_activity_3_11_minigame_music_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 307,
+        "title": "Comet Coaster",
+        "author": "DJ Noriken & aran",
+        "detail": "作曲：DJ Noriken & aran",
+        "key": "bgm_activity_3_11_minigame_music_4",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 308,
+        "title": "Tanuki Step",
+        "author": "Scheol X M2U",
+        "detail": "作曲：Scheol X M2U",
+        "key": "bgm_activity_3_11_minigame_music_6",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 309,
+        "title": "Reverie on World Strings",
+        "author": "Polymath9/LousikAEy",
+        "detail": "拉长的时间排成琴弦，路过了世界模糊溶解。弦上的我们一步一步，和鸣曾耀眼的天空与大地的碎片。\n\n曲名：Reverie on World Strings\n副标题：世界弦上的遐想\n作曲：Polymath9/LousikAEy\n编曲：LousikAEy/Polymath9",
+        "key": "bgm_activity_3_11_minigame_music_7",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 310,
+        "title": "; ne m'oublie pas",
+        "author": "Polymath9/LousikAEy",
+        "detail": "——在黄昏结束后的每一次触碰，明天到来前的每一次呼吸。\n\n曲名：; ne m'oublie pas\n副标题：不要忘记我\n作曲：Polymath9/LousikAEy\n编曲：LousikAEy/Polymath9",
+        "key": "bgm_activity_3_11_minigame_music_8",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "albumName": "Everbloom Erythrina",
+    "verName": "刺桐依旧",
+    "cover": "images/cg/cg-cut-024.webp",
+    "tracks": [
+      {
+        "id": 311,
+        "title": "斗阵七桃游逍遥",
+        "author": "Aria子鱼",
+        "detail": "远客踏歌来，刺桐正喧嚣，烟火映长夜，欢喜趁今朝。\n\n演唱：Aria子鱼\n作曲：Tony Yan\n作词：刁云逸、林啟得\n混音：Hyoukuro",
+        "key": "bgm_activity_4_0_promotional_citong",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 312,
+        "title": "客舟来",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_4_0_scene_citong",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 313,
+        "title": "棹歌遥",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_4_0_story_citong_daily",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 314,
+        "title": "风满襟",
+        "author": "MeLo",
+        "detail": "作曲：MeLo",
+        "key": "bgm_activity_4_0_story_citong_intense",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 315,
+        "title": "踏浪行",
+        "author": "Tony Yan",
+        "detail": "作曲：Tony Yan",
+        "key": "bgm_activity_4_0_story_citong_sail",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "albumName": "Through the veil of dream",
+    "verName": "溯梦之隙",
+    "cover": "images/cg/cg-cut-025.webp",
+    "tracks": [
+      {
+        "id": 316,
+        "title": "Redemption",
+        "author": "Sennzai",
+        "detail": "我们的身影曾映照在无数的碎片中，近在咫尺，却又破碎不堪。\n但它们终将弥合，手与心会再度交汇，穿过幻景，撕开荆棘，通向……\n唯一的未来。\n\n演唱：Sennzai\n作曲：Polymath9\n编曲：VeetaCrush\n作词：大九_LN\n人声和声编写：Polymath9/LousikAEy",
+        "key": "bgm_activity_4_0_promotional_1085",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 317,
+        "title": "Redemption (Inst. Ver.)",
+        "author": "VeetaCrush/Polymath9",
+        "detail": "作曲：VeetaCrush/Polymath9\n编曲：VeetaCrush",
+        "key": "bgm_activity_4_0_promotional_1085_inst",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 318,
+        "title": "Ease into blank",
+        "author": "Polymath9/LousikAEy",
+        "detail": "每一天都是新的一天，带着空白的回忆与过去眺望窗外。未来……究竟是什么样子的呢？\n\n曲名：Ease into blank\n副标题：惘然入梦\n作曲：Polymath9\n编曲：Polymath9/LousikAEy",
+        "key": "bgm_activity_4_0_ui_1085_inst",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 319,
+        "title": "Wake with colors",
+        "author": "Sennzai",
+        "detail": "每一天都是新的一天，带着崭新的回忆与希望眺望窗外。未来……已经知道该怎样前往了。\n\n曲名：Wake with colors\n副标题：醒染晨曦\n演唱：Sennzai\n作曲：Polymath9\n编曲：Polymath9/LousikAEy",
+        "key": "bgm_activity_4_0_ui_1085_vocal",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 320,
+        "title": "Droplets of memories, merging into a stream",
+        "author": "Polymath9",
+        "detail": "它们像是指尖的流沙，金黄灿烂。它们让人向往，让人怀念，却无法用力抓住，像是某些已经忘却的遗憾。\n\n曲名：Droplets of memories, merging into a stream\n副标题：记忆之滴汇聚成流\n作曲：Polymath9",
+        "key": "bgm_activity_4_0_story_intro",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 321,
+        "title": "Seek the origin",
+        "author": "LousikAEy",
+        "detail": "曲名：Seek the origin\n副标题：追溯往世之源\n作曲：LousikAEy",
+        "key": "bgm_activity_4_0_story_lab",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 322,
+        "title": "Dancing world on your touch",
+        "author": "LousikAEy",
+        "detail": "曲名：Dancing world on your touch\n副标题：鲜活的世界在指尖流淌\n作曲：LousikAEy",
+        "key": "bgm_activity_4_0_story_daily",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 323,
+        "title": "Hold the moment with all I can",
+        "author": "Feather7",
+        "detail": "曲名：Hold the moment with all I can\n副标题：将此刻珍藏在手心\n作曲：Feather7",
+        "key": "bgm_activity_4_0_story_park_night",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 324,
+        "title": "Shadow fades behind, quietly in secret",
+        "author": "Polymath9",
+        "detail": "她走过整条街道，不引起任何波澜。\n世界与她擦身而过，带走了所有气息。\n\n曲名：Shadow fades behind, quietly in secret\n副标题：渐隐于盲区之影\n作曲：Polymath9",
+        "key": "bgm_activity_4_0_story_loop_intense",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 325,
+        "title": "Lost alone, in where memories sleep",
+        "author": "Polymath9",
+        "detail": "曲名：Lost alone, in where memories sleep\n副标题：迷失在回忆的尽头\n作曲：Polymath9",
+        "key": "bgm_activity_4_0_story_sad",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 326,
+        "title": "The place in memories",
+        "author": "Polymath9",
+        "detail": "是脑海中依稀存留的背景音，总代表着欢笑与期盼。\n可是，为什么呢……？\n\n曲名：The place in memories\n副标题：藏于记忆的伴音\n作曲：Polymath9",
+        "key": "bgm_activity_4_0_story_park_heart",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 327,
+        "title": "With you, till the end",
+        "author": "Polymath9",
+        "detail": "我们的轨迹会再度相遇，没有任何循环能够阻止。\n现在，让我们一起前行吧。向着希望，向着明天。\n\n曲名：With you, till the end\n副标题：重逢，然后迈向明天\n作曲：Polymath9",
+        "key": "bgm_activity_4_0_story_found",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "albumName": "Transcendence of Suffering",
+    "verName": "苦岸行旅",
+    "cover": "images/cg/cg-cut-026.webp",
+    "tracks": [
+      {
+        "id": 329,
+        "title": "Transcendence of Suffering",
+        "author": "VeetaCrush",
+        "detail": "在泥土中仰望星辰，在绝望中祈盼光明。\n请许我一双翅膀，飞跃苦难，终抵彼岸。\n\n曲名：Transcendence of Suffering\n副标题：苦岸行旅\n作曲：VeetaCrush",
+        "key": "bgm_activity_4_0_ui_shashvat",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 330,
+        "title": "Hunt in Hub",
+        "author": "S9ryne",
+        "detail": "作曲：S9ryne",
+        "key": "bgm_activity_4_0_battle_shashvat_sewer",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 331,
+        "title": "Shifting Realm",
+        "author": "HJLL",
+        "detail": "作曲：HJLL",
+        "key": "bgm_activity_4_0_battle_shashvat_source",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 332,
+        "title": "The Forgotten Forbidden",
+        "author": "LousikAEy",
+        "detail": "被遗忘的正在复苏，被抛弃的正在腐烂。\n她是被催生的毒草，随绝望的浇灌茁壮成长，直至遮天蔽日。\n\n作曲：LousikAEy",
+        "key": "bgm_activity_4_0_battle_boss_4047_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 333,
+        "title": "Burst Through Oblivion, Defy the Doom",
+        "author": "Polymath9/LousikAEy",
+        "detail": "即使世界崩坏，即使毁灭将至，即使一切行将注定，\n我也会冲向天空，打碎压下的命运！\n\n曲名：Burst Through Oblivion, Defy the Doom\n作曲：Polymath9\n编曲：Polymath9/LousikAEy\n混音：LousikAEy",
+        "key": "bgm_activity_4_0_battle_boss_4047_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 334,
+        "title": "Striving after Apocalypse",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_0_battle_shashvat_city",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 335,
+        "title": "Veiled Beneath Dust",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_0_story_shashvat_sewer",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 336,
+        "title": "Drifting Through Unknowns",
+        "author": "Polymath9",
+        "detail": "曲名：Drifting Through Unknowns\n作曲：Polymath9",
+        "key": "bgm_activity_4_0_story_quake_unsettled",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 337,
+        "title": "City Falls Asleep",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_0_story_quake_daily",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 338,
+        "title": "Hostile Homeland",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_0_story_quake_battle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 339,
+        "title": "Exile to the Root",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_0_story_shashvat_source",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 340,
+        "title": "Whispering Labyrinth",
+        "author": "Polymath9",
+        "detail": "熟悉又陌生的房间低语着绝望，再度化身为锁闭的囚笼。\n黑暗正在翻腾，这一次，还会有光明照入吗？\n\n作曲：Polymath9",
+        "key": "bgm_activity_4_0_story_osiris_room",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 341,
+        "title": "Entangle",
+        "author": "HJLL",
+        "detail": "它是无数灵魂囚困，生命堆积。它只有痛苦缠绕，毁灭滋生。天灾伊始，必为人祸。 \n\n作曲：HJLL/Polymath9/LousikAEy\n编曲：HJLL",
+        "key": "bgm_activity_4_0_battle_boss_4048",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 342,
+        "title": "Intereflect",
+        "author": "HJLL",
+        "detail": "作曲：HJLL/Polymath9/LousikAEy\n编曲：HJLL",
+        "key": "bgm_activity_4_0_battle_boss_4048",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 343,
+        "title": "Private Gaming Room",
+        "author": "LousikAEy",
+        "detail": "阿管阿管，有空进来一起玩呀~\n\n作曲：LousikAEy",
+        "key": "bgm_activity_4_0_scene_102003_normal",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 344,
+        "title": "Private Gaming Room (Background Ver.)",
+        "author": "LousikAEy",
+        "detail": "曲名：Private Gaming Room (Background Ver.)\n作曲：LousikAEy",
+        "key": "bgm_activity_4_0_scene_102003_normal_ingame",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 345,
+        "title": "The King of Shashvat Street",
+        "author": "LousikAEy",
+        "detail": "曲名：The King of Shashvat Street\n作曲：LousikAEy",
+        "key": "bgm_activity_4_0_scene_102003_minigame",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 346,
+        "title": "Play the Life Story",
+        "author": "LousikAEy",
+        "detail": "我们都有属于自己的故事，也将演绎属于我们的故事。\n\n作曲：LousikAEy",
+        "key": "bgm_activity_4_0_scene_102003_story",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "albumName": "Ender Oracle",
+    "verName": "神谕绝响",
+    "cover": "images/cg/cg-cut-027.webp",
+    "tracks": [
+      {
+        "id": 347,
+        "title": "Recapture the Barren",
+        "author": "HJLL",
+        "detail": "我们将夺回荒芜蔓延之地，恢复繁荣与生机。我们将紧握武器，守护身后的文明，无论前方是天灾，亦或是神谕。\n\n作曲：HJLL",
+        "key": "bgm_activity_4_2_battle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 348,
+        "title": "For Those Living Behind",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_2_story_daily",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 349,
+        "title": "Hold My Blade",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_2_story_battle",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "albumName": "Fantasy Summer Feast",
+    "verName": "食与异世界",
+    "cover": "images/cg/cg-cut-028.webp",
+    "tracks": [
+      {
+        "id": 350,
+        "title": "Fantasy Summer Feast",
+        "author": "Polymath9/LousikAEy",
+        "detail": "阳光！海浪！异世界！还有突然出现的新伙伴！\n就让我们在这充满奇幻冒险情节的小岛上，尽情吃喝玩乐吧！\n\n曲名：Fantasy Summer Feast\n副标题：奇夏欢宴\n作曲：Polymath9\n编曲：Polymath9/LousikAEy\n混音：LousikAEy",
+        "key": "bgm_activity_4_3_summer_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 351,
+        "title": "As the Legend Goes",
+        "author": "Feather7/LousikAEy",
+        "detail": "迈步前进吧，如那传说一般；\n挥舞宝剑吧，如那勇者一般。\n\n曲名：As the Legend Goes\n副标题：命定征途\n作曲：Feather7\n编曲：LousikAEy/Feather7\n混音：LousikAEy",
+        "key": "bgm_activity_4_3_battle_boss_402501",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 352,
+        "title": "Where Heroes Gather",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_3_story_tavern",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 353,
+        "title": "Invitation from the Darkness",
+        "author": "Feather7",
+        "detail": "曲名：Invitation from the Darkness\n作曲：Feather7\n混音：LousikAEy",
+        "key": "bgm_activity_4_3_story_castle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 354,
+        "title": "Decisive Moment!",
+        "author": "Feather7/LousikAEy",
+        "detail": "命定的时刻已然来临，所有的情感、技巧以及言语都凝聚到了这一击上，就让她看看我们的决心！\n\n作曲：Feather7\n编曲：Feather7/LousikAEy\n混音：LousikAEy",
+        "key": "bgm_activity_4_3_story_duel",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "albumName": "Wandering in Vaganada",
+    "verName": "浪游迷城",
+    "cover": "images/cg/cg-cut-029.webp",
+    "tracks": [
+      {
+        "id": 355,
+        "title": "Vaganada, 8:30 p.m.",
+        "author": "Polymath9",
+        "detail": "灯红酒绿、纸醉金迷……在浪游城中，守住本心似乎比守住钱财更加困难。\n\n曲名：Vaganada, 8:30 p.m.\n副标题：浪游城，晚八点半\n作曲：Polymath9",
+        "key": "bgm_activity_4_3_selket_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 356,
+        "title": "Toss All the Chips",
+        "author": "Polymath9",
+        "detail": "曲名：Toss All the Chips\n副标题：倾注全力\n作曲：Polymath9",
+        "key": "bgm_activity_4_3_battle_city",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 357,
+        "title": "Outsiders Invasion",
+        "author": "LousikAEy",
+        "detail": "它自未知而来，为世界散播「不可知」的恐惧；它居于门扉后，要启门者支付贪婪的「代价」。\n\n作曲：LousikAEy",
+        "key": "bgm_activity_4_3_battle_vault",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 358,
+        "title": "Extravagant and Decadent",
+        "author": "Polymath9",
+        "detail": "曲名：Extravagant and Decadent\n作曲：Polymath9",
+        "key": "bgm_activity_4_3_story_club",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 359,
+        "title": "An Area of Luxury",
+        "author": "VeetaCrush",
+        "detail": "作曲：VeetaCrush",
+        "key": "bgm_activity_4_3_story_city",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 360,
+        "title": "Happy Cooperation, My Friend",
+        "author": "VeetaCrush",
+        "detail": "曲名：Happy Cooperation, My Friend\n作曲：VeetaCrush",
+        "key": "bgm_activity_4_3_story_talk",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 361,
+        "title": "To the Far Galaxy",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_3_story_star",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "albumName": "Our Wild Ride",
+    "verName": "一场好戏",
+    "cover": "images/cg/cg-cut-030.webp",
+    "tracks": [
+      {
+        "id": 362,
+        "title": "Our Wild Ride",
+        "author": "LousikAEy",
+        "detail": "自由的风吹起了野性的沙，在无垠的舞台上，脱缰的剧目即将上演。\n\n曲名：Our Wild Ride\n副标题：一场好戏\n作曲：LousikAEy",
+        "key": "bgm_activity_4_4_ekshwa_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 363,
+        "title": "Risky Show",
+        "author": "Nevia",
+        "detail": "作曲：Nevia\n吉他：zayze_",
+        "key": "bgm_activity_4_4_battle_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 364,
+        "title": "Only Bullet Knows",
+        "author": "Nevia",
+        "detail": "作曲：Nevia\n吉他：张八婆ZBP",
+        "key": "bgm_activity_4_4_battle_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 365,
+        "title": "Feral Outland",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_4_story_street",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 366,
+        "title": "Dreamful Oasis",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_4_story_hotel",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 367,
+        "title": "Arriving High Noon",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_4_story_nervous",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 368,
+        "title": "The Everlasting Voyage",
+        "author": "Polymath9",
+        "detail": "在繁星下，在篝火边，我们将讲述旅途中的故事，分享用苦难、辛酸、幸福与欢笑制成的珍酿，互相理解，彼此慰藉。\n然后，我们将再度启程，踏上这条持续至永恒的漫漫长路。\n\n曲名：The Everlasting Voyage\n副标题：漫漫长路\n作曲：Polymath9",
+        "key": "bgm_activity_4_4_story_narrate",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 369,
+        "title": "拂尘去",
+        "author": "MeLo",
+        "detail": "云雾已散，晴空复还。前路未卜，但求问心无愧。\n\n作曲：MeLo",
+        "key": "bgm_activity_4_4_rogue_xuheng_GE",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "albumName": "All Being Sails Kalpas",
+    "verName": "劫乘大千",
+    "cover": "images/cg/cg-cut-031.webp",
+    "tracks": [
+      {
+        "id": 370,
+        "title": "Crossed the Wrath of Gods",
+        "author": "S9ryne/Polymath9",
+        "detail": "神于高天降下浮世的劫难，恶者欲其倾覆，善者欲其净彻。而众生如蚁直视诸神：我无宏愿，惟望载世慈航。\n\n曲名：Crossed the Wrath of Gods\n副标题：渡尽诸天之怒\n作曲：Polymath9\n编曲：S9ryne",
+        "key": "bgm_activity_4_5_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 371,
+        "title": "Onslaught of Perils",
+        "author": "VeetaCrush",
+        "detail": "作曲：VeetaCrush",
+        "key": "bgm_activity_4_5_battle_normal",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 372,
+        "title": "City Trembling in Inferno",
+        "author": "LousikAEy",
+        "detail": "苍凉的灵魂囚缚于前生的因果，业火红莲非罚罪之终，乃断孽之始。\n\n作曲：LousikAEy",
+        "key": "bgm_activity_4_5_battle_3055",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 373,
+        "title": "Shadow of the Unsetting Eclipse",
+        "author": "HJLL/Polymath9",
+        "detail": "天穹于它的双翼下倾覆，太阳因它的阴影而黯淡，它长据云端，试图宣告此世的终焉。\n\n曲名：Shadow of the Unsetting Eclipse\n副标题：黯日不坠之影\n作曲：Polymath9\n编曲：HJLL",
+        "key": "bgm_activity_4_5_battle_boss_4052_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 374,
+        "title": "Wings That Shatter the Long Night",
+        "author": "VeetaCrush/Polymath9",
+        "detail": "飞越生与死的界限，飞越神与人的天堑，渺小的双翼振起无数个愿望如振起星辰，于永寂中撕裂一线微光。\n\n曲名：Wings That Shatter the Long Night\n副标题：振破长夜之翼\n作曲：Polymath9/VeetaCrush\n编曲：VeetaCrush\n吉他：张八婆ZBP",
+        "key": "bgm_activity_4_5_battle_boss_4052_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 375,
+        "title": "Earth Silent Under Shadowed Veil",
+        "author": "Polymath9/LousikAEy",
+        "detail": "曲名：Earth Silent Under Shadowed Veil\n作曲：Polymath9\n编曲：Polymath9/LousikAEy",
+        "key": "bgm_activity_4_5_story_serious",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 376,
+        "title": "Struggle Galloping Through Shadows",
+        "author": "Polymath9/LousikAEy",
+        "detail": "曲名：Struggle Galloping Through Shadows\n作曲：Polymath9\n编曲：Polymath9/LousikAEy",
+        "key": "bgm_activity_4_5_story_serious",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 377,
+        "title": "Seam of Life and Death",
+        "author": "Polymath9/LousikAEy",
+        "detail": "作曲：Polymath9\n编曲：Polymath9/LousikAEy",
+        "key": "bgm_activity_4_5_story_source",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 378,
+        "title": "Fleeing Death's Hunt",
+        "author": "Polymath9/LousikAEy",
+        "detail": "作曲：Polymath9\n编曲：Polymath9/LousikAEy",
+        "key": "bgm_activity_4_5_story_source",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 379,
+        "title": "Beneath the Crisis",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_5_story_conference",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 380,
+        "title": "Era of Genesis",
+        "author": "Polymath9",
+        "detail": "若回到故事的最初，是否能将苦难的历史重书？\n\n作曲：Polymath9",
+        "key": "bgm_activity_4_5_story_ainsoph_first",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 381,
+        "title": "Source No Longer Pure",
+        "author": "LousikAEy",
+        "detail": "你在时间之河中跋涉追溯，想寻回创世之初的净土，但当站在万物的源头，却发现世间的第一棵菩提也早已为虫所蛀。\n\n作曲：LousikAEy",
+        "key": "bgm_activity_4_5_story_ainsoph_first_battle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 382,
+        "title": "Vigil in Sacred Stillness",
+        "author": "Polymath9",
+        "detail": "风声遥远，沙土沉重，阳光抚过青苔和砖石，失去守望者的祭坛，是否还会回应叩问者的迷思？\n\n作曲：Polymath9",
+        "key": "bgm_activity_4_5_story_watcher_ruin",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 383,
+        "title": "Aeons Trodden in Silence",
+        "author": "Polymath9",
+        "detail": "孩子，请不用惊慌，我已行过千万个昨日，来送你一支古谣。\n\n曲名：Aeons Trodden in Silence\n副标题：行过悠远的往日\n作曲：Polymath9",
+        "key": "bgm_activity_4_5_story_ra_piano",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 384,
+        "title": "Parting at Future's Threshold",
+        "author": "Polymath9",
+        "detail": "历史承载了现在，逝者扶持着生者。不必留恋不去，不必频频回头，因为这并非诀别，而是属于你的旅程。\n\n曲名：Parting at Future's Threshold\n副标题：别于未来的门扉\n作曲：Polymath9\n小提琴：大琴KoTo\n吉他：zayze_\n混音：Nevia",
+        "key": "bgm_activity_4_5_story_ra",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 385,
+        "title": "Yet Tomorrow Dawns",
+        "author": "LousikAEy",
+        "detail": "明天会更好吗，还是更糟？天空不语，大地沉默，谁也没有答案，但是至少太阳又升起来了，至少，我们还能拥有下一个明天。\n\n曲名：Yet Tomorrow Dawns\n副标题：让世界继续航行\n作曲：LousikAEy",
+        "key": "bgm_activity_4_5_story_MS2209",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 386,
+        "title": "Time Without Strife",
+        "author": "Feather7",
+        "detail": "作曲：Feather7",
+        "key": "bgm_story_quiet_1",
+        "file": "audio/bgm/bgm_story_quiet_1.mp3",
+        "playable": true
+      },
+      {
+        "id": 387,
+        "title": "Unspoken Elegy",
+        "author": "Feather7",
+        "detail": "作曲：Feather7",
+        "key": "bgm_story_sad_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 388,
+        "title": "Countdown to Duel: Final Ignition!",
+        "author": "LousikAEy",
+        "detail": "曲名：Countdown to Duel: Final Ignition!\n副标题：通往决斗的倒计时\n作曲：LousikAEy",
+        "key": "bgm_activity_4_5_minigame_duel_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 389,
+        "title": "Dazzling! Fierce! Duel King Now!",
+        "author": "LousikAEy",
+        "detail": "曲名：Dazzling! Fierce! Duel King Now!\n副标题：华丽！激战！目标是决斗王！\n作曲：LousikAEy",
+        "key": "bgm_activity_4_5_minigame_duel_battle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 390,
+        "title": "Valse de la nuit éternelle",
+        "author": "Polymath9",
+        "detail": "烛影摇曳，夜色温柔，她已准备好，携你步入一场好梦。\n\n曲名：Valse de la nuit éternelle\n副标题：永夜华尔兹\n作曲：Polymath9",
+        "key": "bgm_activity_4_5_scene_108502_room",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 391,
+        "title": "Valse de la nuit éternelle (Background Ver.)",
+        "author": "Polymath9",
+        "detail": "曲名：Valse de la nuit éternelle (Background Ver.)\n作曲：Polymath9",
+        "key": "bgm_activity_4_5_scene_108502_room_ingame",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 392,
+        "title": "The Embrace Through Time",
+        "author": "Polymath9",
+        "detail": "我们曾相忘于过去，我们已相知于今日，我们将相守到永远。\n\n曲名：The Embrace Through Time\n副标题：穿越时光的初拥\n作曲：Polymath9",
+        "key": "bgm_activity_4_5_scene_108502_story",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "albumName": "Requiem for the Future",
+    "verName": "明日殇歌",
+    "cover": "images/cg/cg-cut-032.webp",
+    "tracks": [
+      {
+        "id": 393,
+        "title": "Requiem Realm",
+        "author": "LousikAEy/Feather7",
+        "detail": "重重迷雾封锁的山林间，蝴蝶正履行其送葬的仪轨。他们踏上了这片受诅之地，只为揭开沉沦的真相，以永恒的缄默，为逝魂昭示安息。\n\n曲名：Requiem Realm\n副标题：明日殇歌\n作曲：LousikAEy\n编曲：LousikAEy/Feather7",
+        "key": "bgm_activity_4_6_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 394,
+        "title": "Silence Day",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_6_story_saddaily",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 395,
+        "title": "Unfinished Journey",
+        "author": "Feather7",
+        "detail": "作曲：Feather7",
+        "key": "bgm_activity_4_6_story_daily",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 396,
+        "title": "Whisper of the Underworld",
+        "author": "LousikAEy",
+        "detail": "阳伞之下，蝶群翩跹，驱散氤氲的谜团。掌心紧握的真相，化作对生命最终期许的回应，引渡一丝破晓的微光。\n\n曲名：Whisper of the Underworld\n作曲：LousikAEy",
+        "key": "bgm_activity_4_6_story_hel",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 397,
+        "title": "Path of Condolence",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_6_story_battle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 398,
+        "title": "Scheming in the Shadows",
+        "author": "LousikAEy",
+        "detail": "曲名：Scheming in the Shadows\n作曲：LousikAEy",
+        "key": "bgm_activity_4_6_story_suspense",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 399,
+        "title": "Murmur of Deceit",
+        "author": "Feather7/LousikAEy",
+        "detail": "作曲：Feather7\n编曲：Feather7/LousikAEy",
+        "key": "bgm_story_scheme_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 400,
+        "title": "Future Never Lost",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_story_office_new",
+        "file": "audio/bgm/bgm_story_office_new.mp3",
+        "playable": true
+      },
+      {
+        "id": 401,
+        "title": "双重间谍",
+        "author": "Wav.AV",
+        "detail": "作曲：Wav.AV",
+        "key": "bgm_activity_4_6_minigame_music_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 402,
+        "title": "神圣之光",
+        "author": "7 Sequence",
+        "detail": "作曲：7 Sequence",
+        "key": "bgm_activity_4_6_minigame_music_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 403,
+        "title": "龙阕谣",
+        "author": "Dash Sound (VeetaCrush)",
+        "detail": "作曲：Dash Sound (VeetaCrush)",
+        "key": "bgm_activity_4_6_minigame_music_3",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 404,
+        "title": "永夜城",
+        "author": "Nauts",
+        "detail": "曲名：永夜城\n副标题：Futropolis\n作曲：Nauts",
+        "key": "bgm_activity_4_6_minigame_music_4",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 405,
+        "title": "天河激流",
+        "author": "Dash Sound (HJLL x UraniumW)",
+        "detail": "曲名：天河激流\n副标题：I/O Torrent\n原曲：Étude Op. 10, No. 4 - 'Torrent'\n作曲：Frédéric François Chopin\n改编：Dash Sound (HJLL x UraniumW)",
+        "key": "bgm_activity_4_6_minigame_music_5",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 406,
+        "title": "狄拉克之海",
+        "author": "Dash Sound (VeetaCrush)",
+        "detail": "曲名：狄拉克之海\n副标题：DiracSea.sql\n作曲：Dash Sound (VeetaCrush)",
+        "key": "bgm_activity_4_6_minigame_music_6",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "albumName": "Legacy of Noah",
+    "verName": "诺亚之遗",
+    "cover": "images/cg/cg-cut-033.webp",
+    "tracks": [
+      {
+        "id": 407,
+        "title": "Legacy of Noah",
+        "author": "LousikAEy",
+        "detail": "真相与伤痕一起，掩埋在时代的地层之下。唯有那渡出末日的船骸，铭刻着如回声般遥远的卮言。\n\n曲名：Legacy of Noah\n副标题：诺亚之遗\n作曲：LousikAEy",
+        "key": "bgm_activity_4_7_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 408,
+        "title": "Light in the Whiteout",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_7_battle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 409,
+        "title": "Snow and Ash",
+        "author": "Feather7",
+        "detail": "作曲：Feather7\n混音：LousikAEy",
+        "key": "bgm_activity_4_7_story_snowy",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 410,
+        "title": "Shackled to Glowering Malice: Part 1",
+        "author": "LousikAEy",
+        "detail": "曲名：Shackled to Glowering Malice: Part 1\n作曲：LousikAEy",
+        "key": "bgm_activity_4_7_story_interrogation_1",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 411,
+        "title": "Shackled to Glowering Malice: Part 2",
+        "author": "LousikAEy",
+        "detail": "曲名：Shackled to Glowering Malice: Part 2\n作曲：LousikAEy",
+        "key": "bgm_activity_4_7_story_interrogation_2",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 412,
+        "title": "Shackled to Glowering Malice: Part 3",
+        "author": "LousikAEy",
+        "detail": "曲名：Shackled to Glowering Malice: Part 3\n作曲：LousikAEy",
+        "key": "bgm_activity_4_7_story_interrogation_3",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 413,
+        "title": "Blossom in Her Heart",
+        "author": "Feather7",
+        "detail": "作曲：Feather7",
+        "key": "bgm_activity_4_7_story_garden",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 414,
+        "title": "Cognitive Abyss",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_4_7_story_information_swamp",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "albumName": "A Wayfare to the North",
+    "verName": "知北游",
+    "cover": "images/cg/cg-cut-034.webp",
+    "tracks": [
+      {
+        "id": 415,
+        "title": "问剑何从",
+        "author": "Nevia",
+        "detail": "前路迢递，宝剑予君。且道人世，何从何去。\n\n曲名：问剑何从\n副标题：Orientation of Destiny\n作曲：Nevia\n竹笛：任正委\n二胡：柴昀喆",
+        "key": "bgm_activity_4_8_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 416,
+        "title": "大荒远去",
+        "author": "熊竹英",
+        "detail": "六出剑门百千里，北征路上冇故乡。\n\n曲名：大荒远去\n副标题：North-Wild Departure\n编曲：熊竹英\n作词：勇仕文案\n录音/混音：罗勇",
+        "key": "bgm_activity_4_8_cg_shanbei",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 417,
+        "title": "克险道",
+        "author": "VeetaCrush",
+        "detail": "曲名：克险道\n副标题：Perilous Journey\n作曲：VeetaCrush",
+        "key": "bgm_activity_4_8_battle_mountain",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 418,
+        "title": "塞外声",
+        "author": "HJLL",
+        "detail": "曲名：塞外声\n副标题：Frontier Tunes\n作曲：HJLL/Polymath9\n编曲：HJLL\n唢呐：李守成",
+        "key": "bgm_activity_4_8_battle_dahuang_jianmenguan",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 419,
+        "title": "试青锋",
+        "author": "LousikAEy",
+        "detail": "曲名：试青锋\n副标题：Blades' First Swing\n作曲：LousikAEy\n箫：任正委",
+        "key": "bgm_activity_4_8_battle_jianchi",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 420,
+        "title": "黄土生根",
+        "author": "Polymath9",
+        "detail": "大荒的黄土地不算丰饶，却是虚恒人的根。人们愿意播下种子，它便愿意回以养分。\n\n曲名：黄土生根\n副标题：Rooting in the Loess\n作曲：Polymath9\n二胡：柴昀喆\n混音：LousikAEy",
+        "key": "bgm_activity_4_8_story_dahuang_daily",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 421,
+        "title": "征戍百年",
+        "author": "Polymath9",
+        "detail": "曲名：征戍百年\n副标题：Centurial Garrison\n作曲：Polymath9",
+        "key": "bgm_activity_4_8_story_dahuang_jianmenguan",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 422,
+        "title": "长河落日",
+        "author": "Polymath9/LousikAEy",
+        "detail": "曲名：长河落日\n副标题：Sun Sinking into Long River\n作曲：Polymath9\n编曲：Polymath9/LousikAEy\n混音：LousikAEy",
+        "key": "bgm_activity_4_8_story_dahuang_pingyuan",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 423,
+        "title": "大漠孤烟",
+        "author": "Polymath9/LousikAEy",
+        "detail": "曲名：大漠孤烟\n副标题：Lonely Smoke on Battlefield\n作曲：Polymath9\n编曲：Polymath9/LousikAEy\n混音：LousikAEy",
+        "key": "bgm_activity_4_8_story_dahuang_pingyuan",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 424,
+        "title": "流玉清影",
+        "author": "Polymath9",
+        "detail": "白玉指月弦，似她亦似月。\n\n曲名：流玉清影\n副标题：Jade Draws the Shadow\n作曲：Polymath9",
+        "key": "bgm_activity_4_8_story_wangshu_first",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 425,
+        "title": "秋水听尘",
+        "author": "Polymath9",
+        "detail": "曲名：秋水听尘\n副标题：Reflections in Her Eyes\n作曲：Polymath9",
+        "key": "bgm_activity_4_8_story_wangshu",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 426,
+        "title": "无涯处",
+        "author": "LousikAEy",
+        "detail": "浩浩乎太虚，望之难辨其界。\n渺渺乎过客，行之终而不觉。\n\n曲名：无涯处\n副标题：Boundless Corner\n作曲：LousikAEy",
+        "key": "bgm_activity_4_8_story_taixu",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 427,
+        "title": "尘世之畔",
+        "author": "Polymath9",
+        "detail": "你已找到那座隐没的孤岛，正因它找到了你。\n\n曲名：尘世之畔\n副标题：Worldside\n作曲：Polymath9",
+        "key": "bgm_activity_4_8_story_yaochi",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 428,
+        "title": "溪山见我",
+        "author": "Feather7",
+        "detail": "曲名：溪山见我\n副标题：See Me amid Nature\n作曲：Feather7",
+        "key": "bgm_activity_4_8_story_mountain",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 429,
+        "title": "晓暮空林",
+        "author": "LousikAEy",
+        "detail": "曲名：晓暮空林\n副标题：Palace in Timeless Forest\n作曲：LousikAEy",
+        "key": "bgm_activity_4_8_story_ruomugong",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 430,
+        "title": "千嶂孤白",
+        "author": "Feather7",
+        "detail": "曲名：千嶂孤白\n副标题：Immaculate\n作曲：Feather7\n二胡：柴昀喆\n混音：Feather7/LousikAEy",
+        "key": "bgm_activity_4_8_story_mountain_kunlun",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 431,
+        "title": "清平乐",
+        "author": "LousikAEy",
+        "detail": "曲名：清平乐\n副标题：Peaceful Joy\n作曲：LousikAEy",
+        "key": "bgm_activity_4_8_story_xuheng_daily",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 432,
+        "title": "徜徉云间",
+        "author": "Feather7",
+        "detail": "天墟为渡云为舟，与尔同邀万古游。\n\n曲名：徜徉云间\n副标题：Sailing on the Cloud\n作曲：Feather7",
+        "key": "bgm_activity_4_8_story_xuheng_leisure",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 433,
+        "title": "铸神工",
+        "author": "LousikAEy",
+        "detail": "曲名：铸神工\n副标题：Mythical Forge\n作曲：LousikAEy\n箫：任正委",
+        "key": "bgm_activity_4_8_story_jianchi",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 434,
+        "title": "Eternal Moment",
+        "author": "Polymath9",
+        "detail": "我们携手在此停歇\n不是为了驻足不前\n许诺余生搀扶彼此\n旅途从此不设终点\n\n曲名：Eternal Moment\n副标题：旅途从此不设终点\n作曲：Polymath9",
+        "key": "bgm_activity_4_8_story_wedding_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 435,
+        "title": "Every Word for You",
+        "author": "Polymath9",
+        "detail": "我们的过去已有无数回忆，我们的未来将有无限畅想。所以我们将此刻的幸福编织成结，连起对你诉说的每一个字，成为牢不可破的誓言——\n\n曲名：Every Word for You\n副标题：对你诉说的每一个字\n作曲：Polymath9",
+        "key": "bgm_activity_4_8_story_wedding_story",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "albumName": "Take in the Universe",
+    "verName": "览宙合",
+    "cover": "images/cg/cg-cut-035.webp",
+    "tracks": [
+      {
+        "id": 436,
+        "title": "望大荒-仗剑",
+        "author": "Polymath9/VeetaCrush",
+        "detail": "罢了江湖山里事，不定河山剑不还。\n\n曲名：望大荒-仗剑\n副标题：Look across North: Pacific Sword\n作曲：Polymath9\n编曲：VeetaCrush\n二胡：柴昀喆",
+        "key": "bgm_activity_5_0_ui",
+        "file": "audio/bgm/bgm_activity_5_0_ui.mp3",
+        "playable": true
+      },
+      {
+        "id": 437,
+        "title": "望大荒-边城",
+        "author": "Polymath9/VeetaCrush",
+        "detail": "黄土踩得马蹄渐，谷穗吹得北风莽。\n\n曲名：望大荒-边城\n副标题：Look across North: Frontier Fortress\n作曲：Polymath9\n作词：勇仕文案\n编曲：VeetaCrush\n二胡：柴昀喆\n合唱：宁波呐豆少儿合唱团",
+        "key": "bgm_activity_5_0_cg_jinwu",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 438,
+        "title": "凶祸再起",
+        "author": "熊竹英",
+        "detail": "一代今人胜古人，春来两地又连根。\n\n曲名：凶祸再起\n副标题：Calamity's Coming\n编曲：熊竹英\n作词：勇仕文案\n录音/混音：罗勇",
+        "key": "bgm_activity_5_0_cg_shanbei",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 439,
+        "title": "锁幽冥",
+        "author": "HJLL",
+        "detail": "曲名：锁幽冥\n副标题：Confine the Darkness\n作曲：HJLL",
+        "key": "bgm_activity_5_0_battle_dilao",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 440,
+        "title": "斗穷奇",
+        "author": "HJLL",
+        "detail": "穷奇有颠倒异相，栖幽擅洞穿万法，最能克之。\n\n曲名：斗穷奇\n副标题：Battle against Qiongqi\n作曲：HJLL",
+        "key": "bgm_activity_5_0_battle_boss_4053",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 441,
+        "title": "归垄头",
+        "author": "Feather7",
+        "detail": "曲名：归垄头\n副标题：Back from Ridge\n作曲：Feather7",
+        "key": "bgm_activity_5_0_story_dahuaishucun",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 442,
+        "title": "云不渡",
+        "author": "LousikAEy",
+        "detail": "曲名：云不渡\n副标题：Clouds Trapped in Mountains\n作曲：LousikAEy",
+        "key": "bgm_activity_5_0_story_qiuyunshan",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 443,
+        "title": "满庭芳",
+        "author": "Feather7",
+        "detail": "曲名：满庭芳\n副标题：Yard full of Fragrance\n作曲：Feather7",
+        "key": "bgm_activity_5_0_story_huatian",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 444,
+        "title": "天溢久",
+        "author": "LousikAEy",
+        "detail": "曲名：天溢久\n副标题：Ceaseless Rain\n作曲：LousikAEy",
+        "key": "bgm_activity_5_0_story_qiulingong",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 445,
+        "title": "不见天",
+        "author": "HJLL",
+        "detail": "曲名：不见天\n副标题：Nether Jail\n作曲：HJLL",
+        "key": "bgm_activity_5_0_story_dilao",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 446,
+        "title": "为君扫花",
+        "author": "LousikAEy",
+        "detail": "曲名：为君扫花\n副标题：Paths Swept for You\n作曲：LousikAEy",
+        "key": "bgm_activity_5_0_ui_wuchang",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 447,
+        "title": "难得清欢",
+        "author": "Feather7",
+        "detail": "曲名：难得清欢\n副标题：Coming Across Light Joy\n作曲：Feather7",
+        "key": "bgm_activity_5_0_story_xuheng_quiet",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 448,
+        "title": "That sea, that we",
+        "author": "Polymath9",
+        "detail": "“时间到了呢……我们该回去了。\n明明小时候还能玩到天黑的，甚至再晚一点也没事。\n成长，大概就是越来越没资格任性的过程吧。”\n\n曲名：That sea, that we\n副标题：那片海边的我们\n作曲：Polymath9",
+        "key": "bgm_activity_5_0_story_beach",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 449,
+        "title": "诡谈夜话",
+        "author": "LousikAEy",
+        "detail": "曲名：诡谈夜话\n副标题：Night Whispers\n作曲：LousikAEy",
+        "key": "bgm_activity_5_0_ui_minigame_wuchang_story",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 450,
+        "title": "奇迹变量",
+        "author": "LousikAEy",
+        "detail": "曲名：奇迹变量\n副标题：Which one is the miracle\n作曲：LousikAEy",
+        "key": "bgm_activity_5_0_ui_minigame_wuchang_battle",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 451,
+        "title": "One Step (中文版)",
+        "author": "荷鲁斯 (CV: 皛四白)",
+        "detail": "她常说歌声是情感的激流，那一步的距离，就是少女与你共度未来的愿望。\n\n曲名：One Step (中文版)\n演唱：皛四白\n作曲/编曲/混音：Nevia\n作词：MUE\n吉他/贝斯：扭蛋姬乐队-小加",
+        "key": "bgm_activity_5_0_promotional_104402_cn",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 452,
+        "title": "One Step (日文版)",
+        "author": "荷鲁斯 (CV: 大和田仁美)",
+        "detail": "曲名：One Step (日文版)\n演唱：大和田仁美\n作曲/编曲/混音：Nevia\n作词：MUE\n吉他/贝斯：扭蛋姬乐队-小加",
+        "key": "bgm_activity_5_0_promotional_104402_jp",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 453,
+        "title": "One Step (伴奏)",
+        "author": "Nevia",
+        "detail": "曲名：One Step (伴奏)\n作曲/编曲/混音：Nevia\n吉他/贝斯：扭蛋姬乐队-小加",
+        "key": "bgm_activity_5_0_promotional_104402_inst",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 454,
+        "title": "Big Party Big House",
+        "author": "Polymath9",
+        "detail": "这座大别墅，外面的大沙滩和大海，全都是为你准备的~给我好好享受这愉悦的时光吧——当然，是和我一起！\n\n曲名：Big Party Big House\n副标题：我们的专属时光\n作曲：Polymath9",
+        "key": "bgm_activity_5_0_scene_104402_room",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 455,
+        "title": "Big Party Big House (Background Ver.)",
+        "author": "Polymath9",
+        "detail": "作曲：Polymath9",
+        "key": "bgm_activity_5_0_scene_104402_room",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 456,
+        "title": "Allow You In",
+        "author": "Polymath9/Nevia",
+        "detail": "我想听你亲口说出来，你的所有心里话。\n\n曲名：Allow You In\n副标题：走进我的新生\n作曲：Polymath9/Nevia\n编曲：Polymath9",
+        "key": "bgm_activity_5_0_scene_104402_story",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "albumName": "Penetrates the Seamless",
+    "verName": "入无间",
+    "cover": "images/cg/cg-cut-036.webp",
+    "tracks": [
+      {
+        "id": 457,
+        "title": "九剑神通",
+        "author": "熊竹英",
+        "detail": "玄问不问凡俗事，颢铭难明心中局。\n\n曲名：九剑神通\n副标题：the Nine's Divinity\n作曲：熊竹英\n作词：勇仕文案\n录音/混音：罗勇",
+        "key": "bgm_activity_5_1_cg_shanbei",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 458,
+        "title": "陷荒冢",
+        "author": "Feather7",
+        "detail": "曲名：陷荒冢\n副标题：Fall into Wild Grave\n作曲：Feather7",
+        "key": "bgm_activity_5_1_story_jianzhong",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 459,
+        "title": "戏幽诡",
+        "author": "LousikAEy",
+        "detail": "曲名：戏幽诡\n副标题：Tease the Deceiver\n作曲：LousikAEy",
+        "key": "bgm_activity_5_1_battle_jianzhong",
+        "file": "audio/bgm/bgm_activity_5_1_battle_jianzhong.mp3",
+        "playable": true
+      },
+      {
+        "id": 460,
+        "title": "捭洪炉",
+        "author": "LousikAEy",
+        "detail": "曲名：捭洪炉\n副标题：Strike the Furnace\n作曲：LousikAEy",
+        "key": "bgm_activity_5_1_story_zhujianlu",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 461,
+        "title": "照枯寂",
+        "author": "Feather7",
+        "detail": "曲名：照枯寂\n副标题：Exposed Isolation\n作曲：Feather7",
+        "key": "bgm_activity_5_1_story_kushulin",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 462,
+        "title": "道难辩",
+        "author": "Feather7",
+        "detail": "曲名：道难辩\n副标题：Indefinable Tao\n作曲：Feather7/HJLL\n编曲：Feather7",
+        "key": "bgm_activity_5_1_story_boss",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 463,
+        "title": "破万法",
+        "author": "LousikAEy",
+        "detail": "曲名：破万法\n副标题：Penetrate All Barriers\n作曲：LousikAEy/Feather7/HJLL\n编曲：LousikAEy",
+        "key": "bgm_activity_5_1_battle_boss",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "albumName": "From Initiation to Infinity",
+    "verName": "源·世界",
+    "cover": "images/cg/cg-cut-037.webp",
+    "tracks": [
+      {
+        "id": 464,
+        "title": "From Initiation to Infinity",
+        "author": "Polymath9/LousikAEy",
+        "detail": "自一切之始，走向世界尽头。\n\n曲名：From Initiation to Infinity\n副标题：源·世界\n作曲：Polymath9\n编曲：LousikAEy/Polymath9\n小提琴：大琴KoTo\n吉他：张八婆ZBP\n混音：LousikAEy",
+        "key": "bgm_activity_5_2_remake_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 465,
+        "title": "Down the Loop",
+        "author": "Polymath9/LousikAEy",
+        "detail": "作曲：Polymath9\n编曲：Polymath9/LousikAEy\n吉他：张八婆ZBP\n混音：LousikAEy",
+        "key": "bgm_activity_5_2_remake_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 466,
+        "title": "Stroll in Golden Time",
+        "author": "Feather7",
+        "detail": "作曲：Feather7",
+        "key": "bgm_activity_5_2_story_remake_daily",
+        "file": "audio/bgm/bgm_activity_5_2_story_remake_daily.mp3",
+        "playable": true
+      },
+      {
+        "id": 467,
+        "title": "Shuffling Skyline",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_5_2_battle_1",
+        "file": "audio/bgm/bgm_activity_5_2_battle_1.mp3",
+        "playable": true
+      },
+      {
+        "id": 468,
+        "title": "Shifting Confines",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_5_2_battle_2",
+        "file": "audio/bgm/bgm_activity_5_2_battle_2.mp3",
+        "playable": true
+      },
+      {
+        "id": 469,
+        "title": "Simmering Air",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_5_2_story_nervous",
+        "file": "audio/bgm/bgm_activity_5_2_story_nervous.mp3",
+        "playable": true
+      },
+      {
+        "id": 470,
+        "title": "Echoes from the Root",
+        "author": "LousikAEy",
+        "detail": "作曲：LousikAEy",
+        "key": "bgm_activity_5_2_story_source",
+        "file": "audio/bgm/bgm_activity_5_2_story_source.mp3",
+        "playable": true
+      },
+      {
+        "id": 471,
+        "title": "Everlasting Carnival",
+        "author": "LousikAEy",
+        "detail": "阳光、海滩、汗水，还有美食！这就是夏天该有的生活！\n在只有欢笑的乐园中，尽情享受悠长的假期吧！\n\n曲名：Everlasting Carnival\n作曲：LousikAEy",
+        "key": "bgm_activity_5_2_summer_ui",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 472,
+        "title": "Sunkissed Citywalk",
+        "author": "Feather7/LousikAEy",
+        "detail": "作曲：Feather7\n编曲：Feather7/LousikAEy\n混音：LousikAEy",
+        "key": "bgm_activity_5_2_story_daily",
+        "file": "",
+        "playable": false
+      },
+      {
+        "id": 473,
+        "title": "Racing Groove",
+        "author": "Feather7/LousikAEy",
+        "detail": "作曲：Feather7\n编曲：Feather7/LousikAEy\n混音：LousikAEy",
+        "key": "bgm_activity_5_2_story_racetrack",
+        "file": "",
+        "playable": false
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "albumName": "In the World of Humanity",
+    "verName": "人间世",
+    "cover": "images/cg/cg-cut-038.webp",
+    "tracks": [
+      {
+        "id": 474,
+        "title": "道有终",
+        "author": "Feather7/LousikAEy",
+        "detail": "曲名：道有终\n副标题：Eventual End\n作曲：Feather7\n编曲：LousikAEy/Feather7\n混音：LousikAEy",
+        "key": "bgm_activity_5_3_story_xuheng_intense",
+        "file": "audio/bgm/bgm_activity_5_3_story_xuheng_intense.mp3",
+        "playable": true
+      },
+      {
+        "id": 475,
+        "title": "世界之匣",
+        "author": "Polymath9",
+        "detail": "风平浪静之地，是港湾也是囚笼。\n\n曲名：世界之匣\n副标题：The Inner World\n作曲：Polymath9",
+        "key": "bgm_activity_5_3_story_xingxia",
+        "file": "audio/bgm/bgm_activity_5_3_story_xingxia.mp3",
+        "playable": true
+      },
+      {
+        "id": 476,
+        "title": "观无穷",
+        "author": "Polymath9",
+        "detail": "天高地迥，觉宇宙之无穷。兴尽悲来，识盈虚之有数。\n\n曲名：观无穷\n副标题：Behold the Boundlessness\n作曲：Polymath9",
+        "key": "bgm_activity_5_3_story_taize",
+        "file": "audio/bgm/bgm_activity_5_3_story_taize.mp3",
+        "playable": true
+      },
+      {
+        "id": 477,
+        "title": "回忆的尽头",
+        "author": "Polymath9/LousikAEy",
+        "detail": "来到回忆的尽头，呢喃最后的许诺。不要想念我，但也别忘记我……\n\n曲名：回忆的尽头\n副标题：The End of Memories\n作曲：Polymath9\n编曲：LousikAEy/Polymath9",
+        "key": "bgm_activity_5_3_story_sophia",
+        "file": "audio/bgm/bgm_activity_5_3_story_sophia.mp3",
+        "playable": true
+      }
+    ]
+  }
+]

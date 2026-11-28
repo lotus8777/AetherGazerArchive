@@ -80,6 +80,26 @@ public sealed class BgmTrack
     public string File { get; set; } = "";
 }
 
+public sealed class MusicAlbum
+{
+    public int Id { get; set; }
+    public string AlbumName { get; set; } = "";
+    public string VerName { get; set; } = "";
+    public string Cover { get; set; } = "";
+    public List<MusicAlbumTrack> Tracks { get; set; } = [];
+}
+
+public sealed class MusicAlbumTrack
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = "";
+    public string Author { get; set; } = "";
+    public string Detail { get; set; } = "";
+    public string Key { get; set; } = "";
+    public string File { get; set; } = "";
+    public bool Playable { get; set; }
+}
+
 public sealed class SkinGalleryItem
 {
     public string Image { get; set; } = "";

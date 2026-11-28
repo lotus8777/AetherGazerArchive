@@ -1,64 +1,150 @@
 @page "/music"
+@rendermode InteractiveServer
 @inject ArchiveDataService Archive
 
-<PageTitle>原声音乐馆 · 深空之眼档案馆</PageTitle>
+<PageTitle>唱片机 · 原声音乐馆 · 深空之眼档案馆</PageTitle>
 
-<div class="music-shell">
-    <div class="music-deck">
-        <img class="music-cover" src="/images/cg/cg-cut-001.webp" alt="深空之眼原声封面" />
-        <div class="music-now">
-            <div class="music-tag" id="mp-cat">游戏原声 · BGM</div>
-            <div class="music-title" id="mp-title">@(Archive.BgmTracks.FirstOrDefault()?.Title ?? "选择一首曲目开始播放")</div>
-            <div class="music-progress-row">
-                <span id="mp-cur">00:00</span>
-                <div class="music-bar" onclick="seekBgm(event)" title="点击跳转进度">
-                    <div id="mp-fill" class="music-fill"></div>
+<div class="jukebox-wrap">
+    <div class="jb-top">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <button type="button" class="mc-btn" @onclick="PrevAlbum">‹ 上一张专辑</button>
+            <span class="count">专辑 @(AlbumIdx + 1) / @AllAlbums.Count · 收录 477 首官方原声（其中 @Archive.BgmTracks.Count 首支持在线试听）</span>
+            <button type="button" class="mc-btn" @onclick="NextAlbum">下一张专辑 ›</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;max-height:76px;overflow-y:auto">
+            @for (var i = 0; i < AllAlbums.Count; i++)
+            {
+                var idx = i;
+                var a = AllAlbums[i];
+                var hasPlayable = a.Tracks.Any(t => t.Playable);
+                <button type="button"
+                        class="ft-btn @(idx == AlbumIdx ? "on" : "")"
+                        style="padding:3px 10px;font-size:12px;@(hasPlayable ? "" : "opacity:0.68")"
+                        @onclick="@(() => AlbumIdx = idx)">
+                    @a.VerName @(hasPlayable ? "♪" : "")
+                </button>
+            }
+        </div>
+    </div>
+
+    @if (CurrentAlbum is not null)
+    {
+        <div class="jb-card">
+            <div class="jb-cover-panel">
+                <div class="jb-disc-frame">
+                    <div class="jb-disc" id="jb-disc">
+                        <img src="/@CurrentAlbum.Cover" alt="@CurrentAlbum.VerName" />
+                        <div class="jb-spindle"></div>
+                    </div>
                 </div>
-                <span id="mp-dur">00:00</span>
+                <div class="jb-album-en">@CurrentAlbum.AlbumName</div>
+                <div class="jb-album-zh">@CurrentAlbum.VerName</div>
             </div>
-            <div class="music-controls">
+
+            <div class="jb-tracks-panel">
+                <div class="jb-tracks-hd">
+                    <span>曲目列表</span>
+                    <span class="count">@CurrentAlbum.Tracks.Count 首</span>
+                </div>
+                <div class="jb-tracks-list" id="mp-list">
+                    @foreach (var t in CurrentAlbum.Tracks)
+                    {
+                        <div class="jb-track-row @(t.Playable ? "playable" : "unavail")"
+                             data-key="@t.Key"
+                             onclick="@(t.Playable ? $"playBgmKey('{t.Key}')" : "")">
+                            <div class="jb-tr-main">
+                                <span class="mr-play">@(t.Playable ? "▶" : "—")</span>
+                                <div style="flex:1;min-width:0">
+                                    <div class="jb-tr-title">@t.Title</div>
+                                    @if (!string.IsNullOrEmpty(t.Author))
+                                    {
+                                        <div class="jb-tr-author">@t.Author</div>
+                                    }
+                                </div>
+                                @if (t.Playable)
+                                {
+                                    <a href="/@t.File" download onclick="event.stopPropagation()" class="mr-dl">MP3</a>
+                                }
+                                else
+                                {
+                                    <span style="font-size:11px;color:var(--muted)">未解包音频</span>
+                                }
+                            </div>
+                            @if (!string.IsNullOrEmpty(t.Detail))
+                            {
+                                <details onclick="event.stopPropagation()" style="margin-top:4px;font-size:12px;color:var(--muted)">
+                                    <summary style="cursor:pointer">制作信息</summary>
+                                    <div style="white-space:pre-line;margin-top:4px;line-height:1.6">@t.Detail</div>
+                                </details>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="jb-bottom">
+        <div class="jb-now">
+            <span class="jb-mini-disc" id="jb-mini-disc">◉</span>
+            <div style="min-width:0">
+                <div id="mp-title" style="font-weight:700;font-size:14px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">@(Archive.BgmTracks.FirstOrDefault()?.Title ?? "选择可播放曲目")</div>
+                <div id="mp-cat" style="font-size:12px;color:var(--muted)">点击上方带 ♪ 的专辑或曲目播放</div>
+            </div>
+        </div>
+
+        <div class="jb-ctrl-center">
+            <div style="display:flex;align-items:center;gap:12px;justify-content:center">
                 <button type="button" class="mc-btn" onclick="prevBgm()" title="上一首">⏮</button>
                 <button type="button" class="mc-btn mc-play" id="mp-play" onclick="toggleBgm()" title="播放 / 暂停">▶</button>
                 <button type="button" class="mc-btn" onclick="nextBgm()" title="下一首">⏭</button>
-                <button type="button" class="mc-btn" id="mp-mode" onclick="toggleBgmMode()" title="切换顺序/随机">🔁 列表循环</button>
-                <div class="mc-vol">
-                    <span>🔊</span>
-                    <input type="range" min="0" max="1" step="0.05" value="0.8" oninput="setBgmVolume(this.value)" />
-                </div>
-                <a id="mp-dl" href="/@(Archive.BgmTracks.FirstOrDefault()?.File ?? "")" download class="gsearch-btn" style="text-decoration:none;padding:5px 12px;font-size:12.5px">下载 MP3</a>
+                <button type="button" class="mc-btn" id="mp-mode" onclick="toggleBgmMode()" title="切换顺序/随机">🔁</button>
+            </div>
+            <div class="music-progress-row" style="margin:6px 0 0">
+                <span id="mp-cur">00:00</span>
+                <div class="music-bar" onclick="seekBgm(event)"><div id="mp-fill" class="music-fill"></div></div>
+                <span id="mp-dur">00:00</span>
             </div>
         </div>
-    </div>
 
-    <div class="music-toolbar">
-        <div class="filters" style="margin:0">
-            <button type="button" class="on" onclick="filterMusicCat('all', this)">全部 (@Archive.BgmTracks.Count)</button>
-            @foreach (var cat in Categories)
-            {
-                var cnt = Archive.BgmTracks.Count(b => b.Category == cat);
-                <button type="button" onclick="filterMusicCat('@cat', this)">@cat (@cnt)</button>
-            }
+        <div style="display:flex;align-items:center;gap:10px">
+            <button type="button" id="jb-set-bgm" class="mc-btn" style="border-color:var(--gold);color:var(--gold)" onclick="setDefaultBgm()">
+                设为背景音乐
+            </button>
         </div>
-        <input type="search" id="mp-search" placeholder="搜索曲名…" oninput="filterMusicList()" style="max-width:260px" />
-    </div>
-
-    <div class="music-list" id="mp-list">
-        @for (var i = 0; i < Archive.BgmTracks.Count; i++)
-        {
-            var t = Archive.BgmTracks[i];
-            <div class="music-row" data-key="@t.Key" data-cat="@t.Category" data-title="@t.Title" onclick="playBgmKey('@t.Key')">
-                <span class="mr-idx">@((i + 1).ToString("D2"))</span>
-                <span class="mr-play">▶</span>
-                <div class="mr-info">
-                    <div class="mr-name">@t.Title</div>
-                    <div class="mr-sub">@t.Category · @t.Key</div>
-                </div>
-                <a href="/@t.File" download onclick="event.stopPropagation()" class="mr-dl">下载</a>
-            </div>
-        }
     </div>
 </div>
 
 @code {
-    private static readonly string[] Categories = ["经典主题", "版本活动", "神系主题", "剧情与战斗"];
+    private int AlbumIdx { get; set; }
+    private List<MusicAlbum> AllAlbums { get; set; } = [];
+
+    protected override void OnInitialized()
+    {
+        var list = new List<MusicAlbum>
+        {
+            new()
+            {
+                Id = 0,
+                AlbumName = "Extracted Client OST (62 Tracks)",
+                VerName = "可播放音频合集（62 首）",
+                Cover = "images/cg/cg-cut-001.webp",
+                Tracks = Archive.BgmTracks.Select((b, idx) => new MusicAlbumTrack
+                {
+                    Id = idx + 1,
+                    Title = b.Title,
+                    Author = b.Category,
+                    Key = b.Key,
+                    File = b.File,
+                    Playable = true
+                }).ToList()
+            }
+        };
+        list.AddRange(Archive.MusicAlbums);
+        AllAlbums = list;
+    }
+
+    private MusicAlbum? CurrentAlbum => AllAlbums.Count > 0 ? AllAlbums[AlbumIdx] : null;
+    private void PrevAlbum() => AlbumIdx = (AlbumIdx - 1 + AllAlbums.Count) % AllAlbums.Count;
+    private void NextAlbum() => AlbumIdx = (AlbumIdx + 1) % AllAlbums.Count;
 }

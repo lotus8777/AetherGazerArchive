@@ -23,6 +23,7 @@ public sealed class ArchiveDataService
     public IReadOnlyList<LoreArchiveItem> LoreArchives { get; }
     public IReadOnlyList<StoryChapter> StoryChapters { get; }
     public IReadOnlyList<BgmTrack> BgmTracks { get; }
+    public IReadOnlyList<MusicAlbum> MusicAlbums { get; }
     private readonly Dictionary<int, StoryChapter> _chapterById;
 
     public ArchiveDataService(IWebHostEnvironment env)
@@ -44,6 +45,7 @@ public sealed class ArchiveDataService
         LoreArchives = Load<List<LoreArchiveItem>>(dataDir, "lore_archives.json") ?? [];
         StoryChapters = Load<List<StoryChapter>>(dataDir, "story_chapters.json") ?? [];
         BgmTracks = Load<List<BgmTrack>>(dataDir, "bgm.json") ?? [];
+        MusicAlbums = Load<List<MusicAlbum>>(dataDir, "music_albums.json") ?? [];
 
         _modifierBySlug = Modifiers.ToDictionary(m => m.Slug, StringComparer.OrdinalIgnoreCase);
         _chapterById = StoryChapters.ToDictionary(c => c.Id);

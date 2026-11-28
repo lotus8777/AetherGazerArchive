@@ -196,17 +196,33 @@
     var mpCat = document.getElementById('mp-cat');
     var mpDl = document.getElementById('mp-dl');
     var mpPlay = document.getElementById('mp-play');
+    var disc = document.getElementById('jb-disc');
+    var miniDisc = document.getElementById('jb-mini-disc');
+    var setBtn = document.getElementById('jb-set-bgm');
     if (mpTitle) mpTitle.textContent = t.title;
     if (mpCat) mpCat.textContent = t.category + ' · ' + t.key;
     if (mpDl) mpDl.href = '/' + t.file;
     if (mpPlay) mpPlay.textContent = audio.paused ? '▶' : '⏸';
-    document.querySelectorAll('#mp-list .music-row').forEach(function (row) {
+    if (disc) disc.classList.toggle('spinning', !audio.paused);
+    if (miniDisc) miniDisc.classList.toggle('spinning', !audio.paused);
+    if (setBtn) {
+      var saved = localStorage.getItem('aether_default_bgm');
+      setBtn.textContent = (saved === t.key) ? '✓ 已设为背景音乐' : '设为背景音乐';
+    }
+    document.querySelectorAll('#mp-list .music-row, #mp-list .jb-track-row').forEach(function (row) {
       var isCur = row.getAttribute('data-key') === t.key;
       row.classList.toggle('playing', isCur);
       var rp = row.querySelector('.mr-play');
-      if (rp) rp.textContent = isCur && !audio.paused ? '♫' : '▶';
+      if (rp && row.classList.contains('playable')) rp.textContent = isCur && !audio.paused ? '♫' : '▶';
     });
   }
+
+  window.setDefaultBgm = function () {
+    var t = bgmTracks[bgmIndex];
+    if (!t) return;
+    localStorage.setItem('aether_default_bgm', t.key);
+    syncMusicDeck();
+  };
 
   function initBgmPlayer() {
     var player = document.getElementById('player');
@@ -222,8 +238,17 @@
           sel.innerHTML = list.map(function (t, i) {
             return '<option value="' + i + '">' + (i + 1) + '. ' + t.title + '</option>';
           }).join('');
+          var savedKey = localStorage.getItem('aether_default_bgm');
+          var startIdx = 0;
+          if (savedKey) {
+            for (var k = 0; k < list.length; k++) {
+              if (list[k].key === savedKey) { startIdx = k; break; }
+            }
+          }
+          bgmIndex = startIdx;
+          sel.value = String(startIdx);
           audio.volume = 0.8;
-          audio.src = '/' + list[0].file;
+          audio.src = '/' + list[startIdx].file;
           syncMusicDeck();
         });
     } else {
