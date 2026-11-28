@@ -1,53 +1,102 @@
 @page "/"
 @page "/index.html"
 @inject ArchiveDataService Archive
+@inject MemorialDbService Db
 
 <PageTitle>深空之眼档案馆</PageTitle>
 
-<div class="layout">
-    <aside class="side">
-        <div class="st">修正者图鉴</div>
-        <a data-faction="全部" class="on" onclick="archiveFilterModifiers('全部',this)">全部<span class="n">@Archive.Modifiers.Count</span></a>
-        @foreach (var f in Factions)
-        {
-            var cnt = Archive.Modifiers.Count(m => m.Faction == f);
-            <a data-faction="@f" onclick="archiveFilterModifiers('@f',this)">
-                <img class="icb" src="/@ArchiveDataService.GetFactionIcon(f)" alt="@f" />@f<span class="n">@cnt</span>
-            </a>
-        }
-    </aside>
-
-    <div>
-        <div style="margin:0 0 12px">
-            <input type="search" id="q" placeholder="搜索修正者、属性、神系…" oninput="archiveFilterModifiers()" />
+<div style="background:linear-gradient(135deg,rgba(18,30,51,0.92),rgba(14,22,38,0.95));border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:24px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px">
+        <div style="max-width:720px">
+            <div style="color:var(--gold);font-size:13px;letter-spacing:3px;font-weight:700;margin-bottom:6px">AETHER GAZER MEMORIAL ARCHIVE</div>
+            <h2 style="margin:0 0 10px;border:none;padding:0;font-size:24px;color:var(--text)">致所有在盖亚世界同行过的管理员</h2>
+            <p style="margin:0;color:#cdd9ec;line-height:1.85;font-size:14.5px">
+                本站为《深空之眼》非官方同人纪念档案馆，旨在完整保存修正者设定、权钥与钥从背景、心链档案、主线剧情、美术立绘、CG 与游戏原声。
+                站点数据整合自 <b>深空之眼 BWIKI</b> 与客户端 <b>v5.3.6</b> 原生资源解包，基于 <b>.NET 10 Blazor + SQLite + Nginx</b> 长期托管维护。
+            </p>
         </div>
-        <p class="count" id="count">共 @Archive.Modifiers.Count 名修正者</p>
-
-        <div class="grid" id="modifier-grid">
-            @foreach (var m in Archive.Modifiers)
-            {
-                var fColor = ArchiveDataService.GetFactionColor(m.Faction);
-                var fIcon = ArchiveDataService.GetFactionIcon(m.Faction);
-                var eIcon = ArchiveDataService.GetElementIcon(m.Element);
-                <div class="card" data-faction="@m.Faction" data-search="@($"{m.Name} {m.Element} {m.Faction} {m.Mechanism} {m.Rarity}")">
-                    <div class="fbar" style="background:@fColor"></div>
-                    <img loading="lazy" src="/@m.Portrait" alt="@m.Name" />
-                    <a href="/modifiers/@m.Slug">@m.Name</a>
-                    <div class="meta">
-                        <span class="badge @m.Rarity">@m.Rarity</span>
-                        <span class="badge"><img class="ic" src="/@fIcon" alt="@m.Faction" />@m.Faction</span>
-                        <span class="badge"><img class="ic" src="/@eIcon" alt="@m.Element" />@m.Element</span>
-                        @if (!string.IsNullOrEmpty(m.CombatType))
-                        {
-                            <span class="badge">@m.CombatType</span>
-                        }
-                    </div>
-                </div>
-            }
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <a href="/modifiers" style="background:linear-gradient(90deg,#f5d67b,#57c7e3);color:#081120;font-weight:700;text-decoration:none;padding:9px 18px;border-radius:999px;font-size:14px">浏览修正者图鉴 →</a>
+            <a href="/guestbook" style="border:1px solid var(--gold);color:var(--gold);text-decoration:none;padding:8px 16px;border-radius:999px;font-size:14px">管理员留言墙 (@GuestbookCount)</a>
         </div>
     </div>
 </div>
 
+<h2>本站馆藏与资料信息</h2>
+<div class="grid" style="margin-bottom:28px">
+    <a href="/modifiers" class="card" style="text-decoration:none">
+        <div class="fbar" style="background:var(--gold)"></div>
+        <div style="font-size:28px;font-weight:800;color:var(--gold)">@Archive.Modifiers.Count</div>
+        <div style="font-weight:700;color:var(--text);margin-top:4px">修正者档案</div>
+        <div class="meta">含 1-5 级心链全文与 @Archive.Modifiers.Sum(m => m.AudioFiles.Count) 条中文语音试听</div>
+    </a>
+    <a href="/story" class="card" style="text-decoration:none">
+        <div class="fbar" style="background:var(--cyan)"></div>
+        <div style="font-size:28px;font-weight:800;color:var(--cyan)">@Archive.StoryChapters.Count</div>
+        <div style="font-weight:700;color:var(--text);margin-top:4px">主线剧情章节</div>
+        <div class="meta">收录 @Archive.StoryChapters.Sum(c => c.Stages.Count) 个关卡与 @Archive.StoryChapters.Sum(c => c.Dialogues.Count) 条对白</div>
+    </a>
+    <a href="/skins" class="card" style="text-decoration:none">
+        <div class="fbar" style="background:var(--pink)"></div>
+        <div style="font-size:28px;font-weight:800;color:var(--pink)">@Archive.Skins.Count</div>
+        <div style="font-weight:700;color:var(--text);margin-top:4px">皮肤与涂装</div>
+        <div class="meta">覆盖六大神系换装与活动限定涂装</div>
+    </a>
+    <a href="/cg" class="card" style="text-decoration:none">
+        <div class="fbar" style="background:var(--purple)"></div>
+        <div style="font-size:28px;font-weight:800;color:var(--purple)">@(Archive.CgCategories.Sum(c => c.Items.Count) + Archive.WallpaperCategories.Sum(w => w.Items.Count))</div>
+        <div style="font-weight:700;color:var(--text);margin-top:4px">CG 与高清立绘壁纸</div>
+        <div class="meta">含 @Archive.CgCategories.Sum(c => c.Items.Count) 张剧情 CG 与 @Archive.WallpaperCategories.Sum(w => w.Items.Count) 张壁纸</div>
+    </a>
+    <a href="/functors" class="card" style="text-decoration:none">
+        <div class="fbar" style="background:var(--teal)"></div>
+        <div style="font-size:28px;font-weight:800;color:var(--teal)">@Archive.Functors.Count / @Archive.Sigils.Count</div>
+        <div style="font-weight:700;color:var(--text);margin-top:4px">权钥与刻印图鉴</div>
+        <div class="meta">@Archive.Functors.Count 件专属权钥钥从 · @Archive.Sigils.Count 套刻印</div>
+    </a>
+    <a href="/world#archives" class="card" style="text-decoration:none">
+        <div class="fbar" style="background:var(--sky)"></div>
+        <div style="font-size:28px;font-weight:800;color:var(--sky)">@Archive.LoreArchives.Count</div>
+        <div style="font-weight:700;color:var(--text);margin-top:4px">官方档案文献</div>
+        <div class="meta">另含 @Archive.World.Glossary.Count 条设定名词与 @Archive.BgmTracks.Count 首原声 BGM</div>
+    </a>
+</div>
+
+<h2>《深空之眼》大事记</h2>
+<p class="count">从初入盖亚世界到终章留存，记录《深空之眼》的重要版本与剧情里程碑</p>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+    @foreach (var ev in Chronicle)
+    {
+        <div style="background:var(--panel);border:1px solid var(--line);border-left:4px solid @ev.Color;border-radius:12px;padding:14px 18px">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+                <strong style="font-size:16px;color:var(--text)">@ev.Title</strong>
+                <span class="badge" style="color:@ev.Color;border-color:@ev.Color">@ev.DateOrVersion</span>
+            </div>
+            <div style="color:#cdd9ec;font-size:13.5px;line-height:1.75">@ev.Summary</div>
+        </div>
+    }
+</div>
+
 @code {
-    private static readonly string[] Factions = ["奥山", "尼罗", "真樱", "圣树", "众星", "天垣"];
+    private int GuestbookCount { get; set; }
+
+    private sealed record ChronicleItem(string DateOrVersion, string Title, string Summary, string Color);
+
+    private static readonly ChronicleItem[] Chronicle =
+    [
+        new("2022.04 · 公测启航", "《深空之眼》全平台公测（序章 - 第九章）", "管理员初入盖亚世界（Gaea.Zero），以「源世界」开篇，经历艾因索菲、诺伊汉萨智械危机（1-5章）与真樱笹波五家风波（6-9章），确立修正者对抗视骸的世界观基石。", "var(--gold)"),
+        new("2022.05 · 1.0 - 1.1", "「碧蔷红薇」与「谜蝶所归处」", "首个大型版本活动开启，围绕奥西里斯与冥王的人格羁绊以及骸震废墟中的黑蝶展开；夏什瓦特与诺伊汉萨支线进一步拓展。", "var(--teal)"),
+        new("2022.07 · 1.2", "夏日版本「逆潮鲸歌」", "活动剧情「荒岛迷踪」带领众人出海探索，斩浪·丝卡蒂登场，成为早期最具代表性的夏日记忆之一。", "var(--cyan)"),
+        new("2022.12 · 1.6", "「空白之梦」——实验体 0704 与诗蔻蒂", "主线第十二章「空白之梦」（梦纱/游园/追忆三篇）上线，围绕夺取权钥事件与少女诗蔻蒂展开，成为玩家公认的剧情高光篇章。", "var(--purple)"),
+        new("2023.04 · 2.0 一周年", "「暮起云歌」——国风原质区虚恒揭幕", "一周年庆典版本开启，盖亚生成的第一个原质区「虚恒」登场，天垣神系青君·孟章、十曜·金乌、太一·庚辰（2.1 赤宵天倾）等角色陆续亮相。", "var(--sky)"),
+        new("2023 - 2024 · 2.x - 3.x", "世界版图扩展与神系交汇", "历经「龙偃夜明」（2.2）、欧莫菲斯「百年盛典」、塔拉与弥楼衍群像故事，主线从第十三章推进至第十八章「人神倾落」，各原质区命运逐渐收束。", "var(--pink)"),
+        new("2025 - 2026 · 4.x - 5.1", "「知北游」「览宙合」与「入无间」", "五周年庆版本「览宙合」（5.0）与「入无间」（5.1）上线，补全主线终段剧情与双司镇命·无常、怀阳·羲和、锻玉·武罗等压轴修正者。", "var(--green)"),
+        new("v5.3.6 · 档案馆留存", "客户端归档与深空之眼档案馆上线", "本纪念档案馆完成 v5.3.6 客户端核心配置、57 个主线章节、84 名修正者心链与中文语音、157 份文献及原声 BGM 的结构化留存，供管理员随时回望。", "var(--gold)")
+    ];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var entries = await Db.GetGuestbookEntriesAsync(1000);
+        GuestbookCount = entries.Count;
+    }
 }

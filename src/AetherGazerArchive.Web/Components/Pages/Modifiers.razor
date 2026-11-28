@@ -1,0 +1,52 @@
+@page "/modifiers"
+@inject ArchiveDataService Archive
+
+<PageTitle>修正者图鉴 · 深空之眼档案馆</PageTitle>
+
+<div class="layout">
+    <aside class="side">
+        <div class="st">修正者图鉴</div>
+        <a data-faction="全部" class="on" onclick="archiveFilterModifiers('全部',this)">全部<span class="n">@Archive.Modifiers.Count</span></a>
+        @foreach (var f in Factions)
+        {
+            var cnt = Archive.Modifiers.Count(m => m.Faction == f);
+            <a data-faction="@f" onclick="archiveFilterModifiers('@f',this)">
+                <img class="icb" src="/@ArchiveDataService.GetFactionIcon(f)" alt="@f" />@f<span class="n">@cnt</span>
+            </a>
+        }
+    </aside>
+
+    <div>
+        <div style="margin:0 0 12px">
+            <input type="search" id="q" placeholder="搜索修正者、属性、神系…" oninput="archiveFilterModifiers()" />
+        </div>
+        <p class="count" id="count">共 @Archive.Modifiers.Count 名修正者</p>
+
+        <div class="grid" id="modifier-grid">
+            @foreach (var m in Archive.Modifiers)
+            {
+                var fColor = ArchiveDataService.GetFactionColor(m.Faction);
+                var fIcon = ArchiveDataService.GetFactionIcon(m.Faction);
+                var eIcon = ArchiveDataService.GetElementIcon(m.Element);
+                <div class="card" data-faction="@m.Faction" data-search="@($"{m.Name} {m.Element} {m.Faction} {m.Mechanism} {m.Rarity}")">
+                    <div class="fbar" style="background:@fColor"></div>
+                    <img loading="lazy" src="/@m.Portrait" alt="@m.Name" />
+                    <a href="/modifiers/@m.Slug">@m.Name</a>
+                    <div class="meta">
+                        <span class="badge @m.Rarity">@m.Rarity</span>
+                        <span class="badge"><img class="ic" src="/@fIcon" alt="@m.Faction" />@m.Faction</span>
+                        <span class="badge"><img class="ic" src="/@eIcon" alt="@m.Element" />@m.Element</span>
+                        @if (!string.IsNullOrEmpty(m.CombatType))
+                        {
+                            <span class="badge">@m.CombatType</span>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private static readonly string[] Factions = ["奥山", "尼罗", "真樱", "圣树", "众星", "天垣"];
+}
