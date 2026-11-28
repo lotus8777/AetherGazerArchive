@@ -1811,3 +1811,7 @@ body:has(.sc-shell) { padding-bottom: 0; }
 }
 .sc-gh-btn:hover { transform: translateY(-2px); color: #fff; border-color: #ff9ec0; }
 :root[data-theme="light"] .gsearch-item img { background: #e6edf7; }
+
+/* Portrait mobile wallpapers grid */
+#bbs-mobile .wpgrid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+#bbs-mobile .wpgrid img { aspect-ratio: 9 / 16; object-fit: cover; object-position: center 15%; }
