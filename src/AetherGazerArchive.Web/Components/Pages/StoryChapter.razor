@@ -9,6 +9,7 @@
 }
 else
 {
+    var totalDlgs = Chapter.Stages.Sum(s => s.Nodes.Sum(n => n.Dialogues.Count)) + Chapter.Dialogues.Count;
     <PageTitle>@Chapter.Title · 剧情阅读 · 深空之眼档案馆</PageTitle>
     <p style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
         <a href="/story" style="color:var(--cyan);text-decoration:none">← 返回剧情档案</a>
@@ -25,7 +26,7 @@ else
     </p>
 
     <h2>@(string.IsNullOrEmpty(Chapter.ChapterNum) ? "" : $"第 {Chapter.ChapterNum} 章 · ")@Chapter.Title</h2>
-    <p class="count">共 @Chapter.Stages.Count 个关卡 · @Chapter.Stages.Sum(s => s.Nodes.Count) 个剧情节点@(Chapter.Dialogues.Count > 0 ? $" · {Chapter.Dialogues.Count} 条剧情对白" : "")</p>
+    <p class="count">共 @Chapter.Stages.Count 个关卡 · @Chapter.Stages.Sum(s => s.Nodes.Count) 个剧情节点@(totalDlgs > 0 ? $" · {totalDlgs} 条剧情对白" : "")</p>
 
     <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
         @foreach (var st in Chapter.Stages)
@@ -39,14 +40,42 @@ else
                     <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
                         @foreach (var node in st.Nodes)
                         {
+                            var hasBgm = !string.IsNullOrEmpty(node.BgmKey) && Archive.BgmTracks.Any(b => b.Key == node.BgmKey);
                             <div style="padding:10px 12px;background:var(--panel2);border-left:3px solid var(--cyan);border-radius:8px">
-                                @if (!string.IsNullOrEmpty(node.Name))
+                                @if (!string.IsNullOrEmpty(node.Name) || hasBgm)
                                 {
-                                    <div style="font-weight:700;font-size:14px;color:var(--cyan);margin-bottom:4px">@node.Name</div>
+                                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px">
+                                        @if (!string.IsNullOrEmpty(node.Name))
+                                        {
+                                            <div style="font-weight:700;font-size:14px;color:var(--cyan)">@node.Name</div>
+                                        }
+                                        @if (hasBgm)
+                                        {
+                                            <button type="button" class="gsearch-btn" style="padding:3px 10px;font-size:12px" onclick="playBgmKey('@node.BgmKey')">♫ 播放剧情配乐</button>
+                                        }
+                                    </div>
                                 }
                                 @if (!string.IsNullOrEmpty(node.Desc))
                                 {
                                     <div style="font-size:13.5px;line-height:1.75;color:#cdd9ec;white-space:pre-line">@node.Desc</div>
+                                }
+                                @if (node.Dialogues.Count > 0)
+                                {
+                                    <details class="story-script">
+                                        <summary>📖 展开完整剧情对话（@node.Dialogues.Count 句）</summary>
+                                        <div class="story-lines">
+                                            @foreach (var line in node.Dialogues)
+                                            {
+                                                <div class="story-line">
+                                                    @if (!string.IsNullOrEmpty(line.Speaker))
+                                                    {
+                                                        <span class="story-spk">@line.Speaker：</span>
+                                                    }
+                                                    @line.Content
+                                                </div>
+                                            }
+                                        </div>
+                                    </details>
                                 }
                             </div>
                         }

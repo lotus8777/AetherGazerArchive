@@ -64,6 +64,22 @@ public sealed class StoryNode
     public int Id { get; set; }
     public string Name { get; set; } = "";
     public string Desc { get; set; } = "";
+    public string BgmKey { get; set; } = "";
+    public List<StoryDialogue> Dialogues { get; set; } = [];
+}
+
+public sealed class StorySubtitle
+{
+    public string Id { get; set; } = "";
+    public string Title { get; set; } = "";
+    public List<StorySubtitleLine> Lines { get; set; } = [];
+}
+
+public sealed class StorySubtitleLine
+{
+    public double StartSec { get; set; }
+    public double EndSec { get; set; }
+    public string Content { get; set; } = "";
 }
 
 public sealed class StoryDialogue

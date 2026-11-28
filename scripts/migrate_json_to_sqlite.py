@@ -244,9 +244,35 @@ CREATE TABLE IF NOT EXISTS StoryNodes (
     StageRowId INTEGER NOT NULL,
     SortOrder INTEGER NOT NULL,
     Name TEXT NOT NULL DEFAULT '',
-    Desc TEXT NOT NULL DEFAULT ''
+    Desc TEXT NOT NULL DEFAULT '',
+    BgmKey TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS IX_StoryNodes_StageRowId ON StoryNodes(StageRowId, SortOrder);
+
+CREATE TABLE IF NOT EXISTS StoryNodeDialogues (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    NodeRowId INTEGER NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    Speaker TEXT NOT NULL DEFAULT '',
+    Content TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_StoryNodeDialogues_NodeRowId ON StoryNodeDialogues(NodeRowId, SortOrder);
+
+CREATE TABLE IF NOT EXISTS StorySubtitles (
+    Id TEXT PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Title TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS StorySubtitleLines (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    SubtitleId TEXT NOT NULL,
+    SortOrder INTEGER NOT NULL,
+    StartSec REAL NOT NULL DEFAULT 0,
+    EndSec REAL NOT NULL DEFAULT 0,
+    Content TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_StorySubtitleLines_SubtitleId ON StorySubtitleLines(SubtitleId, SortOrder);
 
 CREATE TABLE IF NOT EXISTS StoryDialogues (
     Id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -293,7 +319,10 @@ CATALOG_TABLES = [
     "MusicAlbumTracks",
     "MusicAlbums",
     "BgmTracks",
+    "StorySubtitleLines",
+    "StorySubtitles",
     "StoryDialogues",
+    "StoryNodeDialogues",
     "StoryNodes",
     "StoryStages",
     "StoryChapters",
@@ -341,12 +370,11 @@ def migrate(data_dir: Path, db_path: Path) -> None:
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(db_path))
     try:
+        for tbl in CATALOG_TABLES:
+            conn.execute(f"DROP TABLE IF EXISTS {tbl}")
         conn.executescript(SCHEMA_SQL)
         cur = conn.cursor()
         cur.execute("BEGIN")
-
-        for tbl in CATALOG_TABLES:
-            cur.execute(f"DELETE FROM {tbl}")
 
         # 1. modifiers.json
         for idx, m in enumerate(load_json(data_dir, "modifiers.json")):
@@ -529,9 +557,15 @@ def migrate(data_dir: Path, db_path: Path) -> None:
                 stage_row_id = cur.lastrowid
                 for k, nd in enumerate(st.get("nodes") or []):
                     cur.execute(
-                        "INSERT INTO StoryNodes (NodeId, StageRowId, SortOrder, Name, Desc) VALUES (?, ?, ?, ?, ?)",
-                        (i(nd.get("id")), stage_row_id, k, s(nd.get("name")), s(nd.get("desc"))),
+                        "INSERT INTO StoryNodes (NodeId, StageRowId, SortOrder, Name, Desc, BgmKey) VALUES (?, ?, ?, ?, ?, ?)",
+                        (i(nd.get("id")), stage_row_id, k, s(nd.get("name")), s(nd.get("desc")), s(nd.get("bgmKey"))),
                     )
+                    node_row_id = cur.lastrowid
+                    for d_idx, dlg in enumerate(nd.get("dialogues") or []):
+                        cur.execute(
+                            "INSERT INTO StoryNodeDialogues (NodeRowId, SortOrder, Speaker, Content) VALUES (?, ?, ?, ?)",
+                            (node_row_id, d_idx, s(dlg.get("speaker")), s(dlg.get("content"))),
+                        )
             for j, dlg in enumerate(ch.get("dialogues") or []):
                 cur.execute(
                     "INSERT INTO StoryDialogues (ChapterId, SortOrder, Speaker, Content) VALUES (?, ?, ?, ?)",
@@ -563,6 +597,21 @@ def migrate(data_dir: Path, db_path: Path) -> None:
                         1 if tr.get("playable") else 0,
                     ),
                 )
+
+        # 13. story_subtitles.json (optional)
+        sub_path = data_dir / "story_subtitles.json"
+        if sub_path.is_file():
+            for idx, sub in enumerate(load_json(data_dir, "story_subtitles.json")):
+                sid = s(sub.get("id"))
+                cur.execute(
+                    "INSERT INTO StorySubtitles (Id, SortOrder, Title) VALUES (?, ?, ?)",
+                    (sid, idx, s(sub.get("title"))),
+                )
+                for j, ln in enumerate(sub.get("lines") or []):
+                    cur.execute(
+                        "INSERT INTO StorySubtitleLines (SubtitleId, SortOrder, StartSec, EndSec, Content) VALUES (?, ?, ?, ?, ?)",
+                        (sid, j, float(ln.get("startSec") or 0), float(ln.get("endSec") or 0), s(ln.get("content"))),
+                    )
 
         conn.commit()
 

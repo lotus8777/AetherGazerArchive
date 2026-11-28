@@ -18,6 +18,7 @@ public sealed class ArchiveDataService
     public WorldData World { get; }
     public IReadOnlyList<LoreArchiveItem> LoreArchives { get; }
     public IReadOnlyList<StoryChapter> StoryChapters { get; }
+    public IReadOnlyList<StorySubtitle> StorySubtitles { get; }
     public IReadOnlyList<BgmTrack> BgmTracks { get; }
     public IReadOnlyList<MusicAlbum> MusicAlbums { get; }
 
@@ -58,6 +59,7 @@ public sealed class ArchiveDataService
         World = LoadWorld(conn);
         LoreArchives = LoadLoreArchives(conn);
         StoryChapters = LoadStoryChapters(conn);
+        StorySubtitles = LoadStorySubtitles(conn);
         BgmTracks = LoadBgmTracks(conn);
         MusicAlbums = LoadMusicAlbums(conn);
 
@@ -462,14 +464,32 @@ public sealed class ArchiveDataService
                 ch.Stages.Add(stage);
         });
 
-        ReadEach(conn, "SELECT NodeId, StageRowId, Name, Desc FROM StoryNodes ORDER BY SortOrder", r =>
+        var nodeMap = new Dictionary<long, StoryNode>();
+
+        ReadEach(conn, "SELECT RowId, NodeId, StageRowId, Name, Desc, BgmKey FROM StoryNodes ORDER BY SortOrder", r =>
         {
-            if (stageMap.TryGetValue(r.GetInt64(1), out var stage))
-                stage.Nodes.Add(new StoryNode
+            var rowId = r.GetInt64(0);
+            if (stageMap.TryGetValue(r.GetInt64(2), out var stage))
+            {
+                var node = new StoryNode
                 {
-                    Id = r.GetInt32(0),
-                    Name = Str(r, 2),
-                    Desc = Str(r, 3)
+                    Id = r.GetInt32(1),
+                    Name = Str(r, 3),
+                    Desc = Str(r, 4),
+                    BgmKey = Str(r, 5)
+                };
+                nodeMap[rowId] = node;
+                stage.Nodes.Add(node);
+            }
+        });
+
+        ReadEach(conn, "SELECT NodeRowId, Speaker, Content FROM StoryNodeDialogues ORDER BY SortOrder", r =>
+        {
+            if (nodeMap.TryGetValue(r.GetInt64(0), out var node))
+                node.Dialogues.Add(new StoryDialogue
+                {
+                    Speaker = Str(r, 1),
+                    Content = Str(r, 2)
                 });
         });
 
@@ -480,6 +500,29 @@ public sealed class ArchiveDataService
                 {
                     Speaker = Str(r, 1),
                     Content = Str(r, 2)
+                });
+        });
+
+        return list;
+    }
+
+    private static List<StorySubtitle> LoadStorySubtitles(SqliteConnection conn)
+    {
+        var list = ReadList(conn, "SELECT Id, Title FROM StorySubtitles ORDER BY SortOrder", r => new StorySubtitle
+        {
+            Id = Str(r, 0),
+            Title = Str(r, 1)
+        });
+        var map = list.ToDictionary(s => s.Id, StringComparer.Ordinal);
+
+        ReadEach(conn, "SELECT SubtitleId, StartSec, EndSec, Content FROM StorySubtitleLines ORDER BY SortOrder", r =>
+        {
+            if (map.TryGetValue(Str(r, 0), out var sub))
+                sub.Lines.Add(new StorySubtitleLine
+                {
+                    StartSec = r.GetDouble(1),
+                    EndSec = r.GetDouble(2),
+                    Content = Str(r, 3)
                 });
         });
 

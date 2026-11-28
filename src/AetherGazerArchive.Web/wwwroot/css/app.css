@@ -1085,3 +1085,12 @@ body:has(.sc-shell) { padding-bottom: 0; }
   .sc-chibi { width: 200px; margin-bottom: -10px; }
   .sc-counter-row { gap: 10px; }
 }
+
+/* Story full script & cutscene subtitles */
+.story-script { margin-top: 10px; background: rgba(10, 16, 30, 0.72); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.story-script summary { cursor: pointer; font-weight: 700; color: var(--cyan); font-size: 13.5px; }
+.story-lines { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; max-height: 440px; overflow-y: auto; padding-right: 4px; }
+.story-line { font-size: 13.5px; line-height: 1.75; color: #cdd9ec; border-bottom: 1px solid rgba(34, 52, 90, 0.45); padding-bottom: 6px; }
+.story-line:last-child { border-bottom: none; padding-bottom: 0; }
+.story-spk { color: var(--gold); font-weight: 700; margin-right: 6px; }
+.story-ts { font-size: 11.5px; color: var(--cyan); font-variant-numeric: tabular-nums; margin-right: 8px; }
