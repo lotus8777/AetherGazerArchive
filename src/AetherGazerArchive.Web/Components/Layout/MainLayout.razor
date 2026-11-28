@@ -25,9 +25,13 @@
         </nav>
         <div class="head-actions">
             <div class="theme-switch" id="theme-switch" data-permanent role="group" aria-label="主题切换">
-                <button type="button" data-theme-opt="auto" onclick="setThemeMode('auto')" title="跟随系统">Auto</button>
-                <button type="button" data-theme-opt="dark" onclick="setThemeMode('dark')" title="深色模式">Dark</button>
-                <button type="button" data-theme-opt="light" onclick="setThemeMode('light')" title="浅色模式">Light</button>
+                <button type="button" data-theme-opt="auto" onclick="setThemeMode('auto')" title="自动（跟随系统）" aria-label="自动（跟随系统）"><b>A</b></button>
+                <button type="button" data-theme-opt="dark" onclick="setThemeMode('dark')" title="深色模式" aria-label="深色模式">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <button type="button" data-theme-opt="light" onclick="setThemeMode('light')" title="浅色模式" aria-label="浅色模式">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
             </div>
             <button type="button" id="bgm-master-btn" class="gsearch-btn icon-btn" data-permanent onclick="toggleBgm()" title="开关背景音乐">
                 <span>🎵 <b id="bgm-state">关</b></span>

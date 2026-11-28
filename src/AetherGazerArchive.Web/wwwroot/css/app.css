@@ -1542,13 +1542,18 @@ body:has(.sc-shell) { padding-bottom: 0; }
   gap: 2px;
 }
 .theme-switch button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: grid;
+  place-items: center;
   border: none;
   border-radius: 999px;
   background: transparent;
   color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1;
   cursor: pointer;
   transition: .15s;
 }
