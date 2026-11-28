@@ -769,3 +769,11 @@ a.chip:hover { border-color: var(--cyan); color: var(--text); }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
 .two-col > div > h2:first-child { margin-top: 36px; }
 @media (max-width: 980px) { .two-col { grid-template-columns: 1fr; } }
+
+/* clickable chapter cards (story page) */
+a.chapter-card { display: flex; flex-direction: column; text-decoration: none; color: var(--text); cursor: pointer; }
+a.chapter-card .ch-title { font-size: 17px; font-weight: 700; margin-top: 4px; line-height: 1.45; transition: color .15s; }
+a.chapter-card:hover .ch-title { color: var(--cyan); }
+a.chapter-card .meta { flex: 1; }
+a.chapter-card .ch-go { margin-top: 10px; font-size: 12.5px; color: var(--muted); transition: .15s; }
+a.chapter-card:hover .ch-go { color: var(--gold); transform: translateX(3px); }

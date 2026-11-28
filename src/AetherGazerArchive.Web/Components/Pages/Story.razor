@@ -20,9 +20,9 @@
             <div class="grid">
                 @foreach (var ch in Archive.StoryChapters)
                 {
-                    <div class="card">
+                    <a class="card chapter-card" href="/story/@ch.Id">
                         <div class="fbar" style="background:linear-gradient(90deg,var(--gold),var(--cyan))"></div>
-                        <a href="/story/@ch.Id">@(string.IsNullOrEmpty(ch.ChapterNum) ? "" : $"第 {ch.ChapterNum} 章 · ")@ch.Title</a>
+                        <div class="ch-title">@(string.IsNullOrEmpty(ch.ChapterNum) ? "" : $"第 {ch.ChapterNum} 章 · ")@ch.Title</div>
                         <div class="meta">
                             <span class="badge">@ch.Stages.Count 关卡</span>
                             <span class="badge">@ch.Stages.Sum(s => s.Nodes.Count) 剧情节点</span>
@@ -31,7 +31,8 @@
                                 <span class="badge S">@ch.Dialogues.Count 对白</span>
                             }
                         </div>
-                    </div>
+                        <div class="ch-go">进入章节 →</div>
+                    </a>
                 }
             </div>
         </section>
