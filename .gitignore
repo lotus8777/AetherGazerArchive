@@ -1,0 +1,14 @@
+bin/
+obj/
+publish/
+legacy-html/
+game-dump/
+tools/
+.vs/
+*.user
+*.db
+*.db-shm
+*.db-wal
+*.tar
+*.tar.gz
+*.zip

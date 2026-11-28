@@ -1,0 +1,221 @@
+namespace AetherGazerArchive.Web.Models;
+
+public sealed class ModifierInfo
+{
+    public string Slug { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string ShortName { get; set; } = "";
+    public string Portrait { get; set; } = "";
+    public string Rarity { get; set; } = "";
+    public string Faction { get; set; } = "";
+    public string Element { get; set; } = "";
+    public string CombatType { get; set; } = "";
+    public string Mechanism { get; set; } = "";
+    public string Obtain { get; set; } = "";
+    public string FunctorName { get; set; } = "";
+    public string FunctorIcon { get; set; } = "";
+    public string KeyfromName { get; set; } = "";
+    public string KeyfromIcon { get; set; } = "";
+    public string Bio { get; set; } = "";
+    public string OfficialDesc { get; set; } = "";
+    public string WeaponDesc { get; set; } = "";
+    public List<HeartChainItem> HeartChains { get; set; } = [];
+    public string AnecdoteTitle { get; set; } = "";
+    public string AnecdoteContent { get; set; } = "";
+    public List<string> VoiceLines { get; set; } = [];
+    public List<string> AudioFiles { get; set; } = [];
+    public List<SkinGalleryItem> Skins { get; set; } = [];
+    public List<SkillInfo> Skills { get; set; } = [];
+    public List<ArchiveEntry> Archive { get; set; } = [];
+}
+
+public sealed class HeartChainItem
+{
+    public string Title { get; set; } = "";
+    public string Content { get; set; } = "";
+}
+
+public sealed class LoreArchiveItem
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public string Content { get; set; } = "";
+}
+
+public sealed class StoryChapter
+{
+    public int Id { get; set; }
+    public string ChapterNum { get; set; } = "";
+    public string Title { get; set; } = "";
+    public List<StoryStage> Stages { get; set; } = [];
+    public List<StoryDialogue> Dialogues { get; set; } = [];
+}
+
+public sealed class StoryStage
+{
+    public int Id { get; set; }
+    public string StageNum { get; set; } = "";
+    public string Name { get; set; } = "";
+    public List<StoryNode> Nodes { get; set; } = [];
+}
+
+public sealed class StoryNode
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public string Desc { get; set; } = "";
+}
+
+public sealed class StoryDialogue
+{
+    public string Speaker { get; set; } = "";
+    public string Content { get; set; } = "";
+}
+
+public sealed class BgmTrack
+{
+    public string Key { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string File { get; set; } = "";
+}
+
+public sealed class SkinGalleryItem
+{
+    public string Image { get; set; } = "";
+    public string Caption { get; set; } = "";
+}
+
+public sealed class SkillInfo
+{
+    public string Slot { get; set; } = "";
+    public string Icon { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Element { get; set; } = "";
+    public string Cooldown { get; set; } = "";
+    public string Cost { get; set; } = "";
+    public string Description { get; set; } = "";
+}
+
+public sealed class ArchiveEntry
+{
+    public string Label { get; set; } = "";
+    public string Value { get; set; } = "";
+}
+
+public sealed class SkinItem
+{
+    public string Name { get; set; } = "";
+    public string Faction { get; set; } = "";
+    public string Image { get; set; } = "";
+    public string ModifierName { get; set; } = "";
+    public string ModifierSlug { get; set; } = "";
+    public string Obtain { get; set; } = "";
+}
+
+public sealed class FunctorItem
+{
+    public string FunctorName { get; set; } = "";
+    public string FunctorIcon { get; set; } = "";
+    public string ModifierName { get; set; } = "";
+    public string ModifierSlug { get; set; } = "";
+    public string Faction { get; set; } = "";
+    public string KeyfromName { get; set; } = "";
+    public string KeyfromIcon { get; set; } = "";
+}
+
+public sealed class SigilItem
+{
+    public string Name { get; set; } = "";
+    public string Category { get; set; } = "";
+    public string Icon { get; set; } = "";
+    public string Quote { get; set; } = "";
+    public List<string> Badges { get; set; } = [];
+    public string Effect { get; set; } = "";
+}
+
+public sealed class CgCategory
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public List<CgItem> Items { get; set; } = [];
+}
+
+public sealed class CgItem
+{
+    public string Title { get; set; } = "";
+    public string Image { get; set; } = "";
+}
+
+public sealed class WallpaperCategory
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public List<WallpaperItem> Items { get; set; } = [];
+}
+
+public sealed class WallpaperItem
+{
+    public string Title { get; set; } = "";
+    public string Alt { get; set; } = "";
+    public string Resolution { get; set; } = "";
+    public string Image { get; set; } = "";
+}
+
+public sealed class StoryData
+{
+    public List<MainStoryItem> Main { get; set; } = [];
+    public List<EventStoryItem> Events { get; set; } = [];
+    public List<CharStoryItem> Chars { get; set; } = [];
+}
+
+public sealed class MainStoryItem
+{
+    public string Chapter { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Version { get; set; } = "";
+    public string Summary { get; set; } = "";
+}
+
+public sealed class EventStoryItem
+{
+    public string Title { get; set; } = "";
+    public string Version { get; set; } = "";
+    public string Summary { get; set; } = "";
+}
+
+public sealed class CharStoryItem
+{
+    public string ModifierName { get; set; } = "";
+    public string Story { get; set; } = "";
+}
+
+public sealed class WorldData
+{
+    public List<FactionInfo> Factions { get; set; } = [];
+    public List<GlossaryItem> Glossary { get; set; } = [];
+    public List<TimelineItem> Timeline { get; set; } = [];
+}
+
+public sealed class FactionInfo
+{
+    public string Name { get; set; } = "";
+    public string Color { get; set; } = "";
+    public string Icon { get; set; } = "";
+    public string Description { get; set; } = "";
+    public string SourceName { get; set; } = "";
+    public string SourceUrl { get; set; } = "";
+}
+
+public sealed class GlossaryItem
+{
+    public string Term { get; set; } = "";
+    public string Definition { get; set; } = "";
+}
+
+public sealed class TimelineItem
+{
+    public string Era { get; set; } = "";
+    public string Event { get; set; } = "";
+}
+
+public sealed record SearchResult(string Category, string Title, string Subtitle, string Url, string? Image = null);

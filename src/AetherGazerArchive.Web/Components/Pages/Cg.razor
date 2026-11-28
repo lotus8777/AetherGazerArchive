@@ -1,0 +1,41 @@
+@page "/cg"
+@page "/cg.html"
+@inject ArchiveDataService Archive
+
+<PageTitle>CG 画廊 · 深空之眼档案馆</PageTitle>
+
+<div class="layout">
+    <aside class="side">
+        <div class="st">CG 画廊</div>
+        @for (var i = 0; i < Archive.CgCategories.Count; i++)
+        {
+            var cat = Archive.CgCategories[i];
+            <a data-t="@cat.Id" class="@(i == 0 ? "on" : "")" onclick="archiveTab('@cat.Id',this)">@cat.Name<span class="n">@cat.Items.Count</span></a>
+        }
+    </aside>
+
+    <div>
+        @for (var i = 0; i < Archive.CgCategories.Count; i++)
+        {
+            var cat = Archive.CgCategories[i];
+            <section class="panel @(i == 0 ? "on" : "")" id="@cat.Id">
+                <h2>@cat.Name</h2>
+                <p class="count">共 @cat.Items.Count 张，点击看大图</p>
+                <div class="wpgrid">
+                    @foreach (var item in cat.Items)
+                    {
+                        <figure>
+                            <a href="/@item.Image" target="_blank">
+                                <img loading="lazy" src="/@item.Image" alt="@item.Title" />
+                            </a>
+                            <figcaption>
+                                <span>@item.Title</span>
+                                <a href="/@item.Image" download>下载</a>
+                            </figcaption>
+                        </figure>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+</div>

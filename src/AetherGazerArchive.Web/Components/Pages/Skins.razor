@@ -1,0 +1,71 @@
+@page "/skins"
+@page "/skins.html"
+@inject ArchiveDataService Archive
+
+<PageTitle>皮肤画廊 · 深空之眼档案馆</PageTitle>
+
+<div class="layout">
+    <aside class="side">
+        <div class="st">皮肤画廊</div>
+        <a data-t="all" class="on" onclick="archiveTab('all',this)">全部皮肤<span class="n">@Archive.Skins.Count</span></a>
+        @foreach (var f in Factions)
+        {
+            var cnt = Archive.Skins.Count(s => s.Faction == f);
+            <a data-t="@f" onclick="archiveTab('@f',this)">
+                <img class="icb" src="/@ArchiveDataService.GetFactionIcon(f)" alt="@f" />@f<span class="n">@cnt</span>
+            </a>
+        }
+    </aside>
+
+    <div>
+        <section class="panel on" id="all">
+            <h2>全部皮肤</h2>
+            <p class="count">共 @Archive.Skins.Count 套</p>
+            <div class="grid">
+                @foreach (var s in Archive.Skins)
+                {
+                    <div class="card">
+                        @if (!string.IsNullOrEmpty(s.Image))
+                        {
+                            <img loading="lazy" src="/@s.Image" alt="@s.Name" />
+                        }
+                        <a>@s.Name</a>
+                        <div class="meta">
+                            修正者：<a href="/modifiers/@s.ModifierSlug">@s.ModifierName</a><br />
+                            获取：@s.Obtain
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+
+        @foreach (var f in Factions)
+        {
+            var list = Archive.Skins.Where(s => s.Faction == f).ToList();
+            <section class="panel" id="@f">
+                <h2>@f</h2>
+                <p class="count">共 @list.Count 套</p>
+                <div class="grid">
+                    @foreach (var s in list)
+                    {
+                        <div class="card">
+                            @if (!string.IsNullOrEmpty(s.Image))
+                            {
+                                <img loading="lazy" src="/@s.Image" alt="@s.Name" />
+                            }
+                            <a>@s.Name</a>
+                            <div class="meta">
+                                修正者：<a href="/modifiers/@s.ModifierSlug">@s.ModifierName</a><br />
+                                获取：@s.Obtain
+                            </div>
+                        </div>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+</div>
+
+@code {
+    private static readonly string[] Factions = ["奥山", "尼罗", "真樱", "圣树", "众星", "天垣"];
+}

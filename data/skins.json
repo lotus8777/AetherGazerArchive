@@ -1,0 +1,562 @@
+[
+  {
+    "name": "温柔的回响",
+    "faction": "奥山",
+    "image": "",
+    "modifierName": "冰渊·波塞冬",
+    "modifierSlug": "bingyuan-bosaidong",
+    "obtain": "「碧海同歌」限时签到活动获取（澄灵海色额外内容）冰渊·波塞冬"
+  },
+  {
+    "name": "澄灵海色",
+    "faction": "奥山",
+    "image": "images/bingyuan-bosaidong/1.webp",
+    "modifierName": "冰渊·波塞冬",
+    "modifierSlug": "bingyuan-bosaidong",
+    "obtain": "「碧海同歌」限时签到活动获取冰渊·波塞冬"
+  },
+  {
+    "name": "白夜奇谭",
+    "faction": "奥山",
+    "image": "images/bingyuan-bosaidong/2.webp",
+    "modifierName": "冰渊·波塞冬",
+    "modifierSlug": "bingyuan-bosaidong",
+    "obtain": "换装商店购买冰渊·波塞冬"
+  },
+  {
+    "name": "南柯惊梦",
+    "faction": "奥山",
+    "image": "images/xiaokun-eniliyi/1.webp",
+    "modifierName": "小困·俄尼里伊",
+    "modifierSlug": "xiaokun-eniliyi",
+    "obtain": "周年庆典回馈累计消耗探测凭证兑换小困·俄尼里伊"
+  },
+  {
+    "name": "于月色中",
+    "faction": "奥山",
+    "image": "",
+    "modifierName": "幽月·塞勒涅",
+    "modifierSlug": "youyue-saileinie",
+    "obtain": "换装商店上架购买（海滩漫步额外内容）幽月·塞勒涅"
+  },
+  {
+    "name": "海滩漫步",
+    "faction": "奥山",
+    "image": "images/youyue-saileinie/2.webp",
+    "modifierName": "幽月·塞勒涅",
+    "modifierSlug": "youyue-saileinie",
+    "obtain": "换装商店上架购买幽月·塞勒涅"
+  },
+  {
+    "name": "冥夜鸢尾",
+    "faction": "奥山",
+    "image": "images/caooushi-hadisi/1.webp",
+    "modifierName": "操偶师·哈迪斯",
+    "modifierSlug": "caooushi-hadisi",
+    "obtain": "换装商店购买操偶师·哈迪斯"
+  },
+  {
+    "name": "忘川灯影",
+    "faction": "奥山",
+    "image": "images/caooushi-hadisi/2.webp",
+    "modifierName": "操偶师·哈迪斯",
+    "modifierSlug": "caooushi-hadisi",
+    "obtain": "换装商店购买操偶师·哈迪斯"
+  },
+  {
+    "name": "慵懒假日",
+    "faction": "奥山",
+    "image": "images/caooushi-hadisi/3.webp",
+    "modifierName": "操偶师·哈迪斯",
+    "modifierSlug": "caooushi-hadisi",
+    "obtain": "主题活动「龙偃夜明」活动获取操偶师·哈迪斯"
+  },
+  {
+    "name": "炫色夏虹",
+    "faction": "奥山",
+    "image": "images/xiguang-aertemisi/1.webp",
+    "modifierName": "曦光·阿尔忒弥斯",
+    "modifierSlug": "xiguang-aertemisi",
+    "obtain": "换装商店上架购买曦光·阿尔忒弥斯"
+  },
+  {
+    "name": "星之砂",
+    "faction": "奥山",
+    "image": "images/mengying-eniliyi/1.webp",
+    "modifierName": "梦影·俄尼里伊",
+    "modifierSlug": "mengying-eniliyi",
+    "obtain": "—梦影·俄尼里伊"
+  },
+  {
+    "name": "恋海",
+    "faction": "奥山",
+    "image": "images/chaoyin-bosaidong/1.webp",
+    "modifierName": "潮音·波塞冬",
+    "modifierSlug": "chaoyin-bosaidong",
+    "obtain": "公测200万预约奖励，邮件发放潮音·波塞冬"
+  },
+  {
+    "name": "浥轻尘",
+    "faction": "奥山",
+    "image": "images/chaoyin-bosaidong/2.webp",
+    "modifierName": "潮音·波塞冬",
+    "modifierSlug": "chaoyin-bosaidong",
+    "obtain": "换装商店购买潮音·波塞冬"
+  },
+  {
+    "name": "荆棘花之梦",
+    "faction": "奥山",
+    "image": "images/lihuan-hela/2.webp",
+    "modifierName": "黎幻·赫拉",
+    "modifierSlug": "lihuan-hela",
+    "obtain": "—黎幻·赫拉"
+  },
+  {
+    "name": "青空之境",
+    "faction": "奥山",
+    "image": "images/lihuan-hela/1.webp",
+    "modifierName": "黎幻·赫拉",
+    "modifierSlug": "lihuan-hela",
+    "obtain": "换装商店购买获得黎幻·赫拉"
+  },
+  {
+    "name": "完美合奏",
+    "faction": "尼罗",
+    "image": "images/bumiewangquan-helusi/2.webp",
+    "modifierName": "不灭王权·荷鲁斯",
+    "modifierSlug": "bumiewangquan-helusi",
+    "obtain": "「奇响派对」换装探测活动获取不灭王权·荷鲁斯"
+  },
+  {
+    "name": "炸毛警报",
+    "faction": "尼罗",
+    "image": "images/bumiewangquan-helusi/1.webp",
+    "modifierName": "不灭王权·荷鲁斯",
+    "modifierSlug": "bumiewangquan-helusi",
+    "obtain": "—不灭王权·荷鲁斯"
+  },
+  {
+    "name": "伪装",
+    "faction": "尼罗",
+    "image": "images/lingmao-basite/1.webp",
+    "modifierName": "灵猫·芭丝特",
+    "modifierSlug": "lingmao-basite",
+    "obtain": "换装商店购买灵猫·芭丝特"
+  },
+  {
+    "name": "瑞龙吟",
+    "faction": "尼罗",
+    "image": "images/shenghun-aoxilisi/1.webp",
+    "modifierName": "生魂·奥西里斯",
+    "modifierSlug": "shenghun-aoxilisi",
+    "obtain": "—生魂·奥西里斯"
+  },
+  {
+    "name": "鸦羽幽梦",
+    "faction": "尼罗",
+    "image": "images/shenghun-aoxilisi/2.webp",
+    "modifierName": "生魂·奥西里斯",
+    "modifierSlug": "shenghun-aoxilisi",
+    "obtain": "—生魂·奥西里斯"
+  },
+  {
+    "name": "入暮之诗",
+    "faction": "尼罗",
+    "image": "images/canglu-tuote/3.webp",
+    "modifierName": "苍鹭·托特",
+    "modifierSlug": "canglu-tuote",
+    "obtain": "换装商店上架购买苍鹭·托特"
+  },
+  {
+    "name": "扉页之吻",
+    "faction": "尼罗",
+    "image": "images/canglu-tuote/1.webp",
+    "modifierName": "苍鹭·托特",
+    "modifierSlug": "canglu-tuote",
+    "obtain": "—苍鹭·托特"
+  },
+  {
+    "name": "绘夜之诗",
+    "faction": "尼罗",
+    "image": "images/canglu-tuote/2.webp",
+    "modifierName": "苍鹭·托特",
+    "modifierSlug": "canglu-tuote",
+    "obtain": "换装探测活动「观星手记」获取苍鹭·托特"
+  },
+  {
+    "name": "午夜沉沦",
+    "faction": "尼罗",
+    "image": "images/caianzhifeng-saierkaite/1.webp",
+    "modifierName": "裁暗之锋·塞尔凯特",
+    "modifierSlug": "caianzhifeng-saierkaite",
+    "obtain": "换装商店上架购买裁暗之锋·塞尔凯特"
+  },
+  {
+    "name": "晖耀",
+    "faction": "真樱",
+    "image": "images/huiguang-qiangui-fang-tiangou/1.webp",
+    "modifierName": "彗光·前鬼坊天狗",
+    "modifierSlug": "huiguang-qiangui-fang-tiangou",
+    "obtain": "换装商店购买彗光·前鬼坊天狗"
+  },
+  {
+    "name": "兔迎初岁",
+    "faction": "真樱",
+    "image": "images/zaoying-daguozhu/2.webp",
+    "modifierName": "早樱·大国主",
+    "modifierSlug": "zaoying-daguozhu",
+    "obtain": "商店限时补给区购买「兔兔贺岁换装礼包」早樱·大国主"
+  },
+  {
+    "name": "长日绯樱",
+    "faction": "真樱",
+    "image": "images/zaoying-daguozhu/1.webp",
+    "modifierName": "早樱·大国主",
+    "modifierSlug": "zaoying-daguozhu",
+    "obtain": "—早樱·大国主"
+  },
+  {
+    "name": "兔兔奇遇",
+    "faction": "真樱",
+    "image": "images/xingyi-daguozhu/1.webp",
+    "modifierName": "星仪·大国主",
+    "modifierSlug": "xingyi-daguozhu",
+    "obtain": "—星仪·大国主"
+  },
+  {
+    "name": "谧夏绮影",
+    "faction": "真樱",
+    "image": "images/miying-guochangli/2.webp",
+    "modifierName": "觅影·国常立",
+    "modifierSlug": "miying-guochangli",
+    "obtain": "—觅影·国常立"
+  },
+  {
+    "name": "校园时光",
+    "faction": "真樱",
+    "image": "images/zhuiyan-qiangui-fang-tiangou/1.webp",
+    "modifierName": "追炎·前鬼坊天狗",
+    "modifierSlug": "zhuiyan-qiangui-fang-tiangou",
+    "obtain": "日常委托任务完成奖励追炎·前鬼坊天狗"
+  },
+  {
+    "name": "海之恋歌",
+    "faction": "真樱",
+    "image": "images/jinghua-huangquan-yixienamei/3.webp",
+    "modifierName": "镜花黄泉·伊邪那美",
+    "modifierSlug": "jinghua-huangquan-yixienamei",
+    "obtain": "换装商店上架购买镜花黄泉·伊邪那美"
+  },
+  {
+    "name": "星月萤",
+    "faction": "真樱",
+    "image": "images/zhenli-yuedu/1.webp",
+    "modifierName": "震离·月读",
+    "modifierSlug": "zhenli-yuedu",
+    "obtain": "换装商店购买震离·月读"
+  },
+  {
+    "name": "课后补习",
+    "faction": "真樱",
+    "image": "images/zhenli-yuedu/2.webp",
+    "modifierName": "震离·月读",
+    "modifierSlug": "zhenli-yuedu",
+    "obtain": "—震离·月读"
+  },
+  {
+    "name": "冒牌女仆",
+    "faction": "圣树",
+    "image": "images/yezhijisheng-huodeer/1.webp",
+    "modifierName": "夜之寄生·霍德尔",
+    "modifierSlug": "yezhijisheng-huodeer",
+    "obtain": "换装商店购买夜之寄生·霍德尔"
+  },
+  {
+    "name": "盛音礼赞",
+    "faction": "圣树",
+    "image": "images/hantian-tier/1.webp",
+    "modifierName": "熯天·提尔",
+    "modifierSlug": "hantian-tier",
+    "obtain": "换装商店购买熯天·提尔"
+  },
+  {
+    "name": "幻萤蝶梦",
+    "faction": "圣树",
+    "image": "images/anxing-haila/1.webp",
+    "modifierName": "暗星·海拉",
+    "modifierSlug": "anxing-haila",
+    "obtain": "—暗星·海拉"
+  },
+  {
+    "name": "镇魂乐章",
+    "faction": "圣树",
+    "image": "images/anxing-haila/2.webp",
+    "modifierName": "暗星·海拉",
+    "modifierSlug": "anxing-haila",
+    "obtain": "—暗星·海拉"
+  },
+  {
+    "name": "甜心厨娘",
+    "faction": "圣树",
+    "image": "images/chaoyue-weierdandi/2.webp",
+    "modifierName": "朝约·薇儿丹蒂",
+    "modifierSlug": "chaoyue-weierdandi",
+    "obtain": "游园街活动兑换朝约·薇儿丹蒂"
+  },
+  {
+    "name": "踏雪寻梅",
+    "faction": "圣树",
+    "image": "images/chaoyue-weierdandi/1.webp",
+    "modifierName": "朝约·薇儿丹蒂",
+    "modifierSlug": "chaoyue-weierdandi",
+    "obtain": "「醒岁知新」活动「醒岁除夕」玩法限时获取朝约·薇儿丹蒂"
+  },
+  {
+    "name": "梦的伊始",
+    "faction": "圣树",
+    "image": "images/qiwang-shikoudi/1.webp",
+    "modifierName": "绮望·诗蔻蒂",
+    "modifierSlug": "qiwang-shikoudi",
+    "obtain": "周年福利签到首日领取绮望·诗蔻蒂"
+  },
+  {
+    "name": "永夜眷恋",
+    "faction": "圣树",
+    "image": "images/qiwang-shikoudi/2.webp",
+    "modifierName": "绮望·诗蔻蒂",
+    "modifierSlug": "qiwang-shikoudi",
+    "obtain": "—绮望·诗蔻蒂"
+  },
+  {
+    "name": "喧哗颂歌",
+    "faction": "圣树",
+    "image": "images/honglei-tuoer/1.webp",
+    "modifierName": "轰雷·托尔",
+    "modifierSlug": "honglei-tuoer",
+    "obtain": "换装商店购买轰雷·托尔"
+  },
+  {
+    "name": "运动时间",
+    "faction": "圣树",
+    "image": "images/honglei-tuoer/2.webp",
+    "modifierName": "轰雷·托尔",
+    "modifierSlug": "honglei-tuoer",
+    "obtain": "—轰雷·托尔"
+  },
+  {
+    "name": "与你同在的每一日",
+    "faction": "圣树",
+    "image": "images/anyao-weierdandi/3.webp",
+    "modifierName": "黯耀·薇儿丹蒂",
+    "modifierSlug": "anyao-weierdandi",
+    "obtain": "—黯耀·薇儿丹蒂"
+  },
+  {
+    "name": "圣歌精灵",
+    "faction": "圣树",
+    "image": "images/anyao-weierdandi/1.webp",
+    "modifierName": "黯耀·薇儿丹蒂",
+    "modifierSlug": "anyao-weierdandi",
+    "obtain": "—黯耀·薇儿丹蒂"
+  },
+  {
+    "name": "粉珊瑚狂热",
+    "faction": "圣树",
+    "image": "images/anyao-weierdandi/4.webp",
+    "modifierName": "黯耀·薇儿丹蒂",
+    "modifierSlug": "anyao-weierdandi",
+    "obtain": "换装商店上架购买黯耀·薇儿丹蒂"
+  },
+  {
+    "name": "致未来的我们",
+    "faction": "圣树",
+    "image": "images/anyao-weierdandi/2.webp",
+    "modifierName": "黯耀·薇儿丹蒂",
+    "modifierSlug": "anyao-weierdandi",
+    "obtain": "换装商店上架购买（限时期间购买可免费获得额外内容）黯耀·薇儿丹蒂"
+  },
+  {
+    "name": "静谧时光",
+    "faction": "众星",
+    "image": "images/famie-jiali/1.webp",
+    "modifierName": "伐灭·伽梨",
+    "modifierSlug": "famie-jiali",
+    "obtain": "限时活动「守宝奇兵」活动商店兑换伐灭·伽梨"
+  },
+  {
+    "name": "先行者",
+    "faction": "众星",
+    "image": "images/nushe-maerduke/1.webp",
+    "modifierName": "怒蛇·马尔杜克",
+    "modifierSlug": "nushe-maerduke",
+    "obtain": "主题活动「荒怒之决」奖励怒蛇·马尔杜克"
+  },
+  {
+    "name": "奢宴流风",
+    "faction": "众星",
+    "image": "images/fenlun-paerwadi/1.webp",
+    "modifierName": "焚轮·帕尔瓦蒂",
+    "modifierSlug": "fenlun-paerwadi",
+    "obtain": "—焚轮·帕尔瓦蒂"
+  },
+  {
+    "name": "沉默信仰",
+    "faction": "众星",
+    "image": "images/fenlun-paerwadi/2.webp",
+    "modifierName": "焚轮·帕尔瓦蒂",
+    "modifierSlug": "fenlun-paerwadi",
+    "obtain": "换装商店上架购买焚轮·帕尔瓦蒂"
+  },
+  {
+    "name": "浮光织雪",
+    "faction": "众星",
+    "image": "images/xuedan-xueer/1.webp",
+    "modifierName": "血弹·雪儿",
+    "modifierSlug": "xuedan-xueer",
+    "obtain": "—血弹·雪儿"
+  },
+  {
+    "name": "瑰色倾情",
+    "faction": "众星",
+    "image": "images/chiyin-yalisha/1.webp",
+    "modifierName": "赤音·亚莉莎",
+    "modifierSlug": "chiyin-yalisha",
+    "obtain": "—赤音·亚莉莎"
+  },
+  {
+    "name": "童话式复古",
+    "faction": "众星",
+    "image": "images/yinye-yilijiaer/1.webp",
+    "modifierName": "隐夜·伊里伽尔",
+    "modifierSlug": "yinye-yilijiaer",
+    "obtain": "「决斗王 三城道馆挑战赛！」活动免费获得隐夜·伊里伽尔"
+  },
+  {
+    "name": "余烬",
+    "faction": "众星",
+    "image": "images/zhangyue-axiuluo/1.webp",
+    "modifierName": "障月·阿修罗",
+    "modifierSlug": "zhangyue-axiuluo",
+    "obtain": "换装商店购买障月·阿修罗"
+  },
+  {
+    "name": "金错刀",
+    "faction": "天垣",
+    "image": "images/jiusi-luwu/1.webp",
+    "modifierName": "九司·陆吾",
+    "modifierSlug": "jiusi-luwu",
+    "obtain": "主题活动「平生意」奖励九司·陆吾"
+  },
+  {
+    "name": "水色晴空",
+    "faction": "天垣",
+    "image": "images/shiyao-jinwu/1.webp",
+    "modifierName": "十曜·金乌",
+    "modifierSlug": "shiyao-jinwu",
+    "obtain": "—十曜·金乌"
+  },
+  {
+    "name": "金雀钗",
+    "faction": "天垣",
+    "image": "images/shiyao-jinwu/2.webp",
+    "modifierName": "十曜·金乌",
+    "modifierSlug": "shiyao-jinwu",
+    "obtain": "联动玩法「香绣连珠」活动获取十曜·金乌"
+  },
+  {
+    "name": "倚新妆",
+    "faction": "天垣",
+    "image": "images/tianjie-baize/1.webp",
+    "modifierName": "天诫·白泽",
+    "modifierSlug": "tianjie-baize",
+    "obtain": "—天诫·白泽"
+  },
+  {
+    "name": "代班董事",
+    "faction": "天垣",
+    "image": "images/taiyi-gengchen/1.webp",
+    "modifierName": "太一·庚辰",
+    "modifierSlug": "taiyi-gengchen",
+    "obtain": "—太一·庚辰"
+  },
+  {
+    "name": "海上的私语",
+    "faction": "天垣",
+    "image": "images/taiyi-gengchen/2.webp",
+    "modifierName": "太一·庚辰",
+    "modifierSlug": "taiyi-gengchen",
+    "obtain": "—太一·庚辰"
+  },
+  {
+    "name": "听风消夏",
+    "faction": "天垣",
+    "image": "images/xuntian-yingzhao/2.webp",
+    "modifierName": "巡天·英招",
+    "modifierSlug": "xuntian-yingzhao",
+    "obtain": "—巡天·英招"
+  },
+  {
+    "name": "效率至上",
+    "faction": "天垣",
+    "image": "images/xuntian-yingzhao/1.webp",
+    "modifierName": "巡天·英招",
+    "modifierSlug": "xuntian-yingzhao",
+    "obtain": "换装商店上架购买巡天·英招"
+  },
+  {
+    "name": "毛绒派对",
+    "faction": "天垣",
+    "image": "images/zhaoyang-jinwu/1.webp",
+    "modifierName": "昭阳·金乌",
+    "modifierSlug": "zhaoyang-jinwu",
+    "obtain": "换装商店上架购买昭阳·金乌"
+  },
+  {
+    "name": "霞语相思",
+    "faction": "天垣",
+    "image": "images/chengxin-lingguang/3.webp",
+    "modifierName": "澄心·陵光",
+    "modifierSlug": "chengxin-lingguang",
+    "obtain": "换装商店上架购买澄心·陵光"
+  },
+  {
+    "name": "云雾敛",
+    "faction": "天垣",
+    "image": "images/xuanji-zhiming/3.webp",
+    "modifierName": "玄机·执明",
+    "modifierSlug": "xuanji-zhiming",
+    "obtain": "—玄机·执明"
+  },
+  {
+    "name": "沉溺于夏日",
+    "faction": "天垣",
+    "image": "images/xuanji-zhiming/2.webp",
+    "modifierName": "玄机·执明",
+    "modifierSlug": "xuanji-zhiming",
+    "obtain": "参与夏日主题活动获取玄机·执明"
+  },
+  {
+    "name": "绵暖冬意",
+    "faction": "天垣",
+    "image": "images/xuanji-zhiming/1.webp",
+    "modifierName": "玄机·执明",
+    "modifierSlug": "xuanji-zhiming",
+    "obtain": "换装商店上架购买玄机·执明"
+  },
+  {
+    "name": "粽香滚滚",
+    "faction": "天垣",
+    "image": "images/baijie-luliang/1.webp",
+    "modifierName": "百解·禄良",
+    "modifierSlug": "baijie-luliang",
+    "obtain": "—百解·禄良"
+  },
+  {
+    "name": "太平令",
+    "faction": "天垣",
+    "image": "images/qingjun-mengzhang/1.webp",
+    "modifierName": "青君·孟章",
+    "modifierSlug": "qingjun-mengzhang",
+    "obtain": "节日活动「醒岁共此时」奖励青君·孟章"
+  }
+]

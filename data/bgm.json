@@ -1,0 +1,62 @@
+[
+  {
+    "key": "bgm_activity_5_0_ui",
+    "title": "5.0 周年 · 览宙合主界面",
+    "file": "audio/bgm/bgm_activity_5_0_ui.mp3"
+  },
+  {
+    "key": "bgm_activity_5_1_battle_jianzhong",
+    "title": "5.1 战斗 · 剑冢",
+    "file": "audio/bgm/bgm_activity_5_1_battle_jianzhong.mp3"
+  },
+  {
+    "key": "bgm_activity_5_2_remake_ui_story",
+    "title": "5.2 剧情 · 重逢",
+    "file": "audio/bgm/bgm_activity_5_2_remake_ui_story.mp3"
+  },
+  {
+    "key": "bgm_activity_5_2_story_remake_daily",
+    "title": "5.2 日常 · 宁静时光",
+    "file": "audio/bgm/bgm_activity_5_2_story_remake_daily.mp3"
+  },
+  {
+    "key": "bgm_activity_5_2_story_source",
+    "title": "5.2 源层 · 溯源",
+    "file": "audio/bgm/bgm_activity_5_2_story_source.mp3"
+  },
+  {
+    "key": "bgm_activity_5_3_story_sophia",
+    "title": "5.3 剧情 · 索菲亚",
+    "file": "audio/bgm/bgm_activity_5_3_story_sophia.mp3"
+  },
+  {
+    "key": "bgm_activity_5_3_story_wangshu_ms2601",
+    "title": "5.3 剧情 · 望舒",
+    "file": "audio/bgm/bgm_activity_5_3_story_wangshu_ms2601.mp3"
+  },
+  {
+    "key": "bgm_battle_revise_aoshan",
+    "title": "神系主题 · 奥山",
+    "file": "audio/bgm/bgm_battle_revise_aoshan.mp3"
+  },
+  {
+    "key": "bgm_battle_revise_niluo",
+    "title": "神系主题 · 尼罗",
+    "file": "audio/bgm/bgm_battle_revise_niluo.mp3"
+  },
+  {
+    "key": "bgm_battle_revise_zhenying",
+    "title": "神系主题 · 真樱",
+    "file": "audio/bgm/bgm_battle_revise_zhenying.mp3"
+  },
+  {
+    "key": "bgm_battle_revise_shengshu",
+    "title": "神系主题 · 圣树",
+    "file": "audio/bgm/bgm_battle_revise_shengshu.mp3"
+  },
+  {
+    "key": "bgm_battle_revise_tianyuan",
+    "title": "神系主题 · 天垣",
+    "file": "audio/bgm/bgm_battle_revise_tianyuan.mp3"
+  }
+]

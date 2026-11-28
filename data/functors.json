@@ -1,0 +1,842 @@
+[
+  {
+    "functorName": "序曲",
+    "functorIcon": "images/icons/functor-xiguang-aertemisi.webp",
+    "modifierName": "曦光·阿尔忒弥斯",
+    "modifierSlug": "xiguang-aertemisi",
+    "faction": "奥山",
+    "keyfromName": "星使凯莉丝特",
+    "keyfromIcon": "images/icons/keyfrom-xiguang-aertemisi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "绝响",
+    "functorIcon": "images/icons/functor-youyue-saileinie.webp",
+    "modifierName": "幽月·塞勒涅",
+    "modifierSlug": "youyue-saileinie",
+    "faction": "奥山",
+    "keyfromName": "星使恩狄明",
+    "keyfromIcon": "images/icons/keyfrom-youyue-saileinie.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "渊梦之影",
+    "functorIcon": "images/icons/functor-mengying-eniliyi.webp",
+    "modifierName": "梦影·俄尼里伊",
+    "modifierSlug": "mengying-eniliyi",
+    "faction": "奥山",
+    "keyfromName": "星使阿里翁",
+    "keyfromIcon": "images/icons/keyfrom-mengying-eniliyi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "流转之洋",
+    "functorIcon": "images/icons/functor-liuzhuanzhiyang-oushennasi.webp",
+    "modifierName": "流转之洋·欧申纳斯",
+    "modifierSlug": "liuzhuanzhiyang-oushennasi",
+    "faction": "奥山",
+    "keyfromName": "星使摩洛克洛斯",
+    "keyfromIcon": "images/icons/keyfrom-liuzhuanzhiyang-oushennasi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "鸣弦",
+    "functorIcon": "images/icons/functor-linglanzhixian-yadianana.webp",
+    "modifierName": "铃兰之弦·雅典娜",
+    "modifierSlug": "linglanzhixian-yadianana",
+    "faction": "奥山",
+    "keyfromName": "星使珀尔修丝",
+    "keyfromIcon": "images/icons/keyfrom-linglanzhixian-yadianana.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "琉刻&明塔",
+    "functorIcon": "images/icons/functor-caooushi-hadisi.webp",
+    "modifierName": "操偶师·哈迪斯",
+    "modifierSlug": "caooushi-hadisi",
+    "faction": "奥山",
+    "keyfromName": "星使刻耳柏洛斯",
+    "keyfromIcon": "images/icons/keyfrom-caooushi-hadisi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "清梦之羊",
+    "functorIcon": "images/icons/functor-xiaokun-eniliyi.webp",
+    "modifierName": "小困·俄尼里伊",
+    "modifierSlug": "xiaokun-eniliyi",
+    "faction": "奥山",
+    "keyfromName": "星使克律索马罗斯",
+    "keyfromIcon": "images/icons/keyfrom-xiaokun-eniliyi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "黎幻",
+    "functorIcon": "images/icons/functor-lihuan-hela.webp",
+    "modifierName": "黎幻·赫拉",
+    "modifierSlug": "lihuan-hela",
+    "faction": "奥山",
+    "keyfromName": "星使米里亚姆",
+    "keyfromIcon": "images/icons/keyfrom-lihuan-hela.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "苍之翼",
+    "functorIcon": "images/icons/functor-fengxing-heermosi.webp",
+    "modifierName": "风行·赫尔墨斯",
+    "modifierSlug": "fengxing-heermosi",
+    "faction": "奥山",
+    "keyfromName": "星使佩加索斯",
+    "keyfromIcon": "images/icons/keyfrom-fengxing-heermosi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "冰渊",
+    "functorIcon": "images/icons/functor-bingyuan-bosaidong.webp",
+    "modifierName": "冰渊·波塞冬",
+    "modifierSlug": "bingyuan-bosaidong",
+    "faction": "奥山",
+    "keyfromName": "星使安菲特里忒",
+    "keyfromIcon": "images/icons/keyfrom-bingyuan-bosaidong.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "绯红权杖",
+    "functorIcon": "images/icons/functor-yuzhuo-hela.webp",
+    "modifierName": "羽灼·赫拉",
+    "modifierSlug": "yuzhuo-hela",
+    "faction": "奥山",
+    "keyfromName": "星使美提斯",
+    "keyfromIcon": "images/icons/keyfrom-yuzhuo-hela.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "潮音",
+    "functorIcon": "images/icons/functor-chaoyin-bosaidong.webp",
+    "modifierName": "潮音·波塞冬",
+    "modifierSlug": "chaoyin-bosaidong",
+    "faction": "奥山",
+    "keyfromName": "星使笛奈",
+    "keyfromIcon": "images/icons/keyfrom-chaoyin-bosaidong.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "光煌",
+    "functorIcon": "images/icons/functor-guanghuang-aboluo.webp",
+    "modifierName": "光煌·阿波罗",
+    "modifierSlug": "guanghuang-aboluo",
+    "faction": "奥山",
+    "keyfromName": "星使托勒弥",
+    "keyfromIcon": "images/icons/keyfrom-guanghuang-aboluo.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "冥府灭却千城重碾",
+    "functorIcon": "images/icons/functor-bumiewangquan-helusi.webp",
+    "modifierName": "不灭王权·荷鲁斯",
+    "modifierSlug": "bumiewangquan-helusi",
+    "faction": "尼罗",
+    "keyfromName": "列王荷尔阿哈",
+    "keyfromIcon": "images/icons/keyfrom-bumiewangquan-helusi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "双蛰蝎刃",
+    "functorIcon": "images/icons/functor-caianzhifeng-saierkaite.webp",
+    "modifierName": "裁暗之锋·塞尔凯特",
+    "modifierSlug": "caianzhifeng-saierkaite",
+    "faction": "尼罗",
+    "keyfromName": "列王乌纳斯",
+    "keyfromIcon": "images/icons/keyfrom-caianzhifeng-saierkaite.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "净翎",
+    "functorIcon": "images/icons/functor-hunyu-aoxilisi.webp",
+    "modifierName": "魂羽·奥西里斯",
+    "modifierSlug": "hunyu-aoxilisi",
+    "faction": "尼罗",
+    "keyfromName": "列王美尼斯",
+    "keyfromIcon": "images/icons/keyfrom-hunyu-aoxilisi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "噬牙",
+    "functorIcon": "images/icons/functor-qianshe-wajite.webp",
+    "modifierName": "潜蛇·瓦吉特",
+    "modifierSlug": "qianshe-wajite",
+    "faction": "尼罗",
+    "keyfromName": "列王洁特",
+    "keyfromIcon": "images/icons/keyfrom-qianshe-wajite.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "囚笼圆舞",
+    "functorIcon": "images/icons/functor-canglu-tuote.webp",
+    "modifierName": "苍鹭·托特",
+    "modifierSlug": "canglu-tuote",
+    "faction": "尼罗",
+    "keyfromName": "列王内弗尔卡塔",
+    "keyfromIcon": "images/icons/keyfrom-canglu-tuote.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "审判日轮",
+    "functorIcon": "images/icons/functor-kuangshi-saihemate.webp",
+    "modifierName": "狂狮·塞赫麦特",
+    "modifierSlug": "kuangshi-saihemate",
+    "faction": "尼罗",
+    "keyfromName": "列王瑟莫赫特",
+    "keyfromIcon": "images/icons/keyfrom-kuangshi-saihemate.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "胡狼之面",
+    "functorIcon": "images/icons/functor-hulang-anubisi.webp",
+    "modifierName": "胡狼·阿努比斯",
+    "modifierSlug": "hulang-anubisi",
+    "faction": "尼罗",
+    "keyfromName": "列王赫肯涅迈",
+    "keyfromIcon": "images/icons/keyfrom-hulang-anubisi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "夜刃",
+    "functorIcon": "images/icons/functor-lingmao-basite.webp",
+    "modifierName": "灵猫·芭丝特",
+    "modifierSlug": "lingmao-basite",
+    "faction": "尼罗",
+    "keyfromName": "列王伊比",
+    "keyfromIcon": "images/icons/keyfrom-lingmao-basite.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "流萤岚雾",
+    "functorIcon": "images/icons/functor-liuyinglanwu-xiu.webp",
+    "modifierName": "流萤岚雾·休",
+    "modifierSlug": "liuyinglanwu-xiu",
+    "faction": "尼罗",
+    "keyfromName": "列王门卡拉",
+    "keyfromIcon": "images/icons/keyfrom-liuyinglanwu-xiu.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "生魂",
+    "functorIcon": "images/icons/functor-shenghun-aoxilisi.webp",
+    "modifierName": "生魂·奥西里斯",
+    "modifierSlug": "shenghun-aoxilisi",
+    "faction": "尼罗",
+    "keyfromName": "列王奈杰里赫特",
+    "keyfromIcon": "images/icons/keyfrom-shenghun-aoxilisi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "冥渡",
+    "functorIcon": "images/icons/functor-chuxin-aoxilisi.webp",
+    "modifierName": "雏心·奥西里斯",
+    "modifierSlug": "chuxin-aoxilisi",
+    "faction": "尼罗",
+    "keyfromName": "列王巴卡",
+    "keyfromIcon": "images/icons/keyfrom-chuxin-aoxilisi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "疾风之枪",
+    "functorIcon": "images/icons/functor-jifengzhiqiang-xiu.webp",
+    "modifierName": "疾风之枪·休",
+    "modifierSlug": "jifengzhiqiang-xiu",
+    "faction": "尼罗",
+    "keyfromName": "列王胡夫",
+    "keyfromIcon": "images/icons/keyfrom-jifengzhiqiang-xiu.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "狂鳄对剑",
+    "functorIcon": "images/icons/functor-kuange-suobeike.webp",
+    "modifierName": "狂鳄·索贝克",
+    "modifierSlug": "kuange-suobeike",
+    "faction": "尼罗",
+    "keyfromName": "列王萨胡拉",
+    "keyfromIcon": "images/icons/keyfrom-kuange-suobeike.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "谧光魔方",
+    "functorIcon": "images/icons/functor-miguangzhike-huodeer.webp",
+    "modifierName": "谧光之刻·霍德尔",
+    "modifierSlug": "miguangzhike-huodeer",
+    "faction": "圣树",
+    "keyfromName": "妖精格恩达尔",
+    "keyfromIcon": "images/icons/keyfrom-miguangzhike-huodeer.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "缓慢",
+    "functorIcon": "images/icons/functor-daowangzhidie-haila.webp",
+    "modifierName": "悼亡之蝶·海拉",
+    "modifierSlug": "daowangzhidie-haila",
+    "faction": "圣树",
+    "keyfromName": "妖精密丝特",
+    "keyfromIcon": "images/icons/keyfrom-daowangzhidie-haila.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "织命之白",
+    "functorIcon": "images/icons/functor-qiwang-shikoudi.webp",
+    "modifierName": "绮望·诗蔻蒂",
+    "modifierSlug": "qiwang-shikoudi",
+    "faction": "圣树",
+    "keyfromName": "妖精瑞吉蕾芙",
+    "keyfromIcon": "images/icons/keyfrom-qiwang-shikoudi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "希敏约格",
+    "functorIcon": "images/icons/functor-tianwei-haimudaer.webp",
+    "modifierName": "天卫·海姆达尔",
+    "modifierSlug": "tianwei-haimudaer",
+    "faction": "圣树",
+    "keyfromName": "妖精奥尔露恩",
+    "keyfromIcon": "images/icons/keyfrom-tianwei-haimudaer.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "时序之剑",
+    "functorIcon": "images/icons/functor-anyao-weierdandi.webp",
+    "modifierName": "黯耀·薇儿丹蒂",
+    "modifierSlug": "anyao-weierdandi",
+    "faction": "圣树",
+    "keyfromName": "妖精洁萝露尔",
+    "keyfromIcon": "images/icons/keyfrom-anyao-weierdandi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "烙焰",
+    "functorIcon": "images/icons/functor-laoyan-tier.webp",
+    "modifierName": "烙焰·提尔",
+    "modifierSlug": "laoyan-tier",
+    "faction": "圣树",
+    "keyfromName": "妖精亚伦格林",
+    "keyfromIcon": "images/icons/keyfrom-laoyan-tier.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "妙尔尼尔",
+    "functorIcon": "images/icons/functor-honglei-tuoer.webp",
+    "modifierName": "轰雷·托尔",
+    "modifierSlug": "honglei-tuoer",
+    "faction": "圣树",
+    "keyfromName": "妖精凯莱布丽安",
+    "keyfromIcon": "images/icons/keyfrom-honglei-tuoer.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "循理之环",
+    "functorIcon": "images/icons/functor-qiming-haimudaer.webp",
+    "modifierName": "启明·海姆达尔",
+    "modifierSlug": "qiming-haimudaer",
+    "faction": "圣树",
+    "keyfromName": "妖精埃雅温",
+    "keyfromIcon": "images/icons/keyfrom-qiming-haimudaer.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "斩浪号",
+    "functorIcon": "images/icons/functor-zhanlang-sikadi.webp",
+    "modifierName": "斩浪·丝卡蒂",
+    "modifierSlug": "zhanlang-sikadi",
+    "faction": "圣树",
+    "keyfromName": "妖精格蕾",
+    "keyfromIcon": "images/icons/keyfrom-zhanlang-sikadi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "迟钝",
+    "functorIcon": "images/icons/functor-anxing-haila.webp",
+    "modifierName": "暗星·海拉",
+    "modifierSlug": "anxing-haila",
+    "faction": "圣树",
+    "keyfromName": "妖精穆丽儿",
+    "keyfromIcon": "images/icons/keyfrom-anxing-haila.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "命运之盾",
+    "functorIcon": "images/icons/functor-jiushi-weierdandi.webp",
+    "modifierName": "旧誓·薇儿丹蒂",
+    "modifierSlug": "jiushi-weierdandi",
+    "faction": "圣树",
+    "keyfromName": "妖精艾丝特尔",
+    "keyfromIcon": "images/icons/keyfrom-jiushi-weierdandi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "斩裂剑",
+    "functorIcon": "images/icons/functor-hantian-tier.webp",
+    "modifierName": "熯天·提尔",
+    "modifierSlug": "hantian-tier",
+    "faction": "圣树",
+    "keyfromName": "妖精艾尔威",
+    "keyfromIcon": "images/icons/keyfrom-hantian-tier.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "夜之寄生",
+    "functorIcon": "images/icons/functor-yezhijisheng-huodeer.webp",
+    "modifierName": "夜之寄生·霍德尔",
+    "modifierSlug": "yezhijisheng-huodeer",
+    "faction": "圣树",
+    "keyfromName": "妖精爱尔文",
+    "keyfromIcon": "images/icons/keyfrom-yezhijisheng-huodeer.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "寒霜之牙",
+    "functorIcon": "images/icons/functor-hanshuangzhiya-weidaer.webp",
+    "modifierName": "寒霜之牙·维达尔",
+    "modifierSlug": "hanshuangzhiya-weidaer",
+    "faction": "圣树",
+    "keyfromName": "妖精蒂姆希拉克",
+    "keyfromIcon": "images/icons/keyfrom-hanshuangzhiya-weidaer.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "卢恩之刃",
+    "functorIcon": "images/icons/functor-chaoyue-weierdandi.webp",
+    "modifierName": "朝约·薇儿丹蒂",
+    "modifierSlug": "chaoyue-weierdandi",
+    "faction": "圣树",
+    "keyfromName": "妖精碧洛迪丝",
+    "keyfromIcon": "images/icons/keyfrom-chaoyue-weierdandi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "舞风铃",
+    "functorIcon": "images/icons/functor-qiaogou-linyu.webp",
+    "modifierName": "巧构·麟钰",
+    "modifierSlug": "qiaogou-linyu",
+    "faction": "天垣",
+    "keyfromName": "方异夫诸",
+    "keyfromIcon": "images/icons/keyfrom-qiaogou-linyu.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "巡狩",
+    "functorIcon": "images/icons/functor-tianjie-baize.webp",
+    "modifierName": "天诫·白泽",
+    "modifierSlug": "tianjie-baize",
+    "faction": "天垣",
+    "keyfromName": "方异敏牛",
+    "keyfromIcon": "images/icons/keyfrom-tianjie-baize.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "玄机",
+    "functorIcon": "images/icons/functor-xuanji-zhiming.webp",
+    "modifierName": "玄机·执明",
+    "modifierSlug": "xuanji-zhiming",
+    "faction": "天垣",
+    "keyfromName": "方异玄龟",
+    "keyfromIcon": "images/icons/keyfrom-xuanji-zhiming.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "开明",
+    "functorIcon": "images/icons/functor-jiusi-luwu.webp",
+    "modifierName": "九司·陆吾",
+    "modifierSlug": "jiusi-luwu",
+    "faction": "天垣",
+    "keyfromName": "方异土蝼",
+    "keyfromIcon": "images/icons/keyfrom-jiusi-luwu.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "无极",
+    "functorIcon": "images/icons/functor-xuntian-yingzhao.webp",
+    "modifierName": "巡天·英招",
+    "modifierSlug": "xuntian-yingzhao",
+    "faction": "天垣",
+    "keyfromName": "方异鸾鸟",
+    "keyfromIcon": "images/icons/keyfrom-xuntian-yingzhao.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "神算子",
+    "functorIcon": "images/icons/functor-baijie-luliang.webp",
+    "modifierName": "百解·禄良",
+    "modifierSlug": "baijie-luliang",
+    "faction": "天垣",
+    "keyfromName": "方异虎蛟",
+    "keyfromIcon": "images/icons/keyfrom-baijie-luliang.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "太一",
+    "functorIcon": "images/icons/functor-taiyi-gengchen.webp",
+    "modifierName": "太一·庚辰",
+    "modifierSlug": "taiyi-gengchen",
+    "faction": "天垣",
+    "keyfromName": "方异神鲤",
+    "keyfromIcon": "images/icons/keyfrom-taiyi-gengchen.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "流玉之摄提",
+    "functorIcon": "images/icons/functor-qingjun-mengzhang.webp",
+    "modifierName": "青君·孟章",
+    "modifierSlug": "qingjun-mengzhang",
+    "faction": "天垣",
+    "keyfromName": "方异夔龙",
+    "keyfromIcon": "images/icons/keyfrom-qingjun-mengzhang.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "十曜",
+    "functorIcon": "images/icons/functor-shiyao-jinwu.webp",
+    "modifierName": "十曜·金乌",
+    "modifierSlug": "shiyao-jinwu",
+    "faction": "天垣",
+    "keyfromName": "方异毕方",
+    "keyfromIcon": "images/icons/keyfrom-shiyao-jinwu.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "五离",
+    "functorIcon": "images/icons/functor-chengxin-lingguang.webp",
+    "modifierName": "澄心·陵光",
+    "modifierSlug": "chengxin-lingguang",
+    "faction": "天垣",
+    "keyfromName": "方异凰",
+    "keyfromIcon": "images/icons/keyfrom-chengxin-lingguang.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "青枢",
+    "functorIcon": "images/icons/functor-duanyu-wuluo.webp",
+    "modifierName": "锻玉·武罗",
+    "modifierSlug": "duanyu-wuluo",
+    "faction": "天垣",
+    "keyfromName": "方异孟极",
+    "keyfromIcon": "images/icons/keyfrom-duanyu-wuluo.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "栖幽",
+    "functorIcon": "images/icons/functor-shuangsi-zhenming-wuchang.webp",
+    "modifierName": "双司镇命·无常",
+    "modifierSlug": "shuangsi-zhenming-wuchang",
+    "faction": "天垣",
+    "keyfromName": "方异蛮蛮",
+    "keyfromIcon": "images/icons/keyfrom-shuangsi-zhenming-wuchang.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "归璞",
+    "functorIcon": "images/icons/functor-huaiyang-xihe.webp",
+    "modifierName": "怀阳·羲和",
+    "modifierSlug": "huaiyang-xihe",
+    "faction": "天垣",
+    "keyfromName": "方异三骓",
+    "keyfromIcon": "images/icons/keyfrom-huaiyang-xihe.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "长阳",
+    "functorIcon": "images/icons/functor-zhaoyang-jinwu.webp",
+    "modifierName": "昭阳·金乌",
+    "modifierSlug": "zhaoyang-jinwu",
+    "faction": "天垣",
+    "keyfromName": "方异兆吉毕方",
+    "keyfromIcon": "images/icons/keyfrom-zhaoyang-jinwu.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "占星装置",
+    "functorIcon": "images/icons/functor-xingyi-daguozhu.webp",
+    "modifierName": "星仪·大国主",
+    "modifierSlug": "xingyi-daguozhu",
+    "faction": "真樱",
+    "keyfromName": "式神霜夜天探女",
+    "keyfromIcon": "images/icons/keyfrom-xingyi-daguozhu.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "神威",
+    "functorIcon": "images/icons/functor-shenwei-qiangui-fang-tiangou.webp",
+    "modifierName": "神威·前鬼坊天狗",
+    "modifierSlug": "shenwei-qiangui-fang-tiangou",
+    "faction": "真樱",
+    "keyfromName": "式神春雷猫又",
+    "keyfromIcon": "images/icons/keyfrom-shenwei-qiangui-fang-tiangou.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "樱切",
+    "functorIcon": "images/icons/functor-feiran-fengqian-fang-tiangou.webp",
+    "modifierName": "绯染·丰前坊天狗",
+    "modifierSlug": "feiran-fengqian-fang-tiangou",
+    "faction": "真樱",
+    "keyfromName": "式神青岚姑获鸟",
+    "keyfromIcon": "images/icons/keyfrom-feiran-fengqian-fang-tiangou.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "惑火龙切",
+    "functorIcon": "images/icons/functor-huohuo-zhuoxin-jiagutu.webp",
+    "modifierName": "惑火灼心·迦具土",
+    "modifierSlug": "huohuo-zhuoxin-jiagutu",
+    "faction": "真樱",
+    "keyfromName": "式神阳炎不知火",
+    "keyfromIcon": "images/icons/keyfrom-huohuo-zhuoxin-jiagutu.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "黄泉咒刀",
+    "functorIcon": "images/icons/functor-jinghua-huangquan-yixienamei.webp",
+    "modifierName": "镜花黄泉·伊邪那美",
+    "modifierSlug": "jinghua-huangquan-yixienamei",
+    "faction": "真樱",
+    "keyfromName": "式神彼岸大神实命",
+    "keyfromIcon": "images/icons/keyfrom-jinghua-huangquan-yixienamei.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "罔象",
+    "functorIcon": "images/icons/functor-shuangying-anyujinyu.webp",
+    "modifierName": "霜影·暗御津羽",
+    "modifierSlug": "shuangying-anyujinyu",
+    "faction": "真樱",
+    "keyfromName": "式神夜引天邪",
+    "keyfromIcon": "images/icons/keyfrom-shuangying-anyujinyu.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "彗光",
+    "functorIcon": "images/icons/functor-huiguang-qiangui-fang-tiangou.webp",
+    "modifierName": "彗光·前鬼坊天狗",
+    "modifierSlug": "huiguang-qiangui-fang-tiangou",
+    "faction": "真樱",
+    "keyfromName": "式神若夏黑童子",
+    "keyfromIcon": "images/icons/keyfrom-huiguang-qiangui-fang-tiangou.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "龙切",
+    "functorIcon": "images/icons/functor-longqie-jiagutu.webp",
+    "modifierName": "龙切·迦具土",
+    "modifierSlug": "longqie-jiagutu",
+    "faction": "真樱",
+    "keyfromName": "式神炎天丛原火",
+    "keyfromIcon": "images/icons/keyfrom-longqie-jiagutu.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "兔兔装置组",
+    "functorIcon": "images/icons/functor-zaoying-daguozhu.webp",
+    "modifierName": "早樱·大国主",
+    "modifierSlug": "zaoying-daguozhu",
+    "faction": "真樱",
+    "keyfromName": "式神弥生缘结",
+    "keyfromIcon": "images/icons/keyfrom-zaoying-daguozhu.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "千鸟",
+    "functorIcon": "images/icons/functor-miying-guochangli.webp",
+    "modifierName": "觅影·国常立",
+    "modifierSlug": "miying-guochangli",
+    "faction": "真樱",
+    "keyfromName": "式神白夜玉藻前",
+    "keyfromIcon": "images/icons/keyfrom-miying-guochangli.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "震离",
+    "functorIcon": "images/icons/functor-zhenli-yuedu.webp",
+    "modifierName": "震离·月读",
+    "modifierSlug": "zhenli-yuedu",
+    "faction": "真樱",
+    "keyfromName": "式神旱星狂骨",
+    "keyfromIcon": "images/icons/keyfrom-zhenli-yuedu.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "小乌丸",
+    "functorIcon": "images/icons/functor-zhenhong-fengqian-fang-tiangou.webp",
+    "modifierName": "真红·丰前坊天狗",
+    "modifierSlug": "zhenhong-fengqian-fang-tiangou",
+    "faction": "真樱",
+    "keyfromName": "式神雁渡红叶狩",
+    "keyfromIcon": "images/icons/keyfrom-zhenhong-fengqian-fang-tiangou.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "朔望",
+    "functorIcon": "images/icons/functor-shuowang-yuedu.webp",
+    "modifierName": "朔望·月读",
+    "modifierSlug": "shuowang-yuedu",
+    "faction": "真樱",
+    "keyfromName": "式神朝凪以津真天",
+    "keyfromIcon": "images/icons/keyfrom-shuowang-yuedu.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "追炎",
+    "functorIcon": "images/icons/functor-zhuiyan-qiangui-fang-tiangou.webp",
+    "modifierName": "追炎·前鬼坊天狗",
+    "modifierSlug": "zhuiyan-qiangui-fang-tiangou",
+    "faction": "真樱",
+    "keyfromName": "式神雪见白童子",
+    "keyfromIcon": "images/icons/keyfrom-zhuiyan-qiangui-fang-tiangou.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "七重裁定",
+    "functorIcon": "images/icons/functor-yinye-yilijiaer.webp",
+    "modifierName": "隐夜·伊里伽尔",
+    "modifierSlug": "yinye-yilijiaer",
+    "faction": "众星",
+    "keyfromName": "命者纳姆塔拉",
+    "keyfromIcon": "images/icons/keyfrom-yinye-yilijiaer.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "黑火之眼",
+    "functorIcon": "images/icons/functor-xiaomang-aikeshiva.webp",
+    "modifierName": "硝芒·埃克什瓦",
+    "modifierSlug": "xiaomang-aikeshiva",
+    "faction": "众星",
+    "keyfromName": "命者卡泽耐尔",
+    "keyfromIcon": "images/icons/keyfrom-xiaomang-aikeshiva.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "复仇者&怒吼",
+    "functorIcon": "images/icons/functor-chiyin-yalisha.webp",
+    "modifierName": "赤音·亚莉莎",
+    "modifierSlug": "chiyin-yalisha",
+    "faction": "众星",
+    "keyfromName": "命者竹田云雀",
+    "keyfromIcon": "images/icons/keyfrom-chiyin-yalisha.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "挑战&阿培尔西",
+    "functorIcon": "images/icons/functor-xuedan-xueer.webp",
+    "modifierName": "血弹·雪儿",
+    "modifierSlug": "xuedan-xueer",
+    "faction": "众星",
+    "keyfromName": "命者法兰",
+    "keyfromIcon": "images/icons/keyfrom-xuedan-xueer.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "怒蛇",
+    "functorIcon": "images/icons/functor-nushe-maerduke.webp",
+    "modifierName": "怒蛇·马尔杜克",
+    "modifierSlug": "nushe-maerduke",
+    "faction": "众星",
+    "keyfromName": "命者乌修穆伽尔",
+    "keyfromIcon": "images/icons/keyfrom-nushe-maerduke.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "风之卷",
+    "functorIcon": "images/icons/functor-mufeng-enlier.webp",
+    "modifierName": "沐风·恩利尔",
+    "modifierSlug": "mufeng-enlier",
+    "faction": "众星",
+    "keyfromName": "命者木施胡舒",
+    "keyfromIcon": "images/icons/keyfrom-mufeng-enlier.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "逆潮鲸歌",
+    "functorIcon": "images/icons/functor-nichao-liweitan.webp",
+    "modifierName": "逆潮·利维坦",
+    "modifierSlug": "nichao-liweitan",
+    "faction": "众星",
+    "keyfromName": "命者赛珮",
+    "keyfromIcon": "images/icons/keyfrom-nichao-liweitan.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "雷獠",
+    "functorIcon": "images/icons/functor-leiliao-jiali.webp",
+    "modifierName": "雷獠·伽梨",
+    "modifierSlug": "leiliao-jiali",
+    "faction": "众星",
+    "keyfromName": "命者德叉伽",
+    "keyfromIcon": "images/icons/keyfrom-leiliao-jiali.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "修罗之臂",
+    "functorIcon": "images/icons/functor-zhangyue-axiuluo.webp",
+    "modifierName": "障月·阿修罗",
+    "modifierSlug": "zhangyue-axiuluo",
+    "faction": "众星",
+    "keyfromName": "命者娑加罗",
+    "keyfromIcon": "images/icons/keyfrom-zhangyue-axiuluo.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "斯凯鲁斯",
+    "functorIcon": "images/icons/functor-yinbi-nuada.webp",
+    "modifierName": "银臂·努阿达",
+    "modifierSlug": "yinbi-nuada",
+    "faction": "众星",
+    "keyfromName": "命者奎矢崎",
+    "keyfromIcon": "images/icons/keyfrom-yinbi-nuada.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "库克圣锚",
+    "functorIcon": "images/icons/functor-dichuixue-liweitan.webp",
+    "modifierName": "低吹雪·利维坦",
+    "modifierSlug": "dichuixue-liweitan",
+    "faction": "众星",
+    "keyfromName": "命者贝鲁塞巴布",
+    "keyfromIcon": "images/icons/keyfrom-dichuixue-liweitan.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "夏克提",
+    "functorIcon": "images/icons/functor-fenlun-paerwadi.webp",
+    "modifierName": "焚轮·帕尔瓦蒂",
+    "modifierSlug": "fenlun-paerwadi",
+    "faction": "众星",
+    "keyfromName": "命者阿那婆达多",
+    "keyfromIcon": "images/icons/keyfrom-fenlun-paerwadi.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "比那卡",
+    "functorIcon": "images/icons/functor-sanxiang-fantian.webp",
+    "modifierName": "三相·梵天",
+    "modifierSlug": "sanxiang-fantian",
+    "faction": "众星",
+    "keyfromName": "命者修吉",
+    "keyfromIcon": "images/icons/keyfrom-sanxiang-fantian.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "伐灭",
+    "functorIcon": "images/icons/functor-famie-jiali.webp",
+    "modifierName": "伐灭·伽梨",
+    "modifierSlug": "famie-jiali",
+    "faction": "众星",
+    "keyfromName": "命者摩那斯",
+    "keyfromIcon": "images/icons/keyfrom-famie-jiali.webp",
+    "keyfromStory": ""
+  },
+  {
+    "functorName": "荒獠",
+    "functorIcon": "images/icons/functor-huangliao-jingu.webp",
+    "modifierName": "荒獠·金固",
+    "modifierSlug": "huangliao-jingu",
+    "faction": "众星",
+    "keyfromName": "命者库萨里库",
+    "keyfromIcon": "images/icons/keyfrom-huangliao-jingu.webp",
+    "keyfromStory": ""
+  }
+]

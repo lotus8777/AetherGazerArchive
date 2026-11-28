@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <link rel="stylesheet" href="@Assets["css/app.css"]" />
+    <HeadOutlet />
+</head>
+<body>
+    <Routes />
+    <div id="gsearch-modal" class="modal-backdrop" onclick="if(event.target===this)closeGlobalSearch()">
+        <div class="gsearch-box">
+            <div class="gsearch-input-wrap">
+                <span style="color:var(--cyan)">🔍</span>
+                <input id="gsearch-input" type="search" placeholder="全站搜索：修正者 / 皮肤 / 权钥 / 刻印 / 设定…" oninput="runGlobalSearch(this.value)" />
+                <button type="button" onclick="closeGlobalSearch()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px">✕</button>
+            </div>
+            <div id="gsearch-results" class="gsearch-results">
+                <div class="gsearch-empty">输入修正者、皮肤、权钥、刻印或设定关键词…</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="archive-lightbox" class="lightbox" onclick="if(event.target===this)closeLightbox()">
+        <img id="lb-img" src="" alt="" />
+        <div class="lightbox-bar">
+            <span id="lb-title"></span>
+            <a id="lb-dl" href="#" download>下载原图</a>
+            <button type="button" onclick="closeLightbox()">关闭 (ESC)</button>
+        </div>
+    </div>
+
+    <div id="player" style="display:none">
+        <button type="button" id="pplay" onclick="toggleBgm()" title="播放/暂停">▶</button>
+        <span id="ptitle">BGM 播放器</span>
+        <select id="pselect" onchange="selectBgm(this.value)"></select>
+        <audio id="bgm-audio" preload="none"></audio>
+    </div>
+
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+    <script src="@Assets["js/archive.js"]"></script>
+</body>
+</html>

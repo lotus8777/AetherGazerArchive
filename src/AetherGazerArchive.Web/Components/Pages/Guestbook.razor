@@ -1,0 +1,119 @@
+@page "/guestbook"
+@inject MemorialDbService Db
+@inject ArchiveDataService Archive
+
+<PageTitle>纪念留言墙 · 深空之眼档案馆</PageTitle>
+
+<h2>管理员纪念留言墙</h2>
+<p class="count">致所有在盖亚世界同行过的管理员与修正者——欢迎留下你的纪念寄语（数据持久化于 SQLite）</p>
+
+<div class="layout" style="margin-top:18px">
+    <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px">
+        <div style="font-weight:700;color:var(--gold);margin-bottom:10px">致敬榜 Top 10</div>
+        @if (TopTributes.Count == 0)
+        {
+            <p class="count">暂无致敬记录，可在任意修正者详情页点击「致敬」</p>
+        }
+        else
+        {
+            <div style="display:flex;flex-direction:column;gap:8px">
+                @foreach (var t in TopTributes)
+                {
+                    var mod = Archive.GetModifier(t.Slug);
+                    <a href="/modifiers/@t.Slug" style="display:flex;justify-content:space-between;color:var(--text);text-decoration:none;font-size:13.5px;padding:6px 8px;border-radius:8px;background:var(--panel2)">
+                        <span>@(mod?.Name ?? t.Slug)</span>
+                        <span style="color:var(--gold);font-weight:700">✦ @t.Count</span>
+                    </a>
+                }
+            </div>
+        }
+    </div>
+
+    <div>
+        <EditForm Model="Input" OnValidSubmit="HandleSubmit" FormName="guestbook-form" style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:20px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+                <div>
+                    <label style="display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px">署名（选填）</label>
+                    <InputText @bind-Value="Input!.Author" placeholder="匿名管理员" maxlength="30"
+                               style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text)" />
+                </div>
+                <div>
+                    <label style="display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px">最喜爱的修正者（选填）</label>
+                    <InputText @bind-Value="Input!.FavoriteModifier" placeholder="例如：薇儿丹蒂 / 哈迪斯" maxlength="40"
+                               style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text)" />
+                </div>
+            </div>
+            <div style="margin-bottom:12px">
+                <label style="display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px">纪念寄语 *</label>
+                <InputTextArea @bind-Value="Input!.Message" placeholder="写下你想对深空之眼说的话…" rows="3" maxlength="500" required
+                               style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);resize:vertical" />
+            </div>
+            <button type="submit" style="background:linear-gradient(90deg,#f5d67b,#57c7e3);color:#081120;font-weight:700;border:none;border-radius:999px;padding:9px 22px;cursor:pointer;font-size:14px">
+                发布寄语
+            </button>
+            @if (Submitted)
+            {
+                <span style="margin-left:12px;color:var(--green);font-size:13.5px">✓ 寄语已保存</span>
+            }
+        </EditForm>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+            @if (Entries.Count == 0)
+            {
+                <div style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)">
+                    还没有留言，快来留下第一条纪念寄语吧。
+                </div>
+            }
+            @foreach (var e in Entries)
+            {
+                <div style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+                        <div>
+                            <strong style="color:var(--cyan)">@e.Author</strong>
+                            @if (!string.IsNullOrEmpty(e.FavoriteModifier))
+                            {
+                                <span class="badge" style="margin-left:8px">@e.FavoriteModifier</span>
+                            }
+                        </div>
+                        <span style="color:var(--muted);font-size:12px">@e.CreatedAt</span>
+                    </div>
+                    <div style="color:#cdd9ec;line-height:1.75;white-space:pre-line;font-size:14px">@e.Message</div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private GuestbookInput? Input { get; set; }
+
+    private List<GuestbookEntry> Entries { get; set; } = [];
+    private List<TributeRank> TopTributes { get; set; } = [];
+    private bool Submitted { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Input ??= new GuestbookInput();
+        Entries = await Db.GetGuestbookEntriesAsync();
+        TopTributes = await Db.GetTopTributesAsync();
+    }
+
+    private async Task HandleSubmit()
+    {
+        if (Input is not null && !string.IsNullOrWhiteSpace(Input.Message))
+        {
+            await Db.AddGuestbookEntryAsync(Input.Author ?? "", Input.FavoriteModifier ?? "", Input.Message);
+            Input = new GuestbookInput();
+            Submitted = true;
+            Entries = await Db.GetGuestbookEntriesAsync();
+        }
+    }
+
+    public sealed class GuestbookInput
+    {
+        public string? Author { get; set; }
+        public string? FavoriteModifier { get; set; }
+        public string? Message { get; set; }
+    }
+}

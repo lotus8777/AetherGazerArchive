@@ -1,0 +1,95 @@
+@page "/story"
+@page "/story.html"
+@inject ArchiveDataService Archive
+
+<PageTitle>剧情档案 · 深空之眼档案馆</PageTitle>
+
+<div class="layout">
+    <aside class="side">
+        <div class="st">剧情档案</div>
+        <a data-t="chapters" class="on" onclick="archiveTab('chapters',this)">主线章节阅读<span class="n">@Archive.StoryChapters.Count</span></a>
+        <a data-t="main" onclick="archiveTab('main',this)">主线概览<span class="n">@Archive.Story.Main.Count</span></a>
+        <a data-t="events" onclick="archiveTab('events',this)">活动剧情<span class="n">@Archive.Story.Events.Count</span></a>
+        <a data-t="chars" onclick="archiveTab('chars',this)">个人剧情<span class="n">@Archive.Story.Chars.Count</span></a>
+    </aside>
+
+    <div>
+        <section class="panel on" id="chapters">
+            <h2>主线章节阅读（v5.3.6 客户端全量收录）</h2>
+            <p class="count">共 @Archive.StoryChapters.Count 个章节 · 点击进入章节关卡剧情与对话文本</p>
+            <div class="grid">
+                @foreach (var ch in Archive.StoryChapters)
+                {
+                    <div class="card">
+                        <div class="fbar" style="background:linear-gradient(90deg,var(--gold),var(--cyan))"></div>
+                        <a href="/story/@ch.Id">@(string.IsNullOrEmpty(ch.ChapterNum) ? "" : $"第 {ch.ChapterNum} 章 · ")@ch.Title</a>
+                        <div class="meta">
+                            <span class="badge">@ch.Stages.Count 关卡</span>
+                            <span class="badge">@ch.Stages.Sum(s => s.Nodes.Count) 剧情节点</span>
+                            @if (ch.Dialogues.Count > 0)
+                            {
+                                <span class="badge S">@ch.Dialogues.Count 对白</span>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <section class="panel" id="main">
+            <h2>主线剧情概览</h2>
+            <table>
+                <tr class="hd"><td>章节</td><td>标题</td><td>版本</td><td>梗概</td></tr>
+                @foreach (var item in Archive.Story.Main)
+                {
+                    <tr>
+                        <td>@item.Chapter</td>
+                        <td>@item.Title</td>
+                        <td>@item.Version</td>
+                        <td>@item.Summary</td>
+                    </tr>
+                }
+            </table>
+        </section>
+
+        <section class="panel" id="events">
+            <h2>活动剧情</h2>
+            <table>
+                <tr class="hd"><td>活动</td><td>版本</td><td>梗概</td></tr>
+                @foreach (var item in Archive.Story.Events)
+                {
+                    <tr>
+                        <td>@item.Title</td>
+                        <td>@item.Version</td>
+                        <td>@item.Summary</td>
+                    </tr>
+                }
+            </table>
+        </section>
+
+        <section class="panel" id="chars">
+            <h2>个人剧情（心链档案）</h2>
+            <p class="count">点击修正者名称可直达详情页阅读完整 1-5 级心链档案</p>
+            <table>
+                <tr class="hd"><td>修正者</td><td>剧情</td></tr>
+                @foreach (var item in Archive.Story.Chars)
+                {
+                    var mod = Archive.Modifiers.FirstOrDefault(m => m.Name == item.ModifierName);
+                    <tr>
+                        <td>
+                            @if (mod is not null)
+                            {
+                                <a href="/modifiers/@mod.Slug" style="color:var(--cyan);text-decoration:none">@item.ModifierName</a>
+                            }
+                            else
+                            {
+                                @item.ModifierName
+                            }
+                        </td>
+                        <td>@item.Story</td>
+                    </tr>
+                }
+            </table>
+        </section>
+    </div>
+</div>

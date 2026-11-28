@@ -1,0 +1,101 @@
+@page "/story/{ChapterId:int}"
+@inject ArchiveDataService Archive
+
+@if (Chapter is null)
+{
+    <PageTitle>未找到章节 · 深空之眼档案馆</PageTitle>
+    <p><a href="/story" style="color:var(--cyan);text-decoration:none">← 返回剧情档案</a></p>
+    <h2>未找到该章节</h2>
+}
+else
+{
+    <PageTitle>@Chapter.Title · 剧情阅读 · 深空之眼档案馆</PageTitle>
+    <p style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <a href="/story" style="color:var(--cyan);text-decoration:none">← 返回剧情档案</a>
+        <span style="display:flex;gap:14px">
+            @if (PrevChapter is not null)
+            {
+                <a href="/story/@PrevChapter.Id" style="color:var(--cyan);text-decoration:none">‹ 上一章：@PrevChapter.Title</a>
+            }
+            @if (NextChapter is not null)
+            {
+                <a href="/story/@NextChapter.Id" style="color:var(--cyan);text-decoration:none">下一章：@NextChapter.Title ›</a>
+            }
+        </span>
+    </p>
+
+    <h2>@(string.IsNullOrEmpty(Chapter.ChapterNum) ? "" : $"第 {Chapter.ChapterNum} 章 · ")@Chapter.Title</h2>
+    <p class="count">共 @Chapter.Stages.Count 个关卡 · @Chapter.Stages.Sum(s => s.Nodes.Count) 个剧情节点@(Chapter.Dialogues.Count > 0 ? $" · {Chapter.Dialogues.Count} 条剧情对白" : "")</p>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+        @foreach (var st in Chapter.Stages)
+        {
+            <div style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px">
+                <div style="font-weight:700;font-size:16px;color:var(--gold)">
+                    @(string.IsNullOrEmpty(st.StageNum) ? "" : $"{st.StageNum} · ")@st.Name
+                </div>
+                @if (st.Nodes.Count > 0)
+                {
+                    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+                        @foreach (var node in st.Nodes)
+                        {
+                            <div style="padding:10px 12px;background:var(--panel2);border-left:3px solid var(--cyan);border-radius:8px">
+                                @if (!string.IsNullOrEmpty(node.Name))
+                                {
+                                    <div style="font-weight:700;font-size:14px;color:var(--cyan);margin-bottom:4px">@node.Name</div>
+                                }
+                                @if (!string.IsNullOrEmpty(node.Desc))
+                                {
+                                    <div style="font-size:13.5px;line-height:1.75;color:#cdd9ec;white-space:pre-line">@node.Desc</div>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    @if (Chapter.Dialogues.Count > 0)
+    {
+        <h2>剧情对白节选（@Chapter.Dialogues.Count 条）</h2>
+        <div style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+            @foreach (var line in Chapter.Dialogues)
+            {
+                <div style="font-size:13.5px;line-height:1.8;color:#cdd9ec;border-bottom:1px solid #1a2a47;padding-bottom:6px">
+                    @if (!string.IsNullOrEmpty(line.Speaker))
+                    {
+                        <span style="color:var(--gold);font-weight:700;margin-right:8px">@line.Speaker：</span>
+                    }
+                    @line.Content
+                </div>
+            }
+        </div>
+    }
+}
+
+@code {
+    [Parameter] public int ChapterId { get; set; }
+    private AetherGazerArchive.Web.Models.StoryChapter? Chapter { get; set; }
+    private AetherGazerArchive.Web.Models.StoryChapter? PrevChapter { get; set; }
+    private AetherGazerArchive.Web.Models.StoryChapter? NextChapter { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        Chapter = Archive.GetStoryChapter(ChapterId);
+        PrevChapter = null;
+        NextChapter = null;
+        if (Chapter is null) return;
+
+        var list = Archive.StoryChapters;
+        for (var i = 0; i < list.Count; i++)
+        {
+            if (list[i].Id == ChapterId)
+            {
+                if (i > 0) PrevChapter = list[i - 1];
+                if (i + 1 < list.Count) NextChapter = list[i + 1];
+                break;
+            }
+        }
+    }
+}
