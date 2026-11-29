@@ -8,7 +8,7 @@
     <div class="jb-top">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
             <button type="button" class="mc-btn" @onclick="PrevAlbum">‹ 上一张专辑</button>
-            <span class="count">专辑 @(AlbumIdx + 1) / @AllAlbums.Count · 收录 477 首官方原声（其中 @Archive.BgmTracks.Count 首支持在线试听）</span>
+            <span class="count">专辑 @(AlbumIdx + 1) / @AllAlbums.Count · 收录 @Archive.MusicAlbums.Sum(a => a.Tracks.Count) 首官方原声（全站共 @Archive.BgmTracks.Count 首支持在线试听）</span>
             <button type="button" class="mc-btn" @onclick="NextAlbum">下一张专辑 ›</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;max-height:76px;overflow-y:auto">
@@ -126,8 +126,8 @@
             new()
             {
                 Id = 0,
-                AlbumName = "Extracted Client OST (62 Tracks)",
-                VerName = "可播放音频合集（62 首）",
+                AlbumName = $"Complete Official OST ({Archive.BgmTracks.Count} Tracks)",
+                VerName = $"全部可播放原声（{Archive.BgmTracks.Count} 首）",
                 Cover = "images/cg/cg-cut-001.webp",
                 Tracks = Archive.BgmTracks.Select((b, idx) => new MusicAlbumTrack
                 {
