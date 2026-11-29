@@ -643,13 +643,18 @@
       var top = container.getBoundingClientRect().top + window.scrollY - 84;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
+    if (window.agInitWeaponThumbs) window.agInitWeaponThumbs();
   }
 
   var w3dPromise = null;
   function loadWeapon3DMod() {
-    if (!w3dPromise) w3dPromise = import('/js/weapon3d.js?v=1');
+    if (!w3dPromise) w3dPromise = import('/js/weapon3d.js?v=2');
     return w3dPromise;
   }
+  window.agInitWeaponThumbs = function () {
+    if (!document.querySelector('[data-w3d-thumb]')) return Promise.resolve();
+    return loadWeapon3DMod().then(function (m) { m.initWeapon3DThumbs(); });
+  };
   window.agMountWeapon3D = function (id, url) {
     return loadWeapon3DMod().then(function (m) { m.mountWeapon3D(id, url); });
   };
@@ -677,6 +682,7 @@
       var cur = parseInt(el.dataset.curPage || '1', 10) || 1;
       renderPagination(el, cur, false);
     });
+    window.agInitWeaponThumbs();
   };
 
   function onEnhancedLoad() {
@@ -685,6 +691,7 @@
     updateShowcaseCounters();
     syncTabFromHash();
     initPagination();
+    window.agInitWeaponThumbs();
     window.refreshNavAuth();
   }
 

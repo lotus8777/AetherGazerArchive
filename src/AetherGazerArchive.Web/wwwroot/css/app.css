@@ -1422,11 +1422,11 @@ body:has(.sc-shell) { padding-bottom: 0; }
 }
 .ag-weapon-glow {
   position: absolute;
-  width: 260px;
-  height: 260px;
+  width: 360px;
+  height: 360px;
   border-radius: 50%;
   background: radial-gradient(circle, color-mix(in srgb, var(--fc) 26%, transparent), transparent 70%);
-  filter: blur(10px);
+  filter: blur(12px);
 }
 .ag-weapon-img {
   position: relative;
@@ -2393,25 +2393,34 @@ body:has(.sc-shell) { padding-bottom: 0; }
 }
 .functor-art-box {
   width: 100%;
-  height: 220px;
-  padding: 16px;
+  height: 256px;
+  padding: 10px;
   box-sizing: border-box;
   display: grid;
   place-items: center;
   background: radial-gradient(circle at 50% 48%, rgba(245, 214, 123, 0.14), rgba(10, 18, 38, 0.85) 76%);
   border-bottom: 1px solid var(--line);
 }
+.functor-3d-thumb {
+  cursor: pointer;
+}
+.functor-3d-img,
 .functor-art-img {
   max-width: 100%;
-  max-height: 188px;
+  max-height: 236px;
   width: auto;
   height: auto;
   object-fit: contain;
-  cursor: zoom-in;
   filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.4));
   transition: transform .2s;
 }
-.functor-card:hover .functor-art-img { transform: scale(1.04); }
+.functor-art-img { cursor: zoom-in; }
+.functor-card:hover .functor-3d-img,
+.functor-card:hover .functor-art-img { transform: scale(1.05); }
+.w3d-thumb-ph {
+  font-size: 12.5px;
+  color: var(--muted);
+}
 .equip-card.functor-card .equip-body { padding: 14px 16px 16px; }
 
 .functor-wm-row,
@@ -2501,18 +2510,22 @@ body:has(.sc-shell) { padding-bottom: 0; }
   position: relative;
   z-index: 2;
   width: 100%;
-  height: 460px;
-  max-height: 78%;
+  height: min(620px, 92%);
+  min-height: 500px;
+  max-height: 94%;
   cursor: grab;
 }
 .ag-weapon-3d:active { cursor: grabbing; }
 .ag-w3d-hint {
-  position: relative;
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 3;
   font-size: 11.5px;
   color: var(--muted);
-  margin-top: -12px;
   pointer-events: none;
+  white-space: nowrap;
 }
 .ag-w3d-toggle {
   position: absolute;
@@ -2575,7 +2588,7 @@ body:has(.sc-shell) { padding-bottom: 0; }
 }
 .w3d-modal.open { display: grid; }
 .w3d-modal-box {
-  width: min(720px, 100%);
+  width: min(880px, 96vw);
   background: linear-gradient(180deg, var(--panel2), var(--panel));
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -2605,7 +2618,7 @@ body:has(.sc-shell) { padding-bottom: 0; }
 .w3d-modal-stage {
   position: relative;
   width: 100%;
-  height: min(500px, 65vh);
+  height: min(640px, 76vh);
   background: radial-gradient(circle at 50% 48%, rgba(87, 199, 227, 0.14), rgba(8, 14, 28, 0.92) 75%);
   cursor: grab;
 }

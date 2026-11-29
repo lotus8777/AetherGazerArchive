@@ -7,7 +7,7 @@
 <div class="page-panels">
     <section class="panel on" id="all">
         <h2>全部权钥</h2>
-        <p class="count">共 @Archive.Functors.Count 件修正者专属权钥（含 @Archive.Functors.Count(x => !string.IsNullOrEmpty(x.WeaponModuleIcon)) 套官方权钥同调原画，点击图片可放大查看）</p>
+        <p class="count">共 @Archive.Functors.Count 件修正者专属权钥（含 @Archive.Functors.Count(x => !string.IsNullOrEmpty(x.WeaponModel)) 尊官方 3D 彩色模型与 @Archive.Functors.Count(x => !string.IsNullOrEmpty(x.WeaponModuleIcon)) 套同调原画，点击可交互查看）</p>
         <div class="equip-grid" data-paginate="18">
             @foreach (var item in Archive.Functors)
             {
@@ -39,9 +39,28 @@
     {
         var fIcon = ArchiveDataService.GetFactionIcon(item.Faction);
         <article class="equip-card functor-card">
-            <div class="functor-art-box">
-                <img class="functor-art-img" loading="lazy" src="/@item.FunctorIcon" alt="@item.FunctorName" />
-            </div>
+            @if (!string.IsNullOrEmpty(item.WeaponModel))
+            {
+                <div class="functor-art-box functor-3d-thumb"
+                     data-w3d-thumb="/@item.WeaponModel"
+                     data-w3d-alt="@item.FunctorName"
+                     title="点击进入 360° 3D 交互预览"
+                     onclick="openWeapon3DModal('/@item.WeaponModel', '@item.FunctorName')">
+                    <span class="w3d-thumb-ph">3D 模型渲染中…</span>
+                </div>
+            }
+            else if (!string.IsNullOrEmpty(item.WeaponModuleIcon))
+            {
+                <div class="functor-art-box">
+                    <img class="functor-art-img" loading="lazy" src="/@item.WeaponModuleIcon" alt="@item.FunctorName · 权钥同调" />
+                </div>
+            }
+            else
+            {
+                <div class="functor-art-box">
+                    <span class="w3d-thumb-ph">暂无 3D 模型</span>
+                </div>
+            }
             <div class="equip-body">
                 <div class="equip-title">@item.FunctorName</div>
                 <div class="equip-meta">

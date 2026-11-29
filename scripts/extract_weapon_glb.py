@@ -152,9 +152,10 @@ def build_cab_index(by_lpath: dict[str, str]) -> dict[str, str]:
     return cab_to_lp
 
 
-def load_bundle_tree(root_lp: str, by_lpath: dict[str, str], cab_map: dict[str, str], extra_lps: list[str]) -> UnityPy.Environment:
+def load_bundle_tree(root_lp: str, by_lpath: dict[str, str], cab_map: dict[str, str], extra_lps: list[str]) -> tuple[UnityPy.Environment, set[int]]:
     env = UnityPy.Environment()
     loaded_lps: set[str] = set()
+    root_sf_ids: set[int] = set()
     queue: list[tuple[str, int]] = [(root_lp, 0)] + [(lp, 0) for lp in extra_lps]
 
     while queue:
@@ -176,16 +177,20 @@ def load_bundle_tree(root_lp: str, by_lpath: dict[str, str], cab_map: dict[str, 
             bf = env.load_file(raw[idx:], name=lp)
         except Exception:
             continue
-        if depth < 3 and hasattr(bf, "files"):
-            for sf in bf.files.values():
-                for ext in getattr(sf, "externals", []) or []:
-                    m = CAB_RE.search(ext.path.lower().encode())
-                    if m:
-                        cab = "cab-" + m.group(1).decode()
-                        dep_lp = cab_map.get(cab)
-                        if dep_lp and dep_lp not in loaded_lps:
-                            queue.append((dep_lp, depth + 1))
-    return env
+        if hasattr(bf, "files"):
+            if lp == root_lp:
+                for sf in bf.files.values():
+                    root_sf_ids.add(id(sf))
+            if depth < 3:
+                for sf in bf.files.values():
+                    for ext in getattr(sf, "externals", []) or []:
+                        m = CAB_RE.search(ext.path.lower().encode())
+                        if m:
+                            cab = "cab-" + m.group(1).decode()
+                            dep_lp = cab_map.get(cab)
+                            if dep_lp and dep_lp not in loaded_lps:
+                                queue.append((dep_lp, depth + 1))
+    return env, root_sf_ids
 
 
 def texture_to_png_bytes(img: Image.Image) -> bytes:
@@ -417,7 +422,7 @@ def export_weapon(slug: str, hid: str, by_lpath: dict[str, str], cab_map: dict[s
             or k.startswith(f"comchar/assets/comchar/artresources/weapon/{hid}/"))
         and "vfx" not in k
     ]
-    env = load_bundle_tree(root_lp, by_lpath, cab_map, extra_lps)
+    env, root_sf_ids = load_bundle_tree(root_lp, by_lpath, cab_map, extra_lps)
 
     cab_sfs: dict[str, object] = {}
     for bf in env.files.values():
@@ -425,20 +430,34 @@ def export_weapon(slug: str, hid: str, by_lpath: dict[str, str], cab_map: dict[s
             for fname, sf in bf.files.items():
                 cab_sfs[fname.lower()] = sf
 
-    # Identify transforms belonging to bundles
+    # Collect Transforms/GameObjects/Renderers ONLY from root_lp, while keeping textures across env
     root_transforms: dict[tuple[int, int], object] = {}
-    renderers: list[tuple[bool, object]] = []
+    root_gos: dict[tuple[int, int], object] = {}
+    root_rens_by_go: dict[tuple[int, int], list[tuple[bool, object]]] = {}
+    prefab_roots: list[tuple[int, int]] = []
     all_textures: list[object] = []
 
     for o in env.objects:
         tname = o.type.name
-        if tname == "Transform":
-            d = o.read()
-            root_transforms[(id(o.assets_file), o.path_id)] = d
-        elif tname in ("MeshRenderer", "SkinnedMeshRenderer"):
-            d = o.read()
-            renderers.append((tname == "SkinnedMeshRenderer", d))
-        elif tname == "Texture2D":
+        af_id = id(o.assets_file)
+        if af_id in root_sf_ids:
+            if tname == "AssetBundle":
+                ab = o.read()
+                for k, v in (getattr(ab, "m_Container", []) or []):
+                    if k.lower().endswith(".prefab"):
+                        pid = getattr(v.asset, "path_id", 0)
+                        if pid:
+                            prefab_roots.append((af_id, pid))
+            elif tname == "Transform":
+                root_transforms[(af_id, o.path_id)] = o.read()
+            elif tname == "GameObject":
+                root_gos[(af_id, o.path_id)] = o.read()
+            elif tname in ("MeshRenderer", "SkinnedMeshRenderer"):
+                d = o.read()
+                gpid = getattr(getattr(d, "m_GameObject", None), "path_id", 0)
+                if gpid:
+                    root_rens_by_go.setdefault((af_id, gpid), []).append((tname == "SkinnedMeshRenderer", d))
+        if tname == "Texture2D":
             all_textures.append(o.read())
 
     # Fallback albedo texture if a material external ref doesn't resolve directly
@@ -449,8 +468,46 @@ def export_weapon(slug: str, hid: str, by_lpath: dict[str, str], cab_map: dict[s
             fallback_tex = t
             break
 
+    # Walk ONLY the active .prefab subtree in root_lp so raw FBX objects and dependency bundles are excluded
+    root_tr_pid = 0
+    prefab_af_id = 0
+    for af_id, go_pid in prefab_roots:
+        go = root_gos.get((af_id, go_pid))
+        if go is not None:
+            for comp_ptr in getattr(go, "m_Components", []) or []:
+                cpid = getattr(comp_ptr, "path_id", 0)
+                if (af_id, cpid) in root_transforms:
+                    prefab_af_id = af_id
+                    root_tr_pid = cpid
+                    break
+        if root_tr_pid:
+            break
+
+    renderers: list[tuple[bool, object, int]] = []
+    if root_tr_pid:
+        visited_trs: set[int] = set()
+
+        def walk_subtree(tr_pid: int) -> None:
+            if not tr_pid or tr_pid in visited_trs:
+                return
+            visited_trs.add(tr_pid)
+            tr = root_transforms.get((prefab_af_id, tr_pid))
+            if tr is None:
+                return
+            gpid = getattr(getattr(tr, "m_GameObject", None), "path_id", 0)
+            go = root_gos.get((prefab_af_id, gpid))
+            if go is None or getattr(go, "m_IsActive", True) is False:
+                return
+            for is_sk, ren in root_rens_by_go.get((prefab_af_id, gpid), []):
+                if getattr(ren, "m_Enabled", True) is not False:
+                    renderers.append((is_sk, ren, tr_pid))
+            for ch in getattr(tr, "m_Children", []) or []:
+                walk_subtree(getattr(ch, "path_id", 0))
+
+        walk_subtree(root_tr_pid)
+
     def compute_world_mat(af_id: int, tr_pid: int, depth: int = 0) -> list[float]:
-        if depth > 24:
+        if depth > 24 or not tr_pid or tr_pid == root_tr_pid:
             return mat_identity()
         tr = root_transforms.get((af_id, tr_pid))
         if tr is None:
@@ -458,18 +515,16 @@ def export_weapon(slug: str, hid: str, by_lpath: dict[str, str], cab_map: dict[s
         local = trs_matrix(tr.m_LocalPosition, tr.m_LocalRotation, tr.m_LocalScale)
         father = getattr(tr, "m_Father", None)
         fpid = getattr(father, "path_id", 0) if father else 0
-        if fpid == 0:
+        if fpid == 0 or fpid == root_tr_pid:
             return local
         return mat_mul(compute_world_mat(af_id, fpid, depth + 1), local)
 
     raw_prims: list[dict] = []
     png_memo: dict[tuple[int, int], bytes] = {}
 
-    for is_skinned, ren in renderers:
+    for is_skinned, ren, tr_pid in renderers:
         go = resolve_pptr(getattr(ren, "m_GameObject", None))
         go_name = (getattr(go, "m_Name", "") or "").lower() if go else ""
-        if go is not None and getattr(go, "m_IsActive", True) is False:
-            continue
 
         # Locate mesh & transform
         mesh_obj = None
@@ -485,15 +540,7 @@ def export_weapon(slug: str, hid: str, by_lpath: dict[str, str], cab_map: dict[s
         if mesh_obj is None:
             continue
 
-        tr_pid = 0
-        if go is not None:
-            for comp_ptr in getattr(go, "m_Components", []) or []:
-                cptr_pid = getattr(comp_ptr, "path_id", 0)
-                if (id(ren.assets_file), cptr_pid) in root_transforms:
-                    tr_pid = cptr_pid
-                    break
-
-        wmat = compute_world_mat(id(ren.assets_file), tr_pid) if tr_pid else mat_identity()
+        wmat = compute_world_mat(prefab_af_id, tr_pid)
         nmat = mat3_inv_transpose(wmat)
 
         try:

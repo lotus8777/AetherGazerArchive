@@ -69,21 +69,18 @@ else
                 var has3d = !string.IsNullOrEmpty(Modifier.WeaponModel);
                 <div class="ag-weapon-stage">
                     <div class="ag-weapon-glow"></div>
-                    @if (has3d && ShowWeapon3D)
+                    @if (has3d)
                     {
                         <div id="ag-weapon-3d-stage" class="ag-weapon-3d"></div>
                         <div class="ag-w3d-hint">拖动 360° 旋转 · 滚轮缩放</div>
                     }
-                    else if (!string.IsNullOrEmpty(Modifier.FunctorIcon))
+                    else if (!string.IsNullOrEmpty(Modifier.WeaponModuleIcon))
                     {
-                        <img class="ag-weapon-img" src="/@Modifier.FunctorIcon" alt="@Modifier.FunctorName" />
+                        <img class="ag-weapon-img" src="/@Modifier.WeaponModuleIcon" alt="@Modifier.FunctorName" />
                     }
-                    @if (has3d)
+                    else
                     {
-                        <div class="ag-w3d-toggle">
-                            <button type="button" class="@(ShowWeapon3D ? "on" : "")" @onclick="@(() => ShowWeapon3D = true)">🎲 3D 彩色模型</button>
-                            <button type="button" class="@(!ShowWeapon3D ? "on" : "")" @onclick="@(() => ShowWeapon3D = false)">🖼 2D 图标</button>
-                        </div>
+                        <div class="ag-empty">暂无 3D 权钥模型</div>
                     }
                 </div>
             }
@@ -208,10 +205,6 @@ else
                     <div class="ag-kv">
                         <span>权钥</span>
                         <button type="button" class="ag-kv-link" @onclick="@(() => ActiveTab = "weapon")">
-                            @if (!string.IsNullOrEmpty(Modifier.FunctorIcon))
-                            {
-                                <img class="ag-inline-ic" src="/@Modifier.FunctorIcon" alt="" />
-                            }
                             <span>@Or(Modifier.FunctorName)</span>
                         </button>
                     </div>
@@ -438,7 +431,6 @@ else
     private SkillInfo? SelectedSkill { get; set; }
     private string ActiveArchiveSub { get; set; } = "base";
     private string CurrentPortrait { get; set; } = "";
-    private bool ShowWeapon3D { get; set; } = true;
     private string _loadedSlug = "";
     private string? _lastQueryTab;
     private string? _mountedModelKey;
@@ -470,7 +462,6 @@ else
                     ?? Modifier.Skills.FirstOrDefault();
                 ActiveArchiveSub = "base";
                 CurrentPortrait = Modifier.Portrait;
-                ShowWeapon3D = true;
             }
             else if (!string.IsNullOrEmpty(InitialTab) && InitialTab != _lastQueryTab && ValidTabs.Contains(InitialTab))
             {
@@ -483,7 +474,7 @@ else
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        var wantKey = (Modifier is not null && ActiveTab == "weapon" && ShowWeapon3D && !string.IsNullOrEmpty(Modifier.WeaponModel))
+        var wantKey = (Modifier is not null && ActiveTab == "weapon" && !string.IsNullOrEmpty(Modifier.WeaponModel))
             ? "/" + Modifier.WeaponModel
             : null;
 
