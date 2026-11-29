@@ -2834,5 +2834,521 @@
         "image": "images/cg/cg-special-014.webp"
       }
     ]
+  },
+  {
+    "id": "角色活动",
+    "name": "角色活动 CG",
+    "items": [
+      {
+        "title": "天诫·白泽 · 角色活动 CG",
+        "image": "images/pack-cg/char-1012activity.webp"
+      },
+      {
+        "title": "三相·梵天 · 角色活动 CG",
+        "image": "images/pack-cg/char-1020activity.webp"
+      },
+      {
+        "title": "潜蛇·瓦吉特 · 角色活动 CG",
+        "image": "images/pack-cg/char-1034activity.webp"
+      },
+      {
+        "title": "隐夜·伊里伽尔 · 角色活动 CG",
+        "image": "images/pack-cg/char-1043activity.webp"
+      },
+      {
+        "title": "不灭王权·荷鲁斯 · 角色活动 CG",
+        "image": "images/pack-cg/char-1044activity.webp"
+      },
+      {
+        "title": "赤音·亚莉莎 · 角色活动 CG",
+        "image": "images/pack-cg/char-1045activity.webp"
+      },
+      {
+        "title": "血弹·雪儿 · 角色活动 CG",
+        "image": "images/pack-cg/char-1046activity.webp"
+      },
+      {
+        "title": "裁暗之锋·塞尔凯特 · 角色活动 CG",
+        "image": "images/pack-cg/char-1047activity.webp"
+      },
+      {
+        "title": "怀阳·羲和 · 角色活动 CG",
+        "image": "images/pack-cg/char-1053activity.webp"
+      },
+      {
+        "title": "双司镇命·无常 · 角色活动 CG",
+        "image": "images/pack-cg/char-1054activity.webp"
+      },
+      {
+        "title": "巧构·麟钰 · 角色活动 CG",
+        "image": "images/pack-cg/char-1073activity.webp"
+      },
+      {
+        "title": "锻玉·武罗 · 角色活动 CG",
+        "image": "images/pack-cg/char-1077activity.webp"
+      },
+      {
+        "title": "硝芒·埃克什瓦 · 角色活动 CG",
+        "image": "images/pack-cg/char-1083activity.webp"
+      },
+      {
+        "title": "绮望·诗蔻蒂 · 角色活动 CG",
+        "image": "images/pack-cg/char-1085activity.webp"
+      },
+      {
+        "title": "焚轮·帕尔瓦蒂 · 角色活动 CG",
+        "image": "images/pack-cg/char-1089activity.webp"
+      },
+      {
+        "title": "天卫·海姆达尔 · 角色活动 CG",
+        "image": "images/pack-cg/char-1133activity.webp"
+      },
+      {
+        "title": "谧光之刻·霍德尔 · 角色活动 CG",
+        "image": "images/pack-cg/char-1137activity.webp"
+      },
+      {
+        "title": "伐灭·伽梨 · 角色活动 CG",
+        "image": "images/pack-cg/char-1156activity.webp"
+      },
+      {
+        "title": "星仪·大国主 · 角色活动 CG",
+        "image": "images/pack-cg/char-1166activity.webp"
+      },
+      {
+        "title": "昭阳·金乌 · 角色活动 CG",
+        "image": "images/pack-cg/char-1170activity.webp"
+      },
+      {
+        "title": "悼亡之蝶·海拉 · 角色活动 CG",
+        "image": "images/pack-cg/char-1194activity.webp"
+      },
+      {
+        "title": "魂羽·奥西里斯 · 角色活动 CG",
+        "image": "images/pack-cg/char-1211activity.webp"
+      },
+      {
+        "title": "神威·前鬼坊天狗 · 角色活动 CG",
+        "image": "images/pack-cg/char-1248activity.webp"
+      }
+    ]
+  },
+  {
+    "id": "心链高清",
+    "name": "心链高清 CG",
+    "items": [
+      {
+        "title": "心链 CG · R1101",
+        "image": "images/pack-cg/hc-R1101.webp"
+      },
+      {
+        "title": "心链 CG · R1101a",
+        "image": "images/pack-cg/hc-R1101a.webp"
+      },
+      {
+        "title": "心链 CG · R1101b",
+        "image": "images/pack-cg/hc-R1101b.webp"
+      },
+      {
+        "title": "心链 CG · R1101c",
+        "image": "images/pack-cg/hc-R1101c.webp"
+      },
+      {
+        "title": "心链 CG · R1102",
+        "image": "images/pack-cg/hc-R1102.webp"
+      },
+      {
+        "title": "心链 CG · R1102a",
+        "image": "images/pack-cg/hc-R1102a.webp"
+      },
+      {
+        "title": "心链 CG · R1901",
+        "image": "images/pack-cg/hc-R1901.webp"
+      },
+      {
+        "title": "心链 CG · R1902",
+        "image": "images/pack-cg/hc-R1902.webp"
+      },
+      {
+        "title": "心链 CG · R2001",
+        "image": "images/pack-cg/hc-R2001.webp"
+      },
+      {
+        "title": "心链 CG · R2001a",
+        "image": "images/pack-cg/hc-R2001a.webp"
+      },
+      {
+        "title": "心链 CG · R2201",
+        "image": "images/pack-cg/hc-R2201.webp"
+      },
+      {
+        "title": "心链 CG · R2201$naive",
+        "image": "images/pack-cg/hc-R2201_naive.webp"
+      },
+      {
+        "title": "心链 CG · R2201a",
+        "image": "images/pack-cg/hc-R2201a.webp"
+      },
+      {
+        "title": "心链 CG · R2201a$naive",
+        "image": "images/pack-cg/hc-R2201a_naive.webp"
+      },
+      {
+        "title": "心链 CG · R2202",
+        "image": "images/pack-cg/hc-R2202.webp"
+      },
+      {
+        "title": "心链 CG · R2202$naive",
+        "image": "images/pack-cg/hc-R2202_naive.webp"
+      },
+      {
+        "title": "心链 CG · R2202a",
+        "image": "images/pack-cg/hc-R2202a.webp"
+      },
+      {
+        "title": "心链 CG · R2202a$naive",
+        "image": "images/pack-cg/hc-R2202a_naive.webp"
+      },
+      {
+        "title": "心链 CG · R2401",
+        "image": "images/pack-cg/hc-R2401.webp"
+      },
+      {
+        "title": "心链 CG · R2601",
+        "image": "images/pack-cg/hc-R2601.webp"
+      },
+      {
+        "title": "心链 CG · R2701",
+        "image": "images/pack-cg/hc-R2701.webp"
+      },
+      {
+        "title": "心链 CG · R2702",
+        "image": "images/pack-cg/hc-R2702.webp"
+      },
+      {
+        "title": "心链 CG · R2801",
+        "image": "images/pack-cg/hc-R2801.webp"
+      },
+      {
+        "title": "心链 CG · R2802",
+        "image": "images/pack-cg/hc-R2802.webp"
+      },
+      {
+        "title": "心链 CG · R2802a",
+        "image": "images/pack-cg/hc-R2802a.webp"
+      },
+      {
+        "title": "心链 CG · R2802b",
+        "image": "images/pack-cg/hc-R2802b.webp"
+      },
+      {
+        "title": "心链 CG · R3301",
+        "image": "images/pack-cg/hc-R3301.webp"
+      },
+      {
+        "title": "心链 CG · R3302",
+        "image": "images/pack-cg/hc-R3302.webp"
+      },
+      {
+        "title": "心链 CG · R3302a",
+        "image": "images/pack-cg/hc-R3302a.webp"
+      },
+      {
+        "title": "心链 CG · R3401",
+        "image": "images/pack-cg/hc-R3401.webp"
+      },
+      {
+        "title": "心链 CG · R3401$naive",
+        "image": "images/pack-cg/hc-R3401_naive.webp"
+      },
+      {
+        "title": "心链 CG · R3401a",
+        "image": "images/pack-cg/hc-R3401a.webp"
+      },
+      {
+        "title": "心链 CG · R3401a$naive",
+        "image": "images/pack-cg/hc-R3401a_naive.webp"
+      },
+      {
+        "title": "心链 CG · R3701",
+        "image": "images/pack-cg/hc-R3701.webp"
+      },
+      {
+        "title": "心链 CG · R3801",
+        "image": "images/pack-cg/hc-R3801.webp"
+      },
+      {
+        "title": "心链 CG · R3901",
+        "image": "images/pack-cg/hc-R3901.webp"
+      },
+      {
+        "title": "心链 CG · R3902",
+        "image": "images/pack-cg/hc-R3902.webp"
+      },
+      {
+        "title": "心链 CG · R4101",
+        "image": "images/pack-cg/hc-R4101.webp"
+      },
+      {
+        "title": "心链 CG · R4102",
+        "image": "images/pack-cg/hc-R4102.webp"
+      },
+      {
+        "title": "心链 CG · R4201",
+        "image": "images/pack-cg/hc-R4201.webp"
+      },
+      {
+        "title": "心链 CG · R4701",
+        "image": "images/pack-cg/hc-R4701.webp"
+      },
+      {
+        "title": "心链 CG · R4701a",
+        "image": "images/pack-cg/hc-R4701a.webp"
+      },
+      {
+        "title": "心链 CG · R4701b",
+        "image": "images/pack-cg/hc-R4701b.webp"
+      },
+      {
+        "title": "心链 CG · R4801",
+        "image": "images/pack-cg/hc-R4801.webp"
+      },
+      {
+        "title": "心链 CG · R4802",
+        "image": "images/pack-cg/hc-R4802.webp"
+      },
+      {
+        "title": "心链 CG · R4802a",
+        "image": "images/pack-cg/hc-R4802a.webp"
+      },
+      {
+        "title": "心链 CG · R4901",
+        "image": "images/pack-cg/hc-R4901.webp"
+      },
+      {
+        "title": "心链 CG · R4902",
+        "image": "images/pack-cg/hc-R4902.webp"
+      },
+      {
+        "title": "心链 CG · R4902a",
+        "image": "images/pack-cg/hc-R4902a.webp"
+      },
+      {
+        "title": "心链 CG · R5001",
+        "image": "images/pack-cg/hc-R5001.webp"
+      },
+      {
+        "title": "心链 CG · R5001a",
+        "image": "images/pack-cg/hc-R5001a.webp"
+      },
+      {
+        "title": "心链 CG · R5002",
+        "image": "images/pack-cg/hc-R5002.webp"
+      },
+      {
+        "title": "心链 CG · R5002a",
+        "image": "images/pack-cg/hc-R5002a.webp"
+      },
+      {
+        "title": "心链 CG · R5501",
+        "image": "images/pack-cg/hc-R5501.webp"
+      },
+      {
+        "title": "心链 CG · R5801",
+        "image": "images/pack-cg/hc-R5801.webp"
+      },
+      {
+        "title": "心链 CG · R5801a",
+        "image": "images/pack-cg/hc-R5801a.webp"
+      },
+      {
+        "title": "心链 CG · R5901",
+        "image": "images/pack-cg/hc-R5901.webp"
+      },
+      {
+        "title": "心链 CG · R6101",
+        "image": "images/pack-cg/hc-R6101.webp"
+      },
+      {
+        "title": "心链 CG · R6101a",
+        "image": "images/pack-cg/hc-R6101a.webp"
+      },
+      {
+        "title": "心链 CG · R6601",
+        "image": "images/pack-cg/hc-R6601.webp"
+      },
+      {
+        "title": "心链 CG · R6602",
+        "image": "images/pack-cg/hc-R6602.webp"
+      },
+      {
+        "title": "心链 CG · R6602a",
+        "image": "images/pack-cg/hc-R6602a.webp"
+      },
+      {
+        "title": "心链 CG · R6701",
+        "image": "images/pack-cg/hc-R6701.webp"
+      },
+      {
+        "title": "心链 CG · R6801",
+        "image": "images/pack-cg/hc-R6801.webp"
+      },
+      {
+        "title": "心链 CG · R7001",
+        "image": "images/pack-cg/hc-R7001.webp"
+      },
+      {
+        "title": "心链 CG · R7401",
+        "image": "images/pack-cg/hc-R7401.webp"
+      },
+      {
+        "title": "心链 CG · R7401a",
+        "image": "images/pack-cg/hc-R7401a.webp"
+      },
+      {
+        "title": "心链 CG · R7501",
+        "image": "images/pack-cg/hc-R7501.webp"
+      },
+      {
+        "title": "心链 CG · R7501a",
+        "image": "images/pack-cg/hc-R7501a.webp"
+      },
+      {
+        "title": "心链 CG · R7502",
+        "image": "images/pack-cg/hc-R7502.webp"
+      },
+      {
+        "title": "心链 CG · R7502$naive",
+        "image": "images/pack-cg/hc-R7502_naive.webp"
+      },
+      {
+        "title": "心链 CG · R7502a",
+        "image": "images/pack-cg/hc-R7502a.webp"
+      },
+      {
+        "title": "心链 CG · R7502a$naive",
+        "image": "images/pack-cg/hc-R7502a_naive.webp"
+      },
+      {
+        "title": "心链 CG · R8001",
+        "image": "images/pack-cg/hc-R8001.webp"
+      },
+      {
+        "title": "心链 CG · R8101",
+        "image": "images/pack-cg/hc-R8101.webp"
+      },
+      {
+        "title": "心链 CG · R8101a",
+        "image": "images/pack-cg/hc-R8101a.webp"
+      },
+      {
+        "title": "心链 CG · R8102",
+        "image": "images/pack-cg/hc-R8102.webp"
+      },
+      {
+        "title": "心链 CG · R8102a",
+        "image": "images/pack-cg/hc-R8102a.webp"
+      },
+      {
+        "title": "心链 CG · R8102b",
+        "image": "images/pack-cg/hc-R8102b.webp"
+      },
+      {
+        "title": "心链 CG · R8401",
+        "image": "images/pack-cg/hc-R8401.webp"
+      },
+      {
+        "title": "心链 CG · R8402",
+        "image": "images/pack-cg/hc-R8402.webp"
+      },
+      {
+        "title": "心链 CG · R8402a",
+        "image": "images/pack-cg/hc-R8402a.webp"
+      },
+      {
+        "title": "心链 CG · R8403",
+        "image": "images/pack-cg/hc-R8403.webp"
+      },
+      {
+        "title": "心链 CG · R8404",
+        "image": "images/pack-cg/hc-R8404.webp"
+      },
+      {
+        "title": "心链 CG · R8501",
+        "image": "images/pack-cg/hc-R8501.webp"
+      },
+      {
+        "title": "心链 CG · R8501_",
+        "image": "images/pack-cg/hc-R8501_.webp"
+      },
+      {
+        "title": "心链 CG · R8501a",
+        "image": "images/pack-cg/hc-R8501a.webp"
+      },
+      {
+        "title": "心链 CG · R8501a_",
+        "image": "images/pack-cg/hc-R8501a_.webp"
+      },
+      {
+        "title": "心链 CG · R9301",
+        "image": "images/pack-cg/hc-R9301.webp"
+      },
+      {
+        "title": "心链 CG · R9302",
+        "image": "images/pack-cg/hc-R9302.webp"
+      },
+      {
+        "title": "心链 CG · R9302a",
+        "image": "images/pack-cg/hc-R9302a.webp"
+      },
+      {
+        "title": "心链 CG · R9401",
+        "image": "images/pack-cg/hc-R9401.webp"
+      },
+      {
+        "title": "心链 CG · R9401a",
+        "image": "images/pack-cg/hc-R9401a.webp"
+      },
+      {
+        "title": "心链 CG · R9401b",
+        "image": "images/pack-cg/hc-R9401b.webp"
+      },
+      {
+        "title": "心链 CG · R9501",
+        "image": "images/pack-cg/hc-R9501.webp"
+      },
+      {
+        "title": "心链 CG · R9501a",
+        "image": "images/pack-cg/hc-R9501a.webp"
+      },
+      {
+        "title": "心链 CG · R9501b",
+        "image": "images/pack-cg/hc-R9501b.webp"
+      },
+      {
+        "title": "心链 CG · R9502",
+        "image": "images/pack-cg/hc-R9502.webp"
+      },
+      {
+        "title": "心链 CG · R9502a",
+        "image": "images/pack-cg/hc-R9502a.webp"
+      },
+      {
+        "title": "心链 CG · R9601",
+        "image": "images/pack-cg/hc-R9601.webp"
+      },
+      {
+        "title": "心链 CG · R9701",
+        "image": "images/pack-cg/hc-R9701.webp"
+      },
+      {
+        "title": "心链 CG · R9901",
+        "image": "images/pack-cg/hc-R9901.webp"
+      },
+      {
+        "title": "心链 CG · R9902",
+        "image": "images/pack-cg/hc-R9902.webp"
+      }
+    ]
   }
 ]

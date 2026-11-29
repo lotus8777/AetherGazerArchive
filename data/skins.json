@@ -742,5 +742,69 @@
     "modifierName": "青君·孟章",
     "modifierSlug": "qingjun-mengzhang",
     "obtain": "节日活动「醒岁共此时」奖励青君·孟章"
+  },
+  {
+    "name": "沉醉旖旎",
+    "faction": "奥山",
+    "image": "images/pack-skins/skin-102202.webp",
+    "modifierName": "幽月·塞勒涅",
+    "modifierSlug": "youyue-saileinie",
+    "obtain": "官方资源包补充"
+  },
+  {
+    "name": "轻纱梦华",
+    "faction": "众星",
+    "image": "images/pack-skins/skin-102001.webp",
+    "modifierName": "三相·梵天",
+    "modifierSlug": "sanxiang-fantian",
+    "obtain": "官方资源包补充"
+  },
+  {
+    "name": "庆典遐思",
+    "faction": "真樱",
+    "image": "images/pack-skins/skin-105502.webp",
+    "modifierName": "霜影·暗御津羽",
+    "modifierSlug": "shuangying-anyujinyu",
+    "obtain": "官方资源包补充"
+  },
+  {
+    "name": "不予投诉",
+    "faction": "尼罗",
+    "image": "images/pack-skins/skin-101502.webp",
+    "modifierName": "狂狮·塞赫麦特",
+    "modifierSlug": "kuangshi-saihemate",
+    "obtain": "官方资源包补充"
+  },
+  {
+    "name": "返校日",
+    "faction": "众星",
+    "image": "images/pack-skins/skin-102701.webp",
+    "modifierName": "低吹雪·利维坦",
+    "modifierSlug": "dichuixue-liweitan",
+    "obtain": "官方资源包补充"
+  },
+  {
+    "name": "绛羽拾花",
+    "faction": "尼罗",
+    "image": "images/pack-skins/skin-121101.webp",
+    "modifierName": "魂羽·奥西里斯",
+    "modifierSlug": "hunyu-aoxilisi",
+    "obtain": "官方资源包补充"
+  },
+  {
+    "name": "闲雅午憩",
+    "faction": "真樱",
+    "image": "images/pack-skins/skin-105804.webp",
+    "modifierName": "龙切·迦具土",
+    "modifierSlug": "longqie-jiagutu",
+    "obtain": "官方资源包补充"
+  },
+  {
+    "name": "荣勋",
+    "faction": "奥山",
+    "image": "images/pack-skins/skin-104101.webp",
+    "modifierName": "铃兰之弦·雅典娜",
+    "modifierSlug": "linglanzhixian-yadianana",
+    "obtain": "官方资源包补充"
   }
 ]
