@@ -39,7 +39,9 @@
     {
         var fIcon = ArchiveDataService.GetFactionIcon(item.Faction);
         <article class="equip-card keyfrom-card">
-            <img class="equip-thumb keyfrom" loading="lazy" src="/@item.KeyfromIcon" alt="@item.KeyfromName" />
+            <div class="keyfrom-art-box">
+                <img class="keyfrom-art-img" loading="lazy" src="/@item.KeyfromIcon?v=2" alt="@item.KeyfromName" />
+            </div>
             <div class="equip-body">
                 <div class="equip-title">@item.KeyfromName</div>
                 <div class="equip-meta">

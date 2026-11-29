@@ -255,7 +255,7 @@
 
   // Delegate image clicks on gallery/wpgrid/portrait for Lightbox
   document.addEventListener('click', function (e) {
-    var img = e.target.closest('.wpgrid img, .gallery img, .skin-show img, .hero .portrait, .char-splash .portrait, .ag-portrait');
+    var img = e.target.closest('.wpgrid img, .gallery img, .skin-show img, .hero .portrait, .char-splash .portrait, .ag-portrait, .ag-keyfrom-img, .keyfrom-art-img');
     if (img) {
       var link = img.closest('a');
       if (link) e.preventDefault();

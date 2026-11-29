@@ -112,7 +112,7 @@ public sealed class ArchiveDataService
             }
             if (f.KeyfromName.Contains(q, StringComparison.OrdinalIgnoreCase))
             {
-                results.Add(new("钥从", f.KeyfromName, $"{f.ModifierName} · {f.Faction}", $"/modifiers/{f.ModifierSlug}?tab=keyfrom", $"/{f.KeyfromIcon}"));
+                results.Add(new("钥从", f.KeyfromName, $"{f.ModifierName} · {f.Faction}", $"/modifiers/{f.ModifierSlug}?tab=keyfrom", $"/{f.KeyfromIcon}?v=2"));
                 if (results.Count >= limit) return results;
             }
         }

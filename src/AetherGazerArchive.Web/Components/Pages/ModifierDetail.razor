@@ -78,7 +78,7 @@ else
                     <div class="ag-keyfrom-glow"></div>
                     @if (!string.IsNullOrEmpty(Modifier.KeyfromIcon))
                     {
-                        <img class="ag-keyfrom-img" src="/@Modifier.KeyfromIcon" alt="@Modifier.KeyfromName" />
+                        <img class="ag-keyfrom-img" src="/@Modifier.KeyfromIcon?v=2" alt="@Modifier.KeyfromName" />
                     }
                 </div>
             }
@@ -205,7 +205,7 @@ else
                         <button type="button" class="ag-kv-link" @onclick="@(() => ActiveTab = "keyfrom")">
                             @if (!string.IsNullOrEmpty(Modifier.KeyfromIcon))
                             {
-                                <img class="ag-inline-ic round" src="/@Modifier.KeyfromIcon" alt="" />
+                                <img class="ag-inline-ic" src="/@Modifier.KeyfromIcon?v=2" alt="" />
                             }
                             <span>@Or(Modifier.KeyfromName)</span>
                         </button>
