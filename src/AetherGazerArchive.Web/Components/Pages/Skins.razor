@@ -14,7 +14,9 @@
                     <div class="card">
                         @if (!string.IsNullOrEmpty(s.Image))
                         {
-                            <img loading="lazy" src="/@s.Image" alt="@s.Name" />
+                            <img loading="lazy" src="/@s.Image" alt="@s.Name" style="cursor:zoom-in"
+                                 data-lb-title="@($"{s.Name} · {s.ModifierName}")"
+                                 onclick="openLightbox(this.getAttribute('src'), this.getAttribute('data-lb-title'))" />
                         }
                         <a>@s.Name</a>
                         <div class="meta">
@@ -38,7 +40,9 @@
                         <div class="card">
                             @if (!string.IsNullOrEmpty(s.Image))
                             {
-                                <img loading="lazy" src="/@s.Image" alt="@s.Name" />
+                                <img loading="lazy" src="/@s.Image" alt="@s.Name" style="cursor:zoom-in"
+                                     data-lb-title="@($"{s.Name} · {s.ModifierName}")"
+                                     onclick="openLightbox(this.getAttribute('src'), this.getAttribute('data-lb-title'))" />
                             }
                             <a>@s.Name</a>
                             <div class="meta">
