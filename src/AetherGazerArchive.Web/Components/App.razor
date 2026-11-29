@@ -42,6 +42,17 @@
         </div>
     </div>
 
+    <div id="weapon-3d-modal" class="w3d-modal" onclick="if(event.target===this)closeWeapon3DModal()">
+        <div class="w3d-modal-box">
+            <div class="w3d-modal-hd">
+                <strong id="w3d-modal-title">权钥 3D 彩色模型</strong>
+                <button type="button" class="w3d-close" onclick="closeWeapon3DModal()" aria-label="关闭">✕</button>
+            </div>
+            <div id="weapon-3d-modal-stage" class="w3d-modal-stage"></div>
+            <div class="w3d-modal-ft">鼠标拖动 / 单指滑动 360° 旋转 · 滚轮 / 双指缩放 · 按 ESC 关闭</div>
+        </div>
+    </div>
+
     <script src="@Assets["_framework/blazor.web.js"]"></script>
     <script src="@Assets["js/archive.js"]"></script>
 </body>

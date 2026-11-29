@@ -3,7 +3,7 @@
     "id": 1,
     "albumName": "Aether Gazer",
     "verName": "深空之眼",
-    "cover": "images/cg/cg-cut-001.webp",
+    "cover": "images/music-covers/icon_cd_6.webp",
     "tracks": [
       {
         "id": 1,
@@ -308,7 +308,7 @@
     "id": 2,
     "albumName": "Elle(s)",
     "verName": "碧蔷红薇",
-    "cover": "images/cg/cg-cut-002.webp",
+    "cover": "images/music-covers/icon_cd_1.webp",
     "tracks": [
       {
         "id": 31,
@@ -325,7 +325,7 @@
     "id": 3,
     "albumName": "Dancing With Helena",
     "verName": "迷蝶所归处",
-    "cover": "images/cg/cg-cut-003.webp",
+    "cover": "images/music-covers/icon_cd_3.webp",
     "tracks": [
       {
         "id": 32,
@@ -423,7 +423,7 @@
     "id": 4,
     "albumName": "Ultrasonic Resonance",
     "verName": "逆潮鲸歌",
-    "cover": "images/cg/cg-cut-004.webp",
+    "cover": "images/music-covers/icon_cd_4.webp",
     "tracks": [
       {
         "id": 42,
@@ -575,7 +575,7 @@
     "id": 5,
     "albumName": "May Bell Rings A Bell",
     "verName": "铃兰灯下影",
-    "cover": "images/cg/cg-cut-005.webp",
+    "cover": "images/music-covers/icon_cd_5.webp",
     "tracks": [
       {
         "id": 58,
@@ -673,7 +673,7 @@
     "id": 6,
     "albumName": "Festum Vicensimum",
     "verName": "百年盛典",
-    "cover": "images/cg/cg-cut-006.webp",
+    "cover": "images/music-covers/icon_cd_2.webp",
     "tracks": [
       {
         "id": 68,
@@ -798,7 +798,7 @@
     "id": 7,
     "albumName": "Rust-covered Secrets",
     "verName": "荒怒之决",
-    "cover": "images/cg/cg-cut-007.webp",
+    "cover": "images/music-covers/icon_cd_7.webp",
     "tracks": [
       {
         "id": 81,
@@ -869,7 +869,7 @@
     "id": 8,
     "albumName": "Avant un rêve",
     "verName": "空白之梦",
-    "cover": "images/cg/cg-cut-008.webp",
+    "cover": "images/music-covers/icon_cd_8.webp",
     "tracks": [
       {
         "id": 88,
@@ -1021,7 +1021,7 @@
     "id": 9,
     "albumName": "Unexpected Judgement",
     "verName": "塔列朗往事",
-    "cover": "images/cg/cg-cut-009.webp",
+    "cover": "images/music-covers/icon_cd_9.webp",
     "tracks": [
       {
         "id": 104,
@@ -1056,7 +1056,7 @@
     "id": 10,
     "albumName": "What rises with the dusk",
     "verName": "暮起云歌",
-    "cover": "images/cg/cg-cut-010.webp",
+    "cover": "images/music-covers/icon_cd_10.webp",
     "tracks": [
       {
         "id": 107,
@@ -1181,7 +1181,7 @@
     "id": 11,
     "albumName": "What falls below the moon",
     "verName": "赤宵天倾",
-    "cover": "images/cg/cg-cut-011.webp",
+    "cover": "images/music-covers/icon_cd_11.webp",
     "tracks": [
       {
         "id": 120,
@@ -1306,7 +1306,7 @@
     "id": 12,
     "albumName": "Who departs for the dawn",
     "verName": "龙偃夜明",
-    "cover": "images/cg/cg-cut-012.webp",
+    "cover": "images/music-covers/icon_cd_12.webp",
     "tracks": [
       {
         "id": 133,
@@ -1485,7 +1485,7 @@
     "id": 13,
     "albumName": "Separatio Animae",
     "verName": "百兽夜行",
-    "cover": "images/cg/cg-cut-013.webp",
+    "cover": "images/music-covers/icon_cd_13.webp",
     "tracks": [
       {
         "id": 152,
@@ -1574,7 +1574,7 @@
     "id": 14,
     "albumName": "Separatio Concepti",
     "verName": "鸦杀荧惑",
-    "cover": "images/cg/cg-cut-014.webp",
+    "cover": "images/music-covers/icon_cd_14.webp",
     "tracks": [
       {
         "id": 161,
@@ -1708,7 +1708,7 @@
     "id": 15,
     "albumName": "Path we've chosen to go",
     "verName": "平生意",
-    "cover": "images/cg/cg-cut-015.webp",
+    "cover": "images/music-covers/icon_cd_15.webp",
     "tracks": [
       {
         "id": 175,
@@ -1824,7 +1824,7 @@
     "id": 16,
     "albumName": "Separatio Iunctionis",
     "verName": "人神倾落",
-    "cover": "images/cg/cg-cut-016.webp",
+    "cover": "images/music-covers/icon_cd_16.webp",
     "tracks": [
       {
         "id": 187,
@@ -1958,7 +1958,7 @@
     "id": 17,
     "albumName": "Ethereal Garden",
     "verName": "远遥空庭",
-    "cover": "images/cg/cg-cut-017.webp",
+    "cover": "images/music-covers/icon_cd_17.webp",
     "tracks": [
       {
         "id": 203,
@@ -2245,7 +2245,7 @@
     "id": 18,
     "albumName": "Kid's Initial Courage",
     "verName": "甜梦之旅",
-    "cover": "images/cg/cg-cut-018.webp",
+    "cover": "images/music-covers/icon_cd_18.webp",
     "tracks": [
       {
         "id": 234,
@@ -2307,7 +2307,7 @@
     "id": 19,
     "albumName": "Summer Revelry",
     "verName": "夏日竞技：热浪狂欢！",
-    "cover": "images/cg/cg-cut-019.webp",
+    "cover": "images/music-covers/icon_cd_19.webp",
     "tracks": [
       {
         "id": 240,
@@ -2369,7 +2369,7 @@
     "id": 20,
     "albumName": "Chords Before Aurora",
     "verName": "拂晓剑歌",
-    "cover": "images/cg/cg-cut-020.webp",
+    "cover": "images/music-covers/icon_cd_20.webp",
     "tracks": [
       {
         "id": 246,
@@ -2476,7 +2476,7 @@
     "id": 21,
     "albumName": "Sarvaloka",
     "verName": "高墙上下",
-    "cover": "images/cg/cg-cut-021.webp",
+    "cover": "images/music-covers/icon_cd_21.webp",
     "tracks": [
       {
         "id": 257,
@@ -2655,7 +2655,7 @@
     "id": 22,
     "albumName": "Mists Maze",
     "verName": "雾魇迷途",
-    "cover": "images/cg/cg-cut-022.webp",
+    "cover": "images/music-covers/icon_cd_22.webp",
     "tracks": [
       {
         "id": 276,
@@ -2771,7 +2771,7 @@
     "id": 23,
     "albumName": "Silence in the Rain",
     "verName": "雨声",
-    "cover": "images/cg/cg-cut-023.webp",
+    "cover": "images/music-covers/icon_cd_23.webp",
     "tracks": [
       {
         "id": 288,
@@ -2986,7 +2986,7 @@
     "id": 24,
     "albumName": "Everbloom Erythrina",
     "verName": "刺桐依旧",
-    "cover": "images/cg/cg-cut-024.webp",
+    "cover": "images/music-covers/icon_cd_24.webp",
     "tracks": [
       {
         "id": 311,
@@ -3039,7 +3039,7 @@
     "id": 25,
     "albumName": "Through the veil of dream",
     "verName": "溯梦之隙",
-    "cover": "images/cg/cg-cut-025.webp",
+    "cover": "images/music-covers/icon_cd_25.webp",
     "tracks": [
       {
         "id": 316,
@@ -3155,7 +3155,7 @@
     "id": 26,
     "albumName": "Transcendence of Suffering",
     "verName": "苦岸行旅",
-    "cover": "images/cg/cg-cut-026.webp",
+    "cover": "images/music-covers/icon_cd_26.webp",
     "tracks": [
       {
         "id": 329,
@@ -3325,7 +3325,7 @@
     "id": 27,
     "albumName": "Ender Oracle",
     "verName": "神谕绝响",
-    "cover": "images/cg/cg-cut-027.webp",
+    "cover": "images/music-covers/icon_cd_27.webp",
     "tracks": [
       {
         "id": 347,
@@ -3360,7 +3360,7 @@
     "id": 28,
     "albumName": "Fantasy Summer Feast",
     "verName": "食与异世界",
-    "cover": "images/cg/cg-cut-028.webp",
+    "cover": "images/music-covers/icon_cd_28.webp",
     "tracks": [
       {
         "id": 350,
@@ -3413,7 +3413,7 @@
     "id": 29,
     "albumName": "Wandering in Vaganada",
     "verName": "浪游迷城",
-    "cover": "images/cg/cg-cut-029.webp",
+    "cover": "images/music-covers/icon_cd_29.webp",
     "tracks": [
       {
         "id": 355,
@@ -3484,7 +3484,7 @@
     "id": 30,
     "albumName": "Our Wild Ride",
     "verName": "一场好戏",
-    "cover": "images/cg/cg-cut-030.webp",
+    "cover": "images/music-covers/icon_cd_30.webp",
     "tracks": [
       {
         "id": 362,
@@ -3564,7 +3564,7 @@
     "id": 31,
     "albumName": "All Being Sails Kalpas",
     "verName": "劫乘大千",
-    "cover": "images/cg/cg-cut-031.webp",
+    "cover": "images/music-covers/icon_cd_31.webp",
     "tracks": [
       {
         "id": 370,
@@ -3779,7 +3779,7 @@
     "id": 32,
     "albumName": "Requiem for the Future",
     "verName": "明日殇歌",
-    "cover": "images/cg/cg-cut-032.webp",
+    "cover": "images/music-covers/icon_cd_32.webp",
     "tracks": [
       {
         "id": 393,
@@ -3913,7 +3913,7 @@
     "id": 33,
     "albumName": "Legacy of Noah",
     "verName": "诺亚之遗",
-    "cover": "images/cg/cg-cut-033.webp",
+    "cover": "images/music-covers/icon_cd_33.webp",
     "tracks": [
       {
         "id": 407,
@@ -3993,7 +3993,7 @@
     "id": 34,
     "albumName": "A Wayfare to the North",
     "verName": "知北游",
-    "cover": "images/cg/cg-cut-034.webp",
+    "cover": "images/music-covers/icon_cd_34.webp",
     "tracks": [
       {
         "id": 415,
@@ -4190,7 +4190,7 @@
     "id": 35,
     "albumName": "Take in the Universe",
     "verName": "览宙合",
-    "cover": "images/cg/cg-cut-035.webp",
+    "cover": "images/music-covers/icon_cd_35.webp",
     "tracks": [
       {
         "id": 436,
@@ -4387,7 +4387,7 @@
     "id": 36,
     "albumName": "Penetrates the Seamless",
     "verName": "入无间",
-    "cover": "images/cg/cg-cut-036.webp",
+    "cover": "images/music-covers/icon_cd_36.webp",
     "tracks": [
       {
         "id": 457,
@@ -4458,7 +4458,7 @@
     "id": 37,
     "albumName": "From Initiation to Infinity",
     "verName": "源·世界",
-    "cover": "images/cg/cg-cut-037.webp",
+    "cover": "images/music-covers/icon_cd_37.webp",
     "tracks": [
       {
         "id": 464,
@@ -4556,7 +4556,7 @@
     "id": 38,
     "albumName": "In the World of Humanity",
     "verName": "人间世",
-    "cover": "images/cg/cg-cut-038.webp",
+    "cover": "images/music-covers/icon_cd_38.webp",
     "tracks": [
       {
         "id": 474,

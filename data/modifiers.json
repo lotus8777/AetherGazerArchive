@@ -193,7 +193,8 @@
       "audio/xiguang-aertemisi/5.mp3"
     ],
     "keyfromDesc": "银河干线上的巡逻员。经常为那些迷路的旅客们提供指引。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/xiguang-aertemisi.glb"
   },
   {
     "slug": "youyue-saileinie",
@@ -410,7 +411,8 @@
       "audio/youyue-saileinie/5.mp3"
     ],
     "keyfromDesc": "因向往人类的歌声从星宫中逃出的星使。当月亮升起时，总能看见她在月下荡着秋千的身影。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/youyue-saileinie.glb"
   },
   {
     "slug": "mengying-eniliyi",
@@ -606,7 +608,8 @@
       "audio/mengying-eniliyi/5.mp3"
     ],
     "keyfromDesc": "当有人在海上迷失方向时，总是会有一名少女伴随着悠扬的琴声和海豚的歌声出现。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": ""
   },
   {
     "slug": "liuzhuanzhiyang-oushennasi",
@@ -806,7 +809,8 @@
       "audio/liuzhuanzhiyang-oushennasi/5.mp3"
     ],
     "keyfromDesc": "于星空间诞生、降临尘世的观测者。乘坐着与他伴生的神秘造物「小十字星」四处游历，没人知道他的终点在哪里。",
-    "weaponModuleIcon": "images/weapon-modules/liuzhuanzhiyang-oushennasi.webp"
+    "weaponModuleIcon": "images/weapon-modules/liuzhuanzhiyang-oushennasi.webp",
+    "weaponModel": "images/weapons-3d/liuzhuanzhiyang-oushennasi.glb"
   },
   {
     "slug": "linglanzhixian-yadianana",
@@ -1023,7 +1027,8 @@
       "audio/linglanzhixian-yadianana/5.mp3"
     ],
     "keyfromDesc": "贵族出身却总是身先士卒的禁卫军队长。她以手中的剑与盾起誓，要亲自守护这腐朽王国中的崇高之物。",
-    "weaponModuleIcon": "images/weapon-modules/linglanzhixian-yadianana.webp"
+    "weaponModuleIcon": "images/weapon-modules/linglanzhixian-yadianana.webp",
+    "weaponModel": "images/weapons-3d/linglanzhixian-yadianana.glb"
   },
   {
     "slug": "caooushi-hadisi",
@@ -1245,7 +1250,8 @@
       "audio/caooushi-hadisi/5.mp3"
     ],
     "keyfromDesc": "身体中寄宿着魔器「暝狱之眼」的神秘少女。本应被邪恶献祭的她却反过来掌控了暝狱之眼的力量，在觊觎和畏惧筑起的孤独囚笼中寻求着打破宿命的方法。",
-    "weaponModuleIcon": "images/weapon-modules/caooushi-hadisi.webp"
+    "weaponModuleIcon": "images/weapon-modules/caooushi-hadisi.webp",
+    "weaponModel": "images/weapons-3d/caooushi-hadisi.glb"
   },
   {
     "slug": "xiaokun-eniliyi",
@@ -1441,7 +1447,8 @@
       "audio/xiaokun-eniliyi/5.mp3"
     ],
     "keyfromDesc": "开在绿洲中的「金羊毛驿站」的老板娘。她总是会收留被沙漠盗贼团打劫逃离至此的落魄冒险者们，鼓励他们重新鼓起冒险的勇气。",
-    "weaponModuleIcon": "images/weapon-modules/xiaokun-eniliyi.webp"
+    "weaponModuleIcon": "images/weapon-modules/xiaokun-eniliyi.webp",
+    "weaponModel": "images/weapons-3d/xiaokun-eniliyi.glb"
   },
   {
     "slug": "lihuan-hela",
@@ -1650,7 +1657,8 @@
       "audio/lihuan-hela/5.mp3"
     ],
     "keyfromDesc": "古老国度的圣女，受精灵祝福、诸神眷顾与子民的爱戴，私下里有着普普通通的小烦恼。",
-    "weaponModuleIcon": "images/weapon-modules/lihuan-hela.webp"
+    "weaponModuleIcon": "images/weapon-modules/lihuan-hela.webp",
+    "weaponModel": "images/weapons-3d/lihuan-hela.glb"
   },
   {
     "slug": "fengxing-heermosi",
@@ -1841,7 +1849,8 @@
       "audio/fengxing-heermosi/5.mp3"
     ],
     "keyfromDesc": "一根筋的吃货少女。性格过于认真以至于有些死板和天然呆。也正因为如此，她一直忘不了那个已经注定实现不了的「约定」。",
-    "weaponModuleIcon": "images/weapon-modules/fengxing-heermosi.webp"
+    "weaponModuleIcon": "images/weapon-modules/fengxing-heermosi.webp",
+    "weaponModel": "images/weapons-3d/fengxing-heermosi.glb"
   },
   {
     "slug": "bingyuan-bosaidong",
@@ -2041,7 +2050,8 @@
       "audio/bingyuan-bosaidong/5.mp3"
     ],
     "keyfromDesc": "守护着海洋环境和海洋生物的女神。对人类的纷争基本保持中立，但如果波及到了海洋，会毫不留情地予以制裁。",
-    "weaponModuleIcon": "images/weapon-modules/bingyuan-bosaidong.webp"
+    "weaponModuleIcon": "images/weapon-modules/bingyuan-bosaidong.webp",
+    "weaponModel": "images/weapons-3d/bingyuan-bosaidong.glb"
   },
   {
     "slug": "yuzhuo-hela",
@@ -2241,7 +2251,8 @@
       "audio/yuzhuo-hela/5.mp3"
     ],
     "keyfromDesc": "不服从制造者意志的人造人少女。从武力值的角度来说是一件非常成功的「自律式人形兵器」作品，但没有任何人能驾驭她，相反，她宣称自己是所有人应当臣服的神。",
-    "weaponModuleIcon": "images/weapon-modules/yuzhuo-hela.webp"
+    "weaponModuleIcon": "images/weapon-modules/yuzhuo-hela.webp",
+    "weaponModel": "images/weapons-3d/yuzhuo-hela.glb"
   },
   {
     "slug": "chaoyin-bosaidong",
@@ -2450,7 +2461,8 @@
       "audio/chaoyin-bosaidong/5.mp3"
     ],
     "keyfromDesc": "温和柔媚，充满母性光辉的孤儿院院长。在孩子们面前温柔如水的她，为了孤儿院的生计却也在做一些可怕的事情。",
-    "weaponModuleIcon": "images/weapon-modules/chaoyin-bosaidong.webp"
+    "weaponModuleIcon": "images/weapon-modules/chaoyin-bosaidong.webp",
+    "weaponModel": "images/weapons-3d/chaoyin-bosaidong.glb"
   },
   {
     "slug": "guanghuang-aboluo",
@@ -2650,7 +2662,8 @@
       "audio/guanghuang-aboluo/5.mp3"
     ],
     "keyfromDesc": "被称为【猎龙者】的最强弓手。但其实比起猎杀那些暴走发狂的龙，他真正的梦想是解救他们。",
-    "weaponModuleIcon": "images/weapon-modules/guanghuang-aboluo.webp"
+    "weaponModuleIcon": "images/weapon-modules/guanghuang-aboluo.webp",
+    "weaponModel": "images/weapons-3d/guanghuang-aboluo.glb"
   },
   {
     "slug": "bumiewangquan-helusi",
@@ -2850,7 +2863,8 @@
       "audio/bumiewangquan-helusi/5.mp3"
     ],
     "keyfromDesc": "曾经威风凛凛的女王，如今在深渊之底击碎了一直禁锢着她的镣铐。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/bumiewangquan-helusi.glb"
   },
   {
     "slug": "caianzhifeng-saierkaite",
@@ -3046,7 +3060,8 @@
       "audio/caianzhifeng-saierkaite/5.mp3"
     ],
     "keyfromDesc": "不停在各地旅行的开朗少女。无论遇见了谁都非常热心，有时甚至有些让人些招架不住。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/caianzhifeng-saierkaite.glb"
   },
   {
     "slug": "hunyu-aoxilisi",
@@ -3254,7 +3269,8 @@
       "audio/hunyu-aoxilisi/5.mp3"
     ],
     "keyfromDesc": "尚且年幼却有着无比强大魔力的占卜师，经常苦恼要怎么让众人相信她预言的结果。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/hunyu-aoxilisi.glb"
   },
   {
     "slug": "qianshe-wajite",
@@ -3471,7 +3487,8 @@
       "audio/qianshe-wajite/5.mp3"
     ],
     "keyfromDesc": "无比热爱收集宝石的列王。向她献上珍奇宝石的人会得到她「特别」的奖赏。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/qianshe-wajite.glb"
   },
   {
     "slug": "canglu-tuote",
@@ -3693,7 +3710,8 @@
       "audio/canglu-tuote/5.mp3"
     ],
     "keyfromDesc": "有着稀世才能的大魔女，狂妄又自负的恶劣性格与她卓绝的才华一样出名。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/canglu-tuote.glb"
   },
   {
     "slug": "kuangshi-saihemate",
@@ -3910,7 +3928,8 @@
       "audio/kuangshi-saihemate/5.mp3"
     ],
     "keyfromDesc": "被众人畏惧地称为「篡位者」的她手刃了自己的亲生姐姐后登上了王位，在她冷漠少语、喜怒无常的外表下似乎有不为人知的秘密。",
-    "weaponModuleIcon": "images/weapon-modules/kuangshi-saihemate.webp"
+    "weaponModuleIcon": "images/weapon-modules/kuangshi-saihemate.webp",
+    "weaponModel": "images/weapons-3d/kuangshi-saihemate.glb"
   },
   {
     "slug": "hulang-anubisi",
@@ -4101,7 +4120,8 @@
       "audio/hulang-anubisi/5.mp3"
     ],
     "keyfromDesc": "曾经锋芒毕露、杀伐果断的君王。但在经历了一场重要的邂逅后，开始朝着「仁君」的目标努力。",
-    "weaponModuleIcon": "images/weapon-modules/hulang-anubisi.webp"
+    "weaponModuleIcon": "images/weapon-modules/hulang-anubisi.webp",
+    "weaponModel": "images/weapons-3d/hulang-anubisi.glb"
   },
   {
     "slug": "lingmao-basite",
@@ -4301,7 +4321,8 @@
       "audio/lingmao-basite/5.mp3"
     ],
     "keyfromDesc": "诞生于万魔殿的少女。拥有着吞噬一切的本能和对世界的无限好奇。",
-    "weaponModuleIcon": "images/weapon-modules/lingmao-basite.webp"
+    "weaponModuleIcon": "images/weapon-modules/lingmao-basite.webp",
+    "weaponModel": "images/weapons-3d/lingmao-basite.glb"
   },
   {
     "slug": "liuyinglanwu-xiu",
@@ -4510,7 +4531,8 @@
       "audio/liuyinglanwu-xiu/5.mp3"
     ],
     "keyfromDesc": "集神权、王权等大权于一身的女王。威严强势、甚至有点享受欺负人的外表下，是一个从谏如流、关心人民福祉的王。",
-    "weaponModuleIcon": "images/weapon-modules/liuyinglanwu-xiu.webp"
+    "weaponModuleIcon": "images/weapon-modules/liuyinglanwu-xiu.webp",
+    "weaponModel": "images/weapons-3d/liuyinglanwu-xiu.glb"
   },
   {
     "slug": "shenghun-aoxilisi",
@@ -4763,7 +4785,8 @@
       "audio/shenghun-aoxilisi/5.mp3"
     ],
     "keyfromDesc": "高傲任性的王。在众人看来是个好大喜功、喜欢劳民伤财的残酷君王，但其实她只是害怕被遗忘，无论以何种方式都想尽可能多地在历史上留下自己的痕迹。",
-    "weaponModuleIcon": "images/weapon-modules/shenghun-aoxilisi.webp"
+    "weaponModuleIcon": "images/weapon-modules/shenghun-aoxilisi.webp",
+    "weaponModel": "images/weapons-3d/shenghun-aoxilisi.glb"
   },
   {
     "slug": "chuxin-aoxilisi",
@@ -4963,7 +4986,8 @@
       "audio/chuxin-aoxilisi/5.mp3"
     ],
     "keyfromDesc": "不用水晶球而用水烟的烟雾形状来占卜的神秘占卜师。因为别人在她面前毫无秘密可言，所以她渐渐被亲人和朋友疏离，成为了孤独的占卜师。",
-    "weaponModuleIcon": "images/weapon-modules/chuxin-aoxilisi.webp"
+    "weaponModuleIcon": "images/weapon-modules/chuxin-aoxilisi.webp",
+    "weaponModel": "images/weapons-3d/chuxin-aoxilisi.glb"
   },
   {
     "slug": "jifengzhiqiang-xiu",
@@ -5172,7 +5196,8 @@
       "audio/jifengzhiqiang-xiu/5.mp3"
     ],
     "keyfromDesc": "与视骸完成邪恶的交易，夺取了众神权柄的女王。即便如此，她仍不满足的统率着她的军队，征服的铁蹄从未停止。",
-    "weaponModuleIcon": "images/weapon-modules/jifengzhiqiang-xiu.webp"
+    "weaponModuleIcon": "images/weapon-modules/jifengzhiqiang-xiu.webp",
+    "weaponModel": "images/weapons-3d/jifengzhiqiang-xiu.glb"
   },
   {
     "slug": "kuange-suobeike",
@@ -5381,7 +5406,8 @@
       "audio/kuange-suobeike/5.mp3"
     ],
     "keyfromDesc": "「世界最古的远征王」。拥有这名号的萨胡拉并不仅仅是一个好战的君主。",
-    "weaponModuleIcon": "images/weapon-modules/kuange-suobeike.webp"
+    "weaponModuleIcon": "images/weapon-modules/kuange-suobeike.webp",
+    "weaponModel": "images/weapons-3d/kuange-suobeike.glb"
   },
   {
     "slug": "miguangzhike-huodeer",
@@ -5581,7 +5607,8 @@
       "audio/miguangzhike-huodeer/5.mp3"
     ],
     "keyfromDesc": "魔法图书馆中最不起眼的见习司书魔女，但她似乎有着什么不为人知的秘密……",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/miguangzhike-huodeer.glb"
   },
   {
     "slug": "daowangzhidie-haila",
@@ -5781,7 +5808,8 @@
       "audio/daowangzhidie-haila/5.mp3"
     ],
     "keyfromDesc": "总是会在幽暗密林中为旅人指引方向的妖精游侠，然而她的眼中却有着如同浓雾一般的迷茫……",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/daowangzhidie-haila.glb"
   },
   {
     "slug": "qiwang-shikoudi",
@@ -5972,7 +6000,8 @@
       "audio/qiwang-shikoudi/5.mp3"
     ],
     "keyfromDesc": "妖精王国中最优秀的骑士，众人眼中的「未来之星」。然而在她的心中，仍有一丝迷茫的是……？",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/qiwang-shikoudi.glb"
   },
   {
     "slug": "tianwei-haimudaer",
@@ -6172,7 +6201,8 @@
       "audio/tianwei-haimudaer/5.mp3"
     ],
     "keyfromDesc": "独居在密林深处的树之魔女。看似对世间一切奇珍都毫无兴趣的她，唯独在意的是……",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/tianwei-haimudaer.glb"
   },
   {
     "slug": "anyao-weierdandi",
@@ -6389,7 +6419,8 @@
       "audio/anyao-weierdandi/5.mp3"
     ],
     "keyfromDesc": "史上第一个从「勇者之瀑」底部攀流而上至顶端的妖精少女。",
-    "weaponModuleIcon": "images/weapon-modules/anyao-weierdandi.webp"
+    "weaponModuleIcon": "images/weapon-modules/anyao-weierdandi.webp",
+    "weaponModel": "images/weapons-3d/anyao-weierdandi.glb"
   },
   {
     "slug": "laoyan-tier",
@@ -6589,7 +6620,8 @@
       "audio/laoyan-tier/5.mp3"
     ],
     "keyfromDesc": "少年的脸上有着与年龄不符的沧桑与冷峻。这一切都要从被诅咒的那把双刃斧说起……",
-    "weaponModuleIcon": "images/weapon-modules/laoyan-tier.webp"
+    "weaponModuleIcon": "images/weapon-modules/laoyan-tier.webp",
+    "weaponModel": "images/weapons-3d/laoyan-tier.glb"
   },
   {
     "slug": "honglei-tuoer",
@@ -6816,7 +6848,8 @@
       "audio/honglei-tuoer/5.mp3"
     ],
     "keyfromDesc": "掌管着神话兵器工房的天才少女。在她眼中，兵器是仅为了向世界献上绚丽烟花而存在的造物。",
-    "weaponModuleIcon": "images/weapon-modules/honglei-tuoer.webp"
+    "weaponModuleIcon": "images/weapon-modules/honglei-tuoer.webp",
+    "weaponModel": "images/weapons-3d/honglei-tuoer.glb"
   },
   {
     "slug": "qiming-haimudaer",
@@ -7016,7 +7049,8 @@
       "audio/qiming-haimudaer/5.mp3"
     ],
     "keyfromDesc": "能够驭使人心的埃雅温被称为「爱憎的魔女」，厌倦了人世间虚伪的交际而隐居在黑森林深处。",
-    "weaponModuleIcon": "images/weapon-modules/qiming-haimudaer.webp"
+    "weaponModuleIcon": "images/weapon-modules/qiming-haimudaer.webp",
+    "weaponModel": "images/weapons-3d/qiming-haimudaer.glb"
   },
   {
     "slug": "zhanlang-sikadi",
@@ -7225,7 +7259,8 @@
       "audio/zhanlang-sikadi/5.mp3"
     ],
     "keyfromDesc": "有些中二……不，是非常中二的妖精少女。幻想着自己有一天能留下一段行侠仗义的传说。",
-    "weaponModuleIcon": "images/weapon-modules/zhanlang-sikadi.webp"
+    "weaponModuleIcon": "images/weapon-modules/zhanlang-sikadi.webp",
+    "weaponModel": "images/weapons-3d/zhanlang-sikadi.glb"
   },
   {
     "slug": "anxing-haila",
@@ -7442,7 +7477,8 @@
       "audio/anxing-haila/5.mp3"
     ],
     "keyfromDesc": "身材娇小、喜欢恶作剧的少女。最喜欢捉弄的对象是玫菲尔，因为她太认真正经了。",
-    "weaponModuleIcon": "images/weapon-modules/anxing-haila.webp"
+    "weaponModuleIcon": "images/weapon-modules/anxing-haila.webp",
+    "weaponModel": "images/weapons-3d/anxing-haila.glb"
   },
   {
     "slug": "jiushi-weierdandi",
@@ -7642,7 +7678,8 @@
       "audio/jiushi-weierdandi/5.mp3"
     ],
     "keyfromDesc": "无论在怎样的绝境中都从未放弃过的亡国公主。她的存在，就像火炬一样给予黑暗中的子民希望的曙光。",
-    "weaponModuleIcon": "images/weapon-modules/jiushi-weierdandi.webp"
+    "weaponModuleIcon": "images/weapon-modules/jiushi-weierdandi.webp",
+    "weaponModel": "images/weapons-3d/jiushi-weierdandi.glb"
   },
   {
     "slug": "hantian-tier",
@@ -7842,7 +7879,8 @@
       "audio/hantian-tier/5.mp3"
     ],
     "keyfromDesc": "响应人们的祈愿而降生，引导人们走出黑暗的启明星一般的精灵骑士。",
-    "weaponModuleIcon": "images/weapon-modules/hantian-tier.webp"
+    "weaponModuleIcon": "images/weapon-modules/hantian-tier.webp",
+    "weaponModel": "images/weapons-3d/hantian-tier.glb"
   },
   {
     "slug": "yezhijisheng-huodeer",
@@ -8042,7 +8080,8 @@
       "audio/yezhijisheng-huodeer/5.mp3"
     ],
     "keyfromDesc": "行走于世界各地的旅行妖精。看上去什么都不放在心上，只对美丽的风景和新奇的见闻感兴趣。",
-    "weaponModuleIcon": "images/weapon-modules/yezhijisheng-huodeer.webp"
+    "weaponModuleIcon": "images/weapon-modules/yezhijisheng-huodeer.webp",
+    "weaponModel": "images/weapons-3d/yezhijisheng-huodeer.glb"
   },
   {
     "slug": "hanshuangzhiya-weidaer",
@@ -8242,7 +8281,8 @@
       "audio/hanshuangzhiya-weidaer/5.mp3"
     ],
     "keyfromDesc": "因为能在水晶中看到未来，所以对现在所发生的一切都很冷漠的祭司少女。直到一名冒失的探险家少女的出现，让她的心情稍微有了一丝波动。",
-    "weaponModuleIcon": "images/weapon-modules/hanshuangzhiya-weidaer.webp"
+    "weaponModuleIcon": "images/weapon-modules/hanshuangzhiya-weidaer.webp",
+    "weaponModel": "images/weapons-3d/hanshuangzhiya-weidaer.glb"
   },
   {
     "slug": "chaoyue-weierdandi",
@@ -8451,7 +8491,8 @@
       "audio/chaoyue-weierdandi/5.mp3"
     ],
     "keyfromDesc": "希望所有人都能幸福、并为此努力付出的妖精公主。却唯独忽视了一个人的未来，那就是她自己。",
-    "weaponModuleIcon": "images/weapon-modules/chaoyue-weierdandi.webp"
+    "weaponModuleIcon": "images/weapon-modules/chaoyue-weierdandi.webp",
+    "weaponModel": "images/weapons-3d/chaoyue-weierdandi.glb"
   },
   {
     "slug": "qiaogou-linyu",
@@ -8635,7 +8676,8 @@
       "audio/qiaogou-linyu/5.mp3"
     ],
     "keyfromDesc": "元气十足的鹿角少女，有些冒失莽撞的行事风格经常让旁人不禁为她捏把汗。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/qiaogou-linyu.glb"
   },
   {
     "slug": "tianjie-baize",
@@ -8831,7 +8873,8 @@
       "audio/tianjie-baize/5.mp3"
     ],
     "keyfromDesc": "在各处奔波不停的信使少女。对她而言，怎样的险境都能如履平地。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/tianjie-baize.glb"
   },
   {
     "slug": "xuanji-zhiming",
@@ -9035,7 +9078,8 @@
       "audio/xuanji-zhiming/5.mp3"
     ],
     "keyfromDesc": "绘制着关于三千世界所有知识的绘卷的少女。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/xuanji-zhiming.glb"
   },
   {
     "slug": "jiusi-luwu",
@@ -9219,7 +9263,8 @@
       "audio/jiusi-luwu/5.mp3"
     ],
     "keyfromDesc": "出没于天险关隘，喜爱捉弄经过关隘的旅人的妖兽少女。",
-    "weaponModuleIcon": "images/weapon-modules/jiusi-luwu.webp"
+    "weaponModuleIcon": "images/weapon-modules/jiusi-luwu.webp",
+    "weaponModel": "images/weapons-3d/jiusi-luwu.glb"
   },
   {
     "slug": "xuntian-yingzhao",
@@ -9403,7 +9448,8 @@
       "audio/xuntian-yingzhao/5.mp3"
     ],
     "keyfromDesc": "传说中只要出现就能给世间带来和平的神鸟。但有时候，或许传说并不那么准确。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/xuntian-yingzhao.glb"
   },
   {
     "slug": "baijie-luliang",
@@ -9603,7 +9649,8 @@
       "audio/baijie-luliang/5.mp3"
     ],
     "keyfromDesc": "【彼岸山道】的看守人。想要通过【彼岸山道】前往【乐土】之人必将经历她的测验。",
-    "weaponModuleIcon": "images/weapon-modules/baijie-luliang.webp"
+    "weaponModuleIcon": "images/weapon-modules/baijie-luliang.webp",
+    "weaponModel": "images/weapons-3d/baijie-luliang.glb"
   },
   {
     "slug": "taiyi-gengchen",
@@ -9803,7 +9850,8 @@
       "audio/taiyi-gengchen/5.mp3"
     ],
     "keyfromDesc": "「你怎知这天地，就不是个大些的琉璃盏呢？」",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/taiyi-gengchen.glb"
   },
   {
     "slug": "qingjun-mengzhang",
@@ -9978,7 +10026,8 @@
       "audio/qingjun-mengzhang/5.mp3"
     ],
     "keyfromDesc": "「我自行我天命。」",
-    "weaponModuleIcon": "images/weapon-modules/qingjun-mengzhang.webp"
+    "weaponModuleIcon": "images/weapon-modules/qingjun-mengzhang.webp",
+    "weaponModel": "images/weapons-3d/qingjun-mengzhang.glb"
   },
   {
     "slug": "shiyao-jinwu",
@@ -10162,7 +10211,8 @@
       "audio/shiyao-jinwu/5.mp3"
     ],
     "keyfromDesc": "那名字终日回荡在她脑海中，纵她在火中千百次生死浮沉，仍然挥之不去。",
-    "weaponModuleIcon": "images/weapon-modules/shiyao-jinwu.webp"
+    "weaponModuleIcon": "images/weapon-modules/shiyao-jinwu.webp",
+    "weaponModel": "images/weapons-3d/shiyao-jinwu.glb"
   },
   {
     "slug": "chengxin-lingguang",
@@ -10378,7 +10428,8 @@
       "audio/chengxin-lingguang/5.mp3"
     ],
     "keyfromDesc": "每一片羽毛中都蕴藏着一枚世界。编织着缤纷世界的少女却找不到自己栖息的归宿。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/chengxin-lingguang.glb"
   },
   {
     "slug": "duanyu-wuluo",
@@ -10578,7 +10629,8 @@
       "audio/duanyu-wuluo/5.mp3"
     ],
     "keyfromDesc": "她是隐逸于竹海深处的羞怯兽灵。利爪敛锋，只余温润，于静谧山野间，捧起一份独属于她的烟火温情。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/duanyu-wuluo.glb"
   },
   {
     "slug": "shuangsi-zhenming-wuchang",
@@ -10778,7 +10830,8 @@
       "audio/shuangsi-zhenming-wuchang/5.mp3"
     ],
     "keyfromDesc": "自诞生起便不曾分离的双生灵兽。现在因顽皮而被罚在深山的秘境中潜心思过，然而效果似乎比较有限……",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/shuangsi-zhenming-wuchang.glb"
   },
   {
     "slug": "huaiyang-xihe",
@@ -10962,7 +11015,8 @@
       "audio/huaiyang-xihe/5.mp3"
     ],
     "keyfromDesc": "奔驰于荒野之中，自由自在的猎人少女。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/huaiyang-xihe.glb"
   },
   {
     "slug": "zhaoyang-jinwu",
@@ -11142,7 +11196,8 @@
       "audio/zhaoyang-jinwu/5.mp3"
     ],
     "keyfromDesc": "她是穿梭于群山间的引路者。手中那柄羽扇，不仅是身份的信物，更是温柔的守护——轻摇可唤暖风消融霜雪，挥动便生流光指引归途。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/zhaoyang-jinwu.glb"
   },
   {
     "slug": "xingyi-daguozhu",
@@ -11338,7 +11393,8 @@
       "audio/xingyi-daguozhu/5.mp3"
     ],
     "keyfromDesc": "赤红暮色中的一抹清冷留白，她是洞彻吉凶却不入凡尘的守望者。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/xingyi-daguozhu.glb"
   },
   {
     "slug": "shenwei-qiangui-fang-tiangou",
@@ -11556,7 +11612,8 @@
       "audio/shenwei-qiangui-fang-tiangou/5.mp3"
     ],
     "keyfromDesc": "只要发出预告就从未失手过、也从未被人抓住的怪盗。因为她有一群非常可靠的「伙伴」。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/shenwei-qiangui-fang-tiangou.glb"
   },
   {
     "slug": "feiran-fengqian-fang-tiangou",
@@ -11791,7 +11848,8 @@
       "audio/feiran-fengqian-fang-tiangou/5.mp3"
     ],
     "keyfromDesc": "传说中有一位神秘的女子在各处流浪。有传言说她会出手帮助老弱妇孺却不取分文，然而，也有传闻说她是嗜血的杀戮妖魔……",
-    "weaponModuleIcon": "images/weapon-modules/feiran-fengqian-fang-tiangou.webp"
+    "weaponModuleIcon": "images/weapon-modules/feiran-fengqian-fang-tiangou.webp",
+    "weaponModel": "images/weapons-3d/feiran-fengqian-fang-tiangou.glb"
   },
   {
     "slug": "huohuo-zhuoxin-jiagutu",
@@ -11982,7 +12040,8 @@
       "audio/huohuo-zhuoxin-jiagutu/5.mp3"
     ],
     "keyfromDesc": "总是出没在冥界狭间的怪人。用自己的方式驱离着那些不应靠近冥界狭间的人。",
-    "weaponModuleIcon": "images/weapon-modules/huohuo-zhuoxin-jiagutu.webp"
+    "weaponModuleIcon": "images/weapon-modules/huohuo-zhuoxin-jiagutu.webp",
+    "weaponModel": "images/weapons-3d/huohuo-zhuoxin-jiagutu.glb"
   },
   {
     "slug": "jinghua-huangquan-yixienamei",
@@ -12207,7 +12266,8 @@
       "audio/jinghua-huangquan-yixienamei/5.mp3"
     ],
     "keyfromDesc": "当在旅途中迷失方向和气力时，总会从哪里传来铃铛的声音和桃花的香气。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/jinghua-huangquan-yixienamei.glb"
   },
   {
     "slug": "shuangying-anyujinyu",
@@ -12442,7 +12502,8 @@
       "audio/shuangying-anyujinyu/5.mp3"
     ],
     "keyfromDesc": "自称「大恶人」的喜爱恶作剧的神出鬼没的少女。但不知为何，人们却总是祈求能够见到她……",
-    "weaponModuleIcon": "images/weapon-modules/shuangying-anyujinyu.webp"
+    "weaponModuleIcon": "images/weapon-modules/shuangying-anyujinyu.webp",
+    "weaponModel": "images/weapons-3d/shuangying-anyujinyu.glb"
   },
   {
     "slug": "huiguang-qiangui-fang-tiangou",
@@ -12651,7 +12712,8 @@
       "audio/huiguang-qiangui-fang-tiangou/5.mp3"
     ],
     "keyfromDesc": "经常来到白童子所在的神社进行恶作剧的捣蛋鬼少女。虽然令白童子感到非常困扰和不解，但她的目的似乎是通过这样的持续恶作剧传达什么。",
-    "weaponModuleIcon": "images/weapon-modules/huiguang-qiangui-fang-tiangou.webp"
+    "weaponModuleIcon": "images/weapon-modules/huiguang-qiangui-fang-tiangou.webp",
+    "weaponModel": "images/weapons-3d/huiguang-qiangui-fang-tiangou.glb"
   },
   {
     "slug": "longqie-jiagutu",
@@ -12878,7 +12940,8 @@
       "audio/longqie-jiagutu/5.mp3"
     ],
     "keyfromDesc": "仗剑走天涯的流浪剑客。对任何城镇村落都不曾驻足留恋，但令人意外的是个对食物没有抵抗力的吃货。",
-    "weaponModuleIcon": "images/weapon-modules/longqie-jiagutu.webp"
+    "weaponModuleIcon": "images/weapon-modules/longqie-jiagutu.webp",
+    "weaponModel": "images/weapons-3d/longqie-jiagutu.glb"
   },
   {
     "slug": "zaoying-daguozhu",
@@ -13096,7 +13159,8 @@
       "audio/zaoying-daguozhu/5.mp3"
     ],
     "keyfromDesc": "连结人与人之间的「缘」——不仅仅是爱情，还有亲情、友情乃至人类的一切羁绊的神明。修正者将获得弥生缘结的祝福和源自「缘结」的力量。",
-    "weaponModuleIcon": "images/weapon-modules/zaoying-daguozhu.webp"
+    "weaponModuleIcon": "images/weapon-modules/zaoying-daguozhu.webp",
+    "weaponModel": "images/weapons-3d/zaoying-daguozhu.glb"
   },
   {
     "slug": "miying-guochangli",
@@ -13340,7 +13404,8 @@
       "audio/miying-guochangli/5.mp3"
     ],
     "keyfromDesc": "平时看上去吊儿郎当、充满不良气质的少女，但其实关键时刻相当可靠。以成为偶像为目标，在深空学园轻音部担任主唱。",
-    "weaponModuleIcon": "images/weapon-modules/miying-guochangli.webp"
+    "weaponModuleIcon": "images/weapon-modules/miying-guochangli.webp",
+    "weaponModel": "images/weapons-3d/miying-guochangli.glb"
   },
   {
     "slug": "zhenli-yuedu",
@@ -13584,7 +13649,8 @@
       "audio/zhenli-yuedu/5.mp3"
     ],
     "keyfromDesc": "身世神秘、气质雍容的温泉旅馆老板娘。总是持着一支烟斗，实力跟脾气都像那缭绕的烟雾一样捉摸不透。",
-    "weaponModuleIcon": "images/weapon-modules/zhenli-yuedu.webp"
+    "weaponModuleIcon": "images/weapon-modules/zhenli-yuedu.webp",
+    "weaponModel": "images/weapons-3d/zhenli-yuedu.glb"
   },
   {
     "slug": "zhenhong-fengqian-fang-tiangou",
@@ -13784,7 +13850,8 @@
       "audio/zhenhong-fengqian-fang-tiangou/5.mp3"
     ],
     "keyfromDesc": "鲜红似火的枫叶正如雁渡红叶狩炽烈的回忆。那些被背叛、被蒙冤、被杀伐的过去并没有让红叶狩化为恶鬼，而是成为了她无比坚韧的内心力量。",
-    "weaponModuleIcon": "images/weapon-modules/zhenhong-fengqian-fang-tiangou.webp"
+    "weaponModuleIcon": "images/weapon-modules/zhenhong-fengqian-fang-tiangou.webp",
+    "weaponModel": "images/weapons-3d/zhenhong-fengqian-fang-tiangou.glb"
   },
   {
     "slug": "shuowang-yuedu",
@@ -13975,7 +14042,8 @@
       "audio/shuowang-yuedu/5.mp3"
     ],
     "keyfromDesc": "笹波传说中的怪鸟。因为其奇怪的叫声和一些不详的传说而被人们避而远之，实际上却是想要给笹波带来福泽的神鸟。",
-    "weaponModuleIcon": "images/weapon-modules/shuowang-yuedu.webp"
+    "weaponModuleIcon": "images/weapon-modules/shuowang-yuedu.webp",
+    "weaponModel": "images/weapons-3d/shuowang-yuedu.glb"
   },
   {
     "slug": "zhuiyan-qiangui-fang-tiangou",
@@ -14184,7 +14252,8 @@
       "audio/zhuiyan-qiangui-fang-tiangou/5.mp3"
     ],
     "keyfromDesc": "在参加了神社举办的夏日祭典后决定成为见习巫女的少女。即使很多时候会怕生和怯场，也想要努力给大家带去治愈和快乐。",
-    "weaponModuleIcon": "images/weapon-modules/zhuiyan-qiangui-fang-tiangou.webp"
+    "weaponModuleIcon": "images/weapon-modules/zhuiyan-qiangui-fang-tiangou.webp",
+    "weaponModel": "images/weapons-3d/zhuiyan-qiangui-fang-tiangou.glb"
   },
   {
     "slug": "yinye-yilijiaer",
@@ -14380,7 +14449,8 @@
       "audio/yinye-yilijiaer/5.mp3"
     ],
     "keyfromDesc": "冥府之庭中最令人畏惧的审判官，拥有看穿灵魂真相的「真实之眼」，无人能从她的审视中隐藏自己的秘密。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/yinye-yilijiaer.glb"
   },
   {
     "slug": "xiaomang-aikeshiva",
@@ -14580,7 +14650,8 @@
       "audio/xiaomang-aikeshiva/5.mp3"
     ],
     "keyfromDesc": "居住在羽蛇之山附近的部落——「库克维茨」的首领。羽冠上的每一根羽毛都是她为部落赢得的勋章。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/xiaomang-aikeshiva.glb"
   },
   {
     "slug": "chiyin-yalisha",
@@ -14776,7 +14847,8 @@
       "audio/chiyin-yalisha/5.mp3"
     ],
     "keyfromDesc": "【芬里尔】极东支部的操控员。是大家都很信赖的可靠后盾。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/chiyin-yalisha.glb"
   },
   {
     "slug": "xuedan-xueer",
@@ -14972,7 +15044,8 @@
       "audio/xuedan-xueer/5.mp3"
     ],
     "keyfromDesc": "【芬里尔】极东支部的操控员。冷静自如地处理着各种事务的她看上去永远波澜不惊，但内心其实经常为大家的安全担心得坐立不安。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/xuedan-xueer.glb"
   },
   {
     "slug": "nushe-maerduke",
@@ -15177,7 +15250,8 @@
       "audio/nushe-maerduke/5.mp3"
     ],
     "keyfromDesc": "被战斗欲和破坏欲支配的凶兽。幸好有「宿敌」的存在，包括人类在内的地面上的广袤生灵才避免遭受了灾难。",
-    "weaponModuleIcon": "images/weapon-modules/nushe-maerduke.webp"
+    "weaponModuleIcon": "images/weapon-modules/nushe-maerduke.webp",
+    "weaponModel": "images/weapons-3d/nushe-maerduke.glb"
   },
   {
     "slug": "mufeng-enlier",
@@ -15377,7 +15451,8 @@
       "audio/mufeng-enlier/5.mp3"
     ],
     "keyfromDesc": "因为不洁的蛇人血统被卖到剧团成为优伶，摆脱了戏子的命运束缚后，凭借一身枪术四处游历、追逐自由。",
-    "weaponModuleIcon": "images/weapon-modules/mufeng-enlier.webp"
+    "weaponModuleIcon": "images/weapon-modules/mufeng-enlier.webp",
+    "weaponModel": "images/weapons-3d/mufeng-enlier.glb"
   },
   {
     "slug": "nichao-liweitan",
@@ -15568,7 +15643,8 @@
       "audio/nichao-liweitan/5.mp3"
     ],
     "keyfromDesc": "住在珊瑚海深处的歌喉动听的人鱼少女。",
-    "weaponModuleIcon": "images/weapon-modules/nichao-liweitan.webp"
+    "weaponModuleIcon": "images/weapon-modules/nichao-liweitan.webp",
+    "weaponModel": "images/weapons-3d/nichao-liweitan.glb"
   },
   {
     "slug": "leiliao-jiali",
@@ -15759,7 +15835,8 @@
       "audio/leiliao-jiali/5.mp3"
     ],
     "keyfromDesc": "有着巨龙血脉的天真烂漫的少女。虽然本性不坏，但似乎对自己的破坏力缺少认知。",
-    "weaponModuleIcon": "images/weapon-modules/leiliao-jiali.webp"
+    "weaponModuleIcon": "images/weapon-modules/leiliao-jiali.webp",
+    "weaponModel": "images/weapons-3d/leiliao-jiali.glb"
   },
   {
     "slug": "zhangyue-axiuluo",
@@ -15964,7 +16041,8 @@
       "audio/zhangyue-axiuluo/5.mp3"
     ],
     "keyfromDesc": "出身于沙瓦库村的战斗少女，使用着一对名为「日轮」的双刀。在15岁那年被「预言之镜」预示了残酷的未来，而她却一刀劈碎了被沙瓦库村视为神器的镜子。",
-    "weaponModuleIcon": "images/weapon-modules/zhangyue-axiuluo.webp"
+    "weaponModuleIcon": "images/weapon-modules/zhangyue-axiuluo.webp",
+    "weaponModel": "images/weapons-3d/zhangyue-axiuluo.glb"
   },
   {
     "slug": "yinbi-nuada",
@@ -16164,7 +16242,8 @@
       "audio/yinbi-nuada/5.mp3"
     ],
     "keyfromDesc": "被称为「暗黑的命运猎犬」。其尖利的爪牙有撕裂灵魂的能力。虽然本人的性格并不像他的称号那样可怕，但还年少的他似乎还不太懂得谨慎使用这骇人的能力。",
-    "weaponModuleIcon": "images/weapon-modules/yinbi-nuada.webp"
+    "weaponModuleIcon": "images/weapon-modules/yinbi-nuada.webp",
+    "weaponModel": "images/weapons-3d/yinbi-nuada.glb"
   },
   {
     "slug": "dichuixue-liweitan",
@@ -16373,7 +16452,8 @@
       "audio/dichuixue-liweitan/5.mp3"
     ],
     "keyfromDesc": "因为独特的异色双瞳而受到排挤和孤立的少女。为此她走上了孤独而危险的道路，就像同时绽放出蓝色和红色的蔷薇。",
-    "weaponModuleIcon": "images/weapon-modules/dichuixue-liweitan.webp"
+    "weaponModuleIcon": "images/weapon-modules/dichuixue-liweitan.webp",
+    "weaponModel": "images/weapons-3d/dichuixue-liweitan.glb"
   },
   {
     "slug": "fenlun-paerwadi",
@@ -16582,7 +16662,8 @@
       "audio/fenlun-paerwadi/5.mp3"
     ],
     "keyfromDesc": "雪山深处冰湖宫殿的女主人，传说中凡是能见到她就能实现一切愿望……",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": "images/weapons-3d/fenlun-paerwadi.glb"
   },
   {
     "slug": "sanxiang-fantian",
@@ -16799,7 +16880,8 @@
       "audio/sanxiang-fantian/5.mp3"
     ],
     "keyfromDesc": "自称是全星系最有人气的偶像。即使是用光年来丈量的距离，也无法阻隔她的歌声。",
-    "weaponModuleIcon": ""
+    "weaponModuleIcon": "",
+    "weaponModel": ""
   },
   {
     "slug": "famie-jiali",
@@ -16995,7 +17077,8 @@
       "audio/famie-jiali/5.mp3"
     ],
     "keyfromDesc": "降临于「无归的雾雨森林」的少女，小小的身体中却蕴含着满满的威严。",
-    "weaponModuleIcon": "images/weapon-modules/famie-jiali.webp"
+    "weaponModuleIcon": "images/weapon-modules/famie-jiali.webp",
+    "weaponModel": "images/weapons-3d/famie-jiali.glb"
   },
   {
     "slug": "huangliao-jingu",
@@ -17195,6 +17278,7 @@
       "audio/huangliao-jingu/5.mp3"
     ],
     "keyfromDesc": "在诸多冒险家的传闻中是个神出鬼没的可怕魔王。但实际上只是个爱玩爱寻求刺激的少年。",
-    "weaponModuleIcon": "images/weapon-modules/huangliao-jingu.webp"
+    "weaponModuleIcon": "images/weapon-modules/huangliao-jingu.webp",
+    "weaponModel": "images/weapons-3d/huangliao-jingu.glb"
   }
 ]

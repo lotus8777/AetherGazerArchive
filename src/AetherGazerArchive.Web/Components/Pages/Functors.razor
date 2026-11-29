@@ -59,6 +59,14 @@
                 {
                     <div class="equip-desc">@item.WeaponDesc</div>
                 }
+                @if (!string.IsNullOrEmpty(item.WeaponModel))
+                {
+                    <div style="margin-top:10px">
+                        <button type="button" class="w3d-btn" onclick="openWeapon3DModal('/@item.WeaponModel', '@item.FunctorName')">
+                            🎲 3D 彩色模型预览
+                        </button>
+                    </div>
+                }
                 @if (!string.IsNullOrEmpty(item.WeaponModuleIcon))
                 {
                     <div class="functor-wm-row">

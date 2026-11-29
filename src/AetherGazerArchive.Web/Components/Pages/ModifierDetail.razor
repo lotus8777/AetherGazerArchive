@@ -1,8 +1,10 @@
 @page "/modifiers/{Slug}"
 @using System.Globalization
+@implements IAsyncDisposable
 @rendermode InteractiveServer
 @inject ArchiveDataService Archive
 @inject MemorialDbService Db
+@inject IJSRuntime JS
 
 @if (Modifier is null)
 {
@@ -64,11 +66,24 @@ else
         <div class="ag-center @(ActiveTab == "skill" ? "is-skill" : "")">
             @if (ActiveTab == "weapon")
             {
+                var has3d = !string.IsNullOrEmpty(Modifier.WeaponModel);
                 <div class="ag-weapon-stage">
                     <div class="ag-weapon-glow"></div>
-                    @if (!string.IsNullOrEmpty(Modifier.FunctorIcon))
+                    @if (has3d && ShowWeapon3D)
+                    {
+                        <div id="ag-weapon-3d-stage" class="ag-weapon-3d"></div>
+                        <div class="ag-w3d-hint">拖动 360° 旋转 · 滚轮缩放</div>
+                    }
+                    else if (!string.IsNullOrEmpty(Modifier.FunctorIcon))
                     {
                         <img class="ag-weapon-img" src="/@Modifier.FunctorIcon" alt="@Modifier.FunctorName" />
+                    }
+                    @if (has3d)
+                    {
+                        <div class="ag-w3d-toggle">
+                            <button type="button" class="@(ShowWeapon3D ? "on" : "")" @onclick="@(() => ShowWeapon3D = true)">🎲 3D 彩色模型</button>
+                            <button type="button" class="@(!ShowWeapon3D ? "on" : "")" @onclick="@(() => ShowWeapon3D = false)">🖼 2D 图标</button>
+                        </div>
                     }
                 </div>
             }
@@ -423,8 +438,10 @@ else
     private SkillInfo? SelectedSkill { get; set; }
     private string ActiveArchiveSub { get; set; } = "base";
     private string CurrentPortrait { get; set; } = "";
+    private bool ShowWeapon3D { get; set; } = true;
     private string _loadedSlug = "";
     private string? _lastQueryTab;
+    private string? _mountedModelKey;
 
     private static string Or(string? v) => string.IsNullOrWhiteSpace(v) ? "—" : v;
 
@@ -453,6 +470,7 @@ else
                     ?? Modifier.Skills.FirstOrDefault();
                 ActiveArchiveSub = "base";
                 CurrentPortrait = Modifier.Portrait;
+                ShowWeapon3D = true;
             }
             else if (!string.IsNullOrEmpty(InitialTab) && InitialTab != _lastQueryTab && ValidTabs.Contains(InitialTab))
             {
@@ -460,6 +478,36 @@ else
                 ActiveTab = InitialTab;
             }
             TributeCount = await Db.GetTributeCountAsync(Modifier.Slug);
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        var wantKey = (Modifier is not null && ActiveTab == "weapon" && ShowWeapon3D && !string.IsNullOrEmpty(Modifier.WeaponModel))
+            ? "/" + Modifier.WeaponModel
+            : null;
+
+        if (wantKey != _mountedModelKey)
+        {
+            _mountedModelKey = wantKey;
+            try
+            {
+                if (wantKey is not null)
+                    await JS.InvokeVoidAsync("agMountWeapon3D", "ag-weapon-3d-stage", wantKey);
+                else
+                    await JS.InvokeVoidAsync("agUnmountWeapon3D", "ag-weapon-3d-stage");
+            }
+            catch (JSDisconnectedException) { }
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_mountedModelKey is not null)
+        {
+            _mountedModelKey = null;
+            try { await JS.InvokeVoidAsync("agUnmountWeapon3D", "ag-weapon-3d-stage"); }
+            catch (JSDisconnectedException) { }
         }
     }
 

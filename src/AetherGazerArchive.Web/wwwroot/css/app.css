@@ -2495,3 +2495,138 @@ body:has(.sc-shell) { padding-bottom: 0; }
 :root[data-theme="light"] .ag-wm-card img { background: #e3ebf6; }
 :root[data-theme="light"] .functor-wm-row .wm-k,
 :root[data-theme="light"] .ag-wm-card .k { color: #b54708; }
+
+/* ===== Interactive 3D Weapon Viewer ===== */
+.ag-weapon-3d {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 460px;
+  max-height: 78%;
+  cursor: grab;
+}
+.ag-weapon-3d:active { cursor: grabbing; }
+.ag-w3d-hint {
+  position: relative;
+  z-index: 3;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: -12px;
+  pointer-events: none;
+}
+.ag-w3d-toggle {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(10, 18, 38, 0.78);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+.ag-w3d-toggle button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: .14s;
+}
+.ag-w3d-toggle button.on {
+  background: linear-gradient(90deg, #f5d67b, #57c7e3);
+  color: #081120;
+}
+
+.w3d-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gold) 60%, var(--line));
+  background: linear-gradient(90deg, rgba(245, 214, 123, 0.16), rgba(87, 199, 227, 0.16));
+  color: var(--gold);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .16s;
+}
+.w3d-btn:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-1px); }
+
+.w3d-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(5, 9, 18, 0.84);
+  backdrop-filter: blur(8px);
+  display: none;
+  place-items: center;
+  padding: 18px;
+}
+.w3d-modal.open { display: grid; }
+.w3d-modal-box {
+  width: min(720px, 100%);
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+.w3d-modal-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 16px;
+}
+.w3d-close {
+  border: none;
+  background: var(--panel);
+  color: var(--muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 15px;
+}
+.w3d-close:hover { color: var(--text); }
+.w3d-modal-stage {
+  position: relative;
+  width: 100%;
+  height: min(500px, 65vh);
+  background: radial-gradient(circle at 50% 48%, rgba(87, 199, 227, 0.14), rgba(8, 14, 28, 0.92) 75%);
+  cursor: grab;
+}
+.w3d-modal-stage:active { cursor: grabbing; }
+.w3d-modal-ft {
+  padding: 10px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.w3d-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13.5px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+:root[data-theme="light"] .ag-w3d-toggle { background: rgba(255, 255, 255, 0.88); }
+:root[data-theme="light"] .w3d-btn { color: #9a5b08; }
+:root[data-theme="light"] .w3d-modal-stage { background: radial-gradient(circle at 50% 48%, rgba(87, 199, 227, 0.18), #e6edf8 78%); }

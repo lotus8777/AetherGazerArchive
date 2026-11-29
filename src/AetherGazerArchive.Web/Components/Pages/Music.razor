@@ -128,7 +128,7 @@
                 Id = 0,
                 AlbumName = $"Complete Official OST ({Archive.BgmTracks.Count} Tracks)",
                 VerName = $"全部可播放原声（{Archive.BgmTracks.Count} 首）",
-                Cover = "images/cg/cg-cut-001.webp",
+                Cover = Archive.MusicAlbums.FirstOrDefault()?.Cover ?? "images/music-covers/icon_cd_6.webp",
                 Tracks = Archive.BgmTracks.Select((b, idx) => new MusicAlbumTrack
                 {
                     Id = idx + 1,

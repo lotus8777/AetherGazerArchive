@@ -645,6 +645,33 @@
     }
   }
 
+  var w3dPromise = null;
+  function loadWeapon3DMod() {
+    if (!w3dPromise) w3dPromise = import('/js/weapon3d.js?v=1');
+    return w3dPromise;
+  }
+  window.agMountWeapon3D = function (id, url) {
+    return loadWeapon3DMod().then(function (m) { m.mountWeapon3D(id, url); });
+  };
+  window.agUnmountWeapon3D = function (id) {
+    if (!w3dPromise) return Promise.resolve();
+    return w3dPromise.then(function (m) { m.unmountWeapon3D(id); });
+  };
+  window.openWeapon3DModal = function (url, title) {
+    return loadWeapon3DMod().then(function (m) { m.openWeapon3DModal(url, title); });
+  };
+  window.closeWeapon3DModal = function () {
+    if (!w3dPromise) return;
+    w3dPromise.then(function (m) { m.closeWeapon3DModal(); });
+  };
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var m = document.getElementById('weapon-3d-modal');
+      if (m && m.classList.contains('open')) window.closeWeapon3DModal();
+    }
+  });
+
   window.initPagination = function () {
     document.querySelectorAll('[data-paginate]').forEach(function (el) {
       var cur = parseInt(el.dataset.curPage || '1', 10) || 1;

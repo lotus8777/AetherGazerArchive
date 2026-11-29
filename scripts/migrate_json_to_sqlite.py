@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS Modifiers (
     FunctorName TEXT NOT NULL DEFAULT '',
     FunctorIcon TEXT NOT NULL DEFAULT '',
     WeaponModuleIcon TEXT NOT NULL DEFAULT '',
+    WeaponModel TEXT NOT NULL DEFAULT '',
     KeyfromName TEXT NOT NULL DEFAULT '',
     KeyfromIcon TEXT NOT NULL DEFAULT '',
     KeyfromDesc TEXT NOT NULL DEFAULT '',
@@ -112,6 +113,7 @@ CREATE TABLE IF NOT EXISTS Functors (
     FunctorName TEXT NOT NULL DEFAULT '',
     FunctorIcon TEXT NOT NULL DEFAULT '',
     WeaponModuleIcon TEXT NOT NULL DEFAULT '',
+    WeaponModel TEXT NOT NULL DEFAULT '',
     ModifierName TEXT NOT NULL DEFAULT '',
     ModifierSlug TEXT NOT NULL DEFAULT '',
     Faction TEXT NOT NULL DEFAULT '',
@@ -406,14 +408,14 @@ def migrate(data_dir: Path, db_path: Path) -> None:
             cur.execute(
                 """INSERT INTO Modifiers (
                     Slug, SortOrder, Name, ShortName, Portrait, Rarity, Faction, Element,
-                    CombatType, Mechanism, Obtain, FunctorName, FunctorIcon, WeaponModuleIcon, KeyfromName, KeyfromIcon,
+                    CombatType, Mechanism, Obtain, FunctorName, FunctorIcon, WeaponModuleIcon, WeaponModel, KeyfromName, KeyfromIcon,
                     KeyfromDesc, KeyfromStory, Bio, OfficialDesc, WeaponDesc, AnecdoteTitle, AnecdoteContent
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
                     slug, idx, s(m.get("name")), s(m.get("shortName")), s(m.get("portrait")),
                     s(m.get("rarity")), s(m.get("faction")), s(m.get("element")),
                     s(m.get("combatType")), s(m.get("mechanism")), s(m.get("obtain")),
-                    s(m.get("functorName")), s(m.get("functorIcon")), s(m.get("weaponModuleIcon")),
+                    s(m.get("functorName")), s(m.get("functorIcon")), s(m.get("weaponModuleIcon")), s(m.get("weaponModel")),
                     s(m.get("keyfromName")), s(m.get("keyfromIcon")),
                     s(m.get("keyfromDesc")), s(m.get("keyfromStory")),
                     s(m.get("bio")), s(m.get("officialDesc")), s(m.get("weaponDesc")),
@@ -472,11 +474,11 @@ def migrate(data_dir: Path, db_path: Path) -> None:
         for idx, fn in enumerate(load_json(data_dir, "functors.json")):
             cur.execute(
                 """INSERT INTO Functors (
-                    SortOrder, FunctorName, FunctorIcon, WeaponModuleIcon, ModifierName, ModifierSlug, Faction,
+                    SortOrder, FunctorName, FunctorIcon, WeaponModuleIcon, WeaponModel, ModifierName, ModifierSlug, Faction,
                     WeaponDesc, KeyfromName, KeyfromIcon, KeyfromDesc, KeyfromStory
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
-                    idx, s(fn.get("functorName")), s(fn.get("functorIcon")), s(fn.get("weaponModuleIcon")),
+                    idx, s(fn.get("functorName")), s(fn.get("functorIcon")), s(fn.get("weaponModuleIcon")), s(fn.get("weaponModel")),
                     s(fn.get("modifierName")), s(fn.get("modifierSlug")), s(fn.get("faction")),
                     s(fn.get("weaponDesc")), s(fn.get("keyfromName")), s(fn.get("keyfromIcon")),
                     s(fn.get("keyfromDesc")), s(fn.get("keyfromStory")),
