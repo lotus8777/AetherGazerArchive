@@ -2,6 +2,7 @@
 @rendermode InteractiveServer
 @inject ArchiveDataService Archive
 @inject IJSRuntime JS
+@implements IAsyncDisposable
 
 <PageTitle>原声音乐馆 · 深空之眼档案馆</PageTitle>
 
@@ -180,7 +181,7 @@
     private List<MusicAlbum> AllAlbums { get; set; } = [];
     private Dictionary<string, int> _trackToAlbumIdx = new(StringComparer.Ordinal);
     private Dictionary<string, object> _ostMeta = new(StringComparer.Ordinal);
-    private bool _metaSent;
+    private IJSObjectReference? _ostMod;
 
     private string FirstCover => Archive.MusicAlbums.FirstOrDefault()?.Cover ?? "images/music-covers/icon_cd_6.webp";
     private MusicAlbum? CurrentAlbum => (AlbumIdx >= 0 && AlbumIdx < AllAlbums.Count) ? AllAlbums[AlbumIdx] : AllAlbums.FirstOrDefault();
@@ -250,17 +251,30 @@
     {
         try
         {
-            if (firstRender || !_metaSent)
+            if (_ostMod is null)
             {
-                _metaSent = true;
-                await JS.InvokeVoidAsync("registerOstMeta", _ostMeta, "/" + FirstCover);
+                _ostMod = await JS.InvokeAsync<IJSObjectReference>("import", "/js/ost-compat.js?v=1");
+                await _ostMod.InvokeVoidAsync("ensureOstHelpers", _ostMeta, "/" + FirstCover);
             }
             else
             {
-                await JS.InvokeVoidAsync("syncMusicDeck");
+                await _ostMod.InvokeVoidAsync("syncDeck");
             }
         }
+        catch (JSException) { }
         catch (JSDisconnectedException) { }
+        catch (TaskCanceledException) { }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_ostMod is not null)
+        {
+            try { await _ostMod.DisposeAsync(); }
+            catch (JSDisconnectedException) { }
+            catch (JSException) { }
+            _ostMod = null;
+        }
     }
 
     private void SelectAlbum(int idx)
@@ -288,7 +302,9 @@
                 await JS.InvokeVoidAsync("scrollActiveAlbumIntoView");
             }
         }
+        catch (JSException) { }
         catch (JSDisconnectedException) { }
+        catch (TaskCanceledException) { }
     }
 
     private RenderFragment RenderTrackRow(MusicAlbumTrack t, int index) => __builder =>
