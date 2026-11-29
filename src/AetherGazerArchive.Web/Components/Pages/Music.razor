@@ -1,150 +1,350 @@
 @page "/music"
 @rendermode InteractiveServer
 @inject ArchiveDataService Archive
+@inject IJSRuntime JS
 
-<PageTitle>唱片机 · 原声音乐馆 · 深空之眼档案馆</PageTitle>
+<PageTitle>原声音乐馆 · 深空之眼档案馆</PageTitle>
 
-<div class="jukebox-wrap">
-    <div class="jb-top">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <button type="button" class="mc-btn" @onclick="PrevAlbum">‹ 上一张专辑</button>
-            <span class="count">专辑 @(AlbumIdx + 1) / @AllAlbums.Count · 收录 @Archive.MusicAlbums.Sum(a => a.Tracks.Count) 首官方原声（全站共 @Archive.BgmTracks.Count 首支持在线试听）</span>
-            <button type="button" class="mc-btn" @onclick="NextAlbum">下一张专辑 ›</button>
+<div class="ost-layout">
+    <aside class="ost-sidebar">
+        <div class="ost-sb-head">
+            <h2>专辑目录</h2>
+            <span>点击切换右侧曲目</span>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;max-height:76px;overflow-y:auto">
-            @for (var i = 0; i < AllAlbums.Count; i++)
+
+        <input type="search"
+               class="ost-search"
+               placeholder="搜索专辑或曲目…"
+               @bind="SearchQuery"
+               @bind:event="oninput" />
+
+        <div class="ost-album-list">
+            @foreach (var item in FilteredAlbums)
             {
-                var idx = i;
-                var a = AllAlbums[i];
-                var hasPlayable = a.Tracks.Any(t => t.Playable);
+                var idx = item.Index;
+                var a = item.Album;
+                var playableCnt = a.Tracks.Count(t => t.Playable);
                 <button type="button"
-                        class="ft-btn @(idx == AlbumIdx ? "on" : "")"
-                        style="padding:3px 10px;font-size:12px;@(hasPlayable ? "" : "opacity:0.68")"
-                        @onclick="@(() => AlbumIdx = idx)">
-                    @a.VerName @(hasPlayable ? "♪" : "")
+                        class="ost-album-item @(idx == AlbumIdx ? "on" : "")"
+                        data-album-id="@a.Id"
+                        @onclick="@(() => SelectAlbum(idx))">
+                    <div class="ost-alb-thumb">
+                        <img loading="lazy" src="/@a.Cover" alt="@a.VerName" />
+                        <span class="ost-alb-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                    </div>
+                    <div class="ost-alb-info">
+                        <div class="ost-alb-title-row">
+                            <span class="ost-alb-title">@a.VerName</span>
+                            <span class="ost-album-fav-dot" title="已收藏专辑">🔖</span>
+                        </div>
+                        <div class="ost-alb-sub">@a.AlbumName</div>
+                        <div class="ost-alb-meta">
+                            <span>@a.Tracks.Count 首曲目</span>
+                            <span class="ost-alb-tag">@(a.Id == 0 ? "全曲库" : (playableCnt > 0 ? "OST" : "待补充"))</span>
+                        </div>
+                    </div>
                 </button>
             }
+            @if (FilteredAlbums.Count == 0)
+            {
+                <div class="ost-empty-sb">未找到匹配的专辑或曲目</div>
+            }
         </div>
-    </div>
+    </aside>
 
-    @if (CurrentAlbum is not null)
-    {
-        <div class="jb-card">
-            <div class="jb-cover-panel">
-                <div class="jb-disc-frame">
-                    <div class="jb-disc" id="jb-disc">
-                        <img src="/@CurrentAlbum.Cover" alt="@CurrentAlbum.VerName" />
-                        <div class="jb-spindle"></div>
+    <section class="ost-main">
+        @if (CurrentAlbum is not null)
+        {
+            var playableCnt = CurrentAlbum.Tracks.Count(t => t.Playable);
+            <header class="ost-hero">
+                <img class="ost-hero-cover" src="/@CurrentAlbum.Cover" alt="@CurrentAlbum.VerName" />
+                <div class="ost-hero-info">
+                    <div class="ost-hero-badges">
+                        <span class="ost-hero-tag">@(CurrentAlbum.Id == 0 ? "全站合集" : "官方原声")</span>
+                        <span class="ost-hero-label">@CurrentAlbum.AlbumName</span>
+                    </div>
+                    <h1 class="ost-hero-title">@CurrentAlbum.VerName</h1>
+                    <div class="ost-hero-meta">
+                        <span>深空之眼原声带</span>
+                        <span>•</span>
+                        <span>共 @CurrentAlbum.Tracks.Count 首曲目</span>
+                        <span>•</span>
+                        <span>@playableCnt 首可在线收听</span>
+                    </div>
+                    <p class="ost-hero-desc">
+                        @(CurrentAlbum.Id == 0
+                            ? $"汇总全站全部 {Archive.BgmTracks.Count} 首游戏内提取 BGM，按场景与版本分类编排，支持连续播放与 MP3 下载。"
+                            : $"收录「{CurrentAlbum.VerName}」版本官方原声音乐与主题配乐，点击下方任意曲目或「播放全部」即可收听。")
+                    </p>
+                    <div class="ost-hero-actions">
+                        <button type="button"
+                                class="ost-btn-primary"
+                                disabled="@(playableCnt == 0)"
+                                onclick="playActiveAlbum()">
+                            ▶ 播放全部
+                        </button>
+                        <button type="button"
+                                id="ost-fav-album-btn"
+                                class="ost-btn-sec"
+                                data-album-id="@CurrentAlbum.Id"
+                                onclick="toggleFavAlbum(this)">
+                            ♡ 收藏专辑
+                        </button>
                     </div>
                 </div>
-                <div class="jb-album-en">@CurrentAlbum.AlbumName</div>
-                <div class="jb-album-zh">@CurrentAlbum.VerName</div>
-            </div>
+            </header>
 
-            <div class="jb-tracks-panel">
-                <div class="jb-tracks-hd">
-                    <span>曲目列表</span>
-                    <span class="count">@CurrentAlbum.Tracks.Count 首</span>
+            <div class="ost-tracks-wrap">
+                <div class="ost-tr-head">
+                    <span>#</span>
+                    <span>曲目标题</span>
+                    <span class="ost-th-center">收藏</span>
+                    <span class="ost-th-right">操作</span>
                 </div>
-                <div class="jb-tracks-list" id="mp-list">
-                    @foreach (var t in CurrentAlbum.Tracks)
+
+                <div class="ost-tr-list" id="mp-list">
+                    @if (CurrentAlbum.Id == 0)
                     {
-                        <div class="jb-track-row @(t.Playable ? "playable" : "unavail")"
-                             data-key="@t.Key"
-                             onclick="@(t.Playable ? $"playBgmKey('{t.Key}')" : "")">
-                            <div class="jb-tr-main">
-                                <span class="mr-play">@(t.Playable ? "▶" : "—")</span>
-                                <div style="flex:1;min-width:0">
-                                    <div class="jb-tr-title">@t.Title</div>
-                                    @if (!string.IsNullOrEmpty(t.Author))
-                                    {
-                                        <div class="jb-tr-author">@t.Author</div>
-                                    }
-                                </div>
-                                @if (t.Playable)
-                                {
-                                    <a href="/@t.File" download onclick="event.stopPropagation()" class="mr-dl">MP3</a>
-                                }
-                                else
-                                {
-                                    <span style="font-size:11px;color:var(--muted)">未解包音频</span>
-                                }
+                        var globalIdx = 0;
+                        foreach (var grp in CurrentAlbum.Tracks.GroupBy(t => string.IsNullOrEmpty(t.Author) ? "其他原声" : t.Author))
+                        {
+                            <div class="ost-disc-bar">
+                                <span class="ost-disc-ic">◉</span>
+                                <span>@grp.Key（@grp.Count()）</span>
                             </div>
-                            @if (!string.IsNullOrEmpty(t.Detail))
+                            @foreach (var t in grp)
                             {
-                                <details onclick="event.stopPropagation()" style="margin-top:4px;font-size:12px;color:var(--muted)">
-                                    <summary style="cursor:pointer">制作信息</summary>
-                                    <div style="white-space:pre-line;margin-top:4px;line-height:1.6">@t.Detail</div>
-                                </details>
+                                globalIdx++;
+                                @RenderTrackRow(t, globalIdx)
                             }
+                        }
+                    }
+                    else
+                    {
+                        <div class="ost-disc-bar">
+                            <span class="ost-disc-ic">◉</span>
+                            <span>Disc 1 · @CurrentAlbum.VerName</span>
                         </div>
+                        @for (var i = 0; i < CurrentAlbum.Tracks.Count; i++)
+                        {
+                            @RenderTrackRow(CurrentAlbum.Tracks[i], i + 1)
+                        }
                     }
                 </div>
             </div>
-        </div>
-    }
+        }
+    </section>
+</div>
 
-    <div class="jb-bottom">
-        <div class="jb-now">
-            <span class="jb-mini-disc" id="jb-mini-disc">◉</span>
-            <div style="min-width:0">
-                <div id="mp-title" style="font-weight:700;font-size:14px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">@(Archive.BgmTracks.FirstOrDefault()?.Title ?? "选择可播放曲目")</div>
-                <div id="mp-cat" style="font-size:12px;color:var(--muted)">点击上方带 ♪ 的专辑或曲目播放</div>
+<div class="ost-dock">
+    <div class="ost-dock-now">
+        <img id="mp-cover" class="ost-dock-cover" src="/@FirstCover" alt="" />
+        <div class="ost-dock-meta">
+            <div class="ost-dock-title-row">
+                <span id="mp-title" class="ost-dock-title">@(Archive.BgmTracks.FirstOrDefault()?.Title ?? "选择曲目播放")</span>
+                <button type="button" id="mp-now-fav" class="ost-fav-btn" title="收藏当前曲目" onclick="toggleFavCurrentTrack()">♥</button>
             </div>
+            <div id="mp-cat" class="ost-dock-sub">点击上方曲目或「播放全部」开始收听</div>
         </div>
+    </div>
 
-        <div class="jb-ctrl-center">
-            <div style="display:flex;align-items:center;gap:12px;justify-content:center">
-                <button type="button" class="mc-btn" onclick="prevBgm()" title="上一首">⏮</button>
-                <button type="button" class="mc-btn mc-play" id="mp-play" onclick="toggleBgm()" title="播放 / 暂停">▶</button>
-                <button type="button" class="mc-btn" onclick="nextBgm()" title="下一首">⏭</button>
-                <button type="button" class="mc-btn" id="mp-mode" onclick="toggleBgmMode()" title="切换顺序/随机">🔁</button>
-            </div>
-            <div class="music-progress-row" style="margin:6px 0 0">
-                <span id="mp-cur">00:00</span>
-                <div class="music-bar" onclick="seekBgm(event)"><div id="mp-fill" class="music-fill"></div></div>
-                <span id="mp-dur">00:00</span>
-            </div>
+    <div class="ost-dock-ctrl">
+        <div class="ost-dock-btns">
+            <button type="button" class="ost-dock-icon" onclick="prevBgm()" title="上一首">⏮</button>
+            <button type="button" class="ost-dock-play" id="mp-play" onclick="toggleBgm()" title="播放 / 暂停">▶</button>
+            <button type="button" class="ost-dock-icon" onclick="nextBgm()" title="下一首">⏭</button>
+            <button type="button" class="ost-dock-icon" id="mp-mode" onclick="toggleBgmMode()" title="切换列表循环 / 随机播放">🔁</button>
         </div>
+        <div class="ost-progress-row">
+            <span id="mp-cur">00:00</span>
+            <div class="ost-bar" onclick="seekBgm(event)"><div id="mp-fill" class="ost-fill"></div></div>
+            <span id="mp-dur">00:00</span>
+        </div>
+    </div>
 
-        <div style="display:flex;align-items:center;gap:10px">
-            <button type="button" id="jb-set-bgm" class="mc-btn" style="border-color:var(--gold);color:var(--gold)" onclick="setDefaultBgm()">
-                设为背景音乐
-            </button>
+    <div class="ost-dock-right">
+        <button type="button" class="ost-dock-pill" @onclick="LocatePlayingAlbumAsync" title="定位当前播放曲目所在专辑">定位专辑</button>
+        <button type="button" id="jb-set-bgm" class="ost-dock-pill gold" onclick="setDefaultBgm()">设为背景音乐</button>
+        <div class="ost-vol-wrap">
+            <span class="ost-vol-ic">🔊</span>
+            <input id="mp-vol" class="ost-vol" type="range" min="0" max="1" step="0.02" value="0.8"
+                   oninput="setBgmVolume(this.value)" aria-label="音量" />
         </div>
     </div>
 </div>
 
 @code {
     private int AlbumIdx { get; set; }
+    private string SearchQuery { get; set; } = "";
+    private string? ExpandedTrackKey { get; set; }
     private List<MusicAlbum> AllAlbums { get; set; } = [];
+    private Dictionary<string, int> _trackToAlbumIdx = new(StringComparer.Ordinal);
+    private Dictionary<string, object> _ostMeta = new(StringComparer.Ordinal);
+    private bool _metaSent;
+
+    private string FirstCover => Archive.MusicAlbums.FirstOrDefault()?.Cover ?? "images/music-covers/icon_cd_6.webp";
+    private MusicAlbum? CurrentAlbum => (AlbumIdx >= 0 && AlbumIdx < AllAlbums.Count) ? AllAlbums[AlbumIdx] : AllAlbums.FirstOrDefault();
+
+    private List<(int Index, MusicAlbum Album)> FilteredAlbums
+    {
+        get
+        {
+            var q = (SearchQuery ?? "").Trim();
+            var res = new List<(int, MusicAlbum)>(AllAlbums.Count);
+            for (var i = 0; i < AllAlbums.Count; i++)
+            {
+                var a = AllAlbums[i];
+                if (string.IsNullOrEmpty(q)
+                    || a.VerName.Contains(q, StringComparison.OrdinalIgnoreCase)
+                    || a.AlbumName.Contains(q, StringComparison.OrdinalIgnoreCase)
+                    || a.Tracks.Any(t => t.Title.Contains(q, StringComparison.OrdinalIgnoreCase)
+                                         || t.Author.Contains(q, StringComparison.OrdinalIgnoreCase)))
+                {
+                    res.Add((i, a));
+                }
+            }
+            return res;
+        }
+    }
 
     protected override void OnInitialized()
     {
-        var list = new List<MusicAlbum>
+        var list = new List<MusicAlbum>(Archive.MusicAlbums);
+        list.Add(new MusicAlbum
         {
-            new()
+            Id = 0,
+            AlbumName = $"Complete Official OST · {Archive.BgmTracks.Count} Tracks",
+            VerName = $"全部可播放原声（{Archive.BgmTracks.Count} 首）",
+            Cover = FirstCover,
+            Tracks = Archive.BgmTracks.Select((b, idx) => new MusicAlbumTrack
             {
-                Id = 0,
-                AlbumName = $"Complete Official OST ({Archive.BgmTracks.Count} Tracks)",
-                VerName = $"全部可播放原声（{Archive.BgmTracks.Count} 首）",
-                Cover = Archive.MusicAlbums.FirstOrDefault()?.Cover ?? "images/music-covers/icon_cd_6.webp",
-                Tracks = Archive.BgmTracks.Select((b, idx) => new MusicAlbumTrack
-                {
-                    Id = idx + 1,
-                    Title = b.Title,
-                    Author = b.Category,
-                    Key = b.Key,
-                    File = b.File,
-                    Playable = true
-                }).ToList()
-            }
-        };
-        list.AddRange(Archive.MusicAlbums);
+                Id = idx + 1,
+                Title = b.Title,
+                Author = b.Category,
+                Key = b.Key,
+                File = b.File,
+                Playable = true
+            }).ToList()
+        });
         AllAlbums = list;
+
+        for (var i = 0; i < AllAlbums.Count; i++)
+        {
+            var alb = AllAlbums[i];
+            foreach (var tr in alb.Tracks)
+            {
+                if (string.IsNullOrEmpty(tr.Key)) continue;
+                _trackToAlbumIdx.TryAdd(tr.Key, i);
+                _ostMeta.TryAdd(tr.Key, new
+                {
+                    cover = alb.Cover,
+                    albumName = alb.VerName,
+                    albumId = alb.Id,
+                    author = tr.Author
+                });
+            }
+        }
     }
 
-    private MusicAlbum? CurrentAlbum => AllAlbums.Count > 0 ? AllAlbums[AlbumIdx] : null;
-    private void PrevAlbum() => AlbumIdx = (AlbumIdx - 1 + AllAlbums.Count) % AllAlbums.Count;
-    private void NextAlbum() => AlbumIdx = (AlbumIdx + 1) % AllAlbums.Count;
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        try
+        {
+            if (firstRender || !_metaSent)
+            {
+                _metaSent = true;
+                await JS.InvokeVoidAsync("registerOstMeta", _ostMeta, "/" + FirstCover);
+            }
+            else
+            {
+                await JS.InvokeVoidAsync("syncMusicDeck");
+            }
+        }
+        catch (JSDisconnectedException) { }
+    }
+
+    private void SelectAlbum(int idx)
+    {
+        AlbumIdx = idx;
+        ExpandedTrackKey = null;
+    }
+
+    private void ToggleCredit(string key)
+    {
+        ExpandedTrackKey = (ExpandedTrackKey == key) ? null : key;
+    }
+
+    private async Task LocatePlayingAlbumAsync()
+    {
+        try
+        {
+            var key = await JS.InvokeAsync<string>("getCurrentBgmKey");
+            if (!string.IsNullOrEmpty(key) && _trackToAlbumIdx.TryGetValue(key, out var idx))
+            {
+                SearchQuery = "";
+                AlbumIdx = idx;
+                ExpandedTrackKey = null;
+                StateHasChanged();
+                await JS.InvokeVoidAsync("scrollActiveAlbumIntoView");
+            }
+        }
+        catch (JSDisconnectedException) { }
+    }
+
+    private RenderFragment RenderTrackRow(MusicAlbumTrack t, int index) => __builder =>
+    {
+        <div class="ost-tr-row @(t.Playable ? "playable" : "unavail")"
+             data-key="@t.Key"
+             onclick="@(t.Playable ? "playOstRow(this)" : "")">
+            <div class="ost-tr-idx">
+                <span class="ost-idx-num">@index.ToString("D2")</span>
+                <span class="ost-eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+
+            <div class="ost-tr-title-col">
+                <div class="ost-tr-main">
+                    <span class="ost-tr-name">@t.Title</span>
+                    @if (!string.IsNullOrEmpty(t.Author))
+                    {
+                        <span class="ost-tr-author">@t.Author</span>
+                    }
+                    @if (!string.IsNullOrEmpty(t.Detail))
+                    {
+                        <button type="button"
+                                class="ost-credit-btn"
+                                @onclick="@(() => ToggleCredit(t.Key))"
+                                @onclick:stopPropagation="true">
+                            @(ExpandedTrackKey == t.Key ? "收起制作" : "制作信息")
+                        </button>
+                    }
+                </div>
+                @if (!string.IsNullOrEmpty(t.Detail) && ExpandedTrackKey == t.Key)
+                {
+                    <div class="ost-tr-detail" @onclick:stopPropagation="true">@t.Detail</div>
+                }
+            </div>
+
+            <div class="ost-tr-fav-col">
+                @if (!string.IsNullOrEmpty(t.Key))
+                {
+                    <button type="button"
+                            class="ost-fav-btn"
+                            data-key="@t.Key"
+                            title="收藏曲目"
+                            onclick="toggleFavTrack(this, event)">♥</button>
+                }
+            </div>
+
+            <div class="ost-tr-act-col">
+                @if (t.Playable)
+                {
+                    <a href="/@t.File" download onclick="event.stopPropagation()" class="ost-dl-btn">MP3</a>
+                }
+                else
+                {
+                    <span class="ost-unavail-lbl">暂无音源</span>
+                }
+            </div>
+        </div>
+    };
 }

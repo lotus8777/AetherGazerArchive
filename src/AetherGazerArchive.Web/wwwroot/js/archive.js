@@ -280,6 +280,135 @@
   var bgmIndex = 0;
   var bgmShuffle = false;
   var activeMusicCat = 'all';
+  var bgmQueueKeys = null;
+  var ostMetaMap = Object.create(null);
+  var defaultOstCover = '/images/music-covers/icon_cd_6.webp';
+
+  function readFavList(storageKey) {
+    try {
+      var raw = localStorage.getItem(storageKey);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.map(String) : [];
+    } catch (_) { return []; }
+  }
+
+  function writeFavList(storageKey, arr) {
+    try { localStorage.setItem(storageKey, JSON.stringify(arr)); } catch (_) {}
+  }
+
+  window.registerOstMeta = function (metaObj, fallbackCover) {
+    if (fallbackCover) defaultOstCover = fallbackCover;
+    if (metaObj && typeof metaObj === 'object') {
+      for (var k in metaObj) {
+        if (Object.prototype.hasOwnProperty.call(metaObj, k)) {
+          ostMetaMap[k] = metaObj[k];
+        }
+      }
+    }
+    syncMusicDeck();
+  };
+
+  window.syncMusicFavs = function () {
+    var favTracks = new Set(readFavList('aether_fav_tracks'));
+    var favAlbums = new Set(readFavList('aether_fav_albums'));
+
+    document.querySelectorAll('.ost-fav-btn[data-key]').forEach(function (btn) {
+      var k = btn.getAttribute('data-key');
+      var on = favTracks.has(k);
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    var t = bgmTracks[bgmIndex];
+    var nowFav = document.getElementById('mp-now-fav');
+    if (nowFav) {
+      var isFav = !!(t && favTracks.has(t.key));
+      nowFav.classList.toggle('on', isFav);
+      nowFav.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+    }
+
+    var albBtn = document.getElementById('ost-fav-album-btn');
+    if (albBtn) {
+      var aid = String(albBtn.getAttribute('data-album-id') || '');
+      var aOn = favAlbums.has(aid);
+      albBtn.classList.toggle('on', aOn);
+      albBtn.textContent = aOn ? '🔖 已收藏专辑' : '♡ 收藏专辑';
+    }
+
+    document.querySelectorAll('.ost-album-item[data-album-id]').forEach(function (item) {
+      var aid = String(item.getAttribute('data-album-id') || '');
+      item.classList.toggle('is-fav', favAlbums.has(aid));
+    });
+  };
+
+  window.toggleFavTrack = function (btn, ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    var k = btn && btn.getAttribute ? btn.getAttribute('data-key') : '';
+    if (!k) return;
+    var list = readFavList('aether_fav_tracks');
+    var idx = list.indexOf(k);
+    if (idx >= 0) list.splice(idx, 1);
+    else list.push(k);
+    writeFavList('aether_fav_tracks', list);
+    window.syncMusicFavs();
+  };
+
+  window.toggleFavCurrentTrack = function () {
+    var t = bgmTracks[bgmIndex];
+    if (!t) return;
+    var list = readFavList('aether_fav_tracks');
+    var idx = list.indexOf(t.key);
+    if (idx >= 0) list.splice(idx, 1);
+    else list.push(t.key);
+    writeFavList('aether_fav_tracks', list);
+    window.syncMusicFavs();
+  };
+
+  window.toggleFavAlbum = function (btn) {
+    var aid = btn && btn.getAttribute ? String(btn.getAttribute('data-album-id') || '') : '';
+    if (!aid) return;
+    var list = readFavList('aether_fav_albums');
+    var idx = list.indexOf(aid);
+    if (idx >= 0) list.splice(idx, 1);
+    else list.push(aid);
+    writeFavList('aether_fav_albums', list);
+    window.syncMusicFavs();
+  };
+
+  function collectDomAlbumQueue() {
+    var keys = [];
+    document.querySelectorAll('#mp-list .ost-tr-row.playable[data-key]').forEach(function (row) {
+      var k = row.getAttribute('data-key');
+      if (k) keys.push(k);
+    });
+    return keys;
+  }
+
+  window.playOstRow = function (row) {
+    if (!row || !row.getAttribute) return;
+    var key = row.getAttribute('data-key');
+    if (!key) return;
+    var keys = collectDomAlbumQueue();
+    if (keys.length) bgmQueueKeys = keys;
+    window.playBgmKey(key);
+  };
+
+  window.playActiveAlbum = function () {
+    var keys = collectDomAlbumQueue();
+    if (!keys.length) return;
+    bgmQueueKeys = keys;
+    window.playBgmKey(keys[0]);
+  };
+
+  window.getCurrentBgmKey = function () {
+    var t = bgmTracks[bgmIndex];
+    return t ? t.key : '';
+  };
+
+  window.scrollActiveAlbumIntoView = function () {
+    var el = document.querySelector('.ost-album-item.on');
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
 
   function fmtTime(sec) {
     if (!sec || isNaN(sec)) return '00:00';
@@ -298,11 +427,17 @@
     updateTopPlayerVisibility();
     var t = bgmTracks[bgmIndex];
     var audio = document.getElementById('bgm-audio');
-    if (!t || !audio) return;
+    if (!t || !audio) {
+      window.syncMusicFavs();
+      return;
+    }
+    var meta = ostMetaMap[t.key] || null;
     var mpTitle = document.getElementById('mp-title');
     var mpCat = document.getElementById('mp-cat');
+    var mpCover = document.getElementById('mp-cover');
     var mpDl = document.getElementById('mp-dl');
     var mpPlay = document.getElementById('mp-play');
+    var mpVol = document.getElementById('mp-vol');
     var disc = document.getElementById('jb-disc');
     var miniDisc = document.getElementById('jb-mini-disc');
     var setBtn = document.getElementById('jb-set-bgm');
@@ -311,22 +446,44 @@
     if (masterState) masterState.textContent = audio.paused ? '关' : '开';
     if (masterBtn) masterBtn.style.borderColor = audio.paused ? 'var(--line)' : 'var(--gold)';
     if (mpTitle) mpTitle.textContent = t.title;
-    if (mpCat) mpCat.textContent = t.category + ' · ' + t.key;
+    if (mpCat) {
+      var sub = [];
+      if (meta && meta.author) sub.push(meta.author);
+      else if (t.category) sub.push(t.category);
+      if (meta && meta.albumName) sub.push(meta.albumName);
+      mpCat.textContent = sub.join(' · ') || t.key;
+    }
+    if (mpCover) {
+      var targetCover = (meta && meta.cover) ? ('/' + meta.cover.replace(/^\/+/, '')) : defaultOstCover;
+      if (mpCover.getAttribute('src') !== targetCover) mpCover.src = targetCover;
+    }
     if (mpDl) mpDl.href = '/' + t.file;
     if (mpPlay) mpPlay.textContent = audio.paused ? '▶' : '⏸';
+    if (mpVol) mpVol.value = String(audio.volume);
     if (disc) disc.classList.toggle('spinning', !audio.paused);
     if (miniDisc) miniDisc.classList.toggle('spinning', !audio.paused);
     if (setBtn) {
       var saved = localStorage.getItem('aether_default_bgm');
       setBtn.textContent = (saved === t.key) ? '✓ 已设为背景音乐' : '设为背景音乐';
     }
-    document.querySelectorAll('#mp-list .music-row, #mp-list .jb-track-row').forEach(function (row) {
+
+    var curAlbumId = meta && meta.albumId != null ? String(meta.albumId) : '';
+    document.querySelectorAll('.ost-album-item[data-album-id]').forEach(function (item) {
+      var isAlbPlaying = curAlbumId && String(item.getAttribute('data-album-id')) === curAlbumId;
+      item.classList.toggle('is-playing', !!isAlbPlaying);
+      item.classList.toggle('is-paused', !!isAlbPlaying && audio.paused);
+    });
+
+    document.querySelectorAll('#mp-list .music-row, #mp-list .jb-track-row, #mp-list .ost-tr-row').forEach(function (row) {
       var isCur = row.getAttribute('data-key') === t.key;
       row.classList.toggle('playing', isCur);
+      row.classList.toggle('is-paused', isCur && audio.paused);
       var rp = row.querySelector('.mr-play');
       if (rp && row.classList.contains('playable')) rp.textContent = isCur && !audio.paused ? '♫' : '▶';
     });
+    window.syncMusicFavs();
   }
+  window.syncMusicDeck = syncMusicDeck;
 
   window.setDefaultBgm = function () {
     var t = bgmTracks[bgmIndex];
@@ -371,6 +528,10 @@
         if (btn) btn.textContent = '▶';
         syncMusicDeck();
       });
+      audio.addEventListener('loadedmetadata', function () {
+        var dur = document.getElementById('mp-dur');
+        if (dur && audio.duration) dur.textContent = fmtTime(audio.duration);
+      });
       audio.addEventListener('timeupdate', function () {
         var tm = document.getElementById('ptime');
         var cur = document.getElementById('mp-cur');
@@ -406,11 +567,30 @@
 
   window.prevBgm = function () {
     if (!bgmTracks.length) return;
+    var cur = bgmTracks[bgmIndex];
+    if (cur && Array.isArray(bgmQueueKeys) && bgmQueueKeys.length > 0) {
+      var qi = bgmQueueKeys.indexOf(cur.key);
+      if (qi >= 0) {
+        window.playBgmKey(bgmQueueKeys[(qi - 1 + bgmQueueKeys.length) % bgmQueueKeys.length]);
+        return;
+      }
+    }
     selectBgm((bgmIndex - 1 + bgmTracks.length) % bgmTracks.length);
   };
 
   window.nextBgm = function () {
     if (!bgmTracks.length) return;
+    var cur = bgmTracks[bgmIndex];
+    if (cur && Array.isArray(bgmQueueKeys) && bgmQueueKeys.length > 0) {
+      var qi = bgmQueueKeys.indexOf(cur.key);
+      if (qi >= 0) {
+        var nextKey = bgmShuffle
+          ? bgmQueueKeys[Math.floor(Math.random() * bgmQueueKeys.length)]
+          : bgmQueueKeys[(qi + 1) % bgmQueueKeys.length];
+        window.playBgmKey(nextKey);
+        return;
+      }
+    }
     if (bgmShuffle) {
       selectBgm(Math.floor(Math.random() * bgmTracks.length));
     } else {
@@ -421,7 +601,8 @@
   window.toggleBgmMode = function () {
     bgmShuffle = !bgmShuffle;
     var btn = document.getElementById('mp-mode');
-    if (btn) btn.textContent = bgmShuffle ? '🔀 随机播放' : '🔁 列表循环';
+    if (btn) btn.textContent = bgmShuffle ? '🔀' : '🔁';
+    if (btn) btn.title = bgmShuffle ? '当前：随机播放（点击切换）' : '当前：列表循环（点击切换）';
   };
 
   window.setBgmVolume = function (val) {
