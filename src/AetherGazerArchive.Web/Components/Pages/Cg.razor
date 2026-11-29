@@ -11,7 +11,7 @@
             <section class="panel @(i == 0 ? "on" : "")" id="@cat.Id">
                 <h2>@cat.Name</h2>
                 <p class="count">共 @cat.Items.Count 张，点击看大图</p>
-                <div class="wpgrid">
+                <div class="wpgrid" data-paginate="24">
                     @foreach (var item in cat.Items)
                     {
                         <figure>

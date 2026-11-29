@@ -8,7 +8,7 @@
     <section class="panel on" id="all">
         <h2>全部钥从</h2>
         <p class="count">共 @Archive.Functors.Count 名修正者专属钥从</p>
-        <div class="equip-grid">
+        <div class="equip-grid" data-paginate="18">
             @foreach (var item in Archive.Functors)
             {
                 @RenderCard(item)
@@ -22,7 +22,7 @@
         <section class="panel" id="@f">
             <h2>@f · 钥从</h2>
             <p class="count">共 @list.Count 名</p>
-            <div class="equip-grid">
+            <div class="equip-grid" data-paginate="18">
                 @foreach (var item in list)
                 {
                     @RenderCard(item)

@@ -8,7 +8,7 @@
         <section class="panel on" id="all">
             <h2>全部皮肤</h2>
             <p class="count">共 @Archive.Skins.Count 套</p>
-            <div class="grid">
+            <div class="grid" data-paginate="24">
                 @foreach (var s in Archive.Skins)
                 {
                     <div class="card">
@@ -32,7 +32,7 @@
             <section class="panel" id="@f">
                 <h2>@f</h2>
                 <p class="count">共 @list.Count 套</p>
-                <div class="grid">
+                <div class="grid" data-paginate="24">
                     @foreach (var s in list)
                     {
                         <div class="card">

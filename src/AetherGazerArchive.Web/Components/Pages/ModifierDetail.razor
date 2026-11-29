@@ -280,6 +280,16 @@ else
                 {
                     <div class="ag-empty">暂无权钥背景描述</div>
                 }
+                @if (!string.IsNullOrEmpty(Modifier.WeaponModuleIcon))
+                {
+                    <div class="ag-wm-card">
+                        <img class="wm-art-img" src="/@Modifier.WeaponModuleIcon" alt="@Modifier.FunctorName · 权钥同调" />
+                        <div>
+                            <div class="k">权钥同调模块（点击放大）</div>
+                            <div class="v">@Modifier.FunctorName · 同调原画</div>
+                        </div>
+                    </div>
+                }
             }
             else if (ActiveTab == "keyfrom")
             {

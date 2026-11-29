@@ -18,7 +18,7 @@
         <td class="ft-opts">
             @foreach (var r in Rarities)
             {
-                <button type="button" class="ft-btn @(SelRarity == r ? "on" : "")" @onclick="@(() => SelRarity = SelRarity == r ? null : r)">@r</button>
+                <button type="button" class="ft-btn @(SelRarity == r ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelRarity), r))">@r</button>
             }
         </td>
     </tr>
@@ -27,7 +27,7 @@
         <td class="ft-opts">
             @foreach (var o in Obtains)
             {
-                <button type="button" class="ft-btn @(SelObtain == o.Val ? "on" : "")" @onclick="@(() => SelObtain = SelObtain == o.Val ? null : o.Val)">@o.Label</button>
+                <button type="button" class="ft-btn @(SelObtain == o.Val ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelObtain), o.Val))">@o.Label</button>
             }
         </td>
     </tr>
@@ -36,7 +36,7 @@
         <td class="ft-opts">
             @foreach (var f in Factions)
             {
-                <button type="button" class="ft-btn @(SelFaction == f ? "on" : "")" @onclick="@(() => SelFaction = SelFaction == f ? null : f)">
+                <button type="button" class="ft-btn @(SelFaction == f ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelFaction), f))">
                     <img class="ic" src="/@ArchiveDataService.GetFactionIcon(f)" alt="" />@f
                 </button>
             }
@@ -47,7 +47,7 @@
         <td class="ft-opts">
             @foreach (var c in CombatTypes)
             {
-                <button type="button" class="ft-btn @(SelCombat == c ? "on" : "")" @onclick="@(() => SelCombat = SelCombat == c ? null : c)">@c</button>
+                <button type="button" class="ft-btn @(SelCombat == c ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelCombat), c))">@c</button>
             }
         </td>
     </tr>
@@ -56,7 +56,7 @@
         <td class="ft-opts">
             @foreach (var mech in Mechanisms)
             {
-                <button type="button" class="ft-btn @(SelMech == mech ? "on" : "")" @onclick="@(() => SelMech = SelMech == mech ? null : mech)">@mech</button>
+                <button type="button" class="ft-btn @(SelMech == mech ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelMech), mech))">@mech</button>
             }
         </td>
     </tr>
@@ -66,7 +66,7 @@
             @foreach (var el in Elements)
             {
                 var eIcon = ArchiveDataService.GetElementIcon(el);
-                <button type="button" class="ft-btn @(SelElement == el ? "on" : "")" @onclick="@(() => SelElement = SelElement == el ? null : el)">
+                <button type="button" class="ft-btn @(SelElement == el ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelElement), el))">
                     @if (!string.IsNullOrEmpty(eIcon))
                     {
                         <img class="ic" src="/@eIcon" alt="" />
@@ -81,19 +81,26 @@
         <td class="ft-opts">
             @foreach (var org in Orgs)
             {
-                <button type="button" class="ft-btn @(SelOrg == org ? "on" : "")" @onclick="@(() => SelOrg = SelOrg == org ? null : org)">@org</button>
+                <button type="button" class="ft-btn @(SelOrg == org ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelOrg), org))">@org</button>
             }
         </td>
     </tr>
 </table>
 
+@{
+    var filtered = FilteredModifiers;
+    var totalPages = Math.Max(1, (int)Math.Ceiling(filtered.Count / (double)PageSize));
+    var safePage = Math.Clamp(CurrentPage, 1, totalPages);
+    var pageItems = filtered.Skip((safePage - 1) * PageSize).Take(PageSize).ToList();
+}
+
 <div class="list-toolbar">
-    <input type="search" id="q" placeholder="搜索修正者名称、属性、神系、组织…" @bind="Query" @bind:event="oninput" />
-    <p class="count" id="count" style="margin:0">共 @FilteredModifiers.Count 名修正者</p>
+    <input type="search" id="q" placeholder="搜索修正者名称、属性、神系、组织…" value="@Query" @oninput="OnQueryInput" />
+    <p class="count" id="count" style="margin:0">共 @filtered.Count 名修正者@(totalPages > 1 ? $" · 第 {safePage}/{totalPages} 页" : "")</p>
 </div>
 
 <div class="char-grid" id="modifier-grid">
-    @foreach (var m in FilteredModifiers)
+    @foreach (var m in pageItems)
     {
         var fColor = ArchiveDataService.GetFactionColor(m.Faction);
         var fIcon = ArchiveDataService.GetFactionIcon(m.Faction);
@@ -116,7 +123,23 @@
     }
 </div>
 
+@if (totalPages > 1)
+{
+    <div class="pager-bar" aria-label="分页导航">
+        <button type="button" class="pg-btn" disabled="@(safePage <= 1)" @onclick="() => CurrentPage = safePage - 1">‹ 上一页</button>
+        @for (var p = 1; p <= totalPages; p++)
+        {
+            var pg = p;
+            <button type="button" class="pg-btn @(pg == safePage ? "on" : "")" @onclick="() => CurrentPage = pg">@pg</button>
+        }
+        <button type="button" class="pg-btn" disabled="@(safePage >= totalPages)" @onclick="() => CurrentPage = safePage + 1">下一页 ›</button>
+        <span class="pg-info">第 @safePage / @totalPages 页 · 共 @filtered.Count 项</span>
+    </div>
+}
+
 @code {
+    private const int PageSize = 24;
+
     [SupplyParameterFromQuery(Name = "org")]
     public string? InitialOrg { get; set; }
 
@@ -128,6 +151,7 @@
     private string? SelElement { get; set; }
     private string? SelOrg { get; set; }
     private string Query { get; set; } = "";
+    private int CurrentPage { get; set; } = 1;
 
     private static readonly string[] Rarities = ["S", "A", "B"];
     private static readonly (string Val, string Label)[] Obtains = [("常驻卡池", "常驻"), ("限定卡池", "限定"), ("联动卡池", "联动")];
@@ -141,7 +165,29 @@
         if (!string.IsNullOrEmpty(InitialOrg))
         {
             SelOrg = InitialOrg;
+            CurrentPage = 1;
         }
+    }
+
+    private void ToggleFilter(string key, string val)
+    {
+        switch (key)
+        {
+            case nameof(SelRarity): SelRarity = SelRarity == val ? null : val; break;
+            case nameof(SelObtain): SelObtain = SelObtain == val ? null : val; break;
+            case nameof(SelFaction): SelFaction = SelFaction == val ? null : val; break;
+            case nameof(SelCombat): SelCombat = SelCombat == val ? null : val; break;
+            case nameof(SelMech): SelMech = SelMech == val ? null : val; break;
+            case nameof(SelElement): SelElement = SelElement == val ? null : val; break;
+            case nameof(SelOrg): SelOrg = SelOrg == val ? null : val; break;
+        }
+        CurrentPage = 1;
+    }
+
+    private void OnQueryInput(ChangeEventArgs e)
+    {
+        Query = e.Value?.ToString() ?? "";
+        CurrentPage = 1;
     }
 
     private bool HasAnyFilter =>
@@ -153,6 +199,7 @@
     {
         SelRarity = SelObtain = SelFaction = SelCombat = SelMech = SelElement = SelOrg = null;
         Query = "";
+        CurrentPage = 1;
     }
 
     private List<string> Orgs => Archive.Modifiers

@@ -25,7 +25,7 @@
 
         <section class="panel" id="glossary">
             <h2>设定名词</h2>
-            <table>
+            <table data-paginate="20">
                 @foreach (var g in Archive.World.Glossary)
                 {
                     <tr><td>@g.Term</td><td>@g.Definition</td></tr>
@@ -46,7 +46,7 @@
         <section class="panel" id="archives">
             <h2>官方档案文献（v5.3.6 客户端解包）</h2>
             <p class="count">共 @Archive.LoreArchives.Count 份文献记录</p>
-            <div style="display:flex;flex-direction:column;gap:10px">
+            <div data-paginate="20" style="display:flex;flex-direction:column;gap:10px">
                 @foreach (var item in Archive.LoreArchives)
                 {
                     <details style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px">

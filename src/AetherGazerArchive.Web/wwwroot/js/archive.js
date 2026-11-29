@@ -148,6 +148,7 @@
     if (history.replaceState) {
       history.replaceState(null, '', '#' + id);
     }
+    initPagination();
   };
 
   function syncTabFromHash() {
@@ -167,6 +168,7 @@
     panels.forEach(function (p) { p.classList.remove('on'); });
     target.classList.add('on');
     syncNavDropdownHighlight(id);
+    initPagination();
   }
 
   window.navTabClick = function (route, id, el) {
@@ -255,7 +257,7 @@
 
   // Delegate image clicks on gallery/wpgrid/portrait for Lightbox
   document.addEventListener('click', function (e) {
-    var img = e.target.closest('.wpgrid img, .gallery img, .skin-show img, .hero .portrait, .char-splash .portrait, .ag-portrait, .ag-keyfrom-img, .keyfrom-art-img');
+    var img = e.target.closest('.wpgrid img, .gallery img, .skin-show img, .hero .portrait, .char-splash .portrait, .ag-portrait, .ag-keyfrom-img, .keyfrom-art-img, .ag-weapon-img, .functor-art-img, .wm-art-img');
     if (img) {
       var link = img.closest('a');
       if (link) e.preventDefault();
@@ -552,11 +554,110 @@
     } catch (_) {}
   };
 
+  // Universal lightweight pagination for data-paginate="<size>" containers
+  function getPaginateItems(container) {
+    if (container.tagName === 'TABLE') {
+      return Array.from(container.querySelectorAll('tr:not(.hd)'));
+    }
+    return Array.from(container.children);
+  }
+
+  function renderPagination(container, reqPage, shouldScroll) {
+    if (!container || !container.dataset || !container.dataset.paginate) return;
+    var pageSize = parseInt(container.dataset.paginate, 10) || 24;
+    var allItems = getPaginateItems(container);
+    var visible = allItems.filter(function (el) { return el.dataset.filterHidden !== '1'; });
+    var total = visible.length;
+    var totalPages = Math.max(1, Math.ceil(total / pageSize));
+    var page = Math.max(1, Math.min(reqPage || 1, totalPages));
+    container.dataset.curPage = String(page);
+
+    var start = (page - 1) * pageSize;
+    var end = start + pageSize;
+    var visIdx = 0;
+    allItems.forEach(function (el) {
+      if (el.dataset.filterHidden === '1') {
+        el.classList.add('pg-hidden');
+        return;
+      }
+      var show = visIdx >= start && visIdx < end;
+      el.classList.toggle('pg-hidden', !show);
+      visIdx++;
+    });
+
+    var existingBar = (container.nextElementSibling && container.nextElementSibling.classList.contains('pager-bar'))
+      ? container.nextElementSibling
+      : null;
+
+    if (totalPages <= 1) {
+      if (existingBar) existingBar.remove();
+      return;
+    }
+
+    var bar = existingBar || document.createElement('div');
+    bar.className = 'pager-bar';
+    bar.setAttribute('aria-label', '分页导航');
+    bar.textContent = '';
+
+    function addBtn(label, targetPage, disabled, isActive) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pg-btn' + (isActive ? ' on' : '');
+      b.textContent = label;
+      if (disabled) b.disabled = true;
+      else b.addEventListener('click', function () { renderPagination(container, targetPage, true); });
+      bar.appendChild(b);
+    }
+
+    addBtn('‹ 上一页', page - 1, page <= 1, false);
+
+    var pages = [];
+    for (var p = 1; p <= totalPages; p++) {
+      if (p === 1 || p === totalPages || Math.abs(p - page) <= 2) {
+        pages.push(p);
+      } else if (pages[pages.length - 1] !== '...') {
+        pages.push('...');
+      }
+    }
+    pages.forEach(function (item) {
+      if (item === '...') {
+        var sp = document.createElement('span');
+        sp.className = 'pg-ellipsis';
+        sp.textContent = '…';
+        bar.appendChild(sp);
+      } else {
+        addBtn(String(item), item, false, item === page);
+      }
+    });
+
+    addBtn('下一页 ›', page + 1, page >= totalPages, false);
+
+    var info = document.createElement('span');
+    info.className = 'pg-info';
+    info.textContent = '第 ' + page + ' / ' + totalPages + ' 页 · 共 ' + total + ' 项';
+    bar.appendChild(info);
+
+    if (!existingBar) container.insertAdjacentElement('afterend', bar);
+
+    if (shouldScroll) {
+      var top = container.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  }
+
+  window.initPagination = function () {
+    document.querySelectorAll('[data-paginate]').forEach(function (el) {
+      var cur = parseInt(el.dataset.curPage || '1', 10) || 1;
+      renderPagination(el, cur, false);
+    });
+  };
+
   function onEnhancedLoad() {
     syncThemeUi();
     syncMusicDeck();
     updateShowcaseCounters();
     syncTabFromHash();
+    initPagination();
     window.refreshNavAuth();
   }
 
@@ -577,12 +678,14 @@
       updateShowcaseCounters();
       syncThemeUi();
       syncTabFromHash();
+      initPagination();
       window.refreshNavAuth();
     });
   } else {
     initBgmPlayer();
     updateShowcaseCounters();
     syncTabFromHash();
+    initPagination();
     window.refreshNavAuth();
   }
 })();

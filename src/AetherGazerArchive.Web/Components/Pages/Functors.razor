@@ -7,8 +7,8 @@
 <div class="page-panels">
     <section class="panel on" id="all">
         <h2>全部权钥</h2>
-        <p class="count">共 @Archive.Functors.Count 件修正者专属权钥</p>
-        <div class="equip-grid">
+        <p class="count">共 @Archive.Functors.Count 件修正者专属权钥（含 @Archive.Functors.Count(x => !string.IsNullOrEmpty(x.WeaponModuleIcon)) 套官方权钥同调原画，点击图片可放大查看）</p>
+        <div class="equip-grid" data-paginate="18">
             @foreach (var item in Archive.Functors)
             {
                 @RenderCard(item)
@@ -22,7 +22,7 @@
         <section class="panel" id="@f">
             <h2>@f · 权钥</h2>
             <p class="count">共 @list.Count 件</p>
-            <div class="equip-grid">
+            <div class="equip-grid" data-paginate="18">
                 @foreach (var item in list)
                 {
                     @RenderCard(item)
@@ -38,8 +38,10 @@
     private static RenderFragment RenderCard(FunctorItem item) => __builder =>
     {
         var fIcon = ArchiveDataService.GetFactionIcon(item.Faction);
-        <article class="equip-card">
-            <img class="equip-thumb" loading="lazy" src="/@item.FunctorIcon" alt="@item.FunctorName" />
+        <article class="equip-card functor-card">
+            <div class="functor-art-box">
+                <img class="functor-art-img" loading="lazy" src="/@item.FunctorIcon" alt="@item.FunctorName" />
+            </div>
             <div class="equip-body">
                 <div class="equip-title">@item.FunctorName</div>
                 <div class="equip-meta">
@@ -56,6 +58,16 @@
                 @if (!string.IsNullOrEmpty(item.WeaponDesc))
                 {
                     <div class="equip-desc">@item.WeaponDesc</div>
+                }
+                @if (!string.IsNullOrEmpty(item.WeaponModuleIcon))
+                {
+                    <div class="functor-wm-row">
+                        <img class="wm-art-img" loading="lazy" src="/@item.WeaponModuleIcon" alt="@item.FunctorName · 权钥同调" />
+                        <div>
+                            <div class="wm-k">权钥同调（680×680 原画）</div>
+                            <div class="wm-v">点击图片查看同调大图</div>
+                        </div>
+                    </div>
                 }
             </div>
         </article>

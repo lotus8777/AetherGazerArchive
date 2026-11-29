@@ -220,7 +220,7 @@ public sealed class ArchiveDataService
     {
         var list = ReadList(conn, """
             SELECT Slug, Name, ShortName, Portrait, Rarity, Faction, Element, CombatType,
-                   Mechanism, Obtain, FunctorName, FunctorIcon, KeyfromName, KeyfromIcon,
+                   Mechanism, Obtain, FunctorName, FunctorIcon, WeaponModuleIcon, KeyfromName, KeyfromIcon,
                    KeyfromDesc, KeyfromStory, Bio, OfficialDesc, WeaponDesc, AnecdoteTitle, AnecdoteContent
             FROM Modifiers ORDER BY SortOrder
             """, r => new ModifierInfo
@@ -237,15 +237,16 @@ public sealed class ArchiveDataService
             Obtain = Str(r, 9),
             FunctorName = Str(r, 10),
             FunctorIcon = Str(r, 11),
-            KeyfromName = Str(r, 12),
-            KeyfromIcon = Str(r, 13),
-            KeyfromDesc = Str(r, 14),
-            KeyfromStory = Str(r, 15),
-            Bio = Str(r, 16),
-            OfficialDesc = Str(r, 17),
-            WeaponDesc = Str(r, 18),
-            AnecdoteTitle = Str(r, 19),
-            AnecdoteContent = Str(r, 20)
+            WeaponModuleIcon = Str(r, 12),
+            KeyfromName = Str(r, 13),
+            KeyfromIcon = Str(r, 14),
+            KeyfromDesc = Str(r, 15),
+            KeyfromStory = Str(r, 16),
+            Bio = Str(r, 17),
+            OfficialDesc = Str(r, 18),
+            WeaponDesc = Str(r, 19),
+            AnecdoteTitle = Str(r, 20),
+            AnecdoteContent = Str(r, 21)
         });
 
         var map = list.ToDictionary(m => m.Slug, StringComparer.OrdinalIgnoreCase);
@@ -311,19 +312,20 @@ public sealed class ArchiveDataService
         });
 
     private static List<FunctorItem> LoadFunctors(SqliteConnection conn) => ReadList(conn,
-        "SELECT FunctorName, FunctorIcon, ModifierName, ModifierSlug, Faction, WeaponDesc, KeyfromName, KeyfromIcon, KeyfromDesc, KeyfromStory FROM Functors ORDER BY SortOrder",
+        "SELECT FunctorName, FunctorIcon, WeaponModuleIcon, ModifierName, ModifierSlug, Faction, WeaponDesc, KeyfromName, KeyfromIcon, KeyfromDesc, KeyfromStory FROM Functors ORDER BY SortOrder",
         r => new FunctorItem
         {
             FunctorName = Str(r, 0),
             FunctorIcon = Str(r, 1),
-            ModifierName = Str(r, 2),
-            ModifierSlug = Str(r, 3),
-            Faction = Str(r, 4),
-            WeaponDesc = Str(r, 5),
-            KeyfromName = Str(r, 6),
-            KeyfromIcon = Str(r, 7),
-            KeyfromDesc = Str(r, 8),
-            KeyfromStory = Str(r, 9)
+            WeaponModuleIcon = Str(r, 2),
+            ModifierName = Str(r, 3),
+            ModifierSlug = Str(r, 4),
+            Faction = Str(r, 5),
+            WeaponDesc = Str(r, 6),
+            KeyfromName = Str(r, 7),
+            KeyfromIcon = Str(r, 8),
+            KeyfromDesc = Str(r, 9),
+            KeyfromStory = Str(r, 10)
         });
 
     private static List<SigilItem> LoadSigils(SqliteConnection conn)

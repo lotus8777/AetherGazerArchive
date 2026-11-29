@@ -8,7 +8,7 @@
         <section class="panel on" id="all">
             <h2>全部刻印</h2>
             <p class="count">共 @Archive.Sigils.Count 套（套装效果 3 件触发，Ω 后 2 件）</p>
-            <div class="siggrid">
+            <div class="siggrid" data-paginate="24">
                 @foreach (var s in Archive.Sigils)
                 {
                     <div class="sigcard">
@@ -35,7 +35,7 @@
             <section class="panel" id="@cat">
                 <h2>@cat</h2>
                 <p class="count">共 @list.Count 套</p>
-                <div class="siggrid">
+                <div class="siggrid" data-paginate="24">
                     @foreach (var s in list)
                     {
                         <div class="sigcard">

@@ -14,6 +14,7 @@ public sealed class ModifierInfo
     public string Obtain { get; set; } = "";
     public string FunctorName { get; set; } = "";
     public string FunctorIcon { get; set; } = "";
+    public string WeaponModuleIcon { get; set; } = "";
     public string KeyfromName { get; set; } = "";
     public string KeyfromIcon { get; set; } = "";
     public string KeyfromDesc { get; set; } = "";
@@ -158,6 +159,7 @@ public sealed class FunctorItem
 {
     public string FunctorName { get; set; } = "";
     public string FunctorIcon { get; set; } = "";
+    public string WeaponModuleIcon { get; set; } = "";
     public string ModifierName { get; set; } = "";
     public string ModifierSlug { get; set; } = "";
     public string Faction { get; set; } = "";
