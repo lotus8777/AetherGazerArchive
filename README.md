@@ -12,18 +12,6 @@
 - 国服于 **2026 年 7 月 23 日**（V5.2）停止内容更新，**2026 年 9 月 17 日**转为陪伴服（数据封存、仍可登录）。
 - 本站旨在在陪伴服关闭前，系统保存修正者设定、权钥与钥从、心链档案、主线剧情、美术资源与游戏原声，供管理员们随时回访盖亚世界。
 
-## 线上部署（现状）
-
-| 项目 | 实际配置 |
-| --- | --- |
-| 域名 | `skzy.us.ci`（Let's Encrypt 证书，HTTP → HTTPS 301） |
-| 服务器 | kirby VPS（Ubuntu 24.04，1 vCPU / 1 GB RAM），与节点服务共机、站点独立隔离 |
-| 应用 | `AetherGazerArchive.Web` 自包含发布，systemd 服务 `aether-archive.service`，监听 `127.0.0.1:5000` |
-| 程序目录 | `/opt/aether-archive-web/` |
-| 数据目录 | `/opt/aether-archive-data/archive.db`（SQLite，WAL 模式；含 DataProtection keys） |
-| 媒体目录 | `/var/www/aether-archive/images/`（约 321 MB）、`/var/www/aether-archive/audio/`（约 747 MB），由 Nginx 直接静态托管 |
-| 反向代理 | Nginx `/images/`、`/audio/` 直发静态文件，其余请求反代至 Blazor（含 SignalR WebSocket） |
-
 媒体文件（图片、音频、3D 模型）体积较大，**不在本 Git 仓库内**；仓库只保存源码与结构化 JSON 数据，JSON/数据库中记录的是相对媒体路径。
 
 ## 功能特性
@@ -156,7 +144,7 @@ dotnet run --project src/AetherGazerArchive.Web
 
 - 数据库路径默认：Linux 为 `/opt/aether-archive-data/archive.db`，其他平台为项目 `Data/archive.db`；可用配置项 `Archive:DbPath` 覆盖。数据库缺失时应用会直接报错退出。
 - 邮件验证码在 `appsettings.json` 的 `Smtp` 节配置；留空且 `AllowDevFallback=true` 时走开发回退（接口返回开发验证码），生产环境请配置真实 SMTP 并关闭回退。
-- 本地缺少服务器媒体文件时，页面文字与结构可正常浏览，但图片/音频会 404；完整复现需另行同步媒体目录（见线上部署表）。
+- 本地缺少服务器媒体文件时，页面文字与结构可正常浏览，但图片/音频会 404；完整复现需另行同步媒体目录。
 
 ## API 一览
 
