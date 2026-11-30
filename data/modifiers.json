@@ -18,7 +18,8 @@
     "skins": [
       {
         "image": "images/xiguang-aertemisi/1.webp",
-        "caption": "炫色夏虹"
+        "caption": "炫色夏虹",
+        "videoUrl": "videos/function/dlc/102101_login.mp4"
       }
     ],
     "skills": [
@@ -194,7 +195,8 @@
     ],
     "keyfromDesc": "银河干线上的巡逻员。经常为那些迷路的旅客们提供指引。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/xiguang-aertemisi.glb"
+    "weaponModel": "images/weapons-3d/xiguang-aertemisi.glb",
+    "drawVideo": "videos/function/draw/1021_start.mp4"
   },
   {
     "slug": "youyue-saileinie",
@@ -215,15 +217,18 @@
     "skins": [
       {
         "image": "images/pack-skins/skin-102202.webp",
-        "caption": "沉醉旖旎"
+        "caption": "沉醉旖旎",
+        "videoUrl": "videos/function/dlc/102202_login.mp4"
       },
       {
         "image": "images/youyue-saileinie/2.webp",
-        "caption": "海滩漫步"
+        "caption": "海滩漫步",
+        "videoUrl": "videos/function/dlc/102201_login.mp4"
       },
       {
         "image": "images/pc-skins/skin-dlc-102201.webp",
-        "caption": "于月色中"
+        "caption": "于月色中",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -408,7 +413,8 @@
     ],
     "keyfromDesc": "因向往人类的歌声从星宫中逃出的星使。当月亮升起时，总能看见她在月下荡着秋千的身影。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/youyue-saileinie.glb"
+    "weaponModel": "images/weapons-3d/youyue-saileinie.glb",
+    "drawVideo": "videos/function/draw/1022_start.mp4"
   },
   {
     "slug": "mengying-eniliyi",
@@ -429,7 +435,8 @@
     "skins": [
       {
         "image": "images/mengying-eniliyi/1.webp",
-        "caption": "星之砂"
+        "caption": "星之砂",
+        "videoUrl": "videos/function/dlc/119701_login.mp4"
       }
     ],
     "skills": [
@@ -605,7 +612,8 @@
     ],
     "keyfromDesc": "当有人在海上迷失方向时，总是会有一名少女伴随着悠扬的琴声和海豚的歌声出现。",
     "weaponModuleIcon": "",
-    "weaponModel": ""
+    "weaponModel": "",
+    "drawVideo": "videos/function/draw/1197_start.mp4"
   },
   {
     "slug": "liuzhuanzhiyang-oushennasi",
@@ -806,7 +814,8 @@
     ],
     "keyfromDesc": "于星空间诞生、降临尘世的观测者。乘坐着与他伴生的神秘造物「小十字星」四处游历，没人知道他的终点在哪里。",
     "weaponModuleIcon": "images/weapon-modules/liuzhuanzhiyang-oushennasi.webp",
-    "weaponModel": "images/weapons-3d/liuzhuanzhiyang-oushennasi.glb"
+    "weaponModel": "images/weapons-3d/liuzhuanzhiyang-oushennasi.glb",
+    "drawVideo": "videos/function/draw/1067_start.mp4"
   },
   {
     "slug": "linglanzhixian-yadianana",
@@ -827,11 +836,13 @@
     "skins": [
       {
         "image": "images/linglanzhixian-yadianana/1.webp",
-        "caption": "红与黑"
+        "caption": "红与黑",
+        "videoUrl": ""
       },
       {
         "image": "images/pack-skins/skin-104101.webp",
-        "caption": "荣勋"
+        "caption": "荣勋",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -1016,7 +1027,8 @@
     ],
     "keyfromDesc": "贵族出身却总是身先士卒的禁卫军队长。她以手中的剑与盾起誓，要亲自守护这腐朽王国中的崇高之物。",
     "weaponModuleIcon": "images/weapon-modules/linglanzhixian-yadianana.webp",
-    "weaponModel": "images/weapons-3d/linglanzhixian-yadianana.glb"
+    "weaponModel": "images/weapons-3d/linglanzhixian-yadianana.glb",
+    "drawVideo": "videos/function/draw/1041_start.mp4"
   },
   {
     "slug": "caooushi-hadisi",
@@ -1037,15 +1049,18 @@
     "skins": [
       {
         "image": "images/caooushi-hadisi/1.webp",
-        "caption": "冥夜鸢尾"
+        "caption": "冥夜鸢尾",
+        "videoUrl": ""
       },
       {
         "image": "images/caooushi-hadisi/2.webp",
-        "caption": "忘川灯影"
+        "caption": "忘川灯影",
+        "videoUrl": ""
       },
       {
         "image": "images/caooushi-hadisi/3.webp",
-        "caption": "慵懒假日"
+        "caption": "慵懒假日",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -1239,7 +1254,8 @@
     ],
     "keyfromDesc": "身体中寄宿着魔器「暝狱之眼」的神秘少女。本应被邪恶献祭的她却反过来掌控了暝狱之眼的力量，在觊觎和畏惧筑起的孤独囚笼中寻求着打破宿命的方法。",
     "weaponModuleIcon": "images/weapon-modules/caooushi-hadisi.webp",
-    "weaponModel": "images/weapons-3d/caooushi-hadisi.glb"
+    "weaponModel": "images/weapons-3d/caooushi-hadisi.glb",
+    "drawVideo": "videos/function/draw/1042_start.mp4"
   },
   {
     "slug": "xiaokun-eniliyi",
@@ -1260,7 +1276,8 @@
     "skins": [
       {
         "image": "images/xiaokun-eniliyi/1.webp",
-        "caption": "南柯惊梦"
+        "caption": "南柯惊梦",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -1436,7 +1453,8 @@
     ],
     "keyfromDesc": "开在绿洲中的「金羊毛驿站」的老板娘。她总是会收留被沙漠盗贼团打劫逃离至此的落魄冒险者们，鼓励他们重新鼓起冒险的勇气。",
     "weaponModuleIcon": "images/weapon-modules/xiaokun-eniliyi.webp",
-    "weaponModel": "images/weapons-3d/xiaokun-eniliyi.glb"
+    "weaponModel": "images/weapons-3d/xiaokun-eniliyi.glb",
+    "drawVideo": ""
   },
   {
     "slug": "lihuan-hela",
@@ -1457,11 +1475,13 @@
     "skins": [
       {
         "image": "images/lihuan-hela/1.webp",
-        "caption": "青空之境"
+        "caption": "青空之境",
+        "videoUrl": ""
       },
       {
         "image": "images/lihuan-hela/2.webp",
-        "caption": "荆棘花之梦"
+        "caption": "荆棘花之梦",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -1646,7 +1666,8 @@
     ],
     "keyfromDesc": "古老国度的圣女，受精灵祝福、诸神眷顾与子民的爱戴，私下里有着普普通通的小烦恼。",
     "weaponModuleIcon": "images/weapon-modules/lihuan-hela.webp",
-    "weaponModel": "images/weapons-3d/lihuan-hela.glb"
+    "weaponModel": "images/weapons-3d/lihuan-hela.glb",
+    "drawVideo": "videos/function/draw/1138_start.mp4"
   },
   {
     "slug": "fengxing-heermosi",
@@ -1838,7 +1859,8 @@
     ],
     "keyfromDesc": "一根筋的吃货少女。性格过于认真以至于有些死板和天然呆。也正因为如此，她一直忘不了那个已经注定实现不了的「约定」。",
     "weaponModuleIcon": "images/weapon-modules/fengxing-heermosi.webp",
-    "weaponModel": "images/weapons-3d/fengxing-heermosi.glb"
+    "weaponModel": "images/weapons-3d/fengxing-heermosi.glb",
+    "drawVideo": ""
   },
   {
     "slug": "bingyuan-bosaidong",
@@ -1859,15 +1881,18 @@
     "skins": [
       {
         "image": "images/bingyuan-bosaidong/1.webp",
-        "caption": "澄灵海色"
+        "caption": "澄灵海色",
+        "videoUrl": "videos/function/dlc/113907_login.mp4"
       },
       {
         "image": "images/bingyuan-bosaidong/2.webp",
-        "caption": "白夜奇谭"
+        "caption": "白夜奇谭",
+        "videoUrl": ""
       },
       {
         "image": "images/pc-skins/skin-dlc-113907.webp",
-        "caption": "温柔的回响"
+        "caption": "温柔的回响",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -2043,7 +2068,8 @@
     ],
     "keyfromDesc": "守护着海洋环境和海洋生物的女神。对人类的纷争基本保持中立，但如果波及到了海洋，会毫不留情地予以制裁。",
     "weaponModuleIcon": "images/weapon-modules/bingyuan-bosaidong.webp",
-    "weaponModel": "images/weapons-3d/bingyuan-bosaidong.glb"
+    "weaponModel": "images/weapons-3d/bingyuan-bosaidong.glb",
+    "drawVideo": ""
   },
   {
     "slug": "yuzhuo-hela",
@@ -2244,7 +2270,8 @@
     ],
     "keyfromDesc": "不服从制造者意志的人造人少女。从武力值的角度来说是一件非常成功的「自律式人形兵器」作品，但没有任何人能驾驭她，相反，她宣称自己是所有人应当臣服的神。",
     "weaponModuleIcon": "images/weapon-modules/yuzhuo-hela.webp",
-    "weaponModel": "images/weapons-3d/yuzhuo-hela.glb"
+    "weaponModel": "images/weapons-3d/yuzhuo-hela.glb",
+    "drawVideo": ""
   },
   {
     "slug": "chaoyin-bosaidong",
@@ -2265,11 +2292,13 @@
     "skins": [
       {
         "image": "images/chaoyin-bosaidong/1.webp",
-        "caption": "恋海"
+        "caption": "恋海",
+        "videoUrl": ""
       },
       {
         "image": "images/chaoyin-bosaidong/2.webp",
-        "caption": "浥轻尘"
+        "caption": "浥轻尘",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -2454,7 +2483,8 @@
     ],
     "keyfromDesc": "温和柔媚，充满母性光辉的孤儿院院长。在孩子们面前温柔如水的她，为了孤儿院的生计却也在做一些可怕的事情。",
     "weaponModuleIcon": "images/weapon-modules/chaoyin-bosaidong.webp",
-    "weaponModel": "images/weapons-3d/chaoyin-bosaidong.glb"
+    "weaponModel": "images/weapons-3d/chaoyin-bosaidong.glb",
+    "drawVideo": ""
   },
   {
     "slug": "guanghuang-aboluo",
@@ -2655,7 +2685,8 @@
     ],
     "keyfromDesc": "被称为【猎龙者】的最强弓手。但其实比起猎杀那些暴走发狂的龙，他真正的梦想是解救他们。",
     "weaponModuleIcon": "images/weapon-modules/guanghuang-aboluo.webp",
-    "weaponModel": "images/weapons-3d/guanghuang-aboluo.glb"
+    "weaponModel": "images/weapons-3d/guanghuang-aboluo.glb",
+    "drawVideo": ""
   },
   {
     "slug": "bumiewangquan-helusi",
@@ -2676,11 +2707,13 @@
     "skins": [
       {
         "image": "images/bumiewangquan-helusi/1.webp",
-        "caption": "炸毛警报"
+        "caption": "炸毛警报",
+        "videoUrl": "videos/function/dlc/104401_login.mp4"
       },
       {
         "image": "images/bumiewangquan-helusi/2.webp",
-        "caption": "完美合奏"
+        "caption": "完美合奏",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -2856,7 +2889,8 @@
     ],
     "keyfromDesc": "曾经威风凛凛的女王，如今在深渊之底击碎了一直禁锢着她的镣铐。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/bumiewangquan-helusi.glb"
+    "weaponModel": "images/weapons-3d/bumiewangquan-helusi.glb",
+    "drawVideo": "videos/function/draw/1044_start.mp4"
   },
   {
     "slug": "caianzhifeng-saierkaite",
@@ -2877,7 +2911,8 @@
     "skins": [
       {
         "image": "images/caianzhifeng-saierkaite/1.webp",
-        "caption": "午夜沉沦"
+        "caption": "午夜沉沦",
+        "videoUrl": "videos/function/dlc/104701_login.mp4"
       }
     ],
     "skills": [
@@ -3053,7 +3088,8 @@
     ],
     "keyfromDesc": "不停在各地旅行的开朗少女。无论遇见了谁都非常热心，有时甚至有些让人些招架不住。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/caianzhifeng-saierkaite.glb"
+    "weaponModel": "images/weapons-3d/caianzhifeng-saierkaite.glb",
+    "drawVideo": "videos/function/draw/1047_start.mp4"
   },
   {
     "slug": "hunyu-aoxilisi",
@@ -3074,11 +3110,13 @@
     "skins": [
       {
         "image": "images/pack-skins/skin-121101.webp",
-        "caption": "绛羽拾花"
+        "caption": "绛羽拾花",
+        "videoUrl": "videos/function/dlc/121101_login.mp4"
       },
       {
         "image": "images/hunyu-aoxilisi/2.webp",
-        "caption": "邻座细语"
+        "caption": "邻座细语",
+        "videoUrl": "videos/function/dlc/121102_login.mp4"
       }
     ],
     "skills": [
@@ -3254,7 +3292,8 @@
     ],
     "keyfromDesc": "尚且年幼却有着无比强大魔力的占卜师，经常苦恼要怎么让众人相信她预言的结果。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/hunyu-aoxilisi.glb"
+    "weaponModel": "images/weapons-3d/hunyu-aoxilisi.glb",
+    "drawVideo": "videos/function/draw/1211_start.mp4"
   },
   {
     "slug": "qianshe-wajite",
@@ -3275,11 +3314,13 @@
     "skins": [
       {
         "image": "images/qianshe-wajite/1.webp",
-        "caption": "家政小帮手"
+        "caption": "家政小帮手",
+        "videoUrl": "videos/function/dlc/103401_login.mp4"
       },
       {
         "image": "images/qianshe-wajite/2.webp",
-        "caption": "恋恋春光"
+        "caption": "恋恋春光",
+        "videoUrl": "videos/function/dlc/103402_login.mp4"
       }
     ],
     "skills": [
@@ -3464,7 +3505,8 @@
     ],
     "keyfromDesc": "无比热爱收集宝石的列王。向她献上珍奇宝石的人会得到她「特别」的奖赏。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/qianshe-wajite.glb"
+    "weaponModel": "images/weapons-3d/qianshe-wajite.glb",
+    "drawVideo": "videos/function/draw/1034_start.mp4"
   },
   {
     "slug": "canglu-tuote",
@@ -3485,15 +3527,18 @@
     "skins": [
       {
         "image": "images/canglu-tuote/1.webp",
-        "caption": "扉页之吻"
+        "caption": "扉页之吻",
+        "videoUrl": "videos/function/dlc/109503_login.mp4"
       },
       {
         "image": "images/canglu-tuote/2.webp",
-        "caption": "绘夜之诗"
+        "caption": "绘夜之诗",
+        "videoUrl": ""
       },
       {
         "image": "images/canglu-tuote/3.webp",
-        "caption": "入暮之诗"
+        "caption": "入暮之诗",
+        "videoUrl": "videos/function/dlc/109501_login.mp4"
       }
     ],
     "skills": [
@@ -3687,7 +3732,8 @@
     ],
     "keyfromDesc": "有着稀世才能的大魔女，狂妄又自负的恶劣性格与她卓绝的才华一样出名。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/canglu-tuote.glb"
+    "weaponModel": "images/weapons-3d/canglu-tuote.glb",
+    "drawVideo": "videos/function/draw/1095_start.mp4"
   },
   {
     "slug": "kuangshi-saihemate",
@@ -3708,11 +3754,13 @@
     "skins": [
       {
         "image": "images/pack-skins/skin-101502.webp",
-        "caption": "不予投诉"
+        "caption": "不予投诉",
+        "videoUrl": "videos/function/dlc/101502_login.mp4"
       },
       {
         "image": "images/kuangshi-saihemate/2.webp",
-        "caption": "危险教官"
+        "caption": "危险教官",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -3897,7 +3945,8 @@
     ],
     "keyfromDesc": "被众人畏惧地称为「篡位者」的她手刃了自己的亲生姐姐后登上了王位，在她冷漠少语、喜怒无常的外表下似乎有不为人知的秘密。",
     "weaponModuleIcon": "images/weapon-modules/kuangshi-saihemate.webp",
-    "weaponModel": "images/weapons-3d/kuangshi-saihemate.glb"
+    "weaponModel": "images/weapons-3d/kuangshi-saihemate.glb",
+    "drawVideo": "videos/function/draw/1015_start.mp4"
   },
   {
     "slug": "hulang-anubisi",
@@ -4089,7 +4138,8 @@
     ],
     "keyfromDesc": "曾经锋芒毕露、杀伐果断的君王。但在经历了一场重要的邂逅后，开始朝着「仁君」的目标努力。",
     "weaponModuleIcon": "images/weapon-modules/hulang-anubisi.webp",
-    "weaponModel": "images/weapons-3d/hulang-anubisi.glb"
+    "weaponModel": "images/weapons-3d/hulang-anubisi.glb",
+    "drawVideo": "videos/function/draw/1024_start.mp4"
   },
   {
     "slug": "lingmao-basite",
@@ -4110,7 +4160,8 @@
     "skins": [
       {
         "image": "images/lingmao-basite/1.webp",
-        "caption": "伪装"
+        "caption": "伪装",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -4286,7 +4337,8 @@
     ],
     "keyfromDesc": "诞生于万魔殿的少女。拥有着吞噬一切的本能和对世界的无限好奇。",
     "weaponModuleIcon": "images/weapon-modules/lingmao-basite.webp",
-    "weaponModel": "images/weapons-3d/lingmao-basite.glb"
+    "weaponModel": "images/weapons-3d/lingmao-basite.glb",
+    "drawVideo": ""
   },
   {
     "slug": "liuyinglanwu-xiu",
@@ -4496,7 +4548,8 @@
     ],
     "keyfromDesc": "集神权、王权等大权于一身的女王。威严强势、甚至有点享受欺负人的外表下，是一个从谏如流、关心人民福祉的王。",
     "weaponModuleIcon": "images/weapon-modules/liuyinglanwu-xiu.webp",
-    "weaponModel": "images/weapons-3d/liuyinglanwu-xiu.glb"
+    "weaponModel": "images/weapons-3d/liuyinglanwu-xiu.glb",
+    "drawVideo": "videos/function/draw/1119_start.mp4"
   },
   {
     "slug": "shenghun-aoxilisi",
@@ -4517,11 +4570,13 @@
     "skins": [
       {
         "image": "images/shenghun-aoxilisi/1.webp",
-        "caption": "瑞龙吟"
+        "caption": "瑞龙吟",
+        "videoUrl": "videos/function/dlc/111102_login.mp4"
       },
       {
         "image": "images/shenghun-aoxilisi/2.webp",
-        "caption": "鸦羽幽梦"
+        "caption": "鸦羽幽梦",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -4742,7 +4797,8 @@
     ],
     "keyfromDesc": "高傲任性的王。在众人看来是个好大喜功、喜欢劳民伤财的残酷君王，但其实她只是害怕被遗忘，无论以何种方式都想尽可能多地在历史上留下自己的痕迹。",
     "weaponModuleIcon": "images/weapon-modules/shenghun-aoxilisi.webp",
-    "weaponModel": "images/weapons-3d/shenghun-aoxilisi.glb"
+    "weaponModel": "images/weapons-3d/shenghun-aoxilisi.glb",
+    "drawVideo": "videos/function/draw/1111_start.mp4"
   },
   {
     "slug": "chuxin-aoxilisi",
@@ -4943,7 +4999,8 @@
     ],
     "keyfromDesc": "不用水晶球而用水烟的烟雾形状来占卜的神秘占卜师。因为别人在她面前毫无秘密可言，所以她渐渐被亲人和朋友疏离，成为了孤独的占卜师。",
     "weaponModuleIcon": "images/weapon-modules/chuxin-aoxilisi.webp",
-    "weaponModel": "images/weapons-3d/chuxin-aoxilisi.glb"
+    "weaponModel": "images/weapons-3d/chuxin-aoxilisi.glb",
+    "drawVideo": ""
   },
   {
     "slug": "jifengzhiqiang-xiu",
@@ -5153,7 +5210,8 @@
     ],
     "keyfromDesc": "与视骸完成邪恶的交易，夺取了众神权柄的女王。即便如此，她仍不满足的统率着她的军队，征服的铁蹄从未停止。",
     "weaponModuleIcon": "images/weapon-modules/jifengzhiqiang-xiu.webp",
-    "weaponModel": "images/weapons-3d/jifengzhiqiang-xiu.glb"
+    "weaponModel": "images/weapons-3d/jifengzhiqiang-xiu.glb",
+    "drawVideo": ""
   },
   {
     "slug": "kuange-suobeike",
@@ -5363,7 +5421,8 @@
     ],
     "keyfromDesc": "「世界最古的远征王」。拥有这名号的萨胡拉并不仅仅是一个好战的君主。",
     "weaponModuleIcon": "images/weapon-modules/kuange-suobeike.webp",
-    "weaponModel": "images/weapons-3d/kuange-suobeike.glb"
+    "weaponModel": "images/weapons-3d/kuange-suobeike.glb",
+    "drawVideo": ""
   },
   {
     "slug": "miguangzhike-huodeer",
@@ -5384,7 +5443,8 @@
     "skins": [
       {
         "image": "images/miguangzhike-huodeer/1.webp",
-        "caption": "幽情祷告"
+        "caption": "幽情祷告",
+        "videoUrl": "videos/function/dlc/113701_login.mp4"
       }
     ],
     "skills": [
@@ -5560,7 +5620,8 @@
     ],
     "keyfromDesc": "魔法图书馆中最不起眼的见习司书魔女，但她似乎有着什么不为人知的秘密……",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/miguangzhike-huodeer.glb"
+    "weaponModel": "images/weapons-3d/miguangzhike-huodeer.glb",
+    "drawVideo": "videos/function/draw/1137_start.mp4"
   },
   {
     "slug": "daowangzhidie-haila",
@@ -5581,7 +5642,8 @@
     "skins": [
       {
         "image": "images/daowangzhidie-haila/1.webp",
-        "caption": "魔女见习夜"
+        "caption": "魔女见习夜",
+        "videoUrl": "videos/function/dlc/119401_login.mp4"
       }
     ],
     "skills": [
@@ -5757,7 +5819,8 @@
     ],
     "keyfromDesc": "总是会在幽暗密林中为旅人指引方向的妖精游侠，然而她的眼中却有着如同浓雾一般的迷茫……",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/daowangzhidie-haila.glb"
+    "weaponModel": "images/weapons-3d/daowangzhidie-haila.glb",
+    "drawVideo": "videos/function/draw/1194_start.mp4"
   },
   {
     "slug": "qiwang-shikoudi",
@@ -5778,11 +5841,13 @@
     "skins": [
       {
         "image": "images/qiwang-shikoudi/1.webp",
-        "caption": "梦的伊始"
+        "caption": "梦的伊始",
+        "videoUrl": "videos/function/dlc/108501_login.mp4"
       },
       {
         "image": "images/qiwang-shikoudi/2.webp",
-        "caption": "永夜眷恋"
+        "caption": "永夜眷恋",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -5949,7 +6014,8 @@
     ],
     "keyfromDesc": "妖精王国中最优秀的骑士，众人眼中的「未来之星」。然而在她的心中，仍有一丝迷茫的是……？",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/qiwang-shikoudi.glb"
+    "weaponModel": "images/weapons-3d/qiwang-shikoudi.glb",
+    "drawVideo": "videos/function/draw/1085_start.mp4"
   },
   {
     "slug": "tianwei-haimudaer",
@@ -5970,7 +6036,8 @@
     "skins": [
       {
         "image": "images/tianwei-haimudaer/1.webp",
-        "caption": "凝落初雪"
+        "caption": "凝落初雪",
+        "videoUrl": "videos/function/dlc/113301_login.mp4"
       }
     ],
     "skills": [
@@ -6146,7 +6213,8 @@
     ],
     "keyfromDesc": "独居在密林深处的树之魔女。看似对世间一切奇珍都毫无兴趣的她，唯独在意的是……",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/tianwei-haimudaer.glb"
+    "weaponModel": "images/weapons-3d/tianwei-haimudaer.glb",
+    "drawVideo": "videos/function/draw/1133_start.mp4"
   },
   {
     "slug": "anyao-weierdandi",
@@ -6167,19 +6235,23 @@
     "skins": [
       {
         "image": "images/anyao-weierdandi/1.webp",
-        "caption": "圣歌精灵"
+        "caption": "圣歌精灵",
+        "videoUrl": ""
       },
       {
         "image": "images/anyao-weierdandi/2.webp",
-        "caption": "致未来的我们"
+        "caption": "致未来的我们",
+        "videoUrl": "videos/function/dlc/128402_login.mp4"
       },
       {
         "image": "images/anyao-weierdandi/3.webp",
-        "caption": "与你同在的每一日"
+        "caption": "与你同在的每一日",
+        "videoUrl": "videos/function/dlc/128403_login.mp4"
       },
       {
         "image": "images/anyao-weierdandi/4.webp",
-        "caption": "粉珊瑚狂热"
+        "caption": "粉珊瑚狂热",
+        "videoUrl": "videos/function/dlc/128404_login.mp4"
       }
     ],
     "skills": [
@@ -6364,7 +6436,8 @@
     ],
     "keyfromDesc": "史上第一个从「勇者之瀑」底部攀流而上至顶端的妖精少女。",
     "weaponModuleIcon": "images/weapon-modules/anyao-weierdandi.webp",
-    "weaponModel": "images/weapons-3d/anyao-weierdandi.glb"
+    "weaponModel": "images/weapons-3d/anyao-weierdandi.glb",
+    "drawVideo": "videos/function/draw/1284_start.mp4"
   },
   {
     "slug": "laoyan-tier",
@@ -6565,7 +6638,8 @@
     ],
     "keyfromDesc": "少年的脸上有着与年龄不符的沧桑与冷峻。这一切都要从被诅咒的那把双刃斧说起……",
     "weaponModuleIcon": "images/weapon-modules/laoyan-tier.webp",
-    "weaponModel": "images/weapons-3d/laoyan-tier.glb"
+    "weaponModel": "images/weapons-3d/laoyan-tier.glb",
+    "drawVideo": "videos/function/draw/1132_start.mp4"
   },
   {
     "slug": "honglei-tuoer",
@@ -6586,11 +6660,13 @@
     "skins": [
       {
         "image": "images/honglei-tuoer/1.webp",
-        "caption": "喧哗颂歌"
+        "caption": "喧哗颂歌",
+        "videoUrl": ""
       },
       {
         "image": "images/honglei-tuoer/2.webp",
-        "caption": "运动时间"
+        "caption": "运动时间",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -6793,7 +6869,8 @@
     ],
     "keyfromDesc": "掌管着神话兵器工房的天才少女。在她眼中，兵器是仅为了向世界献上绚丽烟花而存在的造物。",
     "weaponModuleIcon": "images/weapon-modules/honglei-tuoer.webp",
-    "weaponModel": "images/weapons-3d/honglei-tuoer.glb"
+    "weaponModel": "images/weapons-3d/honglei-tuoer.glb",
+    "drawVideo": "videos/function/draw/1028_start.mp4"
   },
   {
     "slug": "qiming-haimudaer",
@@ -6994,7 +7071,8 @@
     ],
     "keyfromDesc": "能够驭使人心的埃雅温被称为「爱憎的魔女」，厌倦了人世间虚伪的交际而隐居在黑森林深处。",
     "weaponModuleIcon": "images/weapon-modules/qiming-haimudaer.webp",
-    "weaponModel": "images/weapons-3d/qiming-haimudaer.glb"
+    "weaponModel": "images/weapons-3d/qiming-haimudaer.glb",
+    "drawVideo": ""
   },
   {
     "slug": "zhanlang-sikadi",
@@ -7204,7 +7282,8 @@
     ],
     "keyfromDesc": "有些中二……不，是非常中二的妖精少女。幻想着自己有一天能留下一段行侠仗义的传说。",
     "weaponModuleIcon": "images/weapon-modules/zhanlang-sikadi.webp",
-    "weaponModel": "images/weapons-3d/zhanlang-sikadi.glb"
+    "weaponModel": "images/weapons-3d/zhanlang-sikadi.glb",
+    "drawVideo": "videos/function/draw/1081_start.mp4"
   },
   {
     "slug": "anxing-haila",
@@ -7225,11 +7304,13 @@
     "skins": [
       {
         "image": "images/anxing-haila/1.webp",
-        "caption": "幻萤蝶梦"
+        "caption": "幻萤蝶梦",
+        "videoUrl": ""
       },
       {
         "image": "images/anxing-haila/2.webp",
-        "caption": "镇魂乐章"
+        "caption": "镇魂乐章",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -7414,7 +7495,8 @@
     ],
     "keyfromDesc": "身材娇小、喜欢恶作剧的少女。最喜欢捉弄的对象是玫菲尔，因为她太认真正经了。",
     "weaponModuleIcon": "images/weapon-modules/anxing-haila.webp",
-    "weaponModel": "images/weapons-3d/anxing-haila.glb"
+    "weaponModel": "images/weapons-3d/anxing-haila.glb",
+    "drawVideo": "videos/function/draw/1094_start.mp4"
   },
   {
     "slug": "jiushi-weierdandi",
@@ -7615,7 +7697,8 @@
     ],
     "keyfromDesc": "无论在怎样的绝境中都从未放弃过的亡国公主。她的存在，就像火炬一样给予黑暗中的子民希望的曙光。",
     "weaponModuleIcon": "images/weapon-modules/jiushi-weierdandi.webp",
-    "weaponModel": "images/weapons-3d/jiushi-weierdandi.glb"
+    "weaponModel": "images/weapons-3d/jiushi-weierdandi.glb",
+    "drawVideo": ""
   },
   {
     "slug": "hantian-tier",
@@ -7636,7 +7719,8 @@
     "skins": [
       {
         "image": "images/hantian-tier/1.webp",
-        "caption": "盛音礼赞"
+        "caption": "盛音礼赞",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -7812,7 +7896,8 @@
     ],
     "keyfromDesc": "响应人们的祈愿而降生，引导人们走出黑暗的启明星一般的精灵骑士。",
     "weaponModuleIcon": "images/weapon-modules/hantian-tier.webp",
-    "weaponModel": "images/weapons-3d/hantian-tier.glb"
+    "weaponModel": "images/weapons-3d/hantian-tier.glb",
+    "drawVideo": ""
   },
   {
     "slug": "yezhijisheng-huodeer",
@@ -7833,7 +7918,8 @@
     "skins": [
       {
         "image": "images/yezhijisheng-huodeer/1.webp",
-        "caption": "冒牌女仆"
+        "caption": "冒牌女仆",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -8009,7 +8095,8 @@
     ],
     "keyfromDesc": "行走于世界各地的旅行妖精。看上去什么都不放在心上，只对美丽的风景和新奇的见闻感兴趣。",
     "weaponModuleIcon": "images/weapon-modules/yezhijisheng-huodeer.webp",
-    "weaponModel": "images/weapons-3d/yezhijisheng-huodeer.glb"
+    "weaponModel": "images/weapons-3d/yezhijisheng-huodeer.glb",
+    "drawVideo": ""
   },
   {
     "slug": "hanshuangzhiya-weidaer",
@@ -8210,7 +8297,8 @@
     ],
     "keyfromDesc": "因为能在水晶中看到未来，所以对现在所发生的一切都很冷漠的祭司少女。直到一名冒失的探险家少女的出现，让她的心情稍微有了一丝波动。",
     "weaponModuleIcon": "images/weapon-modules/hanshuangzhiya-weidaer.webp",
-    "weaponModel": "images/weapons-3d/hanshuangzhiya-weidaer.glb"
+    "weaponModel": "images/weapons-3d/hanshuangzhiya-weidaer.glb",
+    "drawVideo": ""
   },
   {
     "slug": "chaoyue-weierdandi",
@@ -8231,11 +8319,13 @@
     "skins": [
       {
         "image": "images/chaoyue-weierdandi/1.webp",
-        "caption": "踏雪寻梅"
+        "caption": "踏雪寻梅",
+        "videoUrl": ""
       },
       {
         "image": "images/chaoyue-weierdandi/2.webp",
-        "caption": "甜心厨娘"
+        "caption": "甜心厨娘",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -8420,7 +8510,8 @@
     ],
     "keyfromDesc": "希望所有人都能幸福、并为此努力付出的妖精公主。却唯独忽视了一个人的未来，那就是她自己。",
     "weaponModuleIcon": "images/weapon-modules/chaoyue-weierdandi.webp",
-    "weaponModel": "images/weapons-3d/chaoyue-weierdandi.glb"
+    "weaponModel": "images/weapons-3d/chaoyue-weierdandi.glb",
+    "drawVideo": ""
   },
   {
     "slug": "qiaogou-linyu",
@@ -8441,7 +8532,8 @@
     "skins": [
       {
         "image": "images/qiaogou-linyu/1.webp",
-        "caption": "岁华似锦"
+        "caption": "岁华似锦",
+        "videoUrl": "videos/function/dlc/107301_login.mp4"
       }
     ],
     "skills": [
@@ -8601,7 +8693,8 @@
     ],
     "keyfromDesc": "元气十足的鹿角少女，有些冒失莽撞的行事风格经常让旁人不禁为她捏把汗。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/qiaogou-linyu.glb"
+    "weaponModel": "images/weapons-3d/qiaogou-linyu.glb",
+    "drawVideo": "videos/function/draw/1073_start.mp4"
   },
   {
     "slug": "tianjie-baize",
@@ -8622,7 +8715,8 @@
     "skins": [
       {
         "image": "images/tianjie-baize/1.webp",
-        "caption": "倚新妆"
+        "caption": "倚新妆",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -8798,7 +8892,8 @@
     ],
     "keyfromDesc": "在各处奔波不停的信使少女。对她而言，怎样的险境都能如履平地。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/tianjie-baize.glb"
+    "weaponModel": "images/weapons-3d/tianjie-baize.glb",
+    "drawVideo": "videos/function/draw/1012_start.mp4"
   },
   {
     "slug": "xuanji-zhiming",
@@ -8819,15 +8914,18 @@
     "skins": [
       {
         "image": "images/xuanji-zhiming/1.webp",
-        "caption": "绵暖冬意"
+        "caption": "绵暖冬意",
+        "videoUrl": "videos/function/dlc/106102_login.mp4"
       },
       {
         "image": "images/xuanji-zhiming/2.webp",
-        "caption": "沉溺于夏日"
+        "caption": "沉溺于夏日",
+        "videoUrl": "videos/function/dlc/106103_login.mp4"
       },
       {
         "image": "images/xuanji-zhiming/3.webp",
-        "caption": "云雾敛"
+        "caption": "云雾敛",
+        "videoUrl": "videos/function/dlc/106101_login.mp4"
       }
     ],
     "skills": [
@@ -9003,7 +9101,8 @@
     ],
     "keyfromDesc": "绘制着关于三千世界所有知识的绘卷的少女。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/xuanji-zhiming.glb"
+    "weaponModel": "images/weapons-3d/xuanji-zhiming.glb",
+    "drawVideo": "videos/function/draw/1061_start.mp4"
   },
   {
     "slug": "jiusi-luwu",
@@ -9024,7 +9123,8 @@
     "skins": [
       {
         "image": "images/jiusi-luwu/1.webp",
-        "caption": "金错刀"
+        "caption": "金错刀",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -9188,7 +9288,8 @@
     ],
     "keyfromDesc": "出没于天险关隘，喜爱捉弄经过关隘的旅人的妖兽少女。",
     "weaponModuleIcon": "images/weapon-modules/jiusi-luwu.webp",
-    "weaponModel": "images/weapons-3d/jiusi-luwu.glb"
+    "weaponModel": "images/weapons-3d/jiusi-luwu.glb",
+    "drawVideo": "videos/function/draw/1060_start.mp4"
   },
   {
     "slug": "xuntian-yingzhao",
@@ -9209,11 +9310,13 @@
     "skins": [
       {
         "image": "images/xuntian-yingzhao/1.webp",
-        "caption": "效率至上"
+        "caption": "效率至上",
+        "videoUrl": "videos/function/dlc/107402_login.mp4"
       },
       {
         "image": "images/xuntian-yingzhao/2.webp",
-        "caption": "听风消夏"
+        "caption": "听风消夏",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -9373,7 +9476,8 @@
     ],
     "keyfromDesc": "传说中只要出现就能给世间带来和平的神鸟。但有时候，或许传说并不那么准确。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/xuntian-yingzhao.glb"
+    "weaponModel": "images/weapons-3d/xuntian-yingzhao.glb",
+    "drawVideo": "videos/function/draw/1074_start.mp4"
   },
   {
     "slug": "baijie-luliang",
@@ -9394,7 +9498,8 @@
     "skins": [
       {
         "image": "images/baijie-luliang/1.webp",
-        "caption": "粽香滚滚"
+        "caption": "粽香滚滚",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -9570,7 +9675,8 @@
     ],
     "keyfromDesc": "【彼岸山道】的看守人。想要通过【彼岸山道】前往【乐土】之人必将经历她的测验。",
     "weaponModuleIcon": "images/weapon-modules/baijie-luliang.webp",
-    "weaponModel": "images/weapons-3d/baijie-luliang.glb"
+    "weaponModel": "images/weapons-3d/baijie-luliang.glb",
+    "drawVideo": "videos/function/draw/1072_start.mp4"
   },
   {
     "slug": "taiyi-gengchen",
@@ -9591,11 +9697,13 @@
     "skins": [
       {
         "image": "images/taiyi-gengchen/1.webp",
-        "caption": "代班董事"
+        "caption": "代班董事",
+        "videoUrl": "videos/function/dlc/107601_login.mp4"
       },
       {
         "image": "images/taiyi-gengchen/2.webp",
-        "caption": "海上的私语"
+        "caption": "海上的私语",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -9763,7 +9871,8 @@
     ],
     "keyfromDesc": "「你怎知这天地，就不是个大些的琉璃盏呢？」",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/taiyi-gengchen.glb"
+    "weaponModel": "images/weapons-3d/taiyi-gengchen.glb",
+    "drawVideo": "videos/function/draw/1076_start.mp4"
   },
   {
     "slug": "qingjun-mengzhang",
@@ -9784,7 +9893,8 @@
     "skins": [
       {
         "image": "images/qingjun-mengzhang/1.webp",
-        "caption": "太平令"
+        "caption": "太平令",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -9939,7 +10049,8 @@
     ],
     "keyfromDesc": "「我自行我天命。」",
     "weaponModuleIcon": "images/weapon-modules/qingjun-mengzhang.webp",
-    "weaponModel": "images/weapons-3d/qingjun-mengzhang.glb"
+    "weaponModel": "images/weapons-3d/qingjun-mengzhang.glb",
+    "drawVideo": "videos/function/draw/1071_start.mp4"
   },
   {
     "slug": "shiyao-jinwu",
@@ -9960,11 +10071,13 @@
     "skins": [
       {
         "image": "images/shiyao-jinwu/1.webp",
-        "caption": "水色晴空"
+        "caption": "水色晴空",
+        "videoUrl": ""
       },
       {
         "image": "images/shiyao-jinwu/2.webp",
-        "caption": "金雀钗"
+        "caption": "金雀钗",
+        "videoUrl": "videos/function/dlc/107002_login.mp4"
       }
     ],
     "skills": [
@@ -10124,7 +10237,8 @@
     ],
     "keyfromDesc": "那名字终日回荡在她脑海中，纵她在火中千百次生死浮沉，仍然挥之不去。",
     "weaponModuleIcon": "images/weapon-modules/shiyao-jinwu.webp",
-    "weaponModel": "images/weapons-3d/shiyao-jinwu.glb"
+    "weaponModel": "images/weapons-3d/shiyao-jinwu.glb",
+    "drawVideo": "videos/function/draw/1070_start.mp4"
   },
   {
     "slug": "chengxin-lingguang",
@@ -10145,15 +10259,18 @@
     "skins": [
       {
         "image": "images/chengxin-lingguang/1.webp",
-        "caption": "古墓来客"
+        "caption": "古墓来客",
+        "videoUrl": "videos/function/dlc/107501_login.mp4"
       },
       {
         "image": "images/chengxin-lingguang/2.webp",
-        "caption": "试春衣"
+        "caption": "试春衣",
+        "videoUrl": "videos/function/dlc/107503_login.mp4"
       },
       {
         "image": "images/chengxin-lingguang/3.webp",
-        "caption": "霞语相思"
+        "caption": "霞语相思",
+        "videoUrl": "videos/function/dlc/107502_login.mp4"
       }
     ],
     "skills": [
@@ -10329,7 +10446,8 @@
     ],
     "keyfromDesc": "每一片羽毛中都蕴藏着一枚世界。编织着缤纷世界的少女却找不到自己栖息的归宿。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/chengxin-lingguang.glb"
+    "weaponModel": "images/weapons-3d/chengxin-lingguang.glb",
+    "drawVideo": "videos/function/draw/1075_start.mp4"
   },
   {
     "slug": "duanyu-wuluo",
@@ -10350,7 +10468,8 @@
     "skins": [
       {
         "image": "images/duanyu-wuluo/1.webp",
-        "caption": "沐兰泽"
+        "caption": "沐兰泽",
+        "videoUrl": "videos/function/dlc/107701_login.mp4"
       }
     ],
     "skills": [
@@ -10526,7 +10645,8 @@
     ],
     "keyfromDesc": "她是隐逸于竹海深处的羞怯兽灵。利爪敛锋，只余温润，于静谧山野间，捧起一份独属于她的烟火温情。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/duanyu-wuluo.glb"
+    "weaponModel": "images/weapons-3d/duanyu-wuluo.glb",
+    "drawVideo": "videos/function/draw/1077_start.mp4"
   },
   {
     "slug": "shuangsi-zhenming-wuchang",
@@ -10547,7 +10667,8 @@
     "skins": [
       {
         "image": "images/shuangsi-zhenming-wuchang/1.webp",
-        "caption": "慵懒靠近你"
+        "caption": "慵懒靠近你",
+        "videoUrl": "videos/function/dlc/105401_login.mp4"
       }
     ],
     "skills": [
@@ -10723,7 +10844,8 @@
     ],
     "keyfromDesc": "自诞生起便不曾分离的双生灵兽。现在因顽皮而被罚在深山的秘境中潜心思过，然而效果似乎比较有限……",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/shuangsi-zhenming-wuchang.glb"
+    "weaponModel": "images/weapons-3d/shuangsi-zhenming-wuchang.glb",
+    "drawVideo": "videos/function/draw/1054_start.mp4"
   },
   {
     "slug": "huaiyang-xihe",
@@ -10744,7 +10866,8 @@
     "skins": [
       {
         "image": "images/huaiyang-xihe/1.webp",
-        "caption": "暮色华尔兹"
+        "caption": "暮色华尔兹",
+        "videoUrl": "videos/function/dlc/105301_login.mp4"
       }
     ],
     "skills": [
@@ -10904,7 +11027,8 @@
     ],
     "keyfromDesc": "奔驰于荒野之中，自由自在的猎人少女。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/huaiyang-xihe.glb"
+    "weaponModel": "images/weapons-3d/huaiyang-xihe.glb",
+    "drawVideo": "videos/function/draw/1053_start.mp4"
   },
   {
     "slug": "zhaoyang-jinwu",
@@ -10925,7 +11049,8 @@
     "skins": [
       {
         "image": "images/zhaoyang-jinwu/1.webp",
-        "caption": "毛绒派对"
+        "caption": "毛绒派对",
+        "videoUrl": "videos/function/dlc/117001_login.mp4"
       }
     ],
     "skills": [
@@ -11085,7 +11210,8 @@
     ],
     "keyfromDesc": "她是穿梭于群山间的引路者。手中那柄羽扇，不仅是身份的信物，更是温柔的守护——轻摇可唤暖风消融霜雪，挥动便生流光指引归途。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/zhaoyang-jinwu.glb"
+    "weaponModel": "images/weapons-3d/zhaoyang-jinwu.glb",
+    "drawVideo": "videos/function/draw/1170_start.mp4"
   },
   {
     "slug": "xingyi-daguozhu",
@@ -11106,7 +11232,8 @@
     "skins": [
       {
         "image": "images/xingyi-daguozhu/1.webp",
-        "caption": "兔兔奇遇"
+        "caption": "兔兔奇遇",
+        "videoUrl": "videos/function/dlc/116601_login.mp4"
       }
     ],
     "skills": [
@@ -11282,7 +11409,8 @@
     ],
     "keyfromDesc": "赤红暮色中的一抹清冷留白，她是洞彻吉凶却不入凡尘的守望者。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/xingyi-daguozhu.glb"
+    "weaponModel": "images/weapons-3d/xingyi-daguozhu.glb",
+    "drawVideo": "videos/function/draw/1166_start.mp4"
   },
   {
     "slug": "shenwei-qiangui-fang-tiangou",
@@ -11303,7 +11431,8 @@
     "skins": [
       {
         "image": "images/shenwei-qiangui-fang-tiangou/1.webp",
-        "caption": "南瓜小鬼头"
+        "caption": "南瓜小鬼头",
+        "videoUrl": "videos/function/dlc/124801_login.mp4"
       }
     ],
     "skills": [
@@ -11497,7 +11626,8 @@
     ],
     "keyfromDesc": "只要发出预告就从未失手过、也从未被人抓住的怪盗。因为她有一群非常可靠的「伙伴」。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/shenwei-qiangui-fang-tiangou.glb"
+    "weaponModel": "images/weapons-3d/shenwei-qiangui-fang-tiangou.glb",
+    "drawVideo": "videos/function/draw/1248_start.mp4"
   },
   {
     "slug": "feiran-fengqian-fang-tiangou",
@@ -11518,11 +11648,13 @@
     "skins": [
       {
         "image": "images/feiran-fengqian-fang-tiangou/1.webp",
-        "caption": "专属女仆"
+        "caption": "专属女仆",
+        "videoUrl": "videos/function/dlc/115002_login.mp4"
       },
       {
         "image": "images/feiran-fengqian-fang-tiangou/2.webp",
-        "caption": "警备少女"
+        "caption": "警备少女",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -11725,7 +11857,8 @@
     ],
     "keyfromDesc": "传说中有一位神秘的女子在各处流浪。有传言说她会出手帮助老弱妇孺却不取分文，然而，也有传闻说她是嗜血的杀戮妖魔……",
     "weaponModuleIcon": "images/weapon-modules/feiran-fengqian-fang-tiangou.webp",
-    "weaponModel": "images/weapons-3d/feiran-fengqian-fang-tiangou.glb"
+    "weaponModel": "images/weapons-3d/feiran-fengqian-fang-tiangou.glb",
+    "drawVideo": "videos/function/draw/1150_start.mp4"
   },
   {
     "slug": "huohuo-zhuoxin-jiagutu",
@@ -11917,7 +12050,8 @@
     ],
     "keyfromDesc": "总是出没在冥界狭间的怪人。用自己的方式驱离着那些不应靠近冥界狭间的人。",
     "weaponModuleIcon": "images/weapon-modules/huohuo-zhuoxin-jiagutu.webp",
-    "weaponModel": "images/weapons-3d/huohuo-zhuoxin-jiagutu.glb"
+    "weaponModel": "images/weapons-3d/huohuo-zhuoxin-jiagutu.glb",
+    "drawVideo": "videos/function/draw/1158_start.mp4"
   },
   {
     "slug": "jinghua-huangquan-yixienamei",
@@ -11938,15 +12072,18 @@
     "skins": [
       {
         "image": "images/jinghua-huangquan-yixienamei/1.webp",
-        "caption": "初雪千华"
+        "caption": "初雪千华",
+        "videoUrl": "videos/function/dlc/104903_login.mp4"
       },
       {
         "image": "images/jinghua-huangquan-yixienamei/2.webp",
-        "caption": "彼岸浮生"
+        "caption": "彼岸浮生",
+        "videoUrl": ""
       },
       {
         "image": "images/jinghua-huangquan-yixienamei/3.webp",
-        "caption": "海之恋歌"
+        "caption": "海之恋歌",
+        "videoUrl": "videos/function/dlc/104902_login.mp4"
       }
     ],
     "skills": [
@@ -12131,7 +12268,8 @@
     ],
     "keyfromDesc": "当在旅途中迷失方向和气力时，总会从哪里传来铃铛的声音和桃花的香气。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/jinghua-huangquan-yixienamei.glb"
+    "weaponModel": "images/weapons-3d/jinghua-huangquan-yixienamei.glb",
+    "drawVideo": "videos/function/draw/1049_start.mp4"
   },
   {
     "slug": "shuangying-anyujinyu",
@@ -12152,11 +12290,13 @@
     "skins": [
       {
         "image": "images/pack-skins/skin-105502.webp",
-        "caption": "庆典遐思"
+        "caption": "庆典遐思",
+        "videoUrl": ""
       },
       {
         "image": "images/shuangying-anyujinyu/2.webp",
-        "caption": "绚烂律动"
+        "caption": "绚烂律动",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -12359,7 +12499,8 @@
     ],
     "keyfromDesc": "自称「大恶人」的喜爱恶作剧的神出鬼没的少女。但不知为何，人们却总是祈求能够见到她……",
     "weaponModuleIcon": "images/weapon-modules/shuangying-anyujinyu.webp",
-    "weaponModel": "images/weapons-3d/shuangying-anyujinyu.glb"
+    "weaponModel": "images/weapons-3d/shuangying-anyujinyu.glb",
+    "drawVideo": "videos/function/draw/1055_start.mp4"
   },
   {
     "slug": "huiguang-qiangui-fang-tiangou",
@@ -12380,7 +12521,8 @@
     "skins": [
       {
         "image": "images/huiguang-qiangui-fang-tiangou/1.webp",
-        "caption": "晖耀"
+        "caption": "晖耀",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -12565,7 +12707,8 @@
     ],
     "keyfromDesc": "经常来到白童子所在的神社进行恶作剧的捣蛋鬼少女。虽然令白童子感到非常困扰和不解，但她的目的似乎是通过这样的持续恶作剧传达什么。",
     "weaponModuleIcon": "images/weapon-modules/huiguang-qiangui-fang-tiangou.webp",
-    "weaponModel": "images/weapons-3d/huiguang-qiangui-fang-tiangou.glb"
+    "weaponModel": "images/weapons-3d/huiguang-qiangui-fang-tiangou.glb",
+    "drawVideo": ""
   },
   {
     "slug": "longqie-jiagutu",
@@ -12586,7 +12729,8 @@
     "skins": [
       {
         "image": "images/pack-skins/skin-105804.webp",
-        "caption": "闲雅午憩"
+        "caption": "闲雅午憩",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -12789,7 +12933,8 @@
     ],
     "keyfromDesc": "仗剑走天涯的流浪剑客。对任何城镇村落都不曾驻足留恋，但令人意外的是个对食物没有抵抗力的吃货。",
     "weaponModuleIcon": "images/weapon-modules/longqie-jiagutu.webp",
-    "weaponModel": "images/weapons-3d/longqie-jiagutu.glb"
+    "weaponModel": "images/weapons-3d/longqie-jiagutu.glb",
+    "drawVideo": ""
   },
   {
     "slug": "zaoying-daguozhu",
@@ -12810,11 +12955,13 @@
     "skins": [
       {
         "image": "images/zaoying-daguozhu/1.webp",
-        "caption": "长日绯樱"
+        "caption": "长日绯樱",
+        "videoUrl": ""
       },
       {
         "image": "images/zaoying-daguozhu/2.webp",
-        "caption": "兔迎初岁"
+        "caption": "兔迎初岁",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -13008,7 +13155,8 @@
     ],
     "keyfromDesc": "连结人与人之间的「缘」——不仅仅是爱情，还有亲情、友情乃至人类的一切羁绊的神明。修正者将获得弥生缘结的祝福和源自「缘结」的力量。",
     "weaponModuleIcon": "images/weapon-modules/zaoying-daguozhu.webp",
-    "weaponModel": "images/weapons-3d/zaoying-daguozhu.glb"
+    "weaponModel": "images/weapons-3d/zaoying-daguozhu.glb",
+    "drawVideo": ""
   },
   {
     "slug": "miying-guochangli",
@@ -13029,11 +13177,13 @@
     "skins": [
       {
         "image": "images/miying-guochangli/1.webp",
-        "caption": "护理时间"
+        "caption": "护理时间",
+        "videoUrl": "videos/function/dlc/109304_login.mp4"
       },
       {
         "image": "images/miying-guochangli/2.webp",
-        "caption": "谧夏绮影"
+        "caption": "谧夏绮影",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -13245,7 +13395,8 @@
     ],
     "keyfromDesc": "平时看上去吊儿郎当、充满不良气质的少女，但其实关键时刻相当可靠。以成为偶像为目标，在深空学园轻音部担任主唱。",
     "weaponModuleIcon": "images/weapon-modules/miying-guochangli.webp",
-    "weaponModel": "images/weapons-3d/miying-guochangli.glb"
+    "weaponModel": "images/weapons-3d/miying-guochangli.glb",
+    "drawVideo": ""
   },
   {
     "slug": "zhenli-yuedu",
@@ -13266,11 +13417,13 @@
     "skins": [
       {
         "image": "images/zhenli-yuedu/1.webp",
-        "caption": "星月萤"
+        "caption": "星月萤",
+        "videoUrl": ""
       },
       {
         "image": "images/zhenli-yuedu/2.webp",
-        "caption": "课后补习"
+        "caption": "课后补习",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -13482,7 +13635,8 @@
     ],
     "keyfromDesc": "身世神秘、气质雍容的温泉旅馆老板娘。总是持着一支烟斗，实力跟脾气都像那缭绕的烟雾一样捉摸不透。",
     "weaponModuleIcon": "images/weapon-modules/zhenli-yuedu.webp",
-    "weaponModel": "images/weapons-3d/zhenli-yuedu.glb"
+    "weaponModel": "images/weapons-3d/zhenli-yuedu.glb",
+    "drawVideo": "videos/function/draw/1199_start.mp4"
   },
   {
     "slug": "zhenhong-fengqian-fang-tiangou",
@@ -13683,7 +13837,8 @@
     ],
     "keyfromDesc": "鲜红似火的枫叶正如雁渡红叶狩炽烈的回忆。那些被背叛、被蒙冤、被杀伐的过去并没有让红叶狩化为恶鬼，而是成为了她无比坚韧的内心力量。",
     "weaponModuleIcon": "images/weapon-modules/zhenhong-fengqian-fang-tiangou.webp",
-    "weaponModel": "images/weapons-3d/zhenhong-fengqian-fang-tiangou.glb"
+    "weaponModel": "images/weapons-3d/zhenhong-fengqian-fang-tiangou.glb",
+    "drawVideo": ""
   },
   {
     "slug": "shuowang-yuedu",
@@ -13875,7 +14030,8 @@
     ],
     "keyfromDesc": "笹波传说中的怪鸟。因为其奇怪的叫声和一些不详的传说而被人们避而远之，实际上却是想要给笹波带来福泽的神鸟。",
     "weaponModuleIcon": "images/weapon-modules/shuowang-yuedu.webp",
-    "weaponModel": "images/weapons-3d/shuowang-yuedu.glb"
+    "weaponModel": "images/weapons-3d/shuowang-yuedu.glb",
+    "drawVideo": ""
   },
   {
     "slug": "zhuiyan-qiangui-fang-tiangou",
@@ -13896,7 +14052,8 @@
     "skins": [
       {
         "image": "images/zhuiyan-qiangui-fang-tiangou/1.webp",
-        "caption": "校园时光"
+        "caption": "校园时光",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -14081,7 +14238,8 @@
     ],
     "keyfromDesc": "在参加了神社举办的夏日祭典后决定成为见习巫女的少女。即使很多时候会怕生和怯场，也想要努力给大家带去治愈和快乐。",
     "weaponModuleIcon": "images/weapon-modules/zhuiyan-qiangui-fang-tiangou.webp",
-    "weaponModel": "images/weapons-3d/zhuiyan-qiangui-fang-tiangou.glb"
+    "weaponModel": "images/weapons-3d/zhuiyan-qiangui-fang-tiangou.glb",
+    "drawVideo": ""
   },
   {
     "slug": "yinye-yilijiaer",
@@ -14102,7 +14260,8 @@
     "skins": [
       {
         "image": "images/yinye-yilijiaer/1.webp",
-        "caption": "童话式复古"
+        "caption": "童话式复古",
+        "videoUrl": "videos/function/dlc/104301_login.mp4"
       }
     ],
     "skills": [
@@ -14278,7 +14437,8 @@
     ],
     "keyfromDesc": "冥府之庭中最令人畏惧的审判官，拥有看穿灵魂真相的「真实之眼」，无人能从她的审视中隐藏自己的秘密。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/yinye-yilijiaer.glb"
+    "weaponModel": "images/weapons-3d/yinye-yilijiaer.glb",
+    "drawVideo": "videos/function/draw/1043_start.mp4"
   },
   {
     "slug": "xiaomang-aikeshiva",
@@ -14299,7 +14459,8 @@
     "skins": [
       {
         "image": "images/xiaomang-aikeshiva/1.webp",
-        "caption": "热带蓝调"
+        "caption": "热带蓝调",
+        "videoUrl": "videos/function/dlc/108301_login.mp4"
       }
     ],
     "skills": [
@@ -14475,7 +14636,8 @@
     ],
     "keyfromDesc": "居住在羽蛇之山附近的部落——「库克维茨」的首领。羽冠上的每一根羽毛都是她为部落赢得的勋章。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/xiaomang-aikeshiva.glb"
+    "weaponModel": "images/weapons-3d/xiaomang-aikeshiva.glb",
+    "drawVideo": "videos/function/draw/1083_start.mp4"
   },
   {
     "slug": "chiyin-yalisha",
@@ -14496,7 +14658,8 @@
     "skins": [
       {
         "image": "images/chiyin-yalisha/1.webp",
-        "caption": "瑰色倾情"
+        "caption": "瑰色倾情",
+        "videoUrl": "videos/function/dlc/104501_login.mp4"
       }
     ],
     "skills": [
@@ -14672,7 +14835,8 @@
     ],
     "keyfromDesc": "【芬里尔】极东支部的操控员。是大家都很信赖的可靠后盾。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/chiyin-yalisha.glb"
+    "weaponModel": "images/weapons-3d/chiyin-yalisha.glb",
+    "drawVideo": "videos/function/draw/1045_start.mp4"
   },
   {
     "slug": "xuedan-xueer",
@@ -14693,7 +14857,8 @@
     "skins": [
       {
         "image": "images/xuedan-xueer/1.webp",
-        "caption": "浮光织雪"
+        "caption": "浮光织雪",
+        "videoUrl": "videos/function/dlc/104601_login.mp4"
       }
     ],
     "skills": [
@@ -14869,7 +15034,8 @@
     ],
     "keyfromDesc": "【芬里尔】极东支部的操控员。冷静自如地处理着各种事务的她看上去永远波澜不惊，但内心其实经常为大家的安全担心得坐立不安。",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/xuedan-xueer.glb"
+    "weaponModel": "images/weapons-3d/xuedan-xueer.glb",
+    "drawVideo": "videos/function/draw/1046_start.mp4"
   },
   {
     "slug": "nushe-maerduke",
@@ -14890,7 +15056,8 @@
     "skins": [
       {
         "image": "images/nushe-maerduke/1.webp",
-        "caption": "先行者"
+        "caption": "先行者",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -15075,7 +15242,8 @@
     ],
     "keyfromDesc": "被战斗欲和破坏欲支配的凶兽。幸好有「宿敌」的存在，包括人类在内的地面上的广袤生灵才避免遭受了灾难。",
     "weaponModuleIcon": "images/weapon-modules/nushe-maerduke.webp",
-    "weaponModel": "images/weapons-3d/nushe-maerduke.glb"
+    "weaponModel": "images/weapons-3d/nushe-maerduke.glb",
+    "drawVideo": "videos/function/draw/1052_start.mp4"
   },
   {
     "slug": "mufeng-enlier",
@@ -15276,7 +15444,8 @@
     ],
     "keyfromDesc": "因为不洁的蛇人血统被卖到剧团成为优伶，摆脱了戏子的命运束缚后，凭借一身枪术四处游历、追逐自由。",
     "weaponModuleIcon": "images/weapon-modules/mufeng-enlier.webp",
-    "weaponModel": "images/weapons-3d/mufeng-enlier.glb"
+    "weaponModel": "images/weapons-3d/mufeng-enlier.glb",
+    "drawVideo": ""
   },
   {
     "slug": "nichao-liweitan",
@@ -15468,7 +15637,8 @@
     ],
     "keyfromDesc": "住在珊瑚海深处的歌喉动听的人鱼少女。",
     "weaponModuleIcon": "images/weapon-modules/nichao-liweitan.webp",
-    "weaponModel": "images/weapons-3d/nichao-liweitan.glb"
+    "weaponModel": "images/weapons-3d/nichao-liweitan.glb",
+    "drawVideo": ""
   },
   {
     "slug": "leiliao-jiali",
@@ -15660,7 +15830,8 @@
     ],
     "keyfromDesc": "有着巨龙血脉的天真烂漫的少女。虽然本性不坏，但似乎对自己的破坏力缺少认知。",
     "weaponModuleIcon": "images/weapon-modules/leiliao-jiali.webp",
-    "weaponModel": "images/weapons-3d/leiliao-jiali.glb"
+    "weaponModel": "images/weapons-3d/leiliao-jiali.glb",
+    "drawVideo": ""
   },
   {
     "slug": "zhangyue-axiuluo",
@@ -15681,7 +15852,8 @@
     "skins": [
       {
         "image": "images/zhangyue-axiuluo/1.webp",
-        "caption": "余烬"
+        "caption": "余烬",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -15866,7 +16038,8 @@
     ],
     "keyfromDesc": "出身于沙瓦库村的战斗少女，使用着一对名为「日轮」的双刀。在15岁那年被「预言之镜」预示了残酷的未来，而她却一刀劈碎了被沙瓦库村视为神器的镜子。",
     "weaponModuleIcon": "images/weapon-modules/zhangyue-axiuluo.webp",
-    "weaponModel": "images/weapons-3d/zhangyue-axiuluo.glb"
+    "weaponModel": "images/weapons-3d/zhangyue-axiuluo.glb",
+    "drawVideo": ""
   },
   {
     "slug": "yinbi-nuada",
@@ -16067,7 +16240,8 @@
     ],
     "keyfromDesc": "被称为「暗黑的命运猎犬」。其尖利的爪牙有撕裂灵魂的能力。虽然本人的性格并不像他的称号那样可怕，但还年少的他似乎还不太懂得谨慎使用这骇人的能力。",
     "weaponModuleIcon": "images/weapon-modules/yinbi-nuada.webp",
-    "weaponModel": "images/weapons-3d/yinbi-nuada.glb"
+    "weaponModel": "images/weapons-3d/yinbi-nuada.glb",
+    "drawVideo": ""
   },
   {
     "slug": "dichuixue-liweitan",
@@ -16088,7 +16262,8 @@
     "skins": [
       {
         "image": "images/pack-skins/skin-102701.webp",
-        "caption": "返校日"
+        "caption": "返校日",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -16273,7 +16448,8 @@
     ],
     "keyfromDesc": "因为独特的异色双瞳而受到排挤和孤立的少女。为此她走上了孤独而危险的道路，就像同时绽放出蓝色和红色的蔷薇。",
     "weaponModuleIcon": "images/weapon-modules/dichuixue-liweitan.webp",
-    "weaponModel": "images/weapons-3d/dichuixue-liweitan.glb"
+    "weaponModel": "images/weapons-3d/dichuixue-liweitan.glb",
+    "drawVideo": ""
   },
   {
     "slug": "fenlun-paerwadi",
@@ -16294,11 +16470,13 @@
     "skins": [
       {
         "image": "images/fenlun-paerwadi/1.webp",
-        "caption": "奢宴流风"
+        "caption": "奢宴流风",
+        "videoUrl": "videos/function/dlc/108901_login.mp4"
       },
       {
         "image": "images/fenlun-paerwadi/2.webp",
-        "caption": "沉默信仰"
+        "caption": "沉默信仰",
+        "videoUrl": "videos/function/dlc/108902_login.mp4"
       }
     ],
     "skills": [
@@ -16483,7 +16661,8 @@
     ],
     "keyfromDesc": "雪山深处冰湖宫殿的女主人，传说中凡是能见到她就能实现一切愿望……",
     "weaponModuleIcon": "",
-    "weaponModel": "images/weapons-3d/fenlun-paerwadi.glb"
+    "weaponModel": "images/weapons-3d/fenlun-paerwadi.glb",
+    "drawVideo": "videos/function/draw/1089_start.mp4"
   },
   {
     "slug": "sanxiang-fantian",
@@ -16504,11 +16683,13 @@
     "skins": [
       {
         "image": "images/sanxiang-fantian/1.webp",
-        "caption": "无间玩伴"
+        "caption": "无间玩伴",
+        "videoUrl": ""
       },
       {
         "image": "images/pack-skins/skin-102001.webp",
-        "caption": "轻纱梦华"
+        "caption": "轻纱梦华",
+        "videoUrl": "videos/function/dlc/102001_login.mp4"
       }
     ],
     "skills": [
@@ -16693,7 +16874,8 @@
     ],
     "keyfromDesc": "自称是全星系最有人气的偶像。即使是用光年来丈量的距离，也无法阻隔她的歌声。",
     "weaponModuleIcon": "",
-    "weaponModel": ""
+    "weaponModel": "",
+    "drawVideo": "videos/function/draw/1020_start.mp4"
   },
   {
     "slug": "famie-jiali",
@@ -16714,7 +16896,8 @@
     "skins": [
       {
         "image": "images/famie-jiali/1.webp",
-        "caption": "静谧时光"
+        "caption": "静谧时光",
+        "videoUrl": ""
       }
     ],
     "skills": [
@@ -16890,7 +17073,8 @@
     ],
     "keyfromDesc": "降临于「无归的雾雨森林」的少女，小小的身体中却蕴含着满满的威严。",
     "weaponModuleIcon": "images/weapon-modules/famie-jiali.webp",
-    "weaponModel": "images/weapons-3d/famie-jiali.glb"
+    "weaponModel": "images/weapons-3d/famie-jiali.glb",
+    "drawVideo": "videos/function/draw/1156_start.mp4"
   },
   {
     "slug": "huangliao-jingu",
@@ -17091,6 +17275,7 @@
     ],
     "keyfromDesc": "在诸多冒险家的传闻中是个神出鬼没的可怕魔王。但实际上只是个爱玩爱寻求刺激的少年。",
     "weaponModuleIcon": "images/weapon-modules/huangliao-jingu.webp",
-    "weaponModel": "images/weapons-3d/huangliao-jingu.glb"
+    "weaponModel": "images/weapons-3d/huangliao-jingu.glb",
+    "drawVideo": ""
   }
 ]

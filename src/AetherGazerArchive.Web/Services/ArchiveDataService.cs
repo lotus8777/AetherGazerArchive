@@ -22,6 +22,7 @@ public sealed class ArchiveDataService
     public IReadOnlyList<BgmTrack> BgmTracks { get; }
     public IReadOnlyList<MusicAlbum> MusicAlbums { get; }
     public IReadOnlyList<AvatarItem> Avatars { get; }
+    public IReadOnlyList<VideoItem> Videos { get; }
 
     public ArchiveDataService(IWebHostEnvironment env, IConfiguration config)
     {
@@ -64,6 +65,7 @@ public sealed class ArchiveDataService
         BgmTracks = LoadBgmTracks(conn);
         MusicAlbums = LoadMusicAlbums(conn);
         Avatars = LoadAvatars(conn);
+        Videos = LoadVideos(conn);
 
         _modifierBySlug = Modifiers.ToDictionary(m => m.Slug, StringComparer.OrdinalIgnoreCase);
         _chapterById = StoryChapters.ToDictionary(c => c.Id);
@@ -221,7 +223,7 @@ public sealed class ArchiveDataService
         var list = ReadList(conn, """
             SELECT Slug, Name, ShortName, Portrait, Rarity, Faction, Element, CombatType,
                    Mechanism, Obtain, FunctorName, FunctorIcon, WeaponModuleIcon, WeaponModel, KeyfromName, KeyfromIcon,
-                   KeyfromDesc, KeyfromStory, Bio, OfficialDesc, WeaponDesc, AnecdoteTitle, AnecdoteContent
+                   KeyfromDesc, KeyfromStory, Bio, OfficialDesc, WeaponDesc, AnecdoteTitle, AnecdoteContent, DrawVideo
             FROM Modifiers ORDER BY SortOrder
             """, r => new ModifierInfo
         {
@@ -247,7 +249,8 @@ public sealed class ArchiveDataService
             OfficialDesc = Str(r, 19),
             WeaponDesc = Str(r, 20),
             AnecdoteTitle = Str(r, 21),
-            AnecdoteContent = Str(r, 22)
+            AnecdoteContent = Str(r, 22),
+            DrawVideo = Str(r, 23)
         });
 
         var map = list.ToDictionary(m => m.Slug, StringComparer.OrdinalIgnoreCase);
@@ -270,10 +273,10 @@ public sealed class ArchiveDataService
                 m.AudioFiles.Add(Str(r, 1));
         });
 
-        ReadEach(conn, "SELECT ModifierSlug, Image, Caption FROM ModifierSkins ORDER BY SortOrder", r =>
+        ReadEach(conn, "SELECT ModifierSlug, Image, Caption, VideoUrl FROM ModifierSkins ORDER BY SortOrder", r =>
         {
             if (map.TryGetValue(Str(r, 0), out var m))
-                m.Skins.Add(new SkinGalleryItem { Image = Str(r, 1), Caption = Str(r, 2) });
+                m.Skins.Add(new SkinGalleryItem { Image = Str(r, 1), Caption = Str(r, 2), VideoUrl = Str(r, 3) });
         });
 
         ReadEach(conn, "SELECT ModifierSlug, Slot, Icon, Name, Element, Cooldown, Cost, Description FROM ModifierSkills ORDER BY SortOrder", r =>
@@ -301,7 +304,7 @@ public sealed class ArchiveDataService
     }
 
     private static List<SkinItem> LoadSkins(SqliteConnection conn) => ReadList(conn,
-        "SELECT Name, Faction, Image, ModifierName, ModifierSlug, Obtain FROM Skins ORDER BY SortOrder",
+        "SELECT Name, Faction, Image, ModifierName, ModifierSlug, Obtain, VideoUrl FROM Skins ORDER BY SortOrder",
         r => new SkinItem
         {
             Name = Str(r, 0),
@@ -309,7 +312,8 @@ public sealed class ArchiveDataService
             Image = Str(r, 2),
             ModifierName = Str(r, 3),
             ModifierSlug = Str(r, 4),
-            Obtain = Str(r, 5)
+            Obtain = Str(r, 5),
+            VideoUrl = Str(r, 6)
         });
 
     private static List<FunctorItem> LoadFunctors(SqliteConnection conn) => ReadList(conn,
@@ -605,6 +609,31 @@ public sealed class ArchiveDataService
                 Category = Str(r, 2),
                 Faction = Str(r, 3),
                 Image = Str(r, 4)
+            });
+    }
+
+    private static List<VideoItem> LoadVideos(SqliteConnection conn)
+    {
+        using var chk = conn.CreateCommand();
+        chk.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='Videos' LIMIT 1";
+        if (chk.ExecuteScalar() is null) return [];
+
+        return ReadList(conn,
+            "SELECT Id, Category, CategoryName, Title, ModifierName, ModifierSlug, Faction, SkinName, VideoUrl, PosterUrl, SizeBytes, HasAudio FROM Videos ORDER BY SortOrder",
+            r => new VideoItem
+            {
+                Id = Str(r, 0),
+                Category = Str(r, 1),
+                CategoryName = Str(r, 2),
+                Title = Str(r, 3),
+                ModifierName = Str(r, 4),
+                ModifierSlug = Str(r, 5),
+                Faction = Str(r, 6),
+                SkinName = Str(r, 7),
+                VideoUrl = Str(r, 8),
+                PosterUrl = Str(r, 9),
+                SizeBytes = r.IsDBNull(10) ? 0 : r.GetInt64(10),
+                HasAudio = !r.IsDBNull(11) && r.GetInt32(11) != 0
             });
     }
 }

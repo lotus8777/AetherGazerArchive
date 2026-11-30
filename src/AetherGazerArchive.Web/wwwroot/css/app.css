@@ -3139,3 +3139,141 @@ body:has(.sc-shell) { padding-bottom: 0; }
   .ost-hero-cover { width: 128px; height: 128px; }
   .ost-tr-head, .ost-tr-row { grid-template-columns: 34px minmax(0, 1fr) 40px 64px; padding: 0 8px; }
 }
+
+/* ===== Video Gallery & Video Modal ===== */
+.vid-top-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.vid-search {
+  width: min(300px, 100%);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+.vid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+.vid-card {
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: .16s;
+}
+.vid-card:hover { transform: translateY(-3px); border-color: var(--cyan); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
+.vid-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0a1224;
+  cursor: pointer;
+  overflow: hidden;
+}
+.vid-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .22s; }
+.vid-card:hover .vid-thumb img { transform: scale(1.04); }
+.vid-thumb-fallback { width: 100%; height: 100%; display: grid; place-items: center; font-size: 36px; background: radial-gradient(circle, #182948, #0b1324); }
+.vid-play-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(8, 14, 28, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  color: #fff;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  padding-left: 3px;
+  transition: .16s;
+}
+.vid-card:hover .vid-play-badge { background: rgba(255, 88, 126, 0.9); border-color: #fff; transform: translate(-50%, -50%) scale(1.08); }
+.vid-cat-pill,
+.vid-size-pill {
+  position: absolute;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(8, 14, 28, 0.78);
+  color: #e9f2ff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.vid-cat-pill { left: 8px; }
+.vid-size-pill { right: 8px; font-variant-numeric: tabular-nums; }
+.vid-body { padding: 12px 14px 14px; }
+.vid-title { font-size: 14.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vid-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.vid-meta a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+.vid-dl-link {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+}
+.vid-pill-btn {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line));
+  background: rgba(245, 214, 123, 0.14);
+  color: var(--gold);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: .14s;
+}
+.vid-pill-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.ag-skin-card { position: relative; }
+.ag-skin-vid-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(8, 14, 28, 0.82);
+  border: 1px solid rgba(245, 214, 123, 0.6);
+  color: #f5d67b;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.video-modal-box { width: min(980px, 96vw); }
+.video-modal-stage {
+  background: #04070e;
+  display: grid;
+  place-items: center;
+}
+.video-modal-stage video {
+  width: 100%;
+  max-height: 76vh;
+  display: block;
+  outline: none;
+}
+
+:root[data-theme="light"] .vid-card { box-shadow: 0 8px 22px rgba(24, 42, 74, 0.08); }
+:root[data-theme="light"] .vid-pill-btn { color: #9a5b08; background: rgba(245, 214, 123, 0.24); }

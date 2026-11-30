@@ -36,7 +36,8 @@ CREATE TABLE IF NOT EXISTS Modifiers (
     OfficialDesc TEXT NOT NULL DEFAULT '',
     WeaponDesc TEXT NOT NULL DEFAULT '',
     AnecdoteTitle TEXT NOT NULL DEFAULT '',
-    AnecdoteContent TEXT NOT NULL DEFAULT ''
+    AnecdoteContent TEXT NOT NULL DEFAULT '',
+    DrawVideo TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS ModifierHeartChains (
@@ -69,7 +70,8 @@ CREATE TABLE IF NOT EXISTS ModifierSkins (
     ModifierSlug TEXT NOT NULL,
     SortOrder INTEGER NOT NULL,
     Image TEXT NOT NULL DEFAULT '',
-    Caption TEXT NOT NULL DEFAULT ''
+    Caption TEXT NOT NULL DEFAULT '',
+    VideoUrl TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS IX_ModifierSkins_Slug ON ModifierSkins(ModifierSlug, SortOrder);
 
@@ -104,7 +106,8 @@ CREATE TABLE IF NOT EXISTS Skins (
     Image TEXT NOT NULL DEFAULT '',
     ModifierName TEXT NOT NULL DEFAULT '',
     ModifierSlug TEXT NOT NULL DEFAULT '',
-    Obtain TEXT NOT NULL DEFAULT ''
+    Obtain TEXT NOT NULL DEFAULT '',
+    VideoUrl TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS Functors (
@@ -338,9 +341,27 @@ CREATE TABLE IF NOT EXISTS Avatars (
     Faction TEXT NOT NULL DEFAULT '',
     Image TEXT NOT NULL DEFAULT ''
 );
+
+CREATE TABLE IF NOT EXISTS Videos (
+    Id TEXT PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Category TEXT NOT NULL DEFAULT '',
+    CategoryName TEXT NOT NULL DEFAULT '',
+    Title TEXT NOT NULL DEFAULT '',
+    ModifierName TEXT NOT NULL DEFAULT '',
+    ModifierSlug TEXT NOT NULL DEFAULT '',
+    Faction TEXT NOT NULL DEFAULT '',
+    SkinName TEXT NOT NULL DEFAULT '',
+    VideoUrl TEXT NOT NULL DEFAULT '',
+    PosterUrl TEXT NOT NULL DEFAULT '',
+    SizeBytes INTEGER NOT NULL DEFAULT 0,
+    HasAudio INTEGER NOT NULL DEFAULT 1
+);
+CREATE INDEX IF NOT EXISTS IX_Videos_Category ON Videos(Category, SortOrder);
 """
 
 CATALOG_TABLES = [
+    "Videos",
     "Avatars",
     "MusicAlbumTracks",
     "MusicAlbums",
@@ -409,8 +430,8 @@ def migrate(data_dir: Path, db_path: Path) -> None:
                 """INSERT INTO Modifiers (
                     Slug, SortOrder, Name, ShortName, Portrait, Rarity, Faction, Element,
                     CombatType, Mechanism, Obtain, FunctorName, FunctorIcon, WeaponModuleIcon, WeaponModel, KeyfromName, KeyfromIcon,
-                    KeyfromDesc, KeyfromStory, Bio, OfficialDesc, WeaponDesc, AnecdoteTitle, AnecdoteContent
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    KeyfromDesc, KeyfromStory, Bio, OfficialDesc, WeaponDesc, AnecdoteTitle, AnecdoteContent, DrawVideo
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
                     slug, idx, s(m.get("name")), s(m.get("shortName")), s(m.get("portrait")),
                     s(m.get("rarity")), s(m.get("faction")), s(m.get("element")),
@@ -419,7 +440,7 @@ def migrate(data_dir: Path, db_path: Path) -> None:
                     s(m.get("keyfromName")), s(m.get("keyfromIcon")),
                     s(m.get("keyfromDesc")), s(m.get("keyfromStory")),
                     s(m.get("bio")), s(m.get("officialDesc")), s(m.get("weaponDesc")),
-                    s(m.get("anecdoteTitle")), s(m.get("anecdoteContent")),
+                    s(m.get("anecdoteTitle")), s(m.get("anecdoteContent")), s(m.get("drawVideo")),
                 ),
             )
             for j, hc in enumerate(m.get("heartChains") or []):
@@ -439,8 +460,8 @@ def migrate(data_dir: Path, db_path: Path) -> None:
                 )
             for j, sk in enumerate(m.get("skins") or []):
                 cur.execute(
-                    "INSERT INTO ModifierSkins (ModifierSlug, SortOrder, Image, Caption) VALUES (?, ?, ?, ?)",
-                    (slug, j, s(sk.get("image")), s(sk.get("caption"))),
+                    "INSERT INTO ModifierSkins (ModifierSlug, SortOrder, Image, Caption, VideoUrl) VALUES (?, ?, ?, ?, ?)",
+                    (slug, j, s(sk.get("image")), s(sk.get("caption")), s(sk.get("videoUrl"))),
                 )
             for j, skill in enumerate(m.get("skills") or []):
                 cur.execute(
@@ -462,11 +483,11 @@ def migrate(data_dir: Path, db_path: Path) -> None:
         # 2. skins.json
         for idx, sk in enumerate(load_json(data_dir, "skins.json")):
             cur.execute(
-                """INSERT INTO Skins (SortOrder, Name, Faction, Image, ModifierName, ModifierSlug, Obtain)
-                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                """INSERT INTO Skins (SortOrder, Name, Faction, Image, ModifierName, ModifierSlug, Obtain, VideoUrl)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
                     idx, s(sk.get("name")), s(sk.get("faction")), s(sk.get("image")),
-                    s(sk.get("modifierName")), s(sk.get("modifierSlug")), s(sk.get("obtain")),
+                    s(sk.get("modifierName")), s(sk.get("modifierSlug")), s(sk.get("obtain")), s(sk.get("videoUrl")),
                 ),
             )
 
@@ -649,6 +670,23 @@ def migrate(data_dir: Path, db_path: Path) -> None:
                 cur.execute(
                     "INSERT INTO Avatars (Id, SortOrder, Name, Category, Faction, Image) VALUES (?, ?, ?, ?, ?, ?)",
                     (s(av.get("id")), idx, s(av.get("name")), s(av.get("category")), s(av.get("faction")), s(av.get("image"))),
+                )
+
+        # 15. videos.json (optional)
+        vid_path = data_dir / "videos.json"
+        if vid_path.is_file():
+            for idx, v in enumerate(load_json(data_dir, "videos.json")):
+                cur.execute(
+                    """INSERT INTO Videos (
+                        Id, SortOrder, Category, CategoryName, Title, ModifierName, ModifierSlug,
+                        Faction, SkinName, VideoUrl, PosterUrl, SizeBytes, HasAudio
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        s(v.get("id")), idx, s(v.get("category")), s(v.get("categoryName")), s(v.get("title")),
+                        s(v.get("modifierName")), s(v.get("modifierSlug")), s(v.get("faction")),
+                        s(v.get("skinName")), s(v.get("videoUrl")), s(v.get("posterUrl")),
+                        i(v.get("sizeBytes")), 1 if v.get("hasAudio", True) else 0,
+                    ),
                 )
 
         conn.commit()

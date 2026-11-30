@@ -17,7 +17,16 @@
                                  data-lb-title="@($"{s.Name} · {s.ModifierName}")"
                                  onclick="openLightbox(this.getAttribute('src'), this.getAttribute('data-lb-title'))" />
                         }
-                        <a>@s.Name</a>
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px">
+                            <a style="margin-top:0">@s.Name</a>
+                            @if (!string.IsNullOrEmpty(s.VideoUrl))
+                            {
+                                <button type="button" class="vid-pill-btn"
+                                        data-video-src="/@s.VideoUrl"
+                                        data-video-title="@($"{s.Name} · {s.ModifierName}")"
+                                        onclick="openVideoEl(this)">🎬 动态</button>
+                            }
+                        </div>
                         <div class="meta">
                             修正者：<a href="/modifiers/@s.ModifierSlug">@s.ModifierName</a><br />
                             获取：@s.Obtain
@@ -43,7 +52,16 @@
                                      data-lb-title="@($"{s.Name} · {s.ModifierName}")"
                                      onclick="openLightbox(this.getAttribute('src'), this.getAttribute('data-lb-title'))" />
                             }
-                            <a>@s.Name</a>
+                            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px">
+                                <a style="margin-top:0">@s.Name</a>
+                                @if (!string.IsNullOrEmpty(s.VideoUrl))
+                                {
+                                    <button type="button" class="vid-pill-btn"
+                                            data-video-src="/@s.VideoUrl"
+                                            data-video-title="@($"{s.Name} · {s.ModifierName}")"
+                                            onclick="openVideoEl(this)">🎬 动态</button>
+                                }
+                            </div>
                             <div class="meta">
                                 修正者：<a href="/modifiers/@s.ModifierSlug">@s.ModifierName</a><br />
                                 获取：@s.Obtain

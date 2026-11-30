@@ -26,6 +26,7 @@ public sealed class ModifierInfo
     public List<HeartChainItem> HeartChains { get; set; } = [];
     public string AnecdoteTitle { get; set; } = "";
     public string AnecdoteContent { get; set; } = "";
+    public string DrawVideo { get; set; } = "";
     public List<string> VoiceLines { get; set; } = [];
     public List<string> AudioFiles { get; set; } = [];
     public List<SkinGalleryItem> Skins { get; set; } = [];
@@ -127,6 +128,7 @@ public sealed class SkinGalleryItem
 {
     public string Image { get; set; } = "";
     public string Caption { get; set; } = "";
+    public string VideoUrl { get; set; } = "";
 }
 
 public sealed class SkillInfo
@@ -154,6 +156,7 @@ public sealed class SkinItem
     public string ModifierName { get; set; } = "";
     public string ModifierSlug { get; set; } = "";
     public string Obtain { get; set; } = "";
+    public string VideoUrl { get; set; } = "";
 }
 
 public sealed class FunctorItem
@@ -280,4 +283,20 @@ public sealed class AvatarItem
     public string Category { get; set; } = "";
     public string Faction { get; set; } = "";
     public string Image { get; set; } = "";
+}
+
+public sealed class VideoItem
+{
+    public string Id { get; set; } = "";
+    public string Category { get; set; } = "";
+    public string CategoryName { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string ModifierName { get; set; } = "";
+    public string ModifierSlug { get; set; } = "";
+    public string Faction { get; set; } = "";
+    public string SkinName { get; set; } = "";
+    public string VideoUrl { get; set; } = "";
+    public string PosterUrl { get; set; } = "";
+    public long SizeBytes { get; set; }
+    public bool HasAudio { get; set; }
 }

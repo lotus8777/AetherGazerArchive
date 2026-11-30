@@ -53,6 +53,22 @@
         </div>
     </div>
 
+    <div id="video-modal" class="w3d-modal" onclick="if(event.target===this)closeVideoModal()">
+        <div class="w3d-modal-box video-modal-box">
+            <div class="w3d-modal-hd">
+                <strong id="video-modal-title">影像播放</strong>
+                <button type="button" class="w3d-close" onclick="closeVideoModal()" aria-label="关闭">✕</button>
+            </div>
+            <div class="video-modal-stage">
+                <video id="video-modal-player" controls playsinline preload="metadata"></video>
+            </div>
+            <div class="w3d-modal-ft">
+                <a id="video-modal-dl" href="#" download style="color:var(--cyan);text-decoration:none;margin-right:14px">下载 MP4</a>
+                <span>支持全屏播放 · 按 ESC 关闭</span>
+            </div>
+        </div>
+    </div>
+
     <script src="@Assets["js/archive.js"]"></script>
     <script src="@Assets["_framework/blazor.web.js"]"></script>
 </body>

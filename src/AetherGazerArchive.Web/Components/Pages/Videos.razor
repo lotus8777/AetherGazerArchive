@@ -1,0 +1,103 @@
+@page "/videos"
+@page "/videos.html"
+@inject ArchiveDataService Archive
+
+<PageTitle>影像馆 · 深空之眼档案馆</PageTitle>
+
+<div class="page-panels">
+    <section class="panel on" id="all">
+        <div class="vid-top-bar">
+            <div>
+                <h2>全部游戏影像</h2>
+                <p class="count">共 @Archive.Videos.Count 部官方视频（剧情过场 · 皮肤动态 · 角色抽卡 · 活动动画）</p>
+            </div>
+            <input type="search"
+                   class="vid-search"
+                   placeholder="搜索标题、角色或皮肤…"
+                   oninput="filterVideoCards(this.value)" />
+        </div>
+        <div class="vid-grid" data-paginate="18">
+            @foreach (var v in Archive.Videos)
+            {
+                @RenderVideoCard(v)
+            }
+        </div>
+    </section>
+
+    @foreach (var cat in Categories)
+    {
+        var list = Archive.Videos.Where(v => v.Category == cat.Id).ToList();
+        <section class="panel" id="@cat.Id">
+            <div class="vid-top-bar">
+                <div>
+                    <h2>@cat.Name</h2>
+                    <p class="count">共 @list.Count 部视频</p>
+                </div>
+                <input type="search"
+                       class="vid-search"
+                       placeholder="搜索@cat.Name…"
+                       oninput="filterVideoCards(this.value)" />
+            </div>
+            <div class="vid-grid" data-paginate="18">
+                @foreach (var v in list)
+                {
+                    @RenderVideoCard(v)
+                }
+            </div>
+        </section>
+    }
+</div>
+
+@code {
+    private static readonly (string Id, string Name)[] Categories =
+    [
+        ("story", "剧情过场"),
+        ("dlc", "皮肤动态"),
+        ("draw", "角色抽卡"),
+        ("activity", "活动与卡池")
+    ];
+
+    private static string FormatMb(long bytes) =>
+        bytes >= 1024 * 1024
+            ? $"{bytes / (1024.0 * 1024.0):F1} MB"
+            : $"{Math.Max(1, bytes / 1024)} KB";
+
+    private static RenderFragment RenderVideoCard(VideoItem v) => __builder =>
+    {
+        var searchText = $"{v.Title} {v.ModifierName} {v.SkinName} {v.Faction} {v.CategoryName}".ToLowerInvariant();
+        <article class="vid-card" data-search="@searchText">
+            <div class="vid-thumb"
+                 data-video-src="/@v.VideoUrl"
+                 data-video-title="@v.Title"
+                 onclick="openVideoEl(this)">
+                @if (!string.IsNullOrEmpty(v.PosterUrl))
+                {
+                    <img loading="lazy" src="/@v.PosterUrl" alt="@v.Title" />
+                }
+                else
+                {
+                    <div class="vid-thumb-fallback">🎬</div>
+                }
+                <span class="vid-play-badge" aria-hidden="true">▶</span>
+                <span class="vid-cat-pill">@v.CategoryName</span>
+                <span class="vid-size-pill">@FormatMb(v.SizeBytes)</span>
+            </div>
+            <div class="vid-body">
+                <div class="vid-title" title="@v.Title">@v.Title</div>
+                <div class="vid-meta">
+                    <span>
+                        @if (!string.IsNullOrEmpty(v.ModifierSlug))
+                        {
+                            <a href="/modifiers/@v.ModifierSlug">@v.ModifierName</a>
+                        }
+                        else
+                        {
+                            <span>@v.CategoryName</span>
+                        }
+                    </span>
+                    <a href="/@v.VideoUrl" download class="vid-dl-link" onclick="event.stopPropagation()">MP4</a>
+                </div>
+            </div>
+        </article>
+    };
+}

@@ -851,8 +851,56 @@
     w3dPromise.then(function (m) { m.closeWeapon3DModal(); });
   };
 
+  window.openVideoModal = function (src, title) {
+    var modal = document.getElementById('video-modal');
+    var player = document.getElementById('video-modal-player');
+    var titleEl = document.getElementById('video-modal-title');
+    var dl = document.getElementById('video-modal-dl');
+    if (!modal || !player || !src) return;
+    var bgm = document.getElementById('bgm-audio');
+    if (bgm && !bgm.paused) bgm.pause();
+    if (titleEl) titleEl.textContent = title || '影像播放';
+    if (dl) dl.href = src;
+    player.src = src;
+    modal.classList.add('open');
+    var p = player.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+  };
+
+  window.openVideoEl = function (el) {
+    if (!el || !el.getAttribute) return;
+    var src = el.getAttribute('data-video-src');
+    var title = el.getAttribute('data-video-title');
+    if (src) window.openVideoModal(src, title);
+  };
+
+  window.closeVideoModal = function () {
+    var modal = document.getElementById('video-modal');
+    var player = document.getElementById('video-modal-player');
+    if (player) {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+    }
+    if (modal) modal.classList.remove('open');
+  };
+
+  window.filterVideoCards = function (val) {
+    var q = (val || '').trim().toLowerCase();
+    var activeGrid = document.querySelector('.panel.on .vid-grid') || document.querySelector('.vid-grid');
+    if (!activeGrid) return;
+    activeGrid.querySelectorAll('.vid-card').forEach(function (card) {
+      var text = card.getAttribute('data-search') || '';
+      var ok = !q || text.indexOf(q) !== -1;
+      card.dataset.filterHidden = ok ? '0' : '1';
+    });
+    renderPagination(activeGrid, 1, false);
+  };
+
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
+      var vm = document.getElementById('video-modal');
+      if (vm && vm.classList.contains('open')) window.closeVideoModal();
       var m = document.getElementById('weapon-3d-modal');
       if (m && m.classList.contains('open')) window.closeWeapon3DModal();
     }

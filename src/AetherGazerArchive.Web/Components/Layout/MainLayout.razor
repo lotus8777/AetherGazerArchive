@@ -127,6 +127,17 @@
                 </div>
             </div>
 
+            <div class="nav-dd">
+                <NavLink href="videos" ActiveClass="on">影像<span class="nav-caret">▾</span></NavLink>
+                <div class="nav-dd-menu">
+                    <a href="/videos#all" onclick="return navTabClick('/videos','all',this)"><span>全部影像</span><span class="n">@Archive.Videos.Count</span></a>
+                    <a href="/videos#story" onclick="return navTabClick('/videos','story',this)"><span>剧情过场</span><span class="n">@Archive.Videos.Count(v => v.Category == "story")</span></a>
+                    <a href="/videos#dlc" onclick="return navTabClick('/videos','dlc',this)"><span>皮肤动态</span><span class="n">@Archive.Videos.Count(v => v.Category == "dlc")</span></a>
+                    <a href="/videos#draw" onclick="return navTabClick('/videos','draw',this)"><span>角色抽卡</span><span class="n">@Archive.Videos.Count(v => v.Category == "draw")</span></a>
+                    <a href="/videos#activity" onclick="return navTabClick('/videos','activity',this)"><span>活动与卡池</span><span class="n">@Archive.Videos.Count(v => v.Category == "activity")</span></a>
+                </div>
+            </div>
+
             <NavLink href="music" ActiveClass="on">原声</NavLink>
             <NavLink href="guestbook" ActiveClass="on">留言</NavLink>
         </nav>
