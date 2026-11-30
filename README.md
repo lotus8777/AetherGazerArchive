@@ -35,8 +35,6 @@
 | `/guestbook` | 管理员纪念留言墙与致敬榜 Top 10 |
 | `/auth`、`/profile` | 账号注册/登录（邮箱验证码 + 密码）、个人资料与头像选择 |
 
-旧静态站链接保持兼容：`/world.html`、`/story.html`、`/skins.html`、`/sigils.html`、`/functors.html`、`/keyfroms.html`、`/cg.html`、`/wallpapers.html`、`/index.html` 均可访问。
-
 ### 全站能力
 
 - **全局搜索**：`Ctrl+K` 唤起，`GET /api/search?q=` 实时检索修正者、皮肤、权钥、钥从、刻印、设定、文献与剧情。
