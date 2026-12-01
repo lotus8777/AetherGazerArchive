@@ -652,6 +652,8 @@
     if (!modal || !video) return;
     var bgm = document.getElementById('bgm-audio');
     if (bgm && !bgm.paused) bgm.pause();
+    var bgVid = document.querySelector('.sc-bg-video');
+    if (bgVid && !bgVid.paused) bgVid.pause();
     if (!video.getAttribute('src') && video.dataset && video.dataset.src) {
       video.src = video.dataset.src;
     }
@@ -665,6 +667,11 @@
     var video = document.getElementById('pv-video');
     if (video) video.pause();
     if (modal) modal.classList.remove('open');
+    var bgVid = document.querySelector('.sc-bg-video');
+    if (bgVid && bgVid.paused) {
+      var bp = bgVid.play();
+      if (bp && typeof bp.catch === 'function') bp.catch(function () {});
+    }
   };
 
   function updateShowcaseCounters() {
