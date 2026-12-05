@@ -76,6 +76,26 @@
     if (btn) btn.setAttribute('aria-expanded', 'false');
   };
 
+  window.toggleShowcaseMenu = function () {
+    var menu = document.getElementById('sc-mobile-menu');
+    var btn = document.getElementById('sc-menu-toggle');
+    if (!menu) return;
+    var open = !menu.classList.contains('open');
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+
+  window.closeShowcaseMenu = function () {
+    var menu = document.getElementById('sc-mobile-menu');
+    var btn = document.getElementById('sc-menu-toggle');
+    if (menu) {
+      menu.classList.remove('open');
+      menu.setAttribute('aria-hidden', 'true');
+    }
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  };
+
   window.setThemeMode = function (mode) {
     if (mode !== 'auto' && mode !== 'dark' && mode !== 'light') mode = 'auto';
     localStorage.setItem('aether_theme', mode);
@@ -272,6 +292,7 @@
       closeGlobalSearch();
       closeLightbox();
       closeMobileNav();
+      closeShowcaseMenu();
       if (window.closePvModal) window.closePvModal();
     }
   });
@@ -944,6 +965,7 @@
 
   function onEnhancedLoad() {
     closeMobileNav();
+    closeShowcaseMenu();
     syncThemeUi();
     syncMusicDeck();
     updateShowcaseCounters();
