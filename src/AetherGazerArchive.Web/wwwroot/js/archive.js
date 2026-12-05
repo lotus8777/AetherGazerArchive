@@ -320,7 +320,12 @@
   // Global BGM Player
   var bgmTracks = [];
   var bgmIndex = 0;
-  var bgmShuffle = false;
+  var bgmMode = (function () {
+    try {
+      var m = localStorage.getItem('aether_bgm_mode');
+      return (m === 'single' || m === 'shuffle') ? m : 'order';
+    } catch (_) { return 'order'; }
+  })();
   var activeMusicCat = 'all';
   var bgmQueueKeys = null;
   var bgmLoadPromise = null;
@@ -466,19 +471,38 @@
     player.style.display = (path === '/music') ? 'none' : 'flex';
   }
 
+  function syncBgmModeUi() {
+    var audio = document.getElementById('bgm-audio');
+    if (audio) audio.loop = (bgmMode === 'single');
+    var btn = document.getElementById('mp-mode');
+    if (!btn) return;
+    if (bgmMode === 'single') {
+      btn.textContent = '↺ 单曲';
+      btn.title = '当前：单曲循环（点击切换随机播放）';
+      btn.classList.add('is-active');
+    } else if (bgmMode === 'shuffle') {
+      btn.textContent = '⇄ 随机';
+      btn.title = '当前：随机播放（点击切换列表循环）';
+      btn.classList.add('is-active');
+    } else {
+      btn.textContent = '↻ 顺序';
+      btn.title = '当前：列表循环（点击切换单曲循环）';
+      btn.classList.remove('is-active');
+    }
+  }
+
   function syncMusicDeck() {
     updateTopPlayerVisibility();
+    syncBgmModeUi();
     var t = bgmTracks[bgmIndex];
     var audio = document.getElementById('bgm-audio');
     var masterState = document.getElementById('bgm-state');
     var masterBtn = document.getElementById('bgm-master-btn');
     var dock = document.getElementById('ost-dock') || document.querySelector('.ost-dock');
     var mpEyebrow = document.getElementById('mp-eyebrow');
-    var mpStatus = document.getElementById('mp-bgm-status');
     if (audio) {
       var playing = !audio.paused;
       if (dock) dock.classList.toggle('is-playing', playing);
-      if (mpStatus) mpStatus.textContent = playing ? '已启用' : '已暂停';
       if (masterState) masterState.textContent = audio.paused ? '关' : '开';
       if (masterBtn) {
         masterBtn.style.borderColor = audio.paused ? 'var(--line)' : 'var(--gold)';
@@ -556,7 +580,9 @@
   };
 
   function bindBgmAudioEvents(audio) {
-    if (!audio || audio.dataset.bound === '1') return;
+    if (!audio) return;
+    audio.loop = (bgmMode === 'single');
+    if (audio.dataset.bound === '1') return;
     audio.dataset.bound = '1';
     audio.addEventListener('play', function () {
       var btn = document.getElementById('pplay');
@@ -582,7 +608,15 @@
       if (dur && audio.duration) dur.textContent = fmtTime(audio.duration);
       if (fill && audio.duration) fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
     });
-    audio.addEventListener('ended', function () { window.nextBgm(); });
+    audio.addEventListener('ended', function () {
+      if (bgmMode === 'single') {
+        audio.currentTime = 0;
+        var p = audio.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } else {
+        window.nextBgm();
+      }
+    });
     audio.addEventListener('error', function () { syncMusicDeck(); });
   }
 
@@ -695,14 +729,14 @@
     if (cur && Array.isArray(bgmQueueKeys) && bgmQueueKeys.length > 0) {
       var qi = bgmQueueKeys.indexOf(cur.key);
       if (qi >= 0) {
-        var nextKey = bgmShuffle
+        var nextKey = (bgmMode === 'shuffle')
           ? bgmQueueKeys[Math.floor(Math.random() * bgmQueueKeys.length)]
           : bgmQueueKeys[(qi + 1) % bgmQueueKeys.length];
         window.playBgmKey(nextKey);
         return;
       }
     }
-    if (bgmShuffle) {
+    if (bgmMode === 'shuffle') {
       selectBgm(Math.floor(Math.random() * bgmTracks.length));
     } else {
       selectBgm((bgmIndex + 1) % bgmTracks.length);
@@ -710,10 +744,9 @@
   };
 
   window.toggleBgmMode = function () {
-    bgmShuffle = !bgmShuffle;
-    var btn = document.getElementById('mp-mode');
-    if (btn) btn.textContent = bgmShuffle ? '⇄ 随机' : '↻ 顺序';
-    if (btn) btn.title = bgmShuffle ? '当前：随机播放（点击切换）' : '当前：列表循环（点击切换）';
+    bgmMode = (bgmMode === 'order') ? 'single' : (bgmMode === 'single' ? 'shuffle' : 'order');
+    try { localStorage.setItem('aether_bgm_mode', bgmMode); } catch (_) {}
+    syncBgmModeUi();
   };
 
   window.setBgmVolume = function (val) {

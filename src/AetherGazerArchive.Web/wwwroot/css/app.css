@@ -3697,7 +3697,7 @@ body:has(.sc-shell) { padding-bottom: 0; }
 }
 .ost-dock-main {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 22px;
   align-items: center;
   padding: 22px 26px 12px;
@@ -3803,45 +3803,6 @@ body:has(.sc-shell) { padding-bottom: 0; }
 .ost-dock-play .ost-svg-pause { display: none; }
 .ost-dock-play.is-playing .ost-svg-play { display: none; }
 .ost-dock-play.is-playing .ost-svg-pause { display: block; }
-.ost-dock-status {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 2px 4px 2px 18px;
-  border: none;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-  background: transparent;
-  cursor: pointer;
-  flex: none;
-}
-.ost-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: rgba(144, 157, 184, 0.38);
-  transition: background 0.2s, box-shadow 0.2s;
-  align-self: flex-end;
-  margin-right: -2px;
-}
-.ost-dock.is-playing .ost-status-dot {
-  background: #ff4d7d;
-  box-shadow: 0 0 0 4px rgba(255, 77, 125, 0.22), 0 0 10px rgba(255, 77, 125, 0.72);
-}
-.ost-status-lines {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  font-size: 11.5px;
-  line-height: 1.35;
-  letter-spacing: 0.08em;
-  color: #8c98b5;
-  white-space: nowrap;
-}
-.ost-dock.is-playing .ost-status-state { color: #ff6c94; font-weight: 700; }
 .ost-dock-foot {
   display: flex;
   align-items: center;
@@ -3918,6 +3879,11 @@ body:has(.sc-shell) { padding-bottom: 0; }
   color: #f4f7ff;
   background: rgba(229, 183, 90, 0.08);
 }
+.ost-tool-btn.is-active {
+  border-color: rgba(255, 77, 125, 0.55);
+  color: #ff6c94;
+  background: rgba(255, 77, 125, 0.1);
+}
 .ost-tool-btn.gold { border-color: rgba(229, 183, 90, 0.42); color: #e5b75a; }
 .ost-tool-btn.gold.is-default { background: rgba(229, 183, 90, 0.14); border-color: #e5b75a; }
 .ost-vol-wrap { display: flex; align-items: center; gap: 6px; margin-left: 2px; color: #8c98b5; }
@@ -3956,9 +3922,6 @@ body:has(.sc-shell) { padding-bottom: 0; }
 :root[data-theme="light"] .ost-dock .ost-fav-btn { color: #8c98b0; }
 :root[data-theme="light"] .ost-dock-icon { color: #46536b; }
 :root[data-theme="light"] .ost-dock-icon:hover { color: #1a2130; }
-:root[data-theme="light"] .ost-dock-status { border-left-color: rgba(24, 34, 56, 0.12); }
-:root[data-theme="light"] .ost-status-lines { color: #5f6c82; }
-:root[data-theme="light"] .ost-dock.is-playing .ost-status-state { color: #d62e5e; }
 :root[data-theme="light"] .ost-dock-foot { border-top-color: rgba(24, 34, 56, 0.08); }
 :root[data-theme="light"] .ost-bar {
   border-color: rgba(110, 124, 150, 0.42);
@@ -3968,6 +3931,11 @@ body:has(.sc-shell) { padding-bottom: 0; }
   background: rgba(24, 34, 56, 0.03);
   border-color: rgba(24, 34, 56, 0.14);
   color: #4f5d73;
+}
+:root[data-theme="light"] .ost-tool-btn.is-active {
+  color: #d62e5e;
+  border-color: rgba(214, 46, 94, 0.48);
+  background: rgba(214, 46, 94, 0.08);
 }
 :root[data-theme="light"] .ost-tool-btn.gold {
   color: #9c6f1c;
@@ -3994,7 +3962,6 @@ body:has(.sc-shell) { padding-bottom: 0; }
     box-shadow: 0 0 0 5px rgba(244, 75, 122, 0.14), 0 6px 16px rgba(244, 75, 122, 0.34);
   }
   .ost-dock-btns { gap: 10px; }
-  .ost-dock-status { padding-left: 10px; }
   .ost-vol-wrap { display: none; }
 }
 

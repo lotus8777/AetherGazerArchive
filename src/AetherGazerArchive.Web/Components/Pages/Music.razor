@@ -178,15 +178,6 @@
                 </svg>
             </button>
         </div>
-
-        <button type="button" class="ost-dock-status" onclick="toggleBgm()" title="点击开关背景音乐" aria-label="背景音乐状态">
-            <span class="ost-status-dot" aria-hidden="true"></span>
-            <span class="ost-status-lines">
-                <span>背景</span>
-                <span>音乐</span>
-                <span id="mp-bgm-status" class="ost-status-state">已暂停</span>
-            </span>
-        </button>
     </div>
 
     <div class="ost-dock-foot">
@@ -197,7 +188,7 @@
         </div>
 
         <div class="ost-dock-tools">
-            <button type="button" class="ost-tool-btn" id="mp-mode" onclick="toggleBgmMode()" title="切换列表循环 / 随机播放">↻ 顺序</button>
+            <button type="button" class="ost-tool-btn" id="mp-mode" onclick="toggleBgmMode()" title="切换播放模式：列表循环 / 单曲循环 / 随机播放">↻ 顺序</button>
             <button type="button" class="ost-tool-btn" @onclick="LocatePlayingAlbumAsync" title="定位当前播放曲目所在专辑">定位专辑</button>
             <button type="button" id="jb-set-bgm" class="ost-tool-btn gold" onclick="setDefaultBgm()">设为背景音乐</button>
             <div class="ost-vol-wrap">
@@ -292,7 +283,7 @@
         {
             if (_ostMod is null)
             {
-                _ostMod = await JS.InvokeAsync<IJSObjectReference>("import", "/js/ost-compat.js?v=2");
+                _ostMod = await JS.InvokeAsync<IJSObjectReference>("import", "/js/ost-compat.js?v=3");
                 await _ostMod.InvokeVoidAsync("ensureOstHelpers", _ostMeta, "/" + FirstCover);
             }
             else

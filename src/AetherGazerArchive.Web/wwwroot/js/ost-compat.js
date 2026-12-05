@@ -54,9 +54,7 @@ function installFallbacks() {
     const key = currentKey();
     const m = meta[key];
     const dock = document.getElementById('ost-dock') || document.querySelector('.ost-dock');
-    const statusEl = document.getElementById('mp-bgm-status');
     if (dock && a) dock.classList.toggle('is-playing', !a.paused);
-    if (statusEl && a) statusEl.textContent = a.paused ? '已暂停' : '已启用';
     const cover = document.getElementById('mp-cover');
     if (cover) cover.src = m && m.cover ? '/' + String(m.cover).replace(/^\/+/, '') : fallbackCover;
     const play = document.getElementById('mp-play');
@@ -128,6 +126,9 @@ function installFallbacks() {
     a.addEventListener('play', () => window.syncMusicDeck());
     a.addEventListener('pause', () => window.syncMusicDeck());
     a.addEventListener('ended', () => {
+      try {
+        if (a.loop || localStorage.getItem('aether_bgm_mode') === 'single') return;
+      } catch (_) {}
       const k = currentKey();
       if (queue && queue.length) {
         const i = queue.indexOf(k);
