@@ -23,6 +23,8 @@ ITEM_CFG_PATH = REPO_ROOT / "game-dump" / "json" / "ItemCfg.json"
 OUT_IMG_DIR = REPO_ROOT / "game-dump" / "items-webp"
 OUT_JSON = REPO_ROOT / "data" / "items.json"
 
+DECOR_TYPES = {12, 13, 18, 23, 25, 26}
+
 TYPE_CATEGORY = {
     1: ("currency", "货币与点数"),
     17: ("currency", "货币与点数"),
@@ -31,18 +33,12 @@ TYPE_CATEGORY = {
     5: ("pack", "补给与礼包"),
     6: ("material", "养成与材料"),
     10: ("gift", "好感礼物"),
-    12: ("decor", "头像框与装饰"),
-    22: ("decor", "头像框与装饰"),
-    23: ("decor", "头像框与装饰"),
-    26: ("decor", "头像框与装饰"),
-    28: ("decor", "头像框与装饰"),
-    13: ("sticker", "贴纸与表情"),
-    18: ("sticker", "贴纸与表情"),
-    20: ("sticker", "贴纸与表情"),
-    21: ("sticker", "贴纸与表情"),
-    25: ("sticker", "贴纸与表情"),
+    20: ("emoji", "聊天表情"),
+    21: ("scene", "主界面场景"),
+    22: ("title", "个人称号"),
     16: ("fun", "趣味玩法道具"),
     27: ("fun", "趣味玩法道具"),
+    28: ("fun", "趣味玩法道具"),
     7: ("sigil_piece", "刻印装备件"),
 }
 
@@ -122,6 +118,12 @@ def main() -> None:
     assets, by_stem = load_asset_index()
     icfg = json.loads(ITEM_CFG_PATH.read_text(encoding="utf-8"))
 
+    dec_path = REPO_ROOT / "data" / "decorations.json"
+    dec_ids: set[int] = set()
+    if dec_path.is_file():
+        dec_data = json.loads(dec_path.read_text(encoding="utf-8"))
+        dec_ids = {int(x["id"]) for x in dec_data.get("items") or []}
+
     raw_items = []
     tasks_map: dict[str, str] = {}
 
@@ -133,6 +135,8 @@ def main() -> None:
             continue
         iid = int(v["id"])
         tid = int(v.get("type") or 0)
+        if tid in DECOR_TYPES or iid in dec_ids:
+            continue
         icon_id = str(v.get("icon") or iid).strip()
         if icon_id:
             out_key, bh = resolve_bundle_hash(tid, icon_id, assets, by_stem)
@@ -158,10 +162,11 @@ def main() -> None:
         "material": 2,
         "gift": 3,
         "pack": 4,
-        "decor": 5,
-        "sticker": 6,
-        "fun": 7,
-        "sigil_piece": 8,
+        "emoji": 5,
+        "scene": 6,
+        "title": 7,
+        "fun": 8,
+        "sigil_piece": 9,
     }
     for v in raw_items:
         iid = int(v["id"])
