@@ -7277,7 +7277,7 @@
         {
           "itemId": 3008,
           "name": "心如明镜",
-          "icon": "",
+          "icon": "images/achievements/item_3010.webp",
           "count": 1
         }
       ]
@@ -7333,7 +7333,7 @@
         {
           "itemId": 3016,
           "name": "追忆",
-          "icon": "",
+          "icon": "images/achievements/item_3016.webp",
           "count": 1
         }
       ]
@@ -7389,7 +7389,7 @@
         {
           "itemId": 3020,
           "name": "无言歌",
-          "icon": "",
+          "icon": "images/achievements/item_3020.webp",
           "count": 1
         }
       ]
@@ -10051,7 +10051,7 @@
         {
           "itemId": 3011,
           "name": "机遇捕手",
-          "icon": "",
+          "icon": "images/achievements/item_3011.webp",
           "count": 1
         }
       ]
@@ -10319,7 +10319,7 @@
         {
           "itemId": 3007,
           "name": "森罗万象",
-          "icon": "",
+          "icon": "images/achievements/item_3007.webp",
           "count": 1
         }
       ]

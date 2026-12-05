@@ -24,7 +24,7 @@
             <button type="button"
                     class="ach-cat-btn @(ActiveTab == cat.Key ? "on" : "")"
                     @onclick="@(() => SelectTab(cat.Key))">
-                <span class="ach-cat-ic-box">
+                <span class="ach-cat-ic-box" data-cat="@cat.Key">
                     @if (!string.IsNullOrEmpty(cat.Icon))
                     {
                         <img src="/@cat.Icon" alt="@cat.Name" />
@@ -113,7 +113,7 @@
                 {
                     <article class="ach-row">
                         <div class="ach-row-left">
-                            <div class="ach-row-icon">
+                            <div class="ach-row-icon" data-cat="@a.TypeKey">
                                 @if (!string.IsNullOrEmpty(a.TypeIcon))
                                 {
                                     <img src="/@a.TypeIcon" alt="@a.TypeName" />
@@ -142,21 +142,20 @@
                         </div>
 
                         <div class="ach-row-rewards">
-                            @foreach (var rw in a.Rewards)
-                            {
-                                <div class="ach-rw-tile" title="@($"{rw.Name} ×{rw.Count}")">
-                                    @if (!string.IsNullOrEmpty(rw.Icon))
-                                    {
-                                        <img loading="lazy" src="/@rw.Icon" alt="@rw.Name" />
-                                    }
-                                    else
-                                    {
-                                        <span class="ach-rw-fb">@rw.Name[..1]</span>
-                                    }
-                                    <span class="ach-rw-cnt">@rw.Count</span>
-                                    <span class="ach-rw-name">@rw.Name</span>
-                                </div>
-                            }
+                                @foreach (var rw in a.Rewards)
+                                {
+                                    <div class="ach-rw-tile" title="@($"{rw.Name} ×{rw.Count}")">
+                                        @if (!string.IsNullOrEmpty(rw.Icon))
+                                        {
+                                            <img loading="lazy" src="/@rw.Icon" alt="@rw.Name" />
+                                        }
+                                        else
+                                        {
+                                            <span class="ach-rw-fb">@rw.Name[..1]</span>
+                                        }
+                                        <span class="ach-rw-cnt">@rw.Count</span>
+                                    </div>
+                                }
                         </div>
                     </article>
                 }

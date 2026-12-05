@@ -25,10 +25,10 @@ OUT_JSON = REPO_ROOT / "data" / "achievements.json"
 CATEGORIES = [
     (1, "cultivate", "养成", "icon_cultivate"),
     (2, "collect", "收集", "icon_collect"),
-    (4, "player", "玩家", "icon_player_s"),
-    (5, "battle", "战斗", "icon_battle_s"),
+    (4, "player", "玩家", "icon_players"),
+    (5, "battle", "战斗", "icon_battle"),
     (3, "level", "关卡", "icon_level"),
-    (6, "others", "其他", "icon_others_s"),
+    (6, "others", "其他", "icon_other"),
 ]
 
 
@@ -62,7 +62,7 @@ def extract_atlas_sprites(bundle_hash: str, targets: dict[str, str]) -> dict[str
     return extracted
 
 
-def extract_item_icon(icon_id: str, assets: dict[str, str]) -> str:
+def extract_item_icon(icon_id: str, assets: dict[str, str], by_stem: dict[str, str]) -> str:
     if not icon_id:
         return ""
     out_name = f"item_{icon_id}.webp"
@@ -70,8 +70,11 @@ def extract_item_icon(icon_id: str, assets: dict[str, str]) -> str:
     if out_path.is_file() and out_path.stat().st_size > 100:
         return f"images/achievements/{out_name}"
 
-    for folder in ("textureconfig/item_l/", "textureconfig/item_s/", "textureconfig/polyhedronitem/artifact/"):
-        lp = f"{folder}{icon_id.lower()}.ys"
+    cand_lps = [f"{folder}{icon_id.lower()}.ys" for folder in ("textureconfig/item_l/", "textureconfig/item_s/", "textureconfig/polyhedronitem/artifact/", "textureconfig/character/itemshead/")]
+    if icon_id.lower() in by_stem:
+        cand_lps.append(by_stem[icon_id.lower()])
+
+    for lp in cand_lps:
         h = assets.get(lp)
         if not h:
             continue
@@ -91,6 +94,10 @@ def extract_item_icon(icon_id: str, assets: dict[str, str]) -> str:
 def main() -> None:
     OUT_IMG_DIR.mkdir(parents=True, exist_ok=True)
     assets = load_asset_index()
+    by_stem: dict[str, str] = {}
+    for lp in sorted(assets):
+        if lp.startswith("textureconfig/") and lp.endswith(".ys"):
+            by_stem.setdefault(lp.rsplit("/", 1)[-1][:-3], lp)
 
     acfg = json.loads((JSON_DIR / "AchievementCfg.json").read_text(encoding="utf-8"))
     icfg = json.loads((JSON_DIR / "ItemCfg.json").read_text(encoding="utf-8"))
@@ -127,7 +134,7 @@ def main() -> None:
             rname = str(item_info.get("name") or f"道具 #{rid}")
             ricon_id = str(item_info.get("icon") or rid)
             if ricon_id not in icon_cache:
-                icon_cache[ricon_id] = extract_item_icon(ricon_id, assets)
+                icon_cache[ricon_id] = extract_item_icon(ricon_id, assets, by_stem)
             rewards_out.append({
                 "itemId": rid,
                 "name": rname,

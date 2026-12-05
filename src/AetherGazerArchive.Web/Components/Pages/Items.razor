@@ -1,0 +1,223 @@
+@page "/items"
+@rendermode InteractiveServer
+@inject ArchiveDataService Archive
+
+<PageTitle>道具图鉴 · 深空之眼档案馆</PageTitle>
+
+<div class="item-layout">
+    <aside class="item-sidebar" aria-label="道具分类">
+        <div class="item-sb-head">
+            <h2>道具图鉴</h2>
+            <span>v5.3.6 官方收录</span>
+        </div>
+
+        <button type="button"
+                class="item-cat-btn @(ActiveCat == "all" ? "on" : "")"
+                @onclick="@(() => SelectCat("all"))">
+            <span class="item-cat-name">全部道具</span>
+            <span class="item-cat-cnt">@Archive.Items.Count</span>
+        </button>
+
+        @foreach (var cat in Categories)
+        {
+            <button type="button"
+                    class="item-cat-btn @(ActiveCat == cat.Key ? "on" : "")"
+                    @onclick="@(() => SelectCat(cat.Key))">
+                <span class="item-cat-name">@cat.Name</span>
+                <span class="item-cat-cnt">@cat.Count</span>
+            </button>
+        }
+    </aside>
+
+    <section class="item-main">
+        <header class="item-hud">
+            <div class="item-hud-stats">
+                <div class="item-stat-pill">
+                    <span class="k">收录道具</span>
+                    <strong class="v">@FilteredItems.Count</strong>
+                    <span class="k">/ @Archive.Items.Count</span>
+                </div>
+            </div>
+
+            <div class="item-hud-tools">
+                <div class="item-rare-pills">
+                    <button type="button" class="@(RareFilter == 0 ? "on" : "")" @onclick="@(() => SetRareFilter(0))">全部</button>
+                    <button type="button" class="@(RareFilter == 5 ? "on" : "")" @onclick="@(() => SetRareFilter(5))">5★</button>
+                    <button type="button" class="@(RareFilter == 4 ? "on" : "")" @onclick="@(() => SetRareFilter(4))">4★</button>
+                    <button type="button" class="@(RareFilter == 3 ? "on" : "")" @onclick="@(() => SetRareFilter(3))">3★</button>
+                    <button type="button" class="@(RareFilter == 2 ? "on" : "")" @onclick="@(() => SetRareFilter(2))">2★</button>
+                </div>
+                <input type="search"
+                       class="item-search"
+                       placeholder="搜索道具名称或介绍…"
+                       value="@SearchQuery"
+                       @oninput="OnSearchInput" />
+            </div>
+        </header>
+
+        @if (PagedItems.Count == 0)
+        {
+            <div class="ach-empty">没有找到匹配的道具。</div>
+        }
+        else
+        {
+            <div class="item-grid">
+                @foreach (var it in PagedItems)
+                {
+                    var r = Math.Clamp(it.Rare, 1, 5);
+                    <button type="button"
+                            class="item-card rare-@r"
+                            @onclick="@(() => SelectedItem = it)">
+                        <div class="item-stage">
+                            @if (!string.IsNullOrEmpty(it.Icon))
+                            {
+                                <img loading="lazy" src="/@it.Icon" alt="@it.Name" />
+                            }
+                            else
+                            {
+                                <span class="item-fb">@(string.IsNullOrEmpty(it.Name) ? "◆" : it.Name[..1])</span>
+                            }
+                            <span class="item-rare-tag">@($"{r}★")</span>
+                        </div>
+                        <div class="item-body">
+                            <div class="item-title-row">
+                                <span class="item-name">@it.Name</span>
+                                <span class="item-cat-pill">@it.CategoryName</span>
+                            </div>
+                            <div class="item-desc">@(string.IsNullOrEmpty(it.Desc) ? "暂无描述" : it.Desc)</div>
+                        </div>
+                    </button>
+                }
+            </div>
+
+            @if (TotalPages > 1)
+            {
+                <div class="item-pager">
+                    <button type="button" disabled="@(Page <= 1)" @onclick="@(() => Page = 1)">首页</button>
+                    <button type="button" disabled="@(Page <= 1)" @onclick="@(() => Page--)">上一页</button>
+                    <span>第 @Page / @TotalPages 页</span>
+                    <button type="button" disabled="@(Page >= TotalPages)" @onclick="@(() => Page++)">下一页</button>
+                    <button type="button" disabled="@(Page >= TotalPages)" @onclick="@(() => Page = TotalPages)">末页</button>
+                </div>
+            }
+        }
+    </section>
+</div>
+
+@if (SelectedItem is not null)
+{
+    <div class="item-modal-backdrop" @onclick="@(() => SelectedItem = null)">
+        <div class="item-modal" @onclick:stopPropagation="true">
+            <div class="item-modal-head">
+                <div class="item-modal-icon">
+                    @if (!string.IsNullOrEmpty(SelectedItem.Icon))
+                    {
+                        <img src="/@SelectedItem.Icon" alt="@SelectedItem.Name" />
+                    }
+                    else
+                    {
+                        <span class="item-fb">@(string.IsNullOrEmpty(SelectedItem.Name) ? "◆" : SelectedItem.Name[..1])</span>
+                    }
+                </div>
+                <div class="item-modal-meta">
+                    <h3>@SelectedItem.Name</h3>
+                    <div class="item-modal-tags">
+                        <span class="item-cat-pill">@SelectedItem.CategoryName</span>
+                        <span class="item-cat-pill">@($"{Math.Clamp(SelectedItem.Rare, 1, 5)}★")</span>
+                        <span>ID: @SelectedItem.Id</span>
+                    </div>
+                </div>
+            </div>
+            <div class="item-modal-desc">@(string.IsNullOrEmpty(SelectedItem.Desc) ? "暂无描述" : SelectedItem.Desc)</div>
+            <button type="button" class="item-modal-close" @onclick="@(() => SelectedItem = null)">关闭</button>
+        </div>
+    </div>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "cat")] public string? CatParam { get; set; }
+    [SupplyParameterFromQuery(Name = "q")] public string? QParam { get; set; }
+
+    private const int PageSize = 36;
+    private static readonly string[] CategoryOrder =
+    [
+        "currency", "stamina", "material", "gift", "pack",
+        "decor", "sticker", "fun", "sigil_piece", "other"
+    ];
+
+    private string ActiveCat { get; set; } = "all";
+    private int RareFilter { get; set; }
+    private string SearchQuery { get; set; } = "";
+    private int Page { get; set; } = 1;
+    private GameItem? SelectedItem { get; set; }
+
+    private sealed record CategoryInfo(string Key, string Name, int Count);
+
+    private IReadOnlyList<CategoryInfo> Categories => Archive.Items
+        .GroupBy(i => i.Category)
+        .Select(g => new CategoryInfo(g.Key, g.First().CategoryName, g.Count()))
+        .OrderBy(c =>
+        {
+            var idx = Array.IndexOf(CategoryOrder, c.Key);
+            return idx >= 0 ? idx : 99;
+        })
+        .ToList();
+
+    private IReadOnlyList<GameItem> FilteredItems
+    {
+        get
+        {
+            IEnumerable<GameItem> q = Archive.Items;
+            if (ActiveCat != "all")
+                q = q.Where(i => string.Equals(i.Category, ActiveCat, StringComparison.OrdinalIgnoreCase));
+            if (RareFilter > 0)
+                q = q.Where(i => Math.Clamp(i.Rare, 1, 5) == RareFilter);
+            if (!string.IsNullOrWhiteSpace(SearchQuery))
+            {
+                var s = SearchQuery.Trim();
+                q = q.Where(i =>
+                    i.Name.Contains(s, StringComparison.OrdinalIgnoreCase) ||
+                    i.Desc.Contains(s, StringComparison.OrdinalIgnoreCase));
+            }
+            return q.ToList();
+        }
+    }
+
+    private int TotalPages => Math.Max(1, (int)Math.Ceiling(FilteredItems.Count / (double)PageSize));
+
+    private IReadOnlyList<GameItem> PagedItems
+    {
+        get
+        {
+            var list = FilteredItems;
+            var p = Math.Clamp(Page, 1, Math.Max(1, (int)Math.Ceiling(list.Count / (double)PageSize)));
+            return list.Skip((p - 1) * PageSize).Take(PageSize).ToList();
+        }
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (!string.IsNullOrWhiteSpace(CatParam))
+            ActiveCat = CatParam.Trim();
+        if (!string.IsNullOrWhiteSpace(QParam))
+            SearchQuery = QParam.Trim();
+    }
+
+    private void SelectCat(string key)
+    {
+        ActiveCat = key;
+        Page = 1;
+    }
+
+    private void SetRareFilter(int rare)
+    {
+        RareFilter = rare;
+        Page = 1;
+    }
+
+    private void OnSearchInput(ChangeEventArgs e)
+    {
+        SearchQuery = e.Value?.ToString() ?? "";
+        Page = 1;
+    }
+}
