@@ -1128,6 +1128,21 @@ a.chip:hover { border-color: var(--cyan); color: var(--text); }
 .lore-name { font-family: var(--font-serif); }
 .lore-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-soft); line-height: 1.85; color: var(--text-body); white-space: pre-line; font-size: 13.5px; }
 
+.wt-table .wt-era {
+  width: 240px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold);
+  vertical-align: top;
+}
+@media (max-width: 640px) {
+  .wt-table tr { display: block; border-bottom: 1px solid var(--line-soft); padding: 8px 0; }
+  .wt-table td { display: block; border-bottom: none; padding: 3px 12px; }
+  .wt-table .wt-era { width: auto; white-space: normal; }
+}
+
 .site-footer {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap;
   text-align: left;

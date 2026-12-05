@@ -52,10 +52,10 @@
             </div>
             <span class="sec-note">@Archive.World.Timeline.Count EVENTS</span>
         </div>
-        <table>
+        <table class="wt-table">
             @foreach (var t in Archive.World.Timeline)
             {
-                <tr><td>@t.Era</td><td>@t.Event</td></tr>
+                <tr><td class="wt-era">@t.Era</td><td>@t.Event</td></tr>
             }
         </table>
     </section>

@@ -64,7 +64,7 @@
 | 刻印 | 82 套 | `sigils.json` |
 | 权钥 / 钥从 | 84 件 / 84 名 | `functors.json` |
 | 官方档案文献 | 157 篇 | `lore_archives.json` |
-| 世界观 | 六大神系、76 条设定名词、7 条世界线事件 | `world.json` |
+| 世界观 | 六大神系、76 条设定名词、25 条世界线事件 | `world.json` |
 | 原声音乐 | BGM 514 首；音乐专辑 38 张 / 477 首曲目 | `bgm.json`、`music_albums.json` |
 | 头像 | 476 个（账号头像选择） | `avatars.json` |
 | 版本记录 | 47 个版本（官方 BBS 抓取） | `bbs_versions.json` |
