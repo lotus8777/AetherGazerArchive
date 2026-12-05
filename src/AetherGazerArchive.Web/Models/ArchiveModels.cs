@@ -373,3 +373,77 @@ public sealed class GameItem
     public string Desc { get; set; } = "";
     public string Icon { get; set; } = "";
 }
+
+public sealed class EnemySkill
+{
+    public string Name { get; set; } = "";
+    public string Desc { get; set; } = "";
+}
+
+public sealed class EnemyItem
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public int RaceId { get; set; }
+    public string RaceName { get; set; } = "";
+    public int TypeId { get; set; }
+    public string TypeName { get; set; } = "";
+    public string Desc { get; set; } = "";
+    public List<string> Information { get; set; } = [];
+    public List<EnemySkill> Skills { get; set; } = [];
+    public string Image { get; set; } = "";
+}
+
+public sealed class ServantItem
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public int Rare { get; set; }
+    public string Faction { get; set; } = "";
+    public string Desc { get; set; } = "";
+    public string EffectDesc { get; set; } = "";
+    public string Story { get; set; } = "";
+    public string ModifierSlug { get; set; } = "";
+    public string ModifierName { get; set; } = "";
+    public string Image { get; set; } = "";
+}
+
+public sealed class ComboHeroRef
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public string Slug { get; set; } = "";
+    public string Portrait { get; set; } = "";
+}
+
+public sealed class ComboSkillItem
+{
+    public int Id { get; set; }
+    public int SkillId { get; set; }
+    public string Name { get; set; } = "";
+    public string Desc { get; set; } = "";
+    public List<ComboHeroRef> Heroes { get; set; } = [];
+    public string Icon { get; set; } = "";
+}
+
+public sealed class ChatEmojiItem
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public int CategoryId { get; set; }
+    public string CategoryName { get; set; } = "";
+    public string Desc { get; set; } = "";
+    public string Image { get; set; } = "";
+}
+
+public sealed class SpecialLetterItem
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = "";
+    public string Sender { get; set; } = "";
+    public string SendDate { get; set; } = "";
+    public int HeroId { get; set; }
+    public string ModifierSlug { get; set; } = "";
+    public string Avatar { get; set; } = "";
+    public string Content { get; set; } = "";
+}

@@ -1,0 +1,239 @@
+@page "/enemies"
+@rendermode InteractiveServer
+@inject ArchiveDataService Archive
+
+<PageTitle>视骸图鉴 · 深空之眼档案馆</PageTitle>
+
+<div class="sec-head">
+    <div class="sec-head-main">
+        <span class="sec-code">HOSTILE ARCHIVE / VISBANE</span>
+        <h2>视骸与首领图鉴</h2>
+    </div>
+    <span class="sec-note">TOTAL @Archive.Enemies.Count RECORDS</span>
+</div>
+
+@{
+    var filtered = FilteredEnemies;
+    var totalPages = Math.Max(1, (int)Math.Ceiling(filtered.Count / (double)PageSize));
+    var safePage = Math.Clamp(CurrentPage, 1, totalPages);
+    var pageItems = filtered.Skip((safePage - 1) * PageSize).Take(PageSize).ToList();
+}
+
+<div class="mod-layout">
+    @if (IsDrawerOpen)
+    {
+        <div class="mod-drawer-backdrop" @onclick="() => IsDrawerOpen = false"></div>
+    }
+
+    <aside class="mod-sidebar @(IsDrawerOpen ? "open" : "")" aria-label="筛选视骸图鉴">
+        <div class="mod-sb-head">
+            <div class="mod-sb-title">
+                <span class="sec-code">FILTER INDEX</span>
+                <strong>筛选档案</strong>
+            </div>
+            <div class="mod-sb-actions">
+                @if (!string.IsNullOrEmpty(SelType) || !string.IsNullOrEmpty(SelRace) || !string.IsNullOrWhiteSpace(Query))
+                {
+                    <button type="button" class="mod-clear-btn" @onclick="ResetFilters">清除</button>
+                }
+                <button type="button" class="mod-sb-close" @onclick="() => IsDrawerOpen = false">✕</button>
+            </div>
+        </div>
+
+        <div class="mod-filter-groups">
+            <div class="mod-filter-group">
+                <div class="mfg-label">危险等级</div>
+                <div class="ft-opts">
+                    @foreach (var t in Types)
+                    {
+                        var val = t;
+                        var cnt = Archive.Enemies.Count(e => e.TypeName == val);
+                        <button type="button" class="ft-btn @(SelType == val ? "on" : "")" @onclick="@(() => ToggleType(val))">
+                            @val <span class="vid-ft-cnt">@cnt</span>
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="mod-filter-group">
+                <div class="mfg-label">势力分类</div>
+                <div class="ft-opts">
+                    @foreach (var r in Races)
+                    {
+                        var val = r;
+                        var cnt = Archive.Enemies.Count(e => e.RaceName == val);
+                        <button type="button" class="ft-btn @(SelRace == val ? "on" : "")" @onclick="@(() => ToggleRace(val))">
+                            @val <span class="vid-ft-cnt">@cnt</span>
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="mod-sb-foot">
+            <button type="button" class="btn-primary" style="width:100%;justify-content:center" @onclick="() => IsDrawerOpen = false">
+                完成 · 查看 @filtered.Count 项
+            </button>
+        </div>
+    </aside>
+
+    <div class="mod-main">
+        <div class="list-toolbar">
+            <div class="lt-left">
+                <button type="button" class="mod-drawer-toggle" @onclick="() => IsDrawerOpen = true">
+                    <span>筛选</span>
+                </button>
+                <input type="search" id="q" placeholder="搜索敌对名称、生态档案或技能…" value="@Query" @oninput="OnQueryInput" />
+            </div>
+            <span class="count">共 @filtered.Count / @Archive.Enemies.Count 条</span>
+        </div>
+
+        @if (pageItems.Count == 0)
+        {
+            <div class="ach-empty">没有找到匹配的视骸档案。</div>
+        }
+        else
+        {
+            <div class="enemy-grid">
+                @foreach (var en in pageItems)
+                {
+                    <button type="button" class="enemy-card type-@en.TypeId" @onclick="@(() => Selected = en)">
+                        <div class="enemy-stage">
+                            <span class="item-id-tag">#@en.Id</span>
+                            <span class="enemy-type-tag">@en.TypeName</span>
+                            @if (!string.IsNullOrEmpty(en.Image))
+                            {
+                                <img loading="lazy" src="/@en.Image" alt="@en.Name" />
+                            }
+                            else
+                            {
+                                <span class="item-fb">@(string.IsNullOrEmpty(en.Name) ? "◈" : en.Name[..1])</span>
+                            }
+                        </div>
+                        <div class="enemy-body">
+                            <div class="enemy-title-row">
+                                <span class="enemy-name">@en.Name</span>
+                                <span class="item-cat-pill">@en.RaceName</span>
+                            </div>
+                            <div class="item-desc">@(string.IsNullOrEmpty(en.Desc) ? (en.Information.FirstOrDefault() ?? "暂无档案描述") : en.Desc)</div>
+                        </div>
+                    </button>
+                }
+            </div>
+
+            @if (totalPages > 1)
+            {
+                <div class="item-pager" style="margin-top:16px">
+                    <button type="button" disabled="@(safePage <= 1)" @onclick="@(() => CurrentPage = 1)">首页</button>
+                    <button type="button" disabled="@(safePage <= 1)" @onclick="@(() => CurrentPage--)">上一页</button>
+                    <span>第 @safePage / @totalPages 页</span>
+                    <button type="button" disabled="@(safePage >= totalPages)" @onclick="@(() => CurrentPage++)">下一页</button>
+                    <button type="button" disabled="@(safePage >= totalPages)" @onclick="@(() => CurrentPage = totalPages)">末页</button>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@if (Selected is not null)
+{
+    <div class="item-modal-backdrop" @onclick="@(() => Selected = null)">
+        <div class="item-modal enemy-modal" @onclick:stopPropagation="true">
+            <div class="item-modal-head">
+                <div class="item-modal-icon">
+                    @if (!string.IsNullOrEmpty(Selected.Image))
+                    {
+                        <img src="/@Selected.Image" alt="@Selected.Name" />
+                    }
+                    else
+                    {
+                        <span class="item-fb">@Selected.Name[..1]</span>
+                    }
+                </div>
+                <div class="item-modal-meta">
+                    <h3>@Selected.Name</h3>
+                    <div class="item-modal-tags">
+                        <span class="item-cat-pill">@Selected.TypeName</span>
+                        <span class="item-cat-pill">@Selected.RaceName</span>
+                        <span>ID: @Selected.Id</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="enemy-modal-scroll">
+                @if (!string.IsNullOrEmpty(Selected.Desc))
+                {
+                    <div class="enemy-sec-label">基础档案</div>
+                    <div class="item-modal-desc">@Selected.Desc</div>
+                }
+                @if (Selected.Information.Count > 0)
+                {
+                    <div class="enemy-sec-label">调查情报</div>
+                    @foreach (var info in Selected.Information)
+                    {
+                        <div class="item-modal-desc" style="margin-bottom:8px">@info</div>
+                    }
+                }
+                @if (Selected.Skills.Count > 0)
+                {
+                    <div class="enemy-sec-label">战斗机制与技能（@Selected.Skills.Count）</div>
+                    <div class="enemy-skill-list">
+                        @foreach (var sk in Selected.Skills)
+                        {
+                            <div class="enemy-skill-item">
+                                <strong>@sk.Name</strong>
+                                <p>@sk.Desc</p>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+            <button type="button" class="item-modal-close" @onclick="@(() => Selected = null)">关闭</button>
+        </div>
+    </div>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "q")] public string? QParam { get; set; }
+    private const int PageSize = 24;
+
+    private string SelType { get; set; } = "";
+    private string SelRace { get; set; } = "";
+    private string Query { get; set; } = "";
+    private int CurrentPage { get; set; } = 1;
+    private bool IsDrawerOpen { get; set; }
+    private EnemyItem? Selected { get; set; }
+
+    private IReadOnlyList<string> Types => Archive.Enemies.Select(e => e.TypeName).Distinct().ToList();
+    private IReadOnlyList<string> Races => Archive.Enemies.Select(e => e.RaceName).Distinct().ToList();
+
+    private List<EnemyItem> FilteredEnemies
+    {
+        get
+        {
+            IEnumerable<EnemyItem> q = Archive.Enemies;
+            if (!string.IsNullOrEmpty(SelType)) q = q.Where(e => e.TypeName == SelType);
+            if (!string.IsNullOrEmpty(SelRace)) q = q.Where(e => e.RaceName == SelRace);
+            if (!string.IsNullOrWhiteSpace(Query))
+            {
+                var s = Query.Trim();
+                q = q.Where(e =>
+                    e.Name.Contains(s, StringComparison.OrdinalIgnoreCase) ||
+                    e.Desc.Contains(s, StringComparison.OrdinalIgnoreCase) ||
+                    e.Information.Any(i => i.Contains(s, StringComparison.OrdinalIgnoreCase)) ||
+                    e.Skills.Any(sk => sk.Name.Contains(s, StringComparison.OrdinalIgnoreCase)));
+            }
+            return q.OrderByDescending(e => e.TypeId).ThenBy(e => e.Id).ToList();
+        }
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (!string.IsNullOrWhiteSpace(QParam)) Query = QParam.Trim();
+    }
+
+    private void ToggleType(string val) { SelType = SelType == val ? "" : val; CurrentPage = 1; }
+    private void ToggleRace(string val) { SelRace = SelRace == val ? "" : val; CurrentPage = 1; }
+    private void OnQueryInput(ChangeEventArgs e) { Query = e.Value?.ToString() ?? ""; CurrentPage = 1; }
+    private void ResetFilters() { SelType = ""; SelRace = ""; Query = ""; CurrentPage = 1; }
+}

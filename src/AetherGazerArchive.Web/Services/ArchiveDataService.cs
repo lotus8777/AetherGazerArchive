@@ -30,6 +30,11 @@ public sealed class ArchiveDataService
     public IReadOnlyList<DecorationCategory> DecorationCategories { get; }
     public IReadOnlyList<DecorationItem> Decorations { get; }
     public IReadOnlyList<GameItem> Items { get; }
+    public IReadOnlyList<EnemyItem> Enemies { get; }
+    public IReadOnlyList<ServantItem> Servants { get; }
+    public IReadOnlyList<ComboSkillItem> ComboSkills { get; }
+    public IReadOnlyList<ChatEmojiItem> ChatEmojis { get; }
+    public IReadOnlyList<SpecialLetterItem> SpecialLetters { get; }
 
     public ArchiveDataService(IWebHostEnvironment env, IConfiguration config)
     {
@@ -80,6 +85,11 @@ public sealed class ArchiveDataService
         DecorationCategories = LoadDecorationCategories(conn);
         Decorations = LoadDecorations(conn);
         Items = LoadItems(conn);
+        Enemies = LoadEnemies(conn);
+        Servants = LoadServants(conn);
+        ComboSkills = LoadComboSkills(conn);
+        ChatEmojis = LoadChatEmojis(conn);
+        SpecialLetters = LoadSpecialLetters(conn);
 
         _modifierBySlug = Modifiers.ToDictionary(m => m.Slug, StringComparer.OrdinalIgnoreCase);
         _chapterById = StoryChapters.ToDictionary(c => c.Id);
@@ -203,6 +213,59 @@ public sealed class ArchiveDataService
             {
                 var sub = string.IsNullOrEmpty(it.Desc) ? it.CategoryName : $"{it.CategoryName} · {(it.Desc.Length > 40 ? it.Desc[..40] + "…" : it.Desc)}";
                 results.Add(new("道具", it.Name, sub, $"/items?cat={it.Category}&q={Uri.EscapeDataString(it.Name)}", string.IsNullOrEmpty(it.Icon) ? null : $"/{it.Icon}"));
+                if (results.Count >= limit) return results;
+            }
+        }
+
+        foreach (var en in Enemies)
+        {
+            if (en.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                en.Desc.Contains(q, StringComparison.OrdinalIgnoreCase))
+            {
+                results.Add(new("视骸", en.Name, $"{en.RaceName} · {en.TypeName}", $"/enemies?q={Uri.EscapeDataString(en.Name)}", string.IsNullOrEmpty(en.Image) ? null : $"/{en.Image}"));
+                if (results.Count >= limit) return results;
+            }
+        }
+
+        foreach (var sv in Servants)
+        {
+            if (sv.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                sv.EffectDesc.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                sv.ModifierName.Contains(q, StringComparison.OrdinalIgnoreCase))
+            {
+                var sub = string.IsNullOrEmpty(sv.ModifierName) ? $"{sv.Rare}★ · {sv.Faction}" : $"{sv.Rare}★ · {sv.ModifierName}";
+                results.Add(new("钥从", sv.Name, sub, $"/keyfroms?q={Uri.EscapeDataString(sv.Name)}", string.IsNullOrEmpty(sv.Image) ? null : $"/{sv.Image}"));
+                if (results.Count >= limit) return results;
+            }
+        }
+
+        foreach (var cb in ComboSkills)
+        {
+            if (cb.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                cb.Desc.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                cb.Heroes.Any(h => h.Name.Contains(q, StringComparison.OrdinalIgnoreCase)))
+            {
+                var hnames = string.Join(" × ", cb.Heroes.Select(h => h.Name));
+                results.Add(new("连携", cb.Name, hnames, $"/combos?q={Uri.EscapeDataString(cb.Name)}", string.IsNullOrEmpty(cb.Icon) ? null : $"/{cb.Icon}"));
+                if (results.Count >= limit) return results;
+            }
+        }
+
+        foreach (var em in ChatEmojis)
+        {
+            if (em.Name.Contains(q, StringComparison.OrdinalIgnoreCase))
+            {
+                results.Add(new("表情", em.Name, em.CategoryName, $"/emojis?q={Uri.EscapeDataString(em.Name)}", string.IsNullOrEmpty(em.Image) ? null : $"/{em.Image}"));
+                if (results.Count >= limit) return results;
+            }
+        }
+
+        foreach (var lt in SpecialLetters)
+        {
+            if (lt.Title.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                lt.Sender.Contains(q, StringComparison.OrdinalIgnoreCase))
+            {
+                results.Add(new("信件", lt.Title, $"{lt.Sender} · {lt.SendDate}", $"/letters?q={Uri.EscapeDataString(lt.Title)}", string.IsNullOrEmpty(lt.Avatar) ? null : $"/{lt.Avatar}"));
                 if (results.Count >= limit) return results;
             }
         }
@@ -832,6 +895,113 @@ public sealed class ArchiveDataService
                 Rare = r.GetInt32(4),
                 Desc = Str(r, 5),
                 Icon = Str(r, 6)
+            });
+    }
+
+    private static List<EnemyItem> LoadEnemies(SqliteConnection conn)
+    {
+        using var chk = conn.CreateCommand();
+        chk.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='Enemies' LIMIT 1";
+        if (chk.ExecuteScalar() is null) return [];
+
+        var opts = new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        return ReadList(conn,
+            "SELECT Id, Name, RaceId, RaceName, TypeId, TypeName, Desc, InformationJson, SkillsJson, Image FROM Enemies ORDER BY SortOrder",
+            r => new EnemyItem
+            {
+                Id = r.GetInt32(0),
+                Name = Str(r, 1),
+                RaceId = r.GetInt32(2),
+                RaceName = Str(r, 3),
+                TypeId = r.GetInt32(4),
+                TypeName = Str(r, 5),
+                Desc = Str(r, 6),
+                Information = System.Text.Json.JsonSerializer.Deserialize<List<string>>(Str(r, 7), opts) ?? [],
+                Skills = System.Text.Json.JsonSerializer.Deserialize<List<EnemySkill>>(Str(r, 8), opts) ?? [],
+                Image = Str(r, 9)
+            });
+    }
+
+    private static List<ServantItem> LoadServants(SqliteConnection conn)
+    {
+        using var chk = conn.CreateCommand();
+        chk.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='Servants' LIMIT 1";
+        if (chk.ExecuteScalar() is null) return [];
+
+        return ReadList(conn,
+            "SELECT Id, Name, Rare, Faction, Desc, EffectDesc, Story, ModifierSlug, ModifierName, Image FROM Servants ORDER BY SortOrder",
+            r => new ServantItem
+            {
+                Id = r.GetInt32(0),
+                Name = Str(r, 1),
+                Rare = r.GetInt32(2),
+                Faction = Str(r, 3),
+                Desc = Str(r, 4),
+                EffectDesc = Str(r, 5),
+                Story = Str(r, 6),
+                ModifierSlug = Str(r, 7),
+                ModifierName = Str(r, 8),
+                Image = Str(r, 9)
+            });
+    }
+
+    private static List<ComboSkillItem> LoadComboSkills(SqliteConnection conn)
+    {
+        using var chk = conn.CreateCommand();
+        chk.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='ComboSkills' LIMIT 1";
+        if (chk.ExecuteScalar() is null) return [];
+
+        var opts = new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        return ReadList(conn,
+            "SELECT Id, SkillId, Name, Desc, HeroesJson, Icon FROM ComboSkills ORDER BY SortOrder",
+            r => new ComboSkillItem
+            {
+                Id = r.GetInt32(0),
+                SkillId = r.GetInt32(1),
+                Name = Str(r, 2),
+                Desc = Str(r, 3),
+                Heroes = System.Text.Json.JsonSerializer.Deserialize<List<ComboHeroRef>>(Str(r, 4), opts) ?? [],
+                Icon = Str(r, 5)
+            });
+    }
+
+    private static List<ChatEmojiItem> LoadChatEmojis(SqliteConnection conn)
+    {
+        using var chk = conn.CreateCommand();
+        chk.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='ChatEmojis' LIMIT 1";
+        if (chk.ExecuteScalar() is null) return [];
+
+        return ReadList(conn,
+            "SELECT Id, Name, CategoryId, CategoryName, Desc, Image FROM ChatEmojis ORDER BY SortOrder",
+            r => new ChatEmojiItem
+            {
+                Id = r.GetInt32(0),
+                Name = Str(r, 1),
+                CategoryId = r.GetInt32(2),
+                CategoryName = Str(r, 3),
+                Desc = Str(r, 4),
+                Image = Str(r, 5)
+            });
+    }
+
+    private static List<SpecialLetterItem> LoadSpecialLetters(SqliteConnection conn)
+    {
+        using var chk = conn.CreateCommand();
+        chk.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='SpecialLetters' LIMIT 1";
+        if (chk.ExecuteScalar() is null) return [];
+
+        return ReadList(conn,
+            "SELECT Id, Title, Sender, SendDate, HeroId, ModifierSlug, Avatar, Content FROM SpecialLetters ORDER BY SortOrder",
+            r => new SpecialLetterItem
+            {
+                Id = r.GetInt32(0),
+                Title = Str(r, 1),
+                Sender = Str(r, 2),
+                SendDate = Str(r, 3),
+                HeroId = r.GetInt32(4),
+                ModifierSlug = Str(r, 5),
+                Avatar = Str(r, 6),
+                Content = Str(r, 7)
             });
     }
 }

@@ -1,71 +1,238 @@
 @page "/keyfroms"
+@rendermode InteractiveServer
 @inject ArchiveDataService Archive
 
 <PageTitle>钥从图鉴 · 深空之眼档案馆</PageTitle>
 
-<div class="page-panels">
-    <section class="panel on" id="all">
-        <h2>全部钥从</h2>
-        <p class="count">共 @Archive.Functors.Count 名修正者专属钥从</p>
-        <div class="equip-grid" data-paginate="18">
-            @foreach (var item in Archive.Functors)
-            {
-                @RenderCard(item)
-            }
-        </div>
-    </section>
-
-    @foreach (var f in Factions)
-    {
-        var list = Archive.Functors.Where(x => x.Faction == f).ToList();
-        <section class="panel" id="@f">
-            <h2>@f · 钥从</h2>
-            <p class="count">共 @list.Count 名</p>
-            <div class="equip-grid" data-paginate="18">
-                @foreach (var item in list)
-                {
-                    @RenderCard(item)
-                }
-            </div>
-        </section>
-    }
+<div class="sec-head">
+    <div class="sec-head-main">
+        <span class="sec-code">SERVANT ARCHIVE / KEYFROMS</span>
+        <h2>全量钥从图鉴</h2>
+    </div>
+    <span class="sec-note">TOTAL @Archive.Servants.Count RECORDS</span>
 </div>
 
-@code {
-    private static readonly string[] Factions = ["奥山", "尼罗", "真樱", "圣树", "众星", "天垣"];
+@{
+    var filtered = FilteredServants;
+    var totalPages = Math.Max(1, (int)Math.Ceiling(filtered.Count / (double)PageSize));
+    var safePage = Math.Clamp(CurrentPage, 1, totalPages);
+    var pageItems = filtered.Skip((safePage - 1) * PageSize).Take(PageSize).ToList();
+}
 
-    private static RenderFragment RenderCard(FunctorItem item) => __builder =>
+<div class="mod-layout">
+    @if (IsDrawerOpen)
     {
-        var fIcon = ArchiveDataService.GetFactionIcon(item.Faction);
-        <article class="equip-card keyfrom-card">
-            <div class="keyfrom-art-box">
-                <img class="keyfrom-art-img" loading="lazy" src="/@item.KeyfromIcon?v=2" alt="@item.KeyfromName" />
+        <div class="mod-drawer-backdrop" @onclick="() => IsDrawerOpen = false"></div>
+    }
+
+    <aside class="mod-sidebar @(IsDrawerOpen ? "open" : "")" aria-label="筛选钥从图鉴">
+        <div class="mod-sb-head">
+            <div class="mod-sb-title">
+                <span class="sec-code">FILTER INDEX</span>
+                <strong>筛选钥从</strong>
             </div>
-            <div class="equip-body">
-                <div class="equip-title">@item.KeyfromName</div>
-                <div class="equip-meta">
-                    <span class="equip-faction">
-                        @if (!string.IsNullOrEmpty(fIcon))
-                        {
-                            <img class="ic" src="/@fIcon" alt="" />
-                        }
-                        @item.Faction
-                    </span>
-                    <span>·</span>
-                    <a href="/modifiers/@item.ModifierSlug?tab=keyfrom">@item.ModifierName</a>
+            <div class="mod-sb-actions">
+                @if (SelRare != 0 || !string.IsNullOrEmpty(SelFaction) || !string.IsNullOrEmpty(SelKind) || !string.IsNullOrWhiteSpace(Query))
+                {
+                    <button type="button" class="mod-clear-btn" @onclick="ResetFilters">清除</button>
+                }
+                <button type="button" class="mod-sb-close" @onclick="() => IsDrawerOpen = false">✕</button>
+            </div>
+        </div>
+
+        <div class="mod-filter-groups">
+            <div class="mod-filter-group">
+                <div class="mfg-label">稀有度</div>
+                <div class="ft-opts">
+                    @foreach (var r in new[] { 5, 4, 3 })
+                    {
+                        var rare = r;
+                        var cnt = Archive.Servants.Count(s => s.Rare == rare);
+                        <button type="button" class="ft-btn @(SelRare == rare ? "on" : "")" @onclick="@(() => ToggleRare(rare))">
+                            @($"{rare}★") <span class="vid-ft-cnt">@cnt</span>
+                        </button>
+                    }
                 </div>
-                @if (!string.IsNullOrEmpty(item.KeyfromDesc))
+            </div>
+
+            <div class="mod-filter-group">
+                <div class="mfg-label">阵营神系</div>
+                <div class="ft-opts">
+                    @foreach (var f in Factions)
+                    {
+                        var val = f;
+                        var icon = ArchiveDataService.GetFactionIcon(val);
+                        <button type="button" class="ft-btn @(SelFaction == val ? "on" : "")" @onclick="@(() => ToggleFaction(val))">
+                            @if (!string.IsNullOrEmpty(icon))
+                            {
+                                <img class="ic" src="/@icon" alt="" />
+                            }
+                            @val
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="mod-filter-group">
+                <div class="mfg-label">钥从类型</div>
+                <div class="ft-opts">
+                    <button type="button" class="ft-btn @(SelKind == "exclusive" ? "on" : "")" @onclick="@(() => ToggleKind("exclusive"))">修正者专属</button>
+                    <button type="button" class="ft-btn @(SelKind == "general" ? "on" : "")" @onclick="@(() => ToggleKind("general"))">通用钥从</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="mod-main">
+        <div class="list-toolbar">
+            <div class="lt-left">
+                <button type="button" class="mod-drawer-toggle" @onclick="() => IsDrawerOpen = true"><span>筛选</span></button>
+                <input type="search" id="q" placeholder="搜索钥从名称、效果、故事或契约修正者…" value="@Query" @oninput="OnQueryInput" />
+            </div>
+            <span class="count">共 @filtered.Count / @Archive.Servants.Count 枚钥从</span>
+        </div>
+
+        @if (pageItems.Count == 0)
+        {
+            <div class="ach-empty">没有找到匹配的钥从。</div>
+        }
+        else
+        {
+            <div class="equip-grid">
+                @foreach (var sv in pageItems)
                 {
-                    <div class="equip-quote">@item.KeyfromDesc</div>
-                }
-                @if (!string.IsNullOrEmpty(item.KeyfromStory))
-                {
-                    <details class="equip-story">
-                        <summary>钥从背景故事</summary>
-                        <div class="equip-story-body">@item.KeyfromStory</div>
-                    </details>
+                    var fIcon = ArchiveDataService.GetFactionIcon(sv.Faction);
+                    <article class="equip-card keyfrom-card" style="cursor:pointer" @onclick="@(() => Selected = sv)">
+                        <div class="keyfrom-art-box">
+                            <span class="item-id-tag">#@sv.Id</span>
+                            <span class="item-rare-tag">@($"{sv.Rare}★")</span>
+                            @if (!string.IsNullOrEmpty(sv.Image))
+                            {
+                                <img class="keyfrom-art-img" loading="lazy" src="/@sv.Image" alt="@sv.Name" />
+                            }
+                        </div>
+                        <div class="equip-body">
+                            <div class="equip-title">@sv.Name</div>
+                            <div class="equip-sub">
+                                @if (!string.IsNullOrEmpty(fIcon))
+                                {
+                                    <img class="ic" src="/@fIcon" alt="" />
+                                }
+                                <span>@sv.Faction</span>
+                                @if (!string.IsNullOrEmpty(sv.ModifierName))
+                                {
+                                    <span>·</span>
+                                    <a href="/modifiers/@sv.ModifierSlug" @onclick:stopPropagation="true">@sv.ModifierName</a>
+                                }
+                            </div>
+                            <div class="item-desc" style="margin-top:6px">@(string.IsNullOrEmpty(sv.EffectDesc) ? sv.Desc : sv.EffectDesc)</div>
+                        </div>
+                    </article>
                 }
             </div>
-        </article>
-    };
+
+            @if (totalPages > 1)
+            {
+                <div class="item-pager" style="margin-top:16px">
+                    <button type="button" disabled="@(safePage <= 1)" @onclick="@(() => CurrentPage = 1)">首页</button>
+                    <button type="button" disabled="@(safePage <= 1)" @onclick="@(() => CurrentPage--)">上一页</button>
+                    <span>第 @safePage / @totalPages 页</span>
+                    <button type="button" disabled="@(safePage >= totalPages)" @onclick="@(() => CurrentPage++)">下一页</button>
+                    <button type="button" disabled="@(safePage >= totalPages)" @onclick="@(() => CurrentPage = totalPages)">末页</button>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@if (Selected is not null)
+{
+    <div class="item-modal-backdrop" @onclick="@(() => Selected = null)">
+        <div class="item-modal enemy-modal" @onclick:stopPropagation="true">
+            <div class="item-modal-head">
+                <div class="item-modal-icon">
+                    @if (!string.IsNullOrEmpty(Selected.Image))
+                    {
+                        <img src="/@Selected.Image" alt="@Selected.Name" />
+                    }
+                </div>
+                <div class="item-modal-meta">
+                    <h3>@Selected.Name</h3>
+                    <div class="item-modal-tags">
+                        <span class="item-cat-pill">@($"{Selected.Rare}★")</span>
+                        <span class="item-cat-pill">@Selected.Faction</span>
+                        @if (!string.IsNullOrEmpty(Selected.ModifierSlug))
+                        {
+                            <a href="/modifiers/@Selected.ModifierSlug" style="color:var(--cyan);font-weight:700">专属契约：@Selected.ModifierName →</a>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="enemy-modal-scroll">
+                @if (!string.IsNullOrEmpty(Selected.EffectDesc))
+                {
+                    <div class="enemy-sec-label">钥从效果（1~5+2阶）</div>
+                    <div class="item-modal-desc" style="margin-bottom:10px">@Selected.EffectDesc</div>
+                }
+                @if (!string.IsNullOrEmpty(Selected.Desc))
+                {
+                    <div class="enemy-sec-label">简介</div>
+                    <div class="item-modal-desc" style="margin-bottom:10px">@Selected.Desc</div>
+                }
+                @if (!string.IsNullOrEmpty(Selected.Story))
+                {
+                    <div class="enemy-sec-label">钥从故事</div>
+                    <div class="item-modal-desc">@Selected.Story</div>
+                }
+            </div>
+            <button type="button" class="item-modal-close" @onclick="@(() => Selected = null)">关闭</button>
+        </div>
+    </div>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "q")] public string? QParam { get; set; }
+    private const int PageSize = 24;
+    private static readonly string[] Factions = ["奥山", "尼罗", "真樱", "圣树", "众星", "天垣", "通用"];
+
+    private int SelRare { get; set; }
+    private string SelFaction { get; set; } = "";
+    private string SelKind { get; set; } = "";
+    private string Query { get; set; } = "";
+    private int CurrentPage { get; set; } = 1;
+    private bool IsDrawerOpen { get; set; }
+    private ServantItem? Selected { get; set; }
+
+    private List<ServantItem> FilteredServants
+    {
+        get
+        {
+            IEnumerable<ServantItem> q = Archive.Servants;
+            if (SelRare > 0) q = q.Where(s => s.Rare == SelRare);
+            if (!string.IsNullOrEmpty(SelFaction)) q = q.Where(s => s.Faction == SelFaction);
+            if (SelKind == "exclusive") q = q.Where(s => !string.IsNullOrEmpty(s.ModifierSlug));
+            else if (SelKind == "general") q = q.Where(s => string.IsNullOrEmpty(s.ModifierSlug));
+            if (!string.IsNullOrWhiteSpace(Query))
+            {
+                var s = Query.Trim();
+                q = q.Where(x =>
+                    x.Name.Contains(s, StringComparison.OrdinalIgnoreCase) ||
+                    x.EffectDesc.Contains(s, StringComparison.OrdinalIgnoreCase) ||
+                    x.Story.Contains(s, StringComparison.OrdinalIgnoreCase) ||
+                    x.ModifierName.Contains(s, StringComparison.OrdinalIgnoreCase));
+            }
+            return q.ToList();
+        }
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (!string.IsNullOrWhiteSpace(QParam)) Query = QParam.Trim();
+    }
+
+    private void ToggleRare(int r) { SelRare = SelRare == r ? 0 : r; CurrentPage = 1; }
+    private void ToggleFaction(string f) { SelFaction = SelFaction == f ? "" : f; CurrentPage = 1; }
+    private void ToggleKind(string k) { SelKind = SelKind == k ? "" : k; CurrentPage = 1; }
+    private void OnQueryInput(ChangeEventArgs e) { Query = e.Value?.ToString() ?? ""; CurrentPage = 1; }
+    private void ResetFilters() { SelRare = 0; SelFaction = ""; SelKind = ""; Query = ""; CurrentPage = 1; }
 }

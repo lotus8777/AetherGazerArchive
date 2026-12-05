@@ -1,0 +1,1799 @@
+[
+  {
+    "id": 1,
+    "skillId": 1027208,
+    "name": "极川冰原",
+    "desc": "低吹雪·利维坦与寒霜之牙·维达尔的连携奥义。\n低吹雪·利维坦造成500%+12.821%×自身奥义等级攻击力的冰属性伤害；对全场敌人附加冰冻状态，持续5秒。\n寒霜之牙·维达尔造成600%+15.385%×自身奥义等级攻击力的冰属性伤害；命中时对敌人附加冰属性抗性降低30%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1027,
+        "name": "低吹雪·利维坦",
+        "slug": "dichuixue-liweitan",
+        "portrait": "images/dichuixue-liweitan/0.webp"
+      },
+      {
+        "id": 1080,
+        "name": "寒霜之牙·维达尔",
+        "slug": "hanshuangzhiya-weidaer",
+        "portrait": "images/hanshuangzhiya-weidaer/0.webp"
+      }
+    ],
+    "icon": "images/combos/1027208.webp"
+  },
+  {
+    "id": 2,
+    "skillId": 1011208,
+    "name": "异奏同心",
+    "desc": "朝约·薇儿丹蒂与雏心·奥西里斯的连携奥义。\n朝约·薇儿丹蒂造成600~1020%+15.385~26.151%×自身奥义等级攻击力的物理属性伤害；全队伍该次连携奥义的修正系数提高200%。\n雏心·奥西里斯造成600~1020%+15.385~26.151%×自身奥义等级攻击力的物理属性伤害；命中后恢复全队伍自身25%攻击力的生命值。",
+    "heroes": [
+      {
+        "id": 1084,
+        "name": "朝约·薇儿丹蒂",
+        "slug": "chaoyue-weierdandi",
+        "portrait": "images/chaoyue-weierdandi/0.webp"
+      },
+      {
+        "id": 1011,
+        "name": "雏心·奥西里斯",
+        "slug": "chuxin-aoxilisi",
+        "portrait": "images/chuxin-aoxilisi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1011208.webp"
+  },
+  {
+    "id": 3,
+    "skillId": 1037208,
+    "name": "月面陨击兔",
+    "desc": "早樱·大国主与夜之寄生·霍德尔的连携奥义。\n早樱·大国主造成840~1428%+21.538~36.616%×自身奥义等级攻击力的物理属性伤害；命中后全队伍重置技能三的冷却时间。\n夜之寄生·霍德尔造成840~1428%+21.538~36.616%×自身奥义等级攻击力的暗属性伤害；施放时全队伍获得30点怒气；命中时全队伍伤害提高，数值等同于自身被动效果提供的伤害提高的上限，持续12秒。",
+    "heroes": [
+      {
+        "id": 1066,
+        "name": "早樱·大国主",
+        "slug": "zaoying-daguozhu",
+        "portrait": "images/zaoying-daguozhu/0.webp"
+      },
+      {
+        "id": 1037,
+        "name": "夜之寄生·霍德尔",
+        "slug": "yezhijisheng-huodeer",
+        "portrait": "images/yezhijisheng-huodeer/0.webp"
+      }
+    ],
+    "icon": "images/combos/1037208.webp"
+  },
+  {
+    "id": 4,
+    "skillId": 1093208,
+    "name": "弥月降樱",
+    "desc": "朔望·月读与觅影·国常立的连携奥义。\n朔望·月读造成360~612%+9.231~15.699%×自身奥义等级攻击力的暗属性伤害；命中后全队伍获得30点神能，对命中的敌人附加衰变状态，持续10秒。\n衰变：每3秒附加78%+2%×自身奥义等级攻击力的暗属性伤害，持续10秒。\n觅影·国常立造成1000~1700%+25.641~43.589%×平均技能等级的攻击力的物理属性伤害；命中时对敌人附加物理、火属性、雷属性和风属性抗性降低30%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1099,
+        "name": "朔望·月读",
+        "slug": "shuowang-yuedu",
+        "portrait": "images/shuowang-yuedu/0.webp"
+      },
+      {
+        "id": 1093,
+        "name": "觅影·国常立",
+        "slug": "miying-guochangli",
+        "portrait": "images/miying-guochangli/0.webp"
+      }
+    ],
+    "icon": "images/combos/1093208.webp"
+  },
+  {
+    "id": 5,
+    "skillId": 1039208,
+    "name": "三色协奏",
+    "desc": "朝约·薇儿丹蒂、追炎·前鬼坊天狗与潮音·波塞冬的连携奥义。\n朝约·薇儿丹蒂造成450~772%+11.538~19.798%×自身奥义等级攻击力的物理属性伤害；全队伍该次连携奥义的修正系数提高200%。\n追炎·前鬼坊天狗造成360~612%+9.231~15.699%×自身奥义等级攻击力的物理属性伤害；命中后全队伍恢复满值机制值。\n潮音·波塞冬造成360~612%+9.231~15.699%×自身奥义等级攻击力的水属性伤害；恢复全队60%+2%×自身奥义等级攻击力的生命值，生命值上限提高10%，该效果最多可叠加3层。",
+    "heroes": [
+      {
+        "id": 1084,
+        "name": "朝约·薇儿丹蒂",
+        "slug": "chaoyue-weierdandi",
+        "portrait": "images/chaoyue-weierdandi/0.webp"
+      },
+      {
+        "id": 1148,
+        "name": "追炎·前鬼坊天狗",
+        "slug": "zhuiyan-qiangui-fang-tiangou",
+        "portrait": "images/zhuiyan-qiangui-fang-tiangou/0.webp"
+      },
+      {
+        "id": 1039,
+        "name": "潮音·波塞冬",
+        "slug": "chaoyin-bosaidong",
+        "portrait": "images/chaoyin-bosaidong/0.webp"
+      }
+    ],
+    "icon": "images/combos/1039208.webp"
+  },
+  {
+    "id": 6,
+    "skillId": 1050208,
+    "name": "千羽雷葬",
+    "desc": "震离·月读与真红·丰前坊天狗的连携奥义。\n震离·月读造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的雷属性伤害；命中时全队伍雷属性伤害提高30%，持续10秒。\n真红·丰前坊天狗造成360~612%+9.231~15.699%×自身奥义等级攻击力的物理属性伤害；命中后进入零时空间使全场敌人动作大幅减速，持续5秒，自身每额外命中1个敌人，全队伍获得7.5%的奥义值。",
+    "heroes": [
+      {
+        "id": 1199,
+        "name": "震离·月读",
+        "slug": "zhenli-yuedu",
+        "portrait": "images/zhenli-yuedu/0.webp"
+      },
+      {
+        "id": 1050,
+        "name": "真红·丰前坊天狗",
+        "slug": "zhenhong-fengqian-fang-tiangou",
+        "portrait": "images/zhenhong-fengqian-fang-tiangou/0.webp"
+      }
+    ],
+    "icon": "images/combos/1050208.webp"
+  },
+  {
+    "id": 7,
+    "skillId": 1032208,
+    "name": "煊煌棋阵",
+    "desc": "光煌·阿波罗与熯天·提尔的连携奥义。\n光煌·阿波罗造成460%+11.795%×自身奥义等级攻击力的光属性伤害；自身获得3个「光矢」标记，命中后全队伍重置闪避效果冷却时间。\n熯天·提尔造成960%+24.615%×自身奥义等级攻击力的光属性伤害；连携奥义结束后全队伍奥义伤害提高16%，最多可叠加5层。",
+    "heroes": [
+      {
+        "id": 1059,
+        "name": "光煌·阿波罗",
+        "slug": "guanghuang-aboluo",
+        "portrait": "images/guanghuang-aboluo/0.webp"
+      },
+      {
+        "id": 1032,
+        "name": "熯天·提尔",
+        "slug": "hantian-tier",
+        "portrait": "images/hantian-tier/0.webp"
+      }
+    ],
+    "icon": "images/combos/1032208.webp"
+  },
+  {
+    "id": 8,
+    "skillId": 1026208,
+    "name": "鸣河铄炎",
+    "desc": "狂鳄·索贝克与银臂·努阿达的连携奥义。\n狂鳄·索贝克造成480%+12.308%×自身奥义等级攻击力的水属性伤害；命中时全队伍近战伤害提高20%，持续12秒。\n银臂·努阿达造成400%+10.256%×自身奥义等级攻击力的火属性伤害；命中时全队伍获得「高能过载」效果，持续10秒。",
+    "heroes": [
+      {
+        "id": 1035,
+        "name": "狂鳄·索贝克",
+        "slug": "kuange-suobeike",
+        "portrait": "images/kuange-suobeike/0.webp"
+      },
+      {
+        "id": 1026,
+        "name": "银臂·努阿达",
+        "slug": "yinbi-nuada",
+        "portrait": "images/yinbi-nuada/0.webp"
+      }
+    ],
+    "icon": "images/combos/1026208.webp"
+  },
+  {
+    "id": 9,
+    "skillId": 1019208,
+    "name": "风卷潮歌",
+    "desc": "潮音·波塞冬与疾风之枪·休的连携奥义。\n潮音·波塞冬造成430~738%+11.026~18.922%×自身奥义等级攻击力的水属性伤害；恢复全队60%+2%×自身奥义等级攻击力的生命值。\n疾风之枪·休造成500~850%+12.821~21.795%×自身奥义等级攻击力的风属性伤害；修正等级改变为Ω级。",
+    "heroes": [
+      {
+        "id": 1039,
+        "name": "潮音·波塞冬",
+        "slug": "chaoyin-bosaidong",
+        "portrait": "images/chaoyin-bosaidong/0.webp"
+      },
+      {
+        "id": 1019,
+        "name": "疾风之枪·休",
+        "slug": "jifengzhiqiang-xiu",
+        "portrait": "images/jifengzhiqiang-xiu/0.webp"
+      }
+    ],
+    "icon": "images/combos/1019208.webp"
+  },
+  {
+    "id": 10,
+    "skillId": 1011281,
+    "name": "双生连华",
+    "desc": "雏心·奥西里斯与生魂·奥西里斯的连携奥义。\n雏心·奥西里斯造成600~1020%+15.385~26.151%×自身奥义等级攻击力的物理属性伤害；命中后恢复全队伍自身25%攻击力的生命值。\n生魂·奥西里斯造成1110~1894%+28.462~48.566%×自身奥义等级攻击力的风属性伤害；自身进入「冥府审判模式」，全队伍伤害提高10%+0.2%×自身奥义等级，持续至「冥府审判模式」结束。",
+    "heroes": [
+      {
+        "id": 1011,
+        "name": "雏心·奥西里斯",
+        "slug": "chuxin-aoxilisi",
+        "portrait": "images/chuxin-aoxilisi/0.webp"
+      },
+      {
+        "id": 1111,
+        "name": "生魂·奥西里斯",
+        "slug": "shenghun-aoxilisi",
+        "portrait": "images/shenghun-aoxilisi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1011281.webp"
+  },
+  {
+    "id": 11,
+    "skillId": 1026281,
+    "name": "焚烬天陨",
+    "desc": "龙切·迦具土与银臂·努阿达的连携奥义。\n龙切·迦具土造成1150%+29.487%×自身奥义等级攻击力的火属性伤害；命中时全队伍火属性伤害提高70%，持续12秒。\n银臂·努阿达造成400%+10.256%×自身奥义等级攻击力的火属性伤害；命中时全队伍获得「高能过载」效果，持续10秒。",
+    "heroes": [
+      {
+        "id": 1058,
+        "name": "龙切·迦具土",
+        "slug": "longqie-jiagutu",
+        "portrait": "images/longqie-jiagutu/0.webp"
+      },
+      {
+        "id": 1026,
+        "name": "银臂·努阿达",
+        "slug": "yinbi-nuada",
+        "portrait": "images/yinbi-nuada/0.webp"
+      }
+    ],
+    "icon": "images/combos/1026281.webp"
+  },
+  {
+    "id": 12,
+    "skillId": 1038208,
+    "name": "霜翼焱舞",
+    "desc": "羽灼·赫拉与冰渊·波塞冬的连携奥义。\n羽灼·赫拉造成430~738%+11.026~18.922%×自身奥义等级攻击力的火属性伤害；全队伍获得8%+0.2%×自身奥义等级奥义值。\n冰渊·波塞冬造成840~1428%+21.538~36.616%×自身奥义等级攻击力的冰属性伤害；命中后全队伍技能一的剩余冷却时间缩短4秒，技能二的剩余冷却时间缩短6秒。",
+    "heroes": [
+      {
+        "id": 1038,
+        "name": "羽灼·赫拉",
+        "slug": "yuzhuo-hela",
+        "portrait": "images/yuzhuo-hela/0.webp"
+      },
+      {
+        "id": 1139,
+        "name": "冰渊·波塞冬",
+        "slug": "bingyuan-bosaidong",
+        "portrait": "images/bingyuan-bosaidong/0.webp"
+      }
+    ],
+    "icon": "images/combos/1038208.webp"
+  },
+  {
+    "id": 13,
+    "skillId": 1013208,
+    "name": "星弹豪拳",
+    "desc": "追炎·前鬼坊天狗与障月·阿修罗的连携奥义。\n追炎·前鬼坊天狗造成360~612%+9.231~15.699%×自身奥义等级攻击力的物理属性伤害；命中后全队伍恢复满印记。\n障月·阿修罗造成840~1428%+21.538~36.616%×自身奥义等级攻击力的火属性伤害；命中时对敌人附加火属性抗性降低30%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1148,
+        "name": "追炎·前鬼坊天狗",
+        "slug": "zhuiyan-qiangui-fang-tiangou",
+        "portrait": "images/zhuiyan-qiangui-fang-tiangou/0.webp"
+      },
+      {
+        "id": 1013,
+        "name": "障月·阿修罗",
+        "slug": "zhangyue-axiuluo",
+        "portrait": "images/zhangyue-axiuluo/0.webp"
+      }
+    ],
+    "icon": "images/combos/1013208.webp"
+  },
+  {
+    "id": 14,
+    "skillId": 1050281,
+    "name": "绯渊裂影",
+    "desc": "觅影·国常立与真红·丰前坊天狗的连携奥义。\n觅影·国常立造成1000~1700%+25.641~43.589%×平均技能等级的攻击力的物理属性伤害；命中时对敌人附加物理、火属性、雷属性和风属性抗性降低30%，持续12秒。\n真红·丰前坊天狗造成360~612%+9.231~15.699%×自身奥义等级攻击力的物理属性伤害；命中后进入零时空间使全场敌人动作大幅减速，持续5秒，自身每额外命中1个敌人，全队伍获得7.5%的奥义值。",
+    "heroes": [
+      {
+        "id": 1093,
+        "name": "觅影·国常立",
+        "slug": "miying-guochangli",
+        "portrait": "images/miying-guochangli/0.webp"
+      },
+      {
+        "id": 1050,
+        "name": "真红·丰前坊天狗",
+        "slug": "zhenhong-fengqian-fang-tiangou",
+        "portrait": "images/zhenhong-fengqian-fang-tiangou/0.webp"
+      }
+    ],
+    "icon": "images/combos/1050281.webp"
+  },
+  {
+    "id": 15,
+    "skillId": 1019281,
+    "name": "道标之风",
+    "desc": "疾风之枪·休与早樱·大国主的连携奥义。\n疾风之枪·休造成580~986%+14.872~25.288%×自身奥义等级攻击力的风属性伤害；修正等级改变为Ω级。\n早樱·大国主造成840~1428%+21.538~36.616%×自身奥义等级攻击力的物理属性伤害；命中后全队伍重置技能三的冷却时间。",
+    "heroes": [
+      {
+        "id": 1019,
+        "name": "疾风之枪·休",
+        "slug": "jifengzhiqiang-xiu",
+        "portrait": "images/jifengzhiqiang-xiu/0.webp"
+      },
+      {
+        "id": 1066,
+        "name": "早樱·大国主",
+        "slug": "zaoying-daguozhu",
+        "portrait": "images/zaoying-daguozhu/0.webp"
+      }
+    ],
+    "icon": "images/combos/1019281.webp"
+  },
+  {
+    "id": 16,
+    "skillId": 1019282,
+    "name": "磔魂翎岚",
+    "desc": "疾风之枪·休与生魂·奥西里斯的连携奥义。\n疾风之枪·休造成500~850%+12.821~21.795%×自身奥义等级攻击力的风属性伤害；施放后修正等级改变为Ω级。\n生魂·奥西里斯造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的风属性伤害；自身进入「冥府审判模式」，全队伍伤害提高10%+0.2%×自身奥义等级，持续至「冥府审判模式」结束。",
+    "heroes": [
+      {
+        "id": 1019,
+        "name": "疾风之枪·休",
+        "slug": "jifengzhiqiang-xiu",
+        "portrait": "images/jifengzhiqiang-xiu/0.webp"
+      },
+      {
+        "id": 1111,
+        "name": "生魂·奥西里斯",
+        "slug": "shenghun-aoxilisi",
+        "portrait": "images/shenghun-aoxilisi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1019282.webp"
+  },
+  {
+    "id": 17,
+    "skillId": 1035208,
+    "name": "狂兽凶火",
+    "desc": "龙切·迦具土与狂鳄·索贝克的连携奥义。\n龙切·迦具土造成960%+24.615%×自身奥义等级攻击力的火属性伤害；命中时全队伍火属性伤害提高70%，持续12秒。\n狂鳄·索贝克造成400%+10.256%×自身奥义等级攻击力的水属性伤害；命中时全队伍近战伤害提高20%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1058,
+        "name": "龙切·迦具土",
+        "slug": "longqie-jiagutu",
+        "portrait": "images/longqie-jiagutu/0.webp"
+      },
+      {
+        "id": 1035,
+        "name": "狂鳄·索贝克",
+        "slug": "kuange-suobeike",
+        "portrait": "images/kuange-suobeike/0.webp"
+      }
+    ],
+    "icon": "images/combos/1035208.webp"
+  },
+  {
+    "id": 18,
+    "skillId": 1184208,
+    "name": "执誓镌雷",
+    "desc": "震离·月读与旧誓·薇儿丹蒂的连携奥义。\n震离·月读造成840~1428%+21.538~36.616%×自身奥义等级攻击力的雷属性伤害；命中时全队伍雷属性伤害提高30%，持续12秒。\n旧誓·薇儿丹蒂造成350~602%+8.974~15.442%×自身奥义等级攻击力的雷属性伤害；命中后全队伍获得15%的奥义值。",
+    "heroes": [
+      {
+        "id": 1199,
+        "name": "震离·月读",
+        "slug": "zhenli-yuedu",
+        "portrait": "images/zhenli-yuedu/0.webp"
+      },
+      {
+        "id": 1184,
+        "name": "旧誓·薇儿丹蒂",
+        "slug": "jiushi-weierdandi",
+        "portrait": "images/jiushi-weierdandi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1184208.webp"
+  },
+  {
+    "id": 19,
+    "skillId": 1096208,
+    "name": "星合寰风",
+    "desc": "黎幻·赫拉与风行·赫尔墨斯的连携奥义。\n黎幻·赫拉造成1000%+25.641%×自身奥义等级攻击力的光属性伤害；全队伍伤害提高14%+0.4%×自身奥义等级，持续12秒，12秒内返还全队伍下一次消耗的所有机制值。\n风行·赫尔墨斯造成600%+15.385%×自身奥义等级攻击力的风属性伤害；命中时对敌人附加风属性抗性降低30%，持续12秒，并附加「逐风标记」。",
+    "heroes": [
+      {
+        "id": 1138,
+        "name": "黎幻·赫拉",
+        "slug": "lihuan-hela",
+        "portrait": "images/lihuan-hela/0.webp"
+      },
+      {
+        "id": 1096,
+        "name": "风行·赫尔墨斯",
+        "slug": "fengxing-heermosi",
+        "portrait": "images/fengxing-heermosi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1096208.webp"
+  },
+  {
+    "id": 20,
+    "skillId": 1048208,
+    "name": "彗星环游",
+    "desc": "暗星·海拉与彗光·前鬼坊天狗的连携奥义。\n暗星·海拉造成1200~2040%+30.769~52.301%×自身奥义等级攻击力的暗属性伤害；命中时全队伍暗属性伤害提高30%，持续12秒。\n彗光·前鬼坊天狗造成360~612%+9.231~15.699%×自身奥义等级攻击力的光属性伤害；命中时全队伍光属性伤害提高30%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1094,
+        "name": "暗星·海拉",
+        "slug": "anxing-haila",
+        "portrait": "images/anxing-haila/0.webp"
+      },
+      {
+        "id": 1048,
+        "name": "彗光·前鬼坊天狗",
+        "slug": "huiguang-qiangui-fang-tiangou",
+        "portrait": "images/huiguang-qiangui-fang-tiangou/0.webp"
+      }
+    ],
+    "icon": "images/combos/1048208.webp"
+  },
+  {
+    "id": 21,
+    "skillId": 1027281,
+    "name": "凛冰疾跃",
+    "desc": "斩浪·丝卡蒂与低吹雪·利维坦的连携奥义。\n斩浪·丝卡蒂造成1200~2040%+30.769~52.301%×自身奥义等级攻击力的冰属性伤害；命中后全队伍蓄力技能伤害提高45%，持续18秒。\n低吹雪·利维坦造成500~850%+12.821~21.795%×自身奥义等级攻击力的冰属性伤害；对全场敌人附加冰冻状态，持续5秒。",
+    "heroes": [
+      {
+        "id": 1081,
+        "name": "斩浪·丝卡蒂",
+        "slug": "zhanlang-sikadi",
+        "portrait": "images/zhanlang-sikadi/0.webp"
+      },
+      {
+        "id": 1027,
+        "name": "低吹雪·利维坦",
+        "slug": "dichuixue-liweitan",
+        "portrait": "images/dichuixue-liweitan/0.webp"
+      }
+    ],
+    "icon": "images/combos/1027281.webp"
+  },
+  {
+    "id": 22,
+    "skillId": 1080208,
+    "name": "潮涌霜寒",
+    "desc": "寒霜之牙·维达尔与逆潮·利维坦的连携奥义。\n寒霜之牙·维达尔造成600~1020%+15.385~26.151%×自身奥义等级攻击力的冰属性伤害；命中时对敌人附加冰属性抗性降低30%，持续12秒。\n逆潮·利维坦造成800~1360%+20.513~34.877%×自身奥义等级攻击力的水属性伤害；命中时全队伍受到的伤害降低25%，每2秒恢复自身20%攻击力的生命值，持续8秒。",
+    "heroes": [
+      {
+        "id": 1080,
+        "name": "寒霜之牙·维达尔",
+        "slug": "hanshuangzhiya-weidaer",
+        "portrait": "images/hanshuangzhiya-weidaer/0.webp"
+      },
+      {
+        "id": 1127,
+        "name": "逆潮·利维坦",
+        "slug": "nichao-liweitan",
+        "portrait": "images/nichao-liweitan/0.webp"
+      }
+    ],
+    "icon": "images/combos/1080208.webp"
+  },
+  {
+    "id": 23,
+    "skillId": 1056208,
+    "name": "奔雷凌川",
+    "desc": "雷獠·伽梨与斩浪·丝卡蒂的连携奥义。\n雷獠·伽梨造成500~850%+12.821~21.795%×自身奥义等级攻击力的雷属性伤害；命中后全队伍伤害提高10%，持续12秒，修正者每有1%机制值，伤害额外提高0.4%，该效果提供的伤害额外提高最高为40%。\n斩浪·丝卡蒂造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的冰属性伤害。",
+    "heroes": [
+      {
+        "id": 1056,
+        "name": "雷獠·伽梨",
+        "slug": "leiliao-jiali",
+        "portrait": "images/leiliao-jiali/0.webp"
+      },
+      {
+        "id": 1081,
+        "name": "斩浪·丝卡蒂",
+        "slug": "zhanlang-sikadi",
+        "portrait": "images/zhanlang-sikadi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1056208.webp"
+  },
+  {
+    "id": 24,
+    "skillId": 1119208,
+    "name": "雷引惊岚",
+    "desc": "流萤岚雾·休与旧誓·薇儿丹蒂的连携奥义。\n流萤岚雾·休造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的雷属性伤害；命中后全队伍机制值获得率提高25%，持续20秒，普通攻击每命中敌人1次，会心伤害提高25%，最多可叠加3层，机制值获得率提高的加成效果结束时会心伤害加成效果移除。\n旧誓·薇儿丹蒂造成500~850%+12.821~21.795%×自身奥义等级攻击力的雷属性伤害；命中后全队伍获得15%的奥义值",
+    "heroes": [
+      {
+        "id": 1119,
+        "name": "流萤岚雾·休",
+        "slug": "liuyinglanwu-xiu",
+        "portrait": "images/liuyinglanwu-xiu/0.webp"
+      },
+      {
+        "id": 1184,
+        "name": "旧誓·薇儿丹蒂",
+        "slug": "jiushi-weierdandi",
+        "portrait": "images/jiushi-weierdandi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1119208.webp"
+  },
+  {
+    "id": 25,
+    "skillId": 1042208,
+    "name": "谑戏梦曲",
+    "desc": "操偶师·哈迪斯与小困·俄尼里伊的连携奥义。\n操偶师·哈迪斯造成1440%+36.923%×自身奥义等级攻击力的暗属性伤害；施放时，全队伍获得能量、神能恢复状态，持续12秒；触发时，当能量、神能不高于30点时，获得25点能量、神能，该效果每3秒最多触发一次；命中时全队伍奥山神系修正者伤害提高60%，持续12秒。\n小困·俄尼里伊造成500%+12.821%×自身奥义等级攻击力的光属性伤害。",
+    "heroes": [
+      {
+        "id": 1042,
+        "name": "操偶师·哈迪斯",
+        "slug": "caooushi-hadisi",
+        "portrait": "images/caooushi-hadisi/0.webp"
+      },
+      {
+        "id": 1097,
+        "name": "小困·俄尼里伊",
+        "slug": "xiaokun-eniliyi",
+        "portrait": "images/xiaokun-eniliyi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1042208.webp"
+  },
+  {
+    "id": 26,
+    "skillId": 1067208,
+    "name": "流影朔风",
+    "desc": "流转之洋·欧申纳斯与沐风·恩利尔的连携奥义。\n流转之洋·欧申纳斯造成1160%+29.744%×自身奥义等级攻击力的水属性伤害；命中时全队伍技能伤害提高50%，持续12秒。\n沐风·恩利尔造成600%+15.385%×自身奥义等级攻击力的风属性伤害；命中时聚集敌人并对敌人附加禁锢状态，持续3秒。",
+    "heroes": [
+      {
+        "id": 1067,
+        "name": "流转之洋·欧申纳斯",
+        "slug": "liuzhuanzhiyang-oushennasi",
+        "portrait": "images/liuzhuanzhiyang-oushennasi/0.webp"
+      },
+      {
+        "id": 1068,
+        "name": "沐风·恩利尔",
+        "slug": "mufeng-enlier",
+        "portrait": "images/mufeng-enlier/0.webp"
+      }
+    ],
+    "icon": "images/combos/1067208.webp"
+  },
+  {
+    "id": 27,
+    "skillId": 1038281,
+    "name": "炽弦协律",
+    "desc": "羽灼·赫拉与铃兰之弦·雅典娜的连携奥义。\n羽灼·赫拉造成共计1100~1870%+28.205~47.945%×自身奥义等级攻击力的火属性伤害；生成一个「炽弦凝核」，持续聚集附近的敌人。\n铃兰之弦·雅典娜造成960~1632%+24.615~41.849%×自身奥义等级攻击力的物理属性伤害；施放时自身恢复满神能，重置「谐律」层数，进入「鸣刃」状态，该次「鸣刃」状态期间「铃兰剑艺」每次判定成功时，队友周身也会产生一次「谐律音爆」；施放时全队伍普通攻击伤害提高20%+1%×自身奥义等级，持续12秒。",
+    "heroes": [
+      {
+        "id": 1038,
+        "name": "羽灼·赫拉",
+        "slug": "yuzhuo-hela",
+        "portrait": "images/yuzhuo-hela/0.webp"
+      },
+      {
+        "id": 1041,
+        "name": "铃兰之弦·雅典娜",
+        "slug": "linglanzhixian-yadianana",
+        "portrait": "images/linglanzhixian-yadianana/0.webp"
+      }
+    ],
+    "icon": "images/combos/1038281.webp"
+  },
+  {
+    "id": 28,
+    "skillId": 1033208,
+    "name": "环曜星拳兔",
+    "desc": "启明·海姆达尔与早樱·大国主的连携奥义。\n启明·海姆达尔造成420~714%+10.769~18.301%×自身奥义等级攻击力的光属性伤害；全队伍额外攻击力提高1200，攻击命中时额外附加一次120%的额外攻击力的伤害，该效果每0.4秒最多触发一次，持续8秒。\n早樱·大国主造成840~1428%+21.538~36.616%×自身奥义等级攻击力的物理属性伤害；命中时全队伍重置技能三的冷却时间。",
+    "heroes": [
+      {
+        "id": 1033,
+        "name": "启明·海姆达尔",
+        "slug": "qiming-haimudaer",
+        "portrait": "images/qiming-haimudaer/0.webp"
+      },
+      {
+        "id": 1066,
+        "name": "早樱·大国主",
+        "slug": "zaoying-daguozhu",
+        "portrait": "images/zaoying-daguozhu/0.webp"
+      }
+    ],
+    "icon": "images/combos/1033208.webp"
+  },
+  {
+    "id": 29,
+    "skillId": 1017208,
+    "name": "幻像猎袭",
+    "desc": "觅影·国常立与灵猫·芭丝特的连携奥义。\n觅影·国常立造成840~1428%+21.538~36.616%×平均技能等级的攻击力的物理属性伤害；命中时对敌人附加物理、火属性、雷属性、风属性和暗属性抗性降低30%，持续12秒。\n灵猫·芭丝特造成700~1190%+17.949~30.507%×自身奥义等级攻击力的暗属性伤害；对普通敌人命中瞬间奥义伤害提高，敌人每有1%生命值，命中瞬间奥义伤害提高0.5%，该效果提供的奥义伤害提高最高为50%；对精英和首领敌人命中瞬间奥义伤害提高，敌人每有1%修正值，命中瞬间奥义伤害提高0.5%，该效果提供的奥义伤害提高最高为50%；处于修正模式的敌人修正值视为100%。",
+    "heroes": [
+      {
+        "id": 1093,
+        "name": "觅影·国常立",
+        "slug": "miying-guochangli",
+        "portrait": "images/miying-guochangli/0.webp"
+      },
+      {
+        "id": 1017,
+        "name": "灵猫·芭丝特",
+        "slug": "lingmao-basite",
+        "portrait": "images/lingmao-basite/0.webp"
+      }
+    ],
+    "icon": "images/combos/1017208.webp"
+  },
+  {
+    "id": 30,
+    "skillId": 1016208,
+    "name": "染火锯链",
+    "desc": "荒獠·金固与龙切·迦具土的连携奥义。\n荒獠·金固造成600%+15.385%×自身奥义等级攻击力的物理属性伤害；自身进入「超频电锯模式」；命中时全队伍技能伤害提高25%，持续12秒。\n龙切·迦具土造成1150%+29.487%×自身奥义等级攻击力的火属性伤害；自身进入「染火」状态，持续18秒；命中时全队伍火属性伤害提高70%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1016,
+        "name": "荒獠·金固",
+        "slug": "huangliao-jingu",
+        "portrait": "images/huangliao-jingu/0.webp"
+      },
+      {
+        "id": 1058,
+        "name": "龙切·迦具土",
+        "slug": "longqie-jiagutu",
+        "portrait": "images/longqie-jiagutu/0.webp"
+      }
+    ],
+    "icon": "images/combos/1016208.webp"
+  },
+  {
+    "id": 31,
+    "skillId": 1016281,
+    "name": "怒焰狂刃",
+    "desc": "怒蛇·马尔杜克与荒獠·金固的连携奥义。\n怒蛇·马尔杜克造成1160%+29.744%×自身奥义等级攻击力的物理属性伤害；命中时全队伍受到的伤害降低15%，持续7秒，对命中的敌人附加破甲状态，防御力降低25%，持续12秒。\n荒獠·金固造成600%+15.385%×自身奥义等级攻击力的物理属性伤害；自身进入「超频电锯模式」；命中时全队伍获得自身满层数「压力槽」对应的「爆裂阈值」，持续10秒。",
+    "heroes": [
+      {
+        "id": 1016,
+        "name": "荒獠·金固",
+        "slug": "huangliao-jingu",
+        "portrait": "images/huangliao-jingu/0.webp"
+      },
+      {
+        "id": 1052,
+        "name": "怒蛇·马尔杜克",
+        "slug": "nushe-maerduke",
+        "portrait": "images/nushe-maerduke/0.webp"
+      }
+    ],
+    "icon": "images/combos/1016281.webp"
+  },
+  {
+    "id": 32,
+    "skillId": 1024208,
+    "name": "奔狼狂鳄",
+    "desc": "胡狼·阿努比斯与狂鳄·索贝克的连携奥义。\n胡狼·阿努比斯造成1160%+29.744%×自身奥义等级攻击力的暗属性伤害；自身与「狼魂」合体，持续15秒；施放时重置自身技能的冷却时间；命中时全队伍攻击力提高45%、奥义获得率提高60%，持续15秒。\n狂鳄·索贝克造成480%+12.308%×自身奥义等级攻击力的水属性伤害；命中时全队伍近战伤害提高30%，持续15秒。",
+    "heroes": [
+      {
+        "id": 1024,
+        "name": "胡狼·阿努比斯",
+        "slug": "hulang-anubisi",
+        "portrait": "images/hulang-anubisi/0.webp"
+      },
+      {
+        "id": 1035,
+        "name": "狂鳄·索贝克",
+        "slug": "kuange-suobeike",
+        "portrait": "images/kuange-suobeike/0.webp"
+      }
+    ],
+    "icon": "images/combos/1024208.webp"
+  },
+  {
+    "id": 33,
+    "skillId": 1028208,
+    "name": "光耀雷鸣",
+    "desc": "彗光·前鬼坊天狗与轰雷·托尔的连携奥义。\n彗光·前鬼坊天狗造成360~612%+9.231~15.699%×自身奥义等级攻击力的光属性伤害；命中时全队伍光属性伤害提高30%，持续12秒。\n轰雷·托尔造成1200~2040%+30.769~52.301%×自身奥义等级攻击力的雷属性伤害；自身进入「怒雷」状态，命中时全队伍技能伤害提高30%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1048,
+        "name": "彗光·前鬼坊天狗",
+        "slug": "huiguang-qiangui-fang-tiangou",
+        "portrait": "images/huiguang-qiangui-fang-tiangou/0.webp"
+      },
+      {
+        "id": 1028,
+        "name": "轰雷·托尔",
+        "slug": "honglei-tuoer",
+        "portrait": "images/honglei-tuoer/0.webp"
+      }
+    ],
+    "icon": "images/combos/1028208.webp"
+  },
+  {
+    "id": 34,
+    "skillId": 1028281,
+    "name": "冥域惊雷",
+    "desc": "轰雷·托尔与生魂·奥西里斯的连携奥义。\n轰雷·托尔造成1200~2040%+30.769~52.301%×自身奥义等级攻击力的雷属性伤害；自身进入「怒雷」状态，命中时全队伍印记型修正者技能伤害提高35%，持续至「冥府审判模式」结束。\n生魂·奥西里斯造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的风属性伤害；自身进入「冥府审判模式」，全队伍伤害提高20%+0.2%×自身奥义等级，持续至「冥府审判模式」结束。",
+    "heroes": [
+      {
+        "id": 1028,
+        "name": "轰雷·托尔",
+        "slug": "honglei-tuoer",
+        "portrait": "images/honglei-tuoer/0.webp"
+      },
+      {
+        "id": 1111,
+        "name": "生魂·奥西里斯",
+        "slug": "shenghun-aoxilisi",
+        "portrait": "images/shenghun-aoxilisi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1028281.webp"
+  },
+  {
+    "id": 35,
+    "skillId": 1058208,
+    "name": "流炎炽印",
+    "desc": "烙焰·提尔与龙切·迦具土的连携奥义。\n烙焰·提尔造成1160%+29.744%×自身奥义等级攻击力的火属性伤害；命中时全队伍技能伤害提高10%、奥义伤害提高20%，持续12秒。\n龙切·迦具土造成1150%+29.487%×自身奥义等级攻击力的火属性伤害；命中时全队伍火属性伤害提高40%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1132,
+        "name": "烙焰·提尔",
+        "slug": "laoyan-tier",
+        "portrait": "images/laoyan-tier/0.webp"
+      },
+      {
+        "id": 1058,
+        "name": "龙切·迦具土",
+        "slug": "longqie-jiagutu",
+        "portrait": "images/longqie-jiagutu/0.webp"
+      }
+    ],
+    "icon": "images/combos/1058208.webp"
+  },
+  {
+    "id": 36,
+    "skillId": 1068208,
+    "name": "清风拂竹",
+    "desc": "青君·孟章与沐风·恩利尔的连携奥义。\n青君·孟章造成1200%+30.769%×自身奥义等级攻击力的风属性伤害；命中时对敌人附加雷属性抗性降低20%、风属性抗性降低10%，持续12秒。\n沐风·恩利尔造成600%+15.385%×自身奥义等级攻击力的风属性伤害；命中时全队伍风属性伤害提高30%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1071,
+        "name": "青君·孟章",
+        "slug": "qingjun-mengzhang",
+        "portrait": "images/qingjun-mengzhang/0.webp"
+      },
+      {
+        "id": 1068,
+        "name": "沐风·恩利尔",
+        "slug": "mufeng-enlier",
+        "portrait": "images/mufeng-enlier/0.webp"
+      }
+    ],
+    "icon": "images/combos/1068208.webp"
+  },
+  {
+    "id": 37,
+    "skillId": 1070208,
+    "name": "赤炁曜阳",
+    "desc": "十曜·金乌与澄心·陵光的连携奥义。\n十曜·金乌造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的火属性伤害；施放时自身恢复满神能。\n澄心·陵光造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的火属性伤害；施放时全队伍获得「烈阳炽」，持续7秒；十曜·金乌的火属性伤害提高15%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1070,
+        "name": "十曜·金乌",
+        "slug": "shiyao-jinwu",
+        "portrait": "images/shiyao-jinwu/0.webp"
+      },
+      {
+        "id": 1075,
+        "name": "澄心·陵光",
+        "slug": "chengxin-lingguang",
+        "portrait": "images/chengxin-lingguang/0.webp"
+      }
+    ],
+    "icon": "images/combos/1070208.webp"
+  },
+  {
+    "id": 38,
+    "skillId": 1075208,
+    "name": "游墨流火",
+    "desc": "澄心·陵光与太一·庚辰的连携奥义。\n澄心·陵光造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的火属性伤害；施放时全队伍获得「烈阳炽」，持续7秒；太一·庚辰的水属性伤害提高15%，持续12秒。\n太一·庚辰造成1500~2550%+38.462~65.384%×自身奥义等级攻击力的水属性伤害。",
+    "heroes": [
+      {
+        "id": 1075,
+        "name": "澄心·陵光",
+        "slug": "chengxin-lingguang",
+        "portrait": "images/chengxin-lingguang/0.webp"
+      },
+      {
+        "id": 1076,
+        "name": "太一·庚辰",
+        "slug": "taiyi-gengchen",
+        "portrait": "images/taiyi-gengchen/0.webp"
+      }
+    ],
+    "icon": "images/combos/1075208.webp"
+  },
+  {
+    "id": 39,
+    "skillId": 1072208,
+    "name": "鱼跃财门",
+    "desc": "太一·庚辰与百解·禄良的连携奥义。\n太一·庚辰造成2000%+51.282%×自身奥义等级攻击力的水属性伤害；该次奥义只有1.60%的概率造成会心，该会心概率不受其他效果影响，会心时会心伤害额外提高40%、独立伤害提高40%。\n百解·禄良生成一个跟随自身的「瑞币」，持续12秒。",
+    "heroes": [
+      {
+        "id": 1076,
+        "name": "太一·庚辰",
+        "slug": "taiyi-gengchen",
+        "portrait": "images/taiyi-gengchen/0.webp"
+      },
+      {
+        "id": 1072,
+        "name": "百解·禄良",
+        "slug": "baijie-luliang",
+        "portrait": "images/baijie-luliang/0.webp"
+      }
+    ],
+    "icon": "images/combos/1072208.webp"
+  },
+  {
+    "id": 40,
+    "skillId": 1072281,
+    "name": "百琲一掷",
+    "desc": "百解·禄良和巡天·英招的连携奥义。\n百解·禄良造成800%+20.513%×自身奥义等级攻击力的风属性伤害；生成一个跟随自身的「瑞币」，持续12秒。巡天·英招的风属性伤害提高30%，持续15秒。\n巡天·英招造成1250%+32.051%×自身奥义等级攻击力的风属性伤害。",
+    "heroes": [
+      {
+        "id": 1072,
+        "name": "百解·禄良",
+        "slug": "baijie-luliang",
+        "portrait": "images/baijie-luliang/0.webp"
+      },
+      {
+        "id": 1074,
+        "name": "巡天·英招",
+        "slug": "xuntian-yingzhao",
+        "portrait": "images/xuntian-yingzhao/0.webp"
+      }
+    ],
+    "icon": "images/combos/1072281.webp"
+  },
+  {
+    "id": 41,
+    "skillId": 1055208,
+    "name": "霜落惊雷",
+    "desc": "霜影·暗御津羽与震离·月读的连携奥义。\n霜影·暗御津羽造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的冰属性伤害；施放时我方攻击力最高的冰属性修正者获得「凝寒」状态，持续15秒；命中时全队伍怒气型修正者技能伤害提高25%，持续12秒。\n震离·月读造成840~1428%+21.538~36.616%×自身奥义等级攻击力的雷属性伤害；施放时全队伍雷属性伤害提高30%，持续12秒；自身会心伤害提高15%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1055,
+        "name": "霜影·暗御津羽",
+        "slug": "shuangying-anyujinyu",
+        "portrait": "images/shuangying-anyujinyu/0.webp"
+      },
+      {
+        "id": 1199,
+        "name": "震离·月读",
+        "slug": "zhenli-yuedu",
+        "portrait": "images/zhenli-yuedu/0.webp"
+      }
+    ],
+    "icon": "images/combos/1055208.webp"
+  },
+  {
+    "id": 42,
+    "skillId": 1049208,
+    "name": "黄泉霜舞",
+    "desc": "霜影·暗御津羽与镜花黄泉·伊邪那美的连携奥义。\n霜影·暗御津羽造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的冰属性伤害；施放时我方攻击力最高的冰属性修正者获得「凝寒」状态，持续15秒；命中时全队伍怒气型修正者技能伤害提高25%，持续12秒。\n镜花黄泉·伊邪那美造成1200~2040%+30.769~52.301%×自身奥义等级攻击力的冰属性伤害；施放时全队伍冰属性伤害提高30%，持续15秒。",
+    "heroes": [
+      {
+        "id": 1055,
+        "name": "霜影·暗御津羽",
+        "slug": "shuangying-anyujinyu",
+        "portrait": "images/shuangying-anyujinyu/0.webp"
+      },
+      {
+        "id": 1049,
+        "name": "镜花黄泉·伊邪那美",
+        "slug": "jinghua-huangquan-yixienamei",
+        "portrait": "images/jinghua-huangquan-yixienamei/0.webp"
+      }
+    ],
+    "icon": "images/combos/1049208.webp"
+  },
+  {
+    "id": 43,
+    "skillId": 1132208,
+    "name": "咒焚千陨",
+    "desc": "惑火灼心·迦具土与烙焰·提尔的连携奥义。\n惑火灼心·迦具土造成1160%+29.744%×自身奥义等级攻击力的火属性伤害；施放时获得「焚心·祸」状态；命中时全队伍怒气型修正者火属性攻击命中瞬间技能伤害提高50%，持续12秒。\n烙焰·提尔造成1160%+29.744%×自身奥义等级攻击力的火属性伤害；命中时全队伍技能伤害提高10%、奥义伤害提高20%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1158,
+        "name": "惑火灼心·迦具土",
+        "slug": "huohuo-zhuoxin-jiagutu",
+        "portrait": "images/huohuo-zhuoxin-jiagutu/0.webp"
+      },
+      {
+        "id": 1132,
+        "name": "烙焰·提尔",
+        "slug": "laoyan-tier",
+        "portrait": "images/laoyan-tier/0.webp"
+      }
+    ],
+    "icon": "images/combos/1132208.webp"
+  },
+  {
+    "id": 44,
+    "skillId": 1060208,
+    "name": "昆仑辟厄",
+    "desc": "巡天·英招与九司·陆吾的连携奥义。\n巡天·英招造成1250%+32.051%×自身奥义等级攻击力的风属性伤害，命中时全队伍技能伤害提高20%，持续12秒。\n九司·陆吾造成1250%+32.051%×自身奥义等级攻击力的光属性伤害，命中时全队伍近战伤害提高20%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1074,
+        "name": "巡天·英招",
+        "slug": "xuntian-yingzhao",
+        "portrait": "images/xuntian-yingzhao/0.webp"
+      },
+      {
+        "id": 1060,
+        "name": "九司·陆吾",
+        "slug": "jiusi-luwu",
+        "portrait": "images/jiusi-luwu/0.webp"
+      }
+    ],
+    "icon": "images/combos/1060208.webp"
+  },
+  {
+    "id": 45,
+    "skillId": 1061208,
+    "name": "北陆归藏",
+    "desc": "太一·庚辰与玄机·执明的连携奥义。\n太一·庚辰造成1500%+38.462%×自身奥义等级攻击力的水属性伤害。\n玄机·执明造成1200%+30.769%×自身奥义等级攻击力的水属性伤害；施放时全队伍远程伤害提高20%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1076,
+        "name": "太一·庚辰",
+        "slug": "taiyi-gengchen",
+        "portrait": "images/taiyi-gengchen/0.webp"
+      },
+      {
+        "id": 1061,
+        "name": "玄机·执明",
+        "slug": "xuanji-zhiming",
+        "portrait": "images/xuanji-zhiming/0.webp"
+      }
+    ],
+    "icon": "images/combos/1061208.webp"
+  },
+  {
+    "id": 46,
+    "skillId": 1150281,
+    "name": "绯月雉影",
+    "desc": "震离·月读、绯染·丰前坊天狗与觅影·国常立的连携奥义。\n震离·月读造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的雷属性伤害；命中时全队伍攻击力提高40%、雷属性伤害提高30%，持续15秒。\n绯染·丰前坊天狗造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的雷属性伤害；命中时全队伍会心率提高12%、会心伤害提高30%，持续15秒。\n觅影·国常立造成1000~1700%+25.641~43.589%×平均技能等级攻击力的雷属性伤害；命中时对敌人附加物理、火属性、雷属性和风属性抗性降低30%，持续15秒；全队伍技能伤害提高30%、奥义获得率提高60%，持续15秒。",
+    "heroes": [
+      {
+        "id": 1199,
+        "name": "震离·月读",
+        "slug": "zhenli-yuedu",
+        "portrait": "images/zhenli-yuedu/0.webp"
+      },
+      {
+        "id": 1150,
+        "name": "绯染·丰前坊天狗",
+        "slug": "feiran-fengqian-fang-tiangou",
+        "portrait": "images/feiran-fengqian-fang-tiangou/0.webp"
+      },
+      {
+        "id": 1093,
+        "name": "觅影·国常立",
+        "slug": "miying-guochangli",
+        "portrait": "images/miying-guochangli/0.webp"
+      }
+    ],
+    "icon": "images/combos/1150281.webp"
+  },
+  {
+    "id": 47,
+    "skillId": 1150208,
+    "name": "月华落樱",
+    "desc": "绯染·丰前坊天狗与震离·月读的连携奥义。\n绯染·丰前坊天狗造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的雷属性伤害；施放时全队伍会心率提高12%、技能伤害提高25%，持续12秒；下一次「九式·落樱」最后一段攻击命中瞬间护甲穿透提高40%。\n震离·月读造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的雷属性伤害；施放时全队伍攻击力提高15%、雷属性伤害提高30%，持续12秒；重置「雷殛·荒天」的冷却时间；恢复20点怒气；命中后4秒内，「雷殛·荒天」不清除「雷殛之印」并且会开启下一式，下一次「雷殛·荒天」的剩余冷却时间缩短10秒。",
+    "heroes": [
+      {
+        "id": 1150,
+        "name": "绯染·丰前坊天狗",
+        "slug": "feiran-fengqian-fang-tiangou",
+        "portrait": "images/feiran-fengqian-fang-tiangou/0.webp"
+      },
+      {
+        "id": 1199,
+        "name": "震离·月读",
+        "slug": "zhenli-yuedu",
+        "portrait": "images/zhenli-yuedu/0.webp"
+      }
+    ],
+    "icon": "images/combos/1150208.webp"
+  },
+  {
+    "id": 48,
+    "skillId": 1015208,
+    "name": "狮驰电掣",
+    "desc": "流萤岚雾·休与狂狮·塞赫麦特的连携奥义。\n流萤岚雾·休造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的雷属性伤害；命中后全队伍机制值获得率提高25%，持续20秒，普通攻击每命中敌人1次，会心伤害提高25%，最多可叠加3层，机制值获得率提高的加成效果结束时会心伤害加成效果移除。\n狂狮·塞赫麦特造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的物理属性伤害；施放时全队伍获得「潜能解放」，持续12秒；恢复全队62%+2%×自身奥义等级攻击力的生命值；命中时全队伍技能伤害提高20%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1119,
+        "name": "流萤岚雾·休",
+        "slug": "liuyinglanwu-xiu",
+        "portrait": "images/liuyinglanwu-xiu/0.webp"
+      },
+      {
+        "id": 1015,
+        "name": "狂狮·塞赫麦特",
+        "slug": "kuangshi-saihemate",
+        "portrait": "images/kuangshi-saihemate/0.webp"
+      }
+    ],
+    "icon": "images/combos/1015208.webp"
+  },
+  {
+    "id": 49,
+    "skillId": 1095208,
+    "name": "丝断命裁",
+    "desc": "狂狮·塞赫麦特与苍鹭·托特的连携奥义。\n狂狮·塞赫麦特造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的物理属性伤害；施放时全队伍获得「潜能解放」，持续12秒；恢复全队62%+2%×自身奥义等级攻击力的生命值；命中时全队伍技能伤害提高20%，持续12秒。\n苍鹭·托特造成1200~2040%+30.769~52.301%×自身奥义等级攻击力的物理属性伤害；施放时全队伍全属性伤害提高15%，持续15秒。",
+    "heroes": [
+      {
+        "id": 1015,
+        "name": "狂狮·塞赫麦特",
+        "slug": "kuangshi-saihemate",
+        "portrait": "images/kuangshi-saihemate/0.webp"
+      },
+      {
+        "id": 1095,
+        "name": "苍鹭·托特",
+        "slug": "canglu-tuote",
+        "portrait": "images/canglu-tuote/0.webp"
+      }
+    ],
+    "icon": "images/combos/1095208.webp"
+  },
+  {
+    "id": 50,
+    "skillId": 1028282,
+    "name": "雷掣岚行",
+    "desc": "流萤岚雾·休与轰雷·托尔的连携奥义。\n流萤岚雾·休造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的雷属性伤害；命中后全队伍机制值获得率提高25%，持续20秒，普通攻击每命中敌人1次，会心伤害提高25%，最多可叠加3层，机制值获得率提高的加成效果结束时会心伤害加成效果移除。\n轰雷·托尔造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的雷属性伤害；自身进入「怒雷」状态，命中时全队伍技能伤害提高30%、雷属性伤害提高15%，持续20秒。",
+    "heroes": [
+      {
+        "id": 1119,
+        "name": "流萤岚雾·休",
+        "slug": "liuyinglanwu-xiu",
+        "portrait": "images/liuyinglanwu-xiu/0.webp"
+      },
+      {
+        "id": 1028,
+        "name": "轰雷·托尔",
+        "slug": "honglei-tuoer",
+        "portrait": "images/honglei-tuoer/0.webp"
+      }
+    ],
+    "icon": "images/combos/1028282.webp"
+  },
+  {
+    "id": 51,
+    "skillId": 1284208,
+    "name": "启光辟路",
+    "desc": "黯耀·薇儿丹蒂与黎幻·赫拉的连携奥义。\n黯耀·薇儿丹蒂造成2000~3400%+51.282~87.178%×自身奥义等级攻击力的光属性伤害；命中时全队伍光属性伤害提高30%，持续12秒；该次奥义攻击修正系数提高120%。\n黎幻·赫拉给全队伍施加伤害提高14%+0.4%×自身奥义等级，持续12秒，12秒内返还全队伍下一次消耗的所有机制值；黯耀·薇儿丹蒂的会心率提高20%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1284,
+        "name": "黯耀·薇儿丹蒂",
+        "slug": "anyao-weierdandi",
+        "portrait": "images/anyao-weierdandi/0.webp"
+      },
+      {
+        "id": 1138,
+        "name": "黎幻·赫拉",
+        "slug": "lihuan-hela",
+        "portrait": "images/lihuan-hela/0.webp"
+      }
+    ],
+    "icon": "images/combos/1284208.webp"
+  },
+  {
+    "id": 52,
+    "skillId": 1055281,
+    "name": "潮卷霜流",
+    "desc": "斩浪·丝卡蒂与霜影·暗御津羽的连携奥义。\n斩浪·丝卡蒂造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的冰属性伤害；命中时全队伍蓄力技能伤害提高45%，持续15秒。\n霜影·暗御津羽造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的冰属性伤害；施放时我方攻击力最高的冰属性修正者获得「凝寒」状态，持续15秒；命中时全队伍技能伤害提高20%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1081,
+        "name": "斩浪·丝卡蒂",
+        "slug": "zhanlang-sikadi",
+        "portrait": "images/zhanlang-sikadi/0.webp"
+      },
+      {
+        "id": 1055,
+        "name": "霜影·暗御津羽",
+        "slug": "shuangying-anyujinyu",
+        "portrait": "images/shuangying-anyujinyu/0.webp"
+      }
+    ],
+    "icon": "images/combos/1055281.webp"
+  },
+  {
+    "id": 53,
+    "skillId": 1197208,
+    "name": "梦渊流明",
+    "desc": "操偶师·哈迪斯与梦影·俄尼里伊的连携奥义。\n操偶师·哈迪斯造成1200%+30.769%×自身奥义等级攻击力的暗属性伤害；施放时，自身每3秒触发一次，神能回到50点，持续12秒；全队伍会心率提高12%、会心伤害提高12%，持续12秒。\n梦影·俄尼里伊造成800%+20.513%×自身奥义等级攻击力的暗属性伤害；自身进入或重置「幻梦」状态。",
+    "heroes": [
+      {
+        "id": 1042,
+        "name": "操偶师·哈迪斯",
+        "slug": "caooushi-hadisi",
+        "portrait": "images/caooushi-hadisi/0.webp"
+      },
+      {
+        "id": 1197,
+        "name": "梦影·俄尼里伊",
+        "slug": "mengying-eniliyi",
+        "portrait": "images/mengying-eniliyi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1197208.webp"
+  },
+  {
+    "id": 54,
+    "skillId": 1033282,
+    "name": "循理葬仪",
+    "desc": "启明·海姆达尔与暗星·海拉的连携奥义。\n启明·海姆达尔给全队伍附加额外攻击力提高1200，攻击命中时额外附加一次120%的额外攻击力的伤害，该效果每0.4秒最多触发一次，持续8秒；命中后20秒内，生成「真理之域」时会在暗星·海拉的位置生成。\n暗星·海拉造成2200~3740%+56.41~95.904%×自身奥义等级攻击力的暗属性伤害；命中时全队伍暗属性伤害提高30%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1033,
+        "name": "启明·海姆达尔",
+        "slug": "qiming-haimudaer",
+        "portrait": "images/qiming-haimudaer/0.webp"
+      },
+      {
+        "id": 1094,
+        "name": "暗星·海拉",
+        "slug": "anxing-haila",
+        "portrait": "images/anxing-haila/0.webp"
+      }
+    ],
+    "icon": "images/combos/1033282.webp"
+  },
+  {
+    "id": 55,
+    "skillId": 1150282,
+    "name": "霆冰破岳",
+    "desc": "镜花黄泉·伊邪那美与绯染·丰前坊天狗的连携奥义。\n镜花黄泉·伊邪那美造成1440~2448%+36.923~62.767%×自身奥义等级攻击力的冰属性伤害；施放时全队伍冰属性伤害提高30%、真樱神系修正者伤害提高45%，持续15秒。\n绯染·丰前坊天狗造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的雷属性伤害；施放时全队伍会心率提高12%、会心伤害提高25%，持续15秒。",
+    "heroes": [
+      {
+        "id": 1049,
+        "name": "镜花黄泉·伊邪那美",
+        "slug": "jinghua-huangquan-yixienamei",
+        "portrait": "images/jinghua-huangquan-yixienamei/0.webp"
+      },
+      {
+        "id": 1150,
+        "name": "绯染·丰前坊天狗",
+        "slug": "feiran-fengqian-fang-tiangou",
+        "portrait": "images/feiran-fengqian-fang-tiangou/0.webp"
+      }
+    ],
+    "icon": "images/combos/1150282.webp"
+  },
+  {
+    "id": 56,
+    "skillId": 1022208,
+    "name": "终幕剧场",
+    "desc": "幽月·塞勒涅与操偶师·哈迪斯的连携奥义。\n幽月·塞勒涅造成2400~4080%+61.538~104.616%×自身奥义等级攻击力的暗属性伤害；施放时，根据自身形态生成对应的「新月月华」或「满月皓光」；全队伍技能伤害提高24%，持续24秒。\n操偶师·哈迪斯造成2400~4080%+61.538~104.616%×自身奥义等级攻击力的暗属性伤害；施放时，当自身神能点数发生变化时，神能立即回到50点，持续48秒；全队伍会心率提高12%，持续48秒，独立伤害提高12%，持续24秒。\n该连携奥义有40秒的冷却时间，该冷却时间不受其他属性影响。",
+    "heroes": [
+      {
+        "id": 1022,
+        "name": "幽月·塞勒涅",
+        "slug": "youyue-saileinie",
+        "portrait": "images/youyue-saileinie/0.webp"
+      },
+      {
+        "id": 1042,
+        "name": "操偶师·哈迪斯",
+        "slug": "caooushi-hadisi",
+        "portrait": "images/caooushi-hadisi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1022208.webp"
+  },
+  {
+    "id": 57,
+    "skillId": 1021208,
+    "name": "琴剑和弦",
+    "desc": "曦光·阿尔忒弥斯与铃兰之弦·雅典娜的连携奥义。\n曦光·阿尔忒弥斯造成960~1632%+24.615~41.849%×自身奥义等级攻击力的物理属性伤害；自身不处于「朝晖」状态时，进入「朝晖」状态，进入「朝晖」状态时全队伍普通攻击命中瞬间会心率提高8.2%+0.2%×自身奥义等级，持续14秒。\n铃兰之弦·雅典娜造成960~1632%+24.615~41.849%×自身奥义等级攻击力的物理属性伤害；施放时自身恢复满神能，重置「谐律」层数，进入「鸣刃」状态，该次「鸣刃」状态期间「铃兰剑艺」每次判定成功时，队友周身也会产生一次「谐律音爆」；施放时全队伍普通攻击伤害提高20%+1%×自身奥义等级，持续14秒；自身受到的伤害降低40%，持续20秒。",
+    "heroes": [
+      {
+        "id": 1021,
+        "name": "曦光·阿尔忒弥斯",
+        "slug": "xiguang-aertemisi",
+        "portrait": "images/xiguang-aertemisi/0.webp"
+      },
+      {
+        "id": 1041,
+        "name": "铃兰之弦·雅典娜",
+        "slug": "linglanzhixian-yadianana",
+        "portrait": "images/linglanzhixian-yadianana/0.webp"
+      }
+    ],
+    "icon": "images/combos/1021208.webp"
+  },
+  {
+    "id": 58,
+    "skillId": 1020208,
+    "name": "雷灭残响",
+    "desc": "三相·梵天与伐灭·伽梨的连携奥义。\n三相·梵天造成1200%+30.769%×自身奥义等级攻击力的风属性伤害；自身切换为「毁灭」。\n伐灭·伽梨造成1000%+25.641%×自身奥义等级攻击力的雷属性伤害；命中时全队伍近战伤害提高15%，持续20秒，对敌人附加雷属性抗性降低20%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1020,
+        "name": "三相·梵天",
+        "slug": "sanxiang-fantian",
+        "portrait": "images/sanxiang-fantian/0.webp"
+      },
+      {
+        "id": 1156,
+        "name": "伐灭·伽梨",
+        "slug": "famie-jiali",
+        "portrait": "images/famie-jiali/0.webp"
+      }
+    ],
+    "icon": "images/combos/1020208.webp"
+  },
+  {
+    "id": 59,
+    "skillId": 1024281,
+    "name": "狼噬蛇袭",
+    "desc": "怒蛇·马尔杜克与胡狼·阿努比斯的连携奥义。\n怒蛇·马尔杜克造成1160%+29.744%×自身奥义等级攻击力的物理属性伤害；命中时全队伍受到的伤害降低10%，持续15秒，对命中的敌人附加破甲状态，防御力降低25%，持续15秒。\n胡狼·阿努比斯造成1160%+29.744%×自身奥义等级攻击力的暗属性伤害；自身与「狼魂」合体，持续15秒；施放时重置自身技能的冷却时间，自身奥义的剩余冷却时间缩短5秒；命中时全队伍攻击力提高35%，持续15秒，自身会心伤害提高50%、暗属性伤害提高90%，持续15秒。",
+    "heroes": [
+      {
+        "id": 1052,
+        "name": "怒蛇·马尔杜克",
+        "slug": "nushe-maerduke",
+        "portrait": "images/nushe-maerduke/0.webp"
+      },
+      {
+        "id": 1024,
+        "name": "胡狼·阿努比斯",
+        "slug": "hulang-anubisi",
+        "portrait": "images/hulang-anubisi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1024281.webp"
+  },
+  {
+    "id": 60,
+    "skillId": 1095281,
+    "name": "缚骨裁魂",
+    "desc": "苍鹭·托特与生魂·奥西里斯的连携奥义。\n苍鹭·托特造成1440~2448%+36.923~62.767%×自身奥义等级攻击力的物理属性伤害；施放时全队伍全属性伤害提高15%，持续15秒。\n生魂·奥西里斯造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的风属性伤害；自身进入「冥府审判模式」，全队伍伤害提高20%+0.2%×自身奥义等级，自身独立伤害提高20%，持续至「冥府审判模式」结束；自身的生命移除状态不会使自身生命值降低至1以下。",
+    "heroes": [
+      {
+        "id": 1095,
+        "name": "苍鹭·托特",
+        "slug": "canglu-tuote",
+        "portrait": "images/canglu-tuote/0.webp"
+      },
+      {
+        "id": 1111,
+        "name": "生魂·奥西里斯",
+        "slug": "shenghun-aoxilisi",
+        "portrait": "images/shenghun-aoxilisi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1095281.webp"
+  },
+  {
+    "id": 61,
+    "skillId": 1089208,
+    "name": "筑风随行",
+    "desc": "焚轮·帕尔瓦蒂与三相·梵天的连携奥义。\n焚轮·帕尔瓦蒂造成1200%+30.769%×自身奥义等级攻击力的风属性伤害；施放时全队伍攻击力提高20%，持续20秒；施放后重置自身奥义的冷却时间。\n三相·梵天造成1200%+30.769%×自身奥义等级攻击力的风属性伤害；自身切换为「毁灭」。",
+    "heroes": [
+      {
+        "id": 1089,
+        "name": "焚轮·帕尔瓦蒂",
+        "slug": "fenlun-paerwadi",
+        "portrait": "images/fenlun-paerwadi/0.webp"
+      },
+      {
+        "id": 1020,
+        "name": "三相·梵天",
+        "slug": "sanxiang-fantian",
+        "portrait": "images/sanxiang-fantian/0.webp"
+      }
+    ],
+    "icon": "images/combos/1089208.webp"
+  },
+  {
+    "id": 62,
+    "skillId": 1248208,
+    "name": "煌闪神威",
+    "desc": "神威·前鬼坊天狗与轰雷·托尔的连携奥义。\n神威·前鬼坊天狗造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的雷属性伤害；命中时全队伍会心伤害提高60%、护甲穿透提高20%，持续20秒。\n轰雷·托尔造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的雷属性伤害；自身进入「怒雷」状态，命中时全队伍技能伤害提高30%、雷属性伤害提高15%，持续20秒。",
+    "heroes": [
+      {
+        "id": 1248,
+        "name": "神威·前鬼坊天狗",
+        "slug": "shenwei-qiangui-fang-tiangou",
+        "portrait": "images/shenwei-qiangui-fang-tiangou/0.webp"
+      },
+      {
+        "id": 1028,
+        "name": "轰雷·托尔",
+        "slug": "honglei-tuoer",
+        "portrait": "images/honglei-tuoer/0.webp"
+      }
+    ],
+    "icon": "images/combos/1248208.webp"
+  },
+  {
+    "id": 63,
+    "skillId": 1133208,
+    "name": "异度解析",
+    "desc": "玄机·执明与天卫·海姆达尔的连携奥义。\n玄机·执明造成1600~2720%+41.026~69.74%×自身奥义等级攻击力的水属性伤害；施放时全队伍远程伤害提高20%，持续14秒。\n天卫·海姆达尔给全队伍施加护盾「断水」，连携奥义的剩余冷却时间缩短5秒。",
+    "heroes": [
+      {
+        "id": 1061,
+        "name": "玄机·执明",
+        "slug": "xuanji-zhiming",
+        "portrait": "images/xuanji-zhiming/0.webp"
+      },
+      {
+        "id": 1133,
+        "name": "天卫·海姆达尔",
+        "slug": "tianwei-haimudaer",
+        "portrait": "images/tianwei-haimudaer/0.webp"
+      }
+    ],
+    "icon": "images/combos/1133208.webp"
+  },
+  {
+    "id": 64,
+    "skillId": 1059208,
+    "name": "湃浪棘雨",
+    "desc": "光煌·阿波罗与流转之洋·欧申纳斯的连携奥义。\n光煌·阿波罗造成400%+10.256%×自身奥义等级攻击力的光属性伤害；自身获得3个「光矢」标记；命中后全队伍重置闪避效果冷却时间、获得36%的奥义值；命中后12秒内，「光矢」命中时对敌人附加破甲状态，防御力降低12%，持续12秒。\n流转之洋·欧申纳斯造成1390%+35.641%×自身奥义等级攻击力的水属性伤害；命中时全队伍技能伤害提高40%，持续16秒。",
+    "heroes": [
+      {
+        "id": 1059,
+        "name": "光煌·阿波罗",
+        "slug": "guanghuang-aboluo",
+        "portrait": "images/guanghuang-aboluo/0.webp"
+      },
+      {
+        "id": 1067,
+        "name": "流转之洋·欧申纳斯",
+        "slug": "liuzhuanzhiyang-oushennasi",
+        "portrait": "images/liuzhuanzhiyang-oushennasi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1059208.webp"
+  },
+  {
+    "id": 65,
+    "skillId": 1034208,
+    "name": "噬牙追猎",
+    "desc": "潜蛇·瓦吉特与狂狮·塞赫麦特的连携奥义。\n潜蛇·瓦吉特造成1200%+30.769%×自身奥义等级攻击力的物理属性伤害；施放时全队伍获得「洞悉之目」，持续25秒。\n狂狮·塞赫麦特造成1000%+25.641%×自身奥义等级攻击力的物理属性伤害；施放时全队伍获得「潜能解放」，持续12秒；恢复全队62%+2%×自身奥义等级攻击力的生命值；命中时全队伍技能伤害提高20%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1034,
+        "name": "潜蛇·瓦吉特",
+        "slug": "qianshe-wajite",
+        "portrait": "images/qianshe-wajite/0.webp"
+      },
+      {
+        "id": 1015,
+        "name": "狂狮·塞赫麦特",
+        "slug": "kuangshi-saihemate",
+        "portrait": "images/kuangshi-saihemate/0.webp"
+      }
+    ],
+    "icon": "images/combos/1034208.webp"
+  },
+  {
+    "id": 66,
+    "skillId": 1012208,
+    "name": "司天断邪",
+    "desc": "天诫·白泽与九司·陆吾的连携奥义。\n天诫·白泽造成1250%+32.051%×自身奥义等级攻击力的光属性伤害，命中时全队伍会心率提高10%、会心伤害提高70%，持续20秒。\n九司·陆吾造成1250%+32.051%×自身奥义等级攻击力的光属性伤害，命中时全队伍近战伤害提高20%，持续20秒。",
+    "heroes": [
+      {
+        "id": 1012,
+        "name": "天诫·白泽",
+        "slug": "tianjie-baize",
+        "portrait": "images/tianjie-baize/0.webp"
+      },
+      {
+        "id": 1060,
+        "name": "九司·陆吾",
+        "slug": "jiusi-luwu",
+        "portrait": "images/jiusi-luwu/0.webp"
+      }
+    ],
+    "icon": "images/combos/1012208.webp"
+  },
+  {
+    "id": 67,
+    "skillId": 1073208,
+    "name": "机巧巡风",
+    "desc": "巧构·麟钰与巡天·英招的连携奥义。\n巧构·麟钰造成1000%+25.641%×自身奥义等级攻击力的风属性伤害，施放时全队伍风属性伤害提高30%，持续20秒，恢复全队伍20%的生命值。\n巡天·英招造成1250%+32.051%×自身奥义等级攻击力的风属性伤害，施放时全队伍技能伤害提高20%，持续20秒。",
+    "heroes": [
+      {
+        "id": 1073,
+        "name": "巧构·麟钰",
+        "slug": "qiaogou-linyu",
+        "portrait": "images/qiaogou-linyu/0.webp"
+      },
+      {
+        "id": 1074,
+        "name": "巡天·英招",
+        "slug": "xuntian-yingzhao",
+        "portrait": "images/xuntian-yingzhao/0.webp"
+      }
+    ],
+    "icon": "images/combos/1073208.webp"
+  },
+  {
+    "id": 68,
+    "skillId": 1248281,
+    "name": "樱染神雷",
+    "desc": "神威·前鬼坊天狗与绯染·丰前坊天狗的连携奥义。\n神威·前鬼坊天狗造成1200~2040%+30.769~52.301%×自身奥义等级攻击力的雷属性伤害；命中时全队伍会心伤害提高60%、护甲穿透提高20%，持续20秒。\n绯染·丰前坊天狗造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的雷属性伤害；命中时全队伍会心率提高12%、技能伤害提高25%，持续20秒，自身独立伤害提高40%，持续20秒。",
+    "heroes": [
+      {
+        "id": 1248,
+        "name": "神威·前鬼坊天狗",
+        "slug": "shenwei-qiangui-fang-tiangou",
+        "portrait": "images/shenwei-qiangui-fang-tiangou/0.webp"
+      },
+      {
+        "id": 1150,
+        "name": "绯染·丰前坊天狗",
+        "slug": "feiran-fengqian-fang-tiangou",
+        "portrait": "images/feiran-fengqian-fang-tiangou/0.webp"
+      }
+    ],
+    "icon": "images/combos/1248281.webp"
+  },
+  {
+    "id": 69,
+    "skillId": 1211208,
+    "name": "炽羽破晓",
+    "desc": "魂羽·奥西里斯与黯耀·薇儿丹蒂的连携奥义。\n魂羽·奥西里斯造成1200~2040%+30.769~52.301%×自身奥义等级攻击力的光属性伤害；施放时全队伍攻击力提高20%、会心伤害提高40%，持续25秒。\n黯耀·薇儿丹蒂造成1200~2040%+30.769~52.301%×自身奥义等级攻击力的光属性伤害；施放时全队伍光属性伤害提高20%，持续25秒，自身该次奥义攻击修正系数提高120%。",
+    "heroes": [
+      {
+        "id": 1211,
+        "name": "魂羽·奥西里斯",
+        "slug": "hunyu-aoxilisi",
+        "portrait": "images/hunyu-aoxilisi/0.webp"
+      },
+      {
+        "id": 1284,
+        "name": "黯耀·薇儿丹蒂",
+        "slug": "anyao-weierdandi",
+        "portrait": "images/anyao-weierdandi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1211208.webp"
+  },
+  {
+    "id": 70,
+    "skillId": 1045208,
+    "name": "联结爆发",
+    "desc": "血弹·雪儿与赤音·亚莉莎的连携奥义。\n血弹·雪儿造成1200%+30.769%×自身奥义等级攻击力的冰属性伤害；施放时全队伍神机使技能基础伤害提高30%，持续20秒，若自身作为队长，则自身获得攻击力提高80%，持续20秒。\n赤音·亚莉莎造成1200%+30.769%×自身奥义等级攻击力的火属性伤害；施放时全队伍神机使会心率提高10%、会心伤害提高20%，持续20秒，若自身作为队长，则自身获得伤害提高120%，持续20秒。",
+    "heroes": [
+      {
+        "id": 1045,
+        "name": "赤音·亚莉莎",
+        "slug": "chiyin-yalisha",
+        "portrait": "images/chiyin-yalisha/0.webp"
+      },
+      {
+        "id": 1046,
+        "name": "血弹·雪儿",
+        "slug": "xuedan-xueer",
+        "portrait": "images/xuedan-xueer/0.webp"
+      }
+    ],
+    "icon": "images/combos/1045208.webp"
+  },
+  {
+    "id": 71,
+    "skillId": 1089281,
+    "name": "烈能共鸣",
+    "desc": "生魂·奥西里斯与焚轮·帕尔瓦蒂的连携奥义。\n生魂·奥西里斯造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的风属性伤害；自身进入「冥府审判模式」，全队伍伤害提高20%+0.2%×自身奥义等级，持续至「冥府审判模式」结束。\n焚轮·帕尔瓦蒂造成1400~2380%+35.897~61.027%×自身奥义等级攻击力的风属性伤害；施放时全队伍攻击力提高20%，持续20秒；施放后重置自身奥义的冷却时间。",
+    "heroes": [
+      {
+        "id": 1111,
+        "name": "生魂·奥西里斯",
+        "slug": "shenghun-aoxilisi",
+        "portrait": "images/shenghun-aoxilisi/0.webp"
+      },
+      {
+        "id": 1089,
+        "name": "焚轮·帕尔瓦蒂",
+        "slug": "fenlun-paerwadi",
+        "portrait": "images/fenlun-paerwadi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1089281.webp"
+  },
+  {
+    "id": 72,
+    "skillId": 1047208,
+    "name": "裁暗乐章",
+    "desc": "幽月·塞勒涅与裁暗之锋·塞尔凯特的连携奥义。\n幽月·塞勒涅造成1200~2040%+30.769~52.301%×自身奥义等级攻击力的暗属性伤害；施放时，根据自身形态生成对应的「新月月华」或「满月皓光」；全队伍技能伤害提高15%，持续24秒。\n裁暗之锋·塞尔凯特造成800~1360%+20.513~34.877%×自身奥义等级攻击力的暗属性伤害；进入「阴影帷幕」状态；对全场敌人附加「附骨之诅」状态；施放时，全队伍会心率提高18%、伤害上升12%，持续24秒。\n该连携奥义有20秒的冷却时间，该冷却时间不受其他属性影响。",
+    "heroes": [
+      {
+        "id": 1022,
+        "name": "幽月·塞勒涅",
+        "slug": "youyue-saileinie",
+        "portrait": "images/youyue-saileinie/0.webp"
+      },
+      {
+        "id": 1047,
+        "name": "裁暗之锋·塞尔凯特",
+        "slug": "caianzhifeng-saierkaite",
+        "portrait": "images/caianzhifeng-saierkaite/0.webp"
+      }
+    ],
+    "icon": "images/combos/1047208.webp"
+  },
+  {
+    "id": 73,
+    "skillId": 1083208,
+    "name": "炎缚烬决",
+    "desc": "硝芒·埃克什瓦与障月·阿修罗的连携奥义。\n硝芒·埃克什瓦造成1000%+25.641%×自身奥义等级攻击力的火属性伤害；施放时全队伍火属性伤害提高25%，持续25秒。\n障月·阿修罗造成840%+21.538%×自身奥义等级攻击力的火属性伤害；命中时对敌人附加火属性抗性降低20%，持续25秒。",
+    "heroes": [
+      {
+        "id": 1013,
+        "name": "障月·阿修罗",
+        "slug": "zhangyue-axiuluo",
+        "portrait": "images/zhangyue-axiuluo/0.webp"
+      },
+      {
+        "id": 1083,
+        "name": "硝芒·埃克什瓦",
+        "slug": "xiaomang-aikeshiva",
+        "portrait": "images/xiaomang-aikeshiva/0.webp"
+      }
+    ],
+    "icon": "images/combos/1083208.webp"
+  },
+  {
+    "id": 74,
+    "skillId": 1043208,
+    "name": "冰柩绝响",
+    "desc": "隐夜·伊里伽尔与霜影·暗御津羽的连携奥义。\n隐夜·伊里伽尔造成1200%+30.769%×自身奥义等级攻击力的冰属性伤害；施放时全队伍冰属性伤害提高14%，持续21秒，对全场敌人附加冰冻状态，持续3秒。\n霜影·暗御津羽造成1000%+25.641%×自身奥义等级攻击力的冰属性伤害；施放时我方攻击力最高的冰属性修正者获得「凝寒」状态，持续15秒；命中时全队伍技能伤害提高20%，持续12秒。",
+    "heroes": [
+      {
+        "id": 1043,
+        "name": "隐夜·伊里伽尔",
+        "slug": "yinye-yilijiaer",
+        "portrait": "images/yinye-yilijiaer/0.webp"
+      },
+      {
+        "id": 1055,
+        "name": "霜影·暗御津羽",
+        "slug": "shuangying-anyujinyu",
+        "portrait": "images/shuangying-anyujinyu/0.webp"
+      }
+    ],
+    "icon": "images/combos/1043208.webp"
+  },
+  {
+    "id": 75,
+    "skillId": 1044208,
+    "name": "冥翼裁解",
+    "desc": "魂羽·奥西里斯与不灭王权·荷鲁斯的连携奥义。\n魂羽·奥西里斯造成1200%+30.769%×自身奥义等级攻击力的光属性伤害；施放时全队伍攻击力提高20%、会心伤害提高40%，持续25秒。\n不灭王权·荷鲁斯造成1500%+38.462%×自身奥义等级攻击力的光属性伤害。",
+    "heroes": [
+      {
+        "id": 1044,
+        "name": "不灭王权·荷鲁斯",
+        "slug": "bumiewangquan-helusi",
+        "portrait": "images/bumiewangquan-helusi/0.webp"
+      },
+      {
+        "id": 1211,
+        "name": "魂羽·奥西里斯",
+        "slug": "hunyu-aoxilisi",
+        "portrait": "images/hunyu-aoxilisi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1044208.webp"
+  },
+  {
+    "id": 76,
+    "skillId": 1211281,
+    "name": "异体同心",
+    "desc": "魂羽·奥西里斯与生魂·奥西里斯的连携奥义。\n魂羽·奥西里斯造成1200~2040%+30.769~52.301%×自身奥义等级攻击力的光属性伤害；施放时全队伍攻击力提高20%、会心伤害提高40%，持续25秒。\n生魂·奥西里斯造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的风属性伤害；自身进入「冥府审判模式」，全队伍伤害提高30%+0.3%×自身奥义等级，持续至「冥府审判模式」结束。",
+    "heroes": [
+      {
+        "id": 1111,
+        "name": "生魂·奥西里斯",
+        "slug": "shenghun-aoxilisi",
+        "portrait": "images/shenghun-aoxilisi/0.webp"
+      },
+      {
+        "id": 1211,
+        "name": "魂羽·奥西里斯",
+        "slug": "hunyu-aoxilisi",
+        "portrait": "images/hunyu-aoxilisi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1211281.webp"
+  },
+  {
+    "id": 77,
+    "skillId": 1194208,
+    "name": "熵寂崩决",
+    "desc": "悼亡之蝶·海拉与天卫·海姆达尔的连携奥义。\n悼亡之蝶·海拉造成1200~2040%+30.769~52.301%×自身奥义等级攻击力的水属性伤害；施放时全队伍攻击力提高10%、水属性伤害提高15%，持续20秒。\n天卫·海姆达尔造成800~1360%+20.513~34.877%×自身奥义等级攻击力的水属性伤害；施放时全队伍施加护盾「断水」，连携奥义的剩余冷却时间缩短4秒。",
+    "heroes": [
+      {
+        "id": 1133,
+        "name": "天卫·海姆达尔",
+        "slug": "tianwei-haimudaer",
+        "portrait": "images/tianwei-haimudaer/0.webp"
+      },
+      {
+        "id": 1194,
+        "name": "悼亡之蝶·海拉",
+        "slug": "daowangzhidie-haila",
+        "portrait": "images/daowangzhidie-haila/0.webp"
+      }
+    ],
+    "icon": "images/combos/1194208.webp"
+  },
+  {
+    "id": 78,
+    "skillId": 1137208,
+    "name": "幻矩终焉",
+    "desc": "谧光之刻·霍德尔与神威·前鬼坊天狗的连携奥义。\n谧光之刻·霍德尔造成1200%+30.769%×自身奥义等级攻击力的雷属性伤害；命中时全队伍会心率提高12%、雷属性伤害提高30%，持续24秒。\n神威·前鬼坊天狗造成1200%+30.769%×自身奥义等级攻击力的雷属性伤害；命中时全队伍会心伤害提高60%、护甲穿透提高20%，持续24秒。",
+    "heroes": [
+      {
+        "id": 1137,
+        "name": "谧光之刻·霍德尔",
+        "slug": "miguangzhike-huodeer",
+        "portrait": "images/miguangzhike-huodeer/0.webp"
+      },
+      {
+        "id": 1248,
+        "name": "神威·前鬼坊天狗",
+        "slug": "shenwei-qiangui-fang-tiangou",
+        "portrait": "images/shenwei-qiangui-fang-tiangou/0.webp"
+      }
+    ],
+    "icon": "images/combos/1137208.webp"
+  },
+  {
+    "id": 79,
+    "skillId": 1053208,
+    "name": "道剑同诛",
+    "desc": "怀阳·羲和与十曜·金乌的连携奥义。\n怀阳·羲和造成1200%+30.769%×自身奥义等级攻击力的火属性伤害；施放时全队伍技能基础伤害提高10%，持续25秒，自身独立伤害提高10%，持续25秒。\n十曜·金乌造成1000%+25.641%×自身奥义等级攻击力的火属性伤害；施放时自身会心率提高10%，持续25秒，恢复满神能。",
+    "heroes": [
+      {
+        "id": 1053,
+        "name": "怀阳·羲和",
+        "slug": "huaiyang-xihe",
+        "portrait": "images/huaiyang-xihe/0.webp"
+      },
+      {
+        "id": 1070,
+        "name": "十曜·金乌",
+        "slug": "shiyao-jinwu",
+        "portrait": "images/shiyao-jinwu/0.webp"
+      }
+    ],
+    "icon": "images/combos/1053208.webp"
+  },
+  {
+    "id": 80,
+    "skillId": 1075281,
+    "name": "神算游火",
+    "desc": "澄心·陵光与玄机·执明的连携奥义。\n澄心·陵光造成1000~1700%+25.641~43.589%×自身奥义等级攻击力的火属性伤害；施放时全队伍获得「烈阳炽」，持续7秒；若场上存在处于全属性抗性降低的敌人时，我方每有一位天垣神系修正者，全队伍天垣神系修正者独立伤害提高25%，持续20秒。\n玄机·执明造成1200~2040%+30.769~52.301%×自身奥义等级攻击力的水属性伤害；施放时全队伍近战、远程伤害提高30%，持续20秒。\n该连携奥义有15秒的冷却时间，该冷却时间不受其他属性影响。",
+    "heroes": [
+      {
+        "id": 1061,
+        "name": "玄机·执明",
+        "slug": "xuanji-zhiming",
+        "portrait": "images/xuanji-zhiming/0.webp"
+      },
+      {
+        "id": 1075,
+        "name": "澄心·陵光",
+        "slug": "chengxin-lingguang",
+        "portrait": "images/chengxin-lingguang/0.webp"
+      }
+    ],
+    "icon": "images/combos/1075281.webp"
+  },
+  {
+    "id": 81,
+    "skillId": 1170208,
+    "name": "剑承华光",
+    "desc": "怀阳·羲和与昭阳·金乌的连携奥义。\n怀阳·羲和造成1200%+30.769%×自身奥义等级攻击力的火属性伤害；施放时全队伍技能基础伤害提高10%，持续25秒，自身独立伤害提高10%，持续25秒。\n昭阳·金乌造成1200%+30.769%×自身奥义等级攻击力的火属性伤害；施放时自身会心伤害提高50%，持续25秒；对命中的敌人附加破甲状态，防御力降低10%，持续25秒。",
+    "heroes": [
+      {
+        "id": 1053,
+        "name": "怀阳·羲和",
+        "slug": "huaiyang-xihe",
+        "portrait": "images/huaiyang-xihe/0.webp"
+      },
+      {
+        "id": 1170,
+        "name": "昭阳·金乌",
+        "slug": "zhaoyang-jinwu",
+        "portrait": "images/zhaoyang-jinwu/0.webp"
+      }
+    ],
+    "icon": "images/combos/1170208.webp"
+  },
+  {
+    "id": 82,
+    "skillId": 1054208,
+    "name": "烬日冥途",
+    "desc": "双司镇命·无常与昭阳·金乌的连携奥义。\n双司镇命·无常造成1200%+30.769%×自身奥义等级攻击力的暗属性伤害；施放时全队伍全属性伤害提高15%，持续25秒，自身独立伤害提高10%，持续25秒。\n昭阳·金乌造成1200%+30.769%×自身奥义等级攻击力的火属性伤害；施放时队长会心伤害提高50%，持续25秒；对命中的敌人附加破甲状态，防御力降低10%，持续25秒。",
+    "heroes": [
+      {
+        "id": 1054,
+        "name": "双司镇命·无常",
+        "slug": "shuangsi-zhenming-wuchang",
+        "portrait": "images/shuangsi-zhenming-wuchang/0.webp"
+      },
+      {
+        "id": 1170,
+        "name": "昭阳·金乌",
+        "slug": "zhaoyang-jinwu",
+        "portrait": "images/zhaoyang-jinwu/0.webp"
+      }
+    ],
+    "icon": "images/combos/1054208.webp"
+  },
+  {
+    "id": 83,
+    "skillId": 1077208,
+    "name": "幽罗天征",
+    "desc": "双司镇命·无常与锻玉·武罗的连携奥义。\n双司镇命·无常造成1200%+30.769%×自身奥义等级攻击力的暗属性伤害；施放时全队伍全属性伤害提高15%，持续25秒，自身独立伤害提高10%，持续25秒。\n锻玉·武罗造成1200%+30.769%×自身奥义等级攻击力的物理属性伤害；施放时全队伍伤害提高15%，持续25秒，队长会心伤害提高50%，持续25秒。",
+    "heroes": [
+      {
+        "id": 1054,
+        "name": "双司镇命·无常",
+        "slug": "shuangsi-zhenming-wuchang",
+        "portrait": "images/shuangsi-zhenming-wuchang/0.webp"
+      },
+      {
+        "id": 1077,
+        "name": "锻玉·武罗",
+        "slug": "duanyu-wuluo",
+        "portrait": "images/duanyu-wuluo/0.webp"
+      }
+    ],
+    "icon": "images/combos/1077208.webp"
+  },
+  {
+    "id": 84,
+    "skillId": 1166208,
+    "name": "星间巡游",
+    "desc": "魂羽·奥西里斯与星仪·大国主的连携奥义。\n魂羽·奥西里斯造成1200%+30.769%×自身奥义等级攻击力的光属性伤害；施放时全队伍攻击力提高20%、会心伤害提高40%，持续25秒。\n星仪·大国主造成1200%+30.769%×自身奥义等级攻击力的光属性伤害；施放时全队伍会心率提高10%，持续25秒，对命中的敌人附加破甲状态，防御力降低20%，持续25秒。",
+    "heroes": [
+      {
+        "id": 1166,
+        "name": "星仪·大国主",
+        "slug": "xingyi-daguozhu",
+        "portrait": "images/xingyi-daguozhu/0.webp"
+      },
+      {
+        "id": 1211,
+        "name": "魂羽·奥西里斯",
+        "slug": "hunyu-aoxilisi",
+        "portrait": "images/hunyu-aoxilisi/0.webp"
+      }
+    ],
+    "icon": "images/combos/1166208.webp"
+  },
+  {
+    "id": 85,
+    "skillId": 1034281,
+    "name": "囚罗绞灭",
+    "desc": "苍鹭·托特与潜蛇·瓦吉特的连携奥义。\n苍鹭·托特造成1500~2550%+38.462~65.384%×自身奥义等级攻击力的物理属性伤害；施放时全队伍全属性伤害提高20%，持续25秒；自身独立伤害提高30%，持续25秒。\n潜蛇·瓦吉特造成1200~2040%+30.769~52.301%×自身奥义等级攻击力的物理属性伤害；施放时全队伍获得「洞悉之目」，持续25秒。",
+    "heroes": [
+      {
+        "id": 1034,
+        "name": "潜蛇·瓦吉特",
+        "slug": "qianshe-wajite",
+        "portrait": "images/qianshe-wajite/0.webp"
+      },
+      {
+        "id": 1095,
+        "name": "苍鹭·托特",
+        "slug": "canglu-tuote",
+        "portrait": "images/canglu-tuote/0.webp"
+      }
+    ],
+    "icon": "images/combos/1034281.webp"
+  }
+]

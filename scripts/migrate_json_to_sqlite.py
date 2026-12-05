@@ -424,9 +424,77 @@ CREATE TABLE IF NOT EXISTS Items (
     Icon TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS IX_Items_Category ON Items(Category, SortOrder);
+
+CREATE TABLE IF NOT EXISTS Enemies (
+    Id INTEGER PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT '',
+    RaceId INTEGER NOT NULL DEFAULT 0,
+    RaceName TEXT NOT NULL DEFAULT '',
+    TypeId INTEGER NOT NULL DEFAULT 1,
+    TypeName TEXT NOT NULL DEFAULT '',
+    Desc TEXT NOT NULL DEFAULT '',
+    InformationJson TEXT NOT NULL DEFAULT '[]',
+    SkillsJson TEXT NOT NULL DEFAULT '[]',
+    Image TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_Enemies_Type ON Enemies(TypeId, SortOrder);
+
+CREATE TABLE IF NOT EXISTS Servants (
+    Id INTEGER PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT '',
+    Rare INTEGER NOT NULL DEFAULT 3,
+    Faction TEXT NOT NULL DEFAULT '',
+    Desc TEXT NOT NULL DEFAULT '',
+    EffectDesc TEXT NOT NULL DEFAULT '',
+    Story TEXT NOT NULL DEFAULT '',
+    ModifierSlug TEXT NOT NULL DEFAULT '',
+    ModifierName TEXT NOT NULL DEFAULT '',
+    Image TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_Servants_Faction ON Servants(Faction, SortOrder);
+
+CREATE TABLE IF NOT EXISTS ComboSkills (
+    Id INTEGER PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    SkillId INTEGER NOT NULL DEFAULT 0,
+    Name TEXT NOT NULL DEFAULT '',
+    Desc TEXT NOT NULL DEFAULT '',
+    HeroesJson TEXT NOT NULL DEFAULT '[]',
+    Icon TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS ChatEmojis (
+    Id INTEGER PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT '',
+    CategoryId INTEGER NOT NULL DEFAULT 0,
+    CategoryName TEXT NOT NULL DEFAULT '',
+    Desc TEXT NOT NULL DEFAULT '',
+    Image TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_ChatEmojis_Cat ON ChatEmojis(CategoryId, SortOrder);
+
+CREATE TABLE IF NOT EXISTS SpecialLetters (
+    Id INTEGER PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Title TEXT NOT NULL DEFAULT '',
+    Sender TEXT NOT NULL DEFAULT '',
+    SendDate TEXT NOT NULL DEFAULT '',
+    HeroId INTEGER NOT NULL DEFAULT 0,
+    ModifierSlug TEXT NOT NULL DEFAULT '',
+    Avatar TEXT NOT NULL DEFAULT '',
+    Content TEXT NOT NULL DEFAULT ''
+);
 """
 
 CATALOG_TABLES = [
+    "SpecialLetters",
+    "ChatEmojis",
+    "ComboSkills",
+    "Servants",
+    "Enemies",
     "Items",
     "Decorations",
     "DecorationCategories",
@@ -819,6 +887,80 @@ def migrate(data_dir: Path, db_path: Path) -> None:
                     (
                         i(it.get("id")), idx, s(it.get("name")), s(it.get("category")),
                         s(it.get("categoryName")), i(it.get("rare")), s(it.get("desc")), s(it.get("icon")),
+                    ),
+                )
+
+        # 19. enemies.json (optional)
+        ep = data_dir / "enemies.json"
+        if ep.is_file():
+            for idx, en in enumerate(load_json(data_dir, "enemies.json")):
+                cur.execute(
+                    """INSERT INTO Enemies (
+                        Id, SortOrder, Name, RaceId, RaceName, TypeId, TypeName, Desc, InformationJson, SkillsJson, Image
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        i(en.get("id")), idx, s(en.get("name")), i(en.get("raceId")), s(en.get("raceName")),
+                        i(en.get("typeId")), s(en.get("typeName")), s(en.get("desc")),
+                        json.dumps(en.get("information") or [], ensure_ascii=False),
+                        json.dumps(en.get("skills") or [], ensure_ascii=False),
+                        s(en.get("image")),
+                    ),
+                )
+
+        # 20. servants.json (optional)
+        sp = data_dir / "servants.json"
+        if sp.is_file():
+            for idx, sv in enumerate(load_json(data_dir, "servants.json")):
+                cur.execute(
+                    """INSERT INTO Servants (
+                        Id, SortOrder, Name, Rare, Faction, Desc, EffectDesc, Story, ModifierSlug, ModifierName, Image
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        i(sv.get("id")), idx, s(sv.get("name")), i(sv.get("rare")), s(sv.get("faction")),
+                        s(sv.get("desc")), s(sv.get("effectDesc")), s(sv.get("story")),
+                        s(sv.get("modifierSlug")), s(sv.get("modifierName")), s(sv.get("image")),
+                    ),
+                )
+
+        # 21. combos.json (optional)
+        cp = data_dir / "combos.json"
+        if cp.is_file():
+            for idx, cb in enumerate(load_json(data_dir, "combos.json")):
+                cur.execute(
+                    """INSERT INTO ComboSkills (
+                        Id, SortOrder, SkillId, Name, Desc, HeroesJson, Icon
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        i(cb.get("id")), idx, i(cb.get("skillId")), s(cb.get("name")), s(cb.get("desc")),
+                        json.dumps(cb.get("heroes") or [], ensure_ascii=False), s(cb.get("icon")),
+                    ),
+                )
+
+        # 22. emojis.json (optional)
+        emp = data_dir / "emojis.json"
+        if emp.is_file():
+            for idx, em in enumerate(load_json(data_dir, "emojis.json")):
+                cur.execute(
+                    """INSERT INTO ChatEmojis (
+                        Id, SortOrder, Name, CategoryId, CategoryName, Desc, Image
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        i(em.get("id")), idx, s(em.get("name")), i(em.get("categoryId")),
+                        s(em.get("categoryName")), s(em.get("desc")), s(em.get("image")),
+                    ),
+                )
+
+        # 23. letters.json (optional)
+        lp = data_dir / "letters.json"
+        if lp.is_file():
+            for idx, lt in enumerate(load_json(data_dir, "letters.json")):
+                cur.execute(
+                    """INSERT INTO SpecialLetters (
+                        Id, SortOrder, Title, Sender, SendDate, HeroId, ModifierSlug, Avatar, Content
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        i(lt.get("id")), idx, s(lt.get("title")), s(lt.get("sender")), s(lt.get("sendDate")),
+                        i(lt.get("heroId")), s(lt.get("modifierSlug")), s(lt.get("avatar")), s(lt.get("content")),
                     ),
                 )
 

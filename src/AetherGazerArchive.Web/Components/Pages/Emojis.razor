@@ -1,0 +1,166 @@
+@page "/emojis"
+@rendermode InteractiveServer
+@inject ArchiveDataService Archive
+
+<PageTitle>表情包图鉴 · 深空之眼档案馆</PageTitle>
+
+<div class="sec-head">
+    <div class="sec-head-main">
+        <span class="sec-code">CHAT STICKERS / EMOJIS</span>
+        <h2>官方表情包图鉴</h2>
+    </div>
+    <span class="sec-note">TOTAL @Archive.ChatEmojis.Count RECORDS</span>
+</div>
+
+@{
+    var filtered = FilteredEmojis;
+    var totalPages = Math.Max(1, (int)Math.Ceiling(filtered.Count / (double)PageSize));
+    var safePage = Math.Clamp(CurrentPage, 1, totalPages);
+    var pageItems = filtered.Skip((safePage - 1) * PageSize).Take(PageSize).ToList();
+}
+
+<div class="mod-layout">
+    @if (IsDrawerOpen)
+    {
+        <div class="mod-drawer-backdrop" @onclick="() => IsDrawerOpen = false"></div>
+    }
+
+    <aside class="mod-sidebar @(IsDrawerOpen ? "open" : "")" aria-label="筛选表情包">
+        <div class="mod-sb-head">
+            <div class="mod-sb-title">
+                <span class="sec-code">FILTER INDEX</span>
+                <strong>表情系列</strong>
+            </div>
+            <div class="mod-sb-actions">
+                @if (SelCatId != 0 || !string.IsNullOrWhiteSpace(Query))
+                {
+                    <button type="button" class="mod-clear-btn" @onclick="ResetFilters">清除</button>
+                }
+                <button type="button" class="mod-sb-close" @onclick="() => IsDrawerOpen = false">✕</button>
+            </div>
+        </div>
+
+        <div class="mod-filter-groups">
+            <div class="mod-filter-group">
+                <div class="mfg-label">角色与专题系列</div>
+                <div class="ft-opts">
+                    @foreach (var c in Categories)
+                    {
+                        var cid = c.Id;
+                        <button type="button" class="ft-btn @(SelCatId == cid ? "on" : "")" @onclick="@(() => ToggleCat(cid))">
+                            @c.Name <span class="vid-ft-cnt">@c.Count</span>
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="mod-main">
+        <div class="list-toolbar">
+            <div class="lt-left">
+                <button type="button" class="mod-drawer-toggle" @onclick="() => IsDrawerOpen = true"><span>系列</span></button>
+                <input type="search" id="q" placeholder="搜索表情名称或角色…" value="@Query" @oninput="OnQueryInput" />
+            </div>
+            <span class="count">共 @filtered.Count / @Archive.ChatEmojis.Count 枚表情</span>
+        </div>
+
+        @if (pageItems.Count == 0)
+        {
+            <div class="ach-empty">没有找到匹配的表情包。</div>
+        }
+        else
+        {
+            <div class="emoji-grid">
+                @foreach (var em in pageItems)
+                {
+                    <div class="emoji-card">
+                        <div class="emoji-stage" @onclick="@(() => Selected = em)">
+                            <img loading="lazy" src="/@em.Image" alt="@em.Name" />
+                        </div>
+                        <div class="emoji-body">
+                            <div class="emoji-name" title="@em.Name">@em.Name</div>
+                            <div class="emoji-meta">
+                                <span class="item-cat-pill">@em.CategoryName</span>
+                                <a href="/@em.Image" download class="vid-dl-link">下载</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (totalPages > 1)
+            {
+                <div class="item-pager" style="margin-top:16px">
+                    <button type="button" disabled="@(safePage <= 1)" @onclick="@(() => CurrentPage = 1)">首页</button>
+                    <button type="button" disabled="@(safePage <= 1)" @onclick="@(() => CurrentPage--)">上一页</button>
+                    <span>第 @safePage / @totalPages 页</span>
+                    <button type="button" disabled="@(safePage >= totalPages)" @onclick="@(() => CurrentPage++)">下一页</button>
+                    <button type="button" disabled="@(safePage >= totalPages)" @onclick="@(() => CurrentPage = totalPages)">末页</button>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@if (Selected is not null)
+{
+    <div class="item-modal-backdrop" @onclick="@(() => Selected = null)">
+        <div class="item-modal" style="text-align:center" @onclick:stopPropagation="true">
+            <img style="max-width:220px;max-height:220px;margin:0 auto;object-fit:contain" src="/@Selected.Image" alt="@Selected.Name" />
+            <h3 style="margin:6px 0 0">@Selected.Name</h3>
+            @if (!string.IsNullOrEmpty(Selected.Desc))
+            {
+                <div class="item-modal-desc" style="text-align:left">@Selected.Desc</div>
+            }
+            <div style="display:flex;justify-content:flex-end;gap:10px">
+                <a href="/@Selected.Image" download class="btn-primary">下载原图</a>
+                <button type="button" class="item-modal-close" @onclick="@(() => Selected = null)">关闭</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "q")] public string? QParam { get; set; }
+    private const int PageSize = 40;
+
+    private int SelCatId { get; set; }
+    private string Query { get; set; } = "";
+    private int CurrentPage { get; set; } = 1;
+    private bool IsDrawerOpen { get; set; }
+    private ChatEmojiItem? Selected { get; set; }
+
+    private sealed record CatOpt(int Id, string Name, int Count);
+    private IReadOnlyList<CatOpt> Categories => Archive.ChatEmojis
+        .GroupBy(e => e.CategoryId)
+        .Select(g => new CatOpt(g.Key, g.First().CategoryName, g.Count()))
+        .OrderBy(c => c.Id)
+        .ToList();
+
+    private List<ChatEmojiItem> FilteredEmojis
+    {
+        get
+        {
+            IEnumerable<ChatEmojiItem> q = Archive.ChatEmojis;
+            if (SelCatId != 0) q = q.Where(e => e.CategoryId == SelCatId);
+            if (!string.IsNullOrWhiteSpace(Query))
+            {
+                var s = Query.Trim();
+                q = q.Where(e =>
+                    e.Name.Contains(s, StringComparison.OrdinalIgnoreCase) ||
+                    e.CategoryName.Contains(s, StringComparison.OrdinalIgnoreCase));
+            }
+            return q.ToList();
+        }
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (!string.IsNullOrWhiteSpace(QParam)) Query = QParam.Trim();
+    }
+
+    private void ToggleCat(int cid) { SelCatId = SelCatId == cid ? 0 : cid; CurrentPage = 1; }
+    private void OnQueryInput(ChangeEventArgs e) { Query = e.Value?.ToString() ?? ""; CurrentPage = 1; }
+    private void ResetFilters() { SelCatId = 0; Query = ""; CurrentPage = 1; }
+}

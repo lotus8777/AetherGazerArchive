@@ -1,0 +1,104 @@
+@page "/letters"
+@rendermode InteractiveServer
+@inject ArchiveDataService Archive
+
+<PageTitle>特别信件 · 深空之眼档案馆</PageTitle>
+
+<div class="sec-head">
+    <div class="sec-head-main">
+        <span class="sec-code">ADMIN MAILBOX / SPECIAL LETTERS</span>
+        <h2>管理员特别信件馆</h2>
+    </div>
+    <span class="sec-note">TOTAL @Archive.SpecialLetters.Count LETTERS</span>
+</div>
+
+<div class="combo-toolbar">
+    <input type="search" class="item-search" style="flex:1;max-width:420px" placeholder="搜索信件标题、寄件修正者或正文…" value="@Query" @oninput="OnQueryInput" />
+    <span class="count">共 @Filtered.Count / @Archive.SpecialLetters.Count 封官方信件</span>
+</div>
+
+@if (Filtered.Count == 0)
+{
+    <div class="ach-empty">没有匹配的信件。</div>
+}
+else
+{
+    <div class="letter-grid">
+        @foreach (var lt in Filtered)
+        {
+            <button type="button" class="letter-card" @onclick="@(() => Selected = lt)">
+                <div class="letter-head">
+                    @if (!string.IsNullOrEmpty(lt.Avatar))
+                    {
+                        <img class="letter-avatar" loading="lazy" src="/@lt.Avatar" alt="@lt.Sender" />
+                    }
+                    else
+                    {
+                        <div class="letter-avatar letter-avatar-fb">@(string.IsNullOrEmpty(lt.Sender) ? "✉" : lt.Sender[..1])</div>
+                    }
+                    <div class="letter-meta">
+                        <div class="letter-title">@lt.Title</div>
+                        <div class="letter-sub">
+                            <span>@lt.Sender</span>
+                            @if (!string.IsNullOrEmpty(lt.SendDate))
+                            {
+                                <span>· @lt.SendDate</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="letter-preview">@lt.Content</div>
+            </button>
+        }
+    </div>
+}
+
+@if (Selected is not null)
+{
+    <div class="item-modal-backdrop" @onclick="@(() => Selected = null)">
+        <div class="item-modal letter-modal" @onclick:stopPropagation="true">
+            <div class="item-modal-head">
+                @if (!string.IsNullOrEmpty(Selected.Avatar))
+                {
+                    <img class="letter-avatar" style="width:64px;height:64px" src="/@Selected.Avatar" alt="@Selected.Sender" />
+                }
+                <div class="item-modal-meta">
+                    <h3>@Selected.Title</h3>
+                    <div class="item-modal-tags">
+                        <span>寄件人：@Selected.Sender</span>
+                        @if (!string.IsNullOrEmpty(Selected.SendDate))
+                        {
+                            <span>· @Selected.SendDate</span>
+                        }
+                        @if (!string.IsNullOrEmpty(Selected.ModifierSlug))
+                        {
+                            <a href="/modifiers/@Selected.ModifierSlug" style="color:var(--cyan);font-weight:700">查看修正者档案 →</a>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="item-modal-desc" style="max-height:55vh">@Selected.Content</div>
+            <button type="button" class="item-modal-close" @onclick="@(() => Selected = null)">关闭</button>
+        </div>
+    </div>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "q")] public string? QParam { get; set; }
+    private string Query { get; set; } = "";
+    private SpecialLetterItem? Selected { get; set; }
+
+    private List<SpecialLetterItem> Filtered => string.IsNullOrWhiteSpace(Query)
+        ? Archive.SpecialLetters.ToList()
+        : Archive.SpecialLetters.Where(l =>
+            l.Title.Contains(Query.Trim(), StringComparison.OrdinalIgnoreCase) ||
+            l.Sender.Contains(Query.Trim(), StringComparison.OrdinalIgnoreCase) ||
+            l.Content.Contains(Query.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
+
+    protected override void OnParametersSet()
+    {
+        if (!string.IsNullOrWhiteSpace(QParam)) Query = QParam.Trim();
+    }
+
+    private void OnQueryInput(ChangeEventArgs e) => Query = e.Value?.ToString() ?? "";
+}

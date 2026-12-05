@@ -1,0 +1,84 @@
+@page "/combos"
+@rendermode InteractiveServer
+@inject ArchiveDataService Archive
+
+<PageTitle>连携奥义 · 深空之眼档案馆</PageTitle>
+
+<div class="sec-head">
+    <div class="sec-head-main">
+        <span class="sec-code">TACTICAL ARCHIVE / COMBO SKILL</span>
+        <h2>连携奥义图鉴</h2>
+    </div>
+    <span class="sec-note">TOTAL @Archive.ComboSkills.Count RECORDS</span>
+</div>
+
+<div class="combo-toolbar">
+    <input type="search" class="item-search" style="flex:1;max-width:420px" placeholder="搜索连携名称、效果或参与修正者…" value="@Query" @oninput="OnQueryInput" />
+    <span class="count">共 @Filtered.Count / @Archive.ComboSkills.Count 组连携</span>
+</div>
+
+@if (Filtered.Count == 0)
+{
+    <div class="ach-empty">没有匹配的连携奥义。</div>
+}
+else
+{
+    <div class="combo-grid">
+        @foreach (var cb in Filtered)
+        {
+            <article class="combo-card">
+                <div class="combo-head">
+                    @if (!string.IsNullOrEmpty(cb.Icon))
+                    {
+                        <img class="combo-icon" loading="lazy" src="/@cb.Icon" alt="@cb.Name" />
+                    }
+                    <div class="combo-head-meta">
+                        <h3>@cb.Name</h3>
+                        <span class="combo-sid">SKILL #@cb.SkillId</span>
+                    </div>
+                </div>
+
+                <div class="combo-heroes">
+                    @foreach (var h in cb.Heroes)
+                    {
+                        if (!string.IsNullOrEmpty(h.Slug))
+                        {
+                            <a href="/modifiers/@h.Slug" class="combo-hero-chip">
+                                @if (!string.IsNullOrEmpty(h.Portrait))
+                                {
+                                    <img loading="lazy" src="/@h.Portrait" alt="@h.Name" />
+                                }
+                                <span>@h.Name</span>
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="combo-hero-chip"><span>@h.Name</span></span>
+                        }
+                    }
+                </div>
+
+                <div class="combo-desc">@(string.IsNullOrEmpty(cb.Desc) ? "暂无技能描述" : cb.Desc)</div>
+            </article>
+        }
+    </div>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "q")] public string? QParam { get; set; }
+    private string Query { get; set; } = "";
+
+    private List<ComboSkillItem> Filtered => string.IsNullOrWhiteSpace(Query)
+        ? Archive.ComboSkills.ToList()
+        : Archive.ComboSkills.Where(c =>
+            c.Name.Contains(Query.Trim(), StringComparison.OrdinalIgnoreCase) ||
+            c.Desc.Contains(Query.Trim(), StringComparison.OrdinalIgnoreCase) ||
+            c.Heroes.Any(h => h.Name.Contains(Query.Trim(), StringComparison.OrdinalIgnoreCase))).ToList();
+
+    protected override void OnParametersSet()
+    {
+        if (!string.IsNullOrWhiteSpace(QParam)) Query = QParam.Trim();
+    }
+
+    private void OnQueryInput(ChangeEventArgs e) => Query = e.Value?.ToString() ?? "";
+}
