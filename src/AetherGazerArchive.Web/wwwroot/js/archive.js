@@ -323,6 +323,7 @@
   var bgmShuffle = false;
   var activeMusicCat = 'all';
   var bgmQueueKeys = null;
+  var bgmLoadPromise = null;
   var ostMetaMap = Object.create(null);
   var defaultOstCover = '/images/music-covers/icon_cd_6.webp';
 
@@ -469,6 +470,15 @@
     updateTopPlayerVisibility();
     var t = bgmTracks[bgmIndex];
     var audio = document.getElementById('bgm-audio');
+    var masterState = document.getElementById('bgm-state');
+    var masterBtn = document.getElementById('bgm-master-btn');
+    if (audio) {
+      if (masterState) masterState.textContent = audio.paused ? '关' : '开';
+      if (masterBtn) {
+        masterBtn.style.borderColor = audio.paused ? 'var(--line)' : 'var(--gold)';
+        masterBtn.setAttribute('aria-pressed', audio.paused ? 'false' : 'true');
+      }
+    }
     if (!t || !audio) {
       window.syncMusicFavs();
       return;
@@ -483,10 +493,6 @@
     var disc = document.getElementById('jb-disc');
     var miniDisc = document.getElementById('jb-mini-disc');
     var setBtn = document.getElementById('jb-set-bgm');
-    var masterState = document.getElementById('bgm-state');
-    var masterBtn = document.getElementById('bgm-master-btn');
-    if (masterState) masterState.textContent = audio.paused ? '关' : '开';
-    if (masterBtn) masterBtn.style.borderColor = audio.paused ? 'var(--line)' : 'var(--gold)';
     if (mpTitle) mpTitle.textContent = t.title;
     if (mpCat) {
       var sub = [];
@@ -534,65 +540,113 @@
     syncMusicDeck();
   };
 
+  function bindBgmAudioEvents(audio) {
+    if (!audio || audio.dataset.bound === '1') return;
+    audio.dataset.bound = '1';
+    audio.addEventListener('play', function () {
+      var btn = document.getElementById('pplay');
+      if (btn) btn.textContent = '⏸';
+      syncMusicDeck();
+    });
+    audio.addEventListener('pause', function () {
+      var btn = document.getElementById('pplay');
+      if (btn) btn.textContent = '▶';
+      syncMusicDeck();
+    });
+    audio.addEventListener('loadedmetadata', function () {
+      var dur = document.getElementById('mp-dur');
+      if (dur && audio.duration) dur.textContent = fmtTime(audio.duration);
+    });
+    audio.addEventListener('timeupdate', function () {
+      var tm = document.getElementById('ptime');
+      var cur = document.getElementById('mp-cur');
+      var dur = document.getElementById('mp-dur');
+      var fill = document.getElementById('mp-fill');
+      if (tm) tm.textContent = fmtTime(audio.currentTime);
+      if (cur) cur.textContent = fmtTime(audio.currentTime);
+      if (dur && audio.duration) dur.textContent = fmtTime(audio.duration);
+      if (fill && audio.duration) fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+    });
+    audio.addEventListener('ended', function () { window.nextBgm(); });
+    audio.addEventListener('error', function () { syncMusicDeck(); });
+  }
+
+  function ensureBgmTracks() {
+    if (bgmTracks.length > 0) return Promise.resolve(bgmTracks);
+    if (bgmLoadPromise) return bgmLoadPromise;
+    bgmLoadPromise = fetch('/api/bgm')
+      .then(function (r) { return r.json(); })
+      .then(function (list) {
+        if (!list || list.length === 0) return [];
+        bgmTracks = list;
+        var savedKey = localStorage.getItem('aether_default_bgm');
+        var startIdx = 0;
+        if (savedKey) {
+          for (var k = 0; k < list.length; k++) {
+            if (list[k].key === savedKey) { startIdx = k; break; }
+          }
+        }
+        bgmIndex = startIdx;
+        var audio = document.getElementById('bgm-audio');
+        if (audio) {
+          if (!audio.dataset.volInit) {
+            audio.volume = 0.8;
+            audio.dataset.volInit = '1';
+          }
+          if (!audio.getAttribute('src')) {
+            audio.src = '/' + list[startIdx].file;
+          }
+        }
+        syncMusicDeck();
+        return bgmTracks;
+      })
+      .catch(function () {
+        bgmLoadPromise = null;
+        return [];
+      });
+    return bgmLoadPromise;
+  }
+
   function initBgmPlayer() {
     var audio = document.getElementById('bgm-audio');
     if (!audio) return;
+    bindBgmAudioEvents(audio);
     if (bgmTracks.length === 0) {
-      fetch('/api/bgm')
-        .then(function (r) { return r.json(); })
-        .then(function (list) {
-          if (!list || list.length === 0) return;
-          bgmTracks = list;
-          var savedKey = localStorage.getItem('aether_default_bgm');
-          var startIdx = 0;
-          if (savedKey) {
-            for (var k = 0; k < list.length; k++) {
-              if (list[k].key === savedKey) { startIdx = k; break; }
-            }
-          }
-          bgmIndex = startIdx;
-          audio.volume = 0.8;
-          audio.src = '/' + list[startIdx].file;
-          syncMusicDeck();
-        });
+      ensureBgmTracks();
     } else {
+      if (!audio.getAttribute('src') && bgmTracks[bgmIndex]) {
+        audio.src = '/' + bgmTracks[bgmIndex].file;
+      }
       syncMusicDeck();
-    }
-    if (!audio.dataset.bound) {
-      audio.dataset.bound = '1';
-      audio.addEventListener('play', function () {
-        var btn = document.getElementById('pplay');
-        if (btn) btn.textContent = '⏸';
-        syncMusicDeck();
-      });
-      audio.addEventListener('pause', function () {
-        var btn = document.getElementById('pplay');
-        if (btn) btn.textContent = '▶';
-        syncMusicDeck();
-      });
-      audio.addEventListener('loadedmetadata', function () {
-        var dur = document.getElementById('mp-dur');
-        if (dur && audio.duration) dur.textContent = fmtTime(audio.duration);
-      });
-      audio.addEventListener('timeupdate', function () {
-        var tm = document.getElementById('ptime');
-        var cur = document.getElementById('mp-cur');
-        var dur = document.getElementById('mp-dur');
-        var fill = document.getElementById('mp-fill');
-        if (tm) tm.textContent = fmtTime(audio.currentTime);
-        if (cur) cur.textContent = fmtTime(audio.currentTime);
-        if (dur && audio.duration) dur.textContent = fmtTime(audio.duration);
-        if (fill && audio.duration) fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
-      });
-      audio.addEventListener('ended', function () { window.nextBgm(); });
     }
   }
 
   window.toggleBgm = function () {
     var audio = document.getElementById('bgm-audio');
     if (!audio) return;
-    if (audio.paused) audio.play();
-    else audio.pause();
+    bindBgmAudioEvents(audio);
+    if (!audio.paused) {
+      audio.pause();
+      syncMusicDeck();
+      return;
+    }
+    function startPlayback() {
+      var t = bgmTracks[bgmIndex];
+      if (!audio.getAttribute('src') && t && t.file) {
+        audio.src = '/' + t.file;
+      }
+      if (!audio.getAttribute('src')) return;
+      var p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(function () { syncMusicDeck(); }).catch(function () { syncMusicDeck(); });
+      }
+      syncMusicDeck();
+    }
+    if (bgmTracks.length > 0) {
+      startPlayback();
+    } else {
+      ensureBgmTracks().then(startPlayback);
+    }
   };
 
   window.selectBgm = function (idx) {
@@ -967,6 +1021,7 @@
     closeMobileNav();
     closeShowcaseMenu();
     syncThemeUi();
+    initBgmPlayer();
     syncMusicDeck();
     updateShowcaseCounters();
     syncTabFromHash();
