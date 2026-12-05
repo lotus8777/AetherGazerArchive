@@ -57,35 +57,51 @@ def load_asset_index() -> tuple[dict[str, str], dict[str, str]]:
     return assets, by_stem
 
 
-def resolve_bundle_hash(icon_id: str, assets: dict[str, str], by_stem: dict[str, str]) -> str:
+def resolve_bundle_hash(tid: int, icon_id: str, assets: dict[str, str], by_stem: dict[str, str]) -> tuple[str, str]:
     low = icon_id.lower()
+    if tid == 7:
+        for folder in ("textureconfig/equip/icon_l/", "textureconfig/equip/icon_s/"):
+            h = assets.get(f"{folder}{low}.ys")
+            if h:
+                return f"equip_{icon_id}", h
+        return f"equip_{icon_id}", ""
+    if tid == 13:
+        for folder in ("textureconfig/sticker/sticker/", "textureconfig/sticker/sticker_s/", "textureconfig/item_l/"):
+            h = assets.get(f"{folder}{low}.ys")
+            if h:
+                return f"sticker_{icon_id}", h
+        lp = by_stem.get(low)
+        return f"sticker_{icon_id}", (assets.get(lp, "") if lp else "")
+
     for folder in (
         "textureconfig/item_l/",
         "textureconfig/item_s/",
+        "textureconfig/prizeitem/",
+        "textureconfig/frame/",
         "textureconfig/polyhedronitem/artifact/",
         "textureconfig/character/itemshead/",
     ):
         h = assets.get(f"{folder}{low}.ys")
         if h:
-            return h
+            return icon_id, h
     lp = by_stem.get(low)
-    return assets.get(lp, "") if lp else ""
+    return icon_id, (assets.get(lp, "") if lp else "")
 
 
 def extract_one_icon(task: tuple[str, str]) -> tuple[str, str]:
-    icon_id, bhash = task
-    out_name = f"{icon_id}.webp"
+    out_key, bhash = task
+    out_name = f"{out_key}.webp"
     out_path = OUT_IMG_DIR / out_name
     if out_path.is_file() and out_path.stat().st_size > 100:
-        return icon_id, f"images/items/{out_name}"
+        return out_key, f"images/items/{out_name}"
 
     ys = PC_WIN_ROOT / bhash[0] / bhash[1] / f"{bhash}.ys"
     if not ys.is_file():
-        return icon_id, ""
+        return out_key, ""
     raw = ys.read_bytes()
     idx = raw.find(b"UnityFS")
     if idx < 0:
-        return icon_id, ""
+        return out_key, ""
     try:
         env = UnityPy.load(raw[idx:])
         for obj in env.objects:
@@ -95,10 +111,10 @@ def extract_one_icon(task: tuple[str, str]) -> tuple[str, str]:
                 if max(rgba.size) > 144:
                     rgba.thumbnail((144, 144), Image.Resampling.LANCZOS)
                 rgba.save(out_path, format="WEBP", quality=88, method=6)
-                return icon_id, f"images/items/{out_name}"
+                return out_key, f"images/items/{out_name}"
     except Exception:
         pass
-    return icon_id, ""
+    return out_key, ""
 
 
 def main() -> None:
@@ -116,20 +132,24 @@ def main() -> None:
         if not name or "测试" in name or "文案预留" in name:
             continue
         iid = int(v["id"])
+        tid = int(v.get("type") or 0)
         icon_id = str(v.get("icon") or iid).strip()
-        if icon_id and icon_id not in tasks_map:
-            bh = resolve_bundle_hash(icon_id, assets, by_stem)
-            if bh:
-                tasks_map[icon_id] = bh
+        if icon_id:
+            out_key, bh = resolve_bundle_hash(tid, icon_id, assets, by_stem)
+            if bh and out_key not in tasks_map:
+                tasks_map[out_key] = bh
+            v["_out_key"] = out_key
+        else:
+            v["_out_key"] = ""
         raw_items.append(v)
 
     print(f"Filtered items={len(raw_items)}, unique icon bundles={len(tasks_map)}")
     icon_urls: dict[str, str] = {}
     workers = min(8, max(2, os.cpu_count() or 4))
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
-        for icon_id, url in ex.map(extract_one_icon, tasks_map.items()):
+        for out_key, url in ex.map(extract_one_icon, tasks_map.items()):
             if url:
-                icon_urls[icon_id] = url
+                icon_urls[out_key] = url
 
     items_out = []
     cat_order = {
@@ -147,7 +167,7 @@ def main() -> None:
         iid = int(v["id"])
         tid = int(v.get("type") or 0)
         cat_key, cat_name = TYPE_CATEGORY.get(tid, ("other", "其他道具"))
-        icon_id = str(v.get("icon") or iid).strip()
+        out_key = v.get("_out_key", "")
         items_out.append({
             "id": iid,
             "name": str(v.get("name") or "").strip(),
@@ -155,7 +175,7 @@ def main() -> None:
             "categoryName": cat_name,
             "rare": int(v.get("display_rare") or v.get("rare") or 0),
             "desc": str(v.get("desc") or "").strip(),
-            "icon": icon_urls.get(icon_id, ""),
+            "icon": icon_urls.get(out_key, ""),
         })
 
     items_out.sort(key=lambda x: (cat_order.get(x["category"], 9), -x["rare"], x["id"]))
