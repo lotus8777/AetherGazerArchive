@@ -91,7 +91,10 @@ function installFallbacks() {
     setTimeout(window.syncMusicDeck, 60);
   };
 
-  window.playOstRow = function (row) {
+  window.playOstRow = function (row, ev) {
+    if (ev && ev.target && ev.target.closest && ev.target.closest('.ost-credit-btn, .ost-tr-detail, .ost-fav-btn, .ost-dl-btn, a, button')) {
+      return;
+    }
     const key = row && row.getAttribute ? row.getAttribute('data-key') : '';
     if (!key) return;
     queue = domQueue();
