@@ -164,23 +164,23 @@ public sealed class ArchiveDataService
 
     public static string GetFactionIcon(string faction) => faction switch
     {
-        "奥山" => "images/icons/aoshan.webp",
-        "尼罗" => "images/icons/niluo.webp",
-        "真樱" => "images/icons/zhenying.webp",
-        "圣树" => "images/icons/shengshu.webp",
-        "众星" => "images/icons/zhongxing.webp",
-        "天垣" => "images/icons/tianyuan.webp",
+        "奥山" => "images/icons/aoshan.webp?v=2",
+        "尼罗" => "images/icons/niluo.webp?v=2",
+        "真樱" => "images/icons/zhenying.webp?v=2",
+        "圣树" => "images/icons/shengshu.webp?v=2",
+        "众星" => "images/icons/zhongxing.webp?v=2",
+        "天垣" => "images/icons/tianyuan.webp?v=2",
         _ => ""
     };
 
     public static string GetFactionColor(string faction) => faction switch
     {
-        "奥山" => "#e3b341",
-        "尼罗" => "#3fc1b0",
-        "真樱" => "#e77ca5",
-        "圣树" => "#5cc08a",
-        "众星" => "#9d8fe0",
-        "天垣" => "#5aa9e6",
+        "奥山" => "#7568cf",
+        "尼罗" => "#d29624",
+        "真樱" => "#d94b7a",
+        "圣树" => "#349e66",
+        "众星" => "#2292b2",
+        "天垣" => "#357cc9",
         _ => "#57c7e3"
     };
 

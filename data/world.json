@@ -2,48 +2,48 @@
   "factions": [
     {
       "name": "奥山",
-      "color": "#e3b341",
-      "icon": "images/icons/aoshan.webp",
+      "color": "#7568cf",
+      "icon": "images/icons/aoshan.webp?v=2",
       "description": "取材于希腊神话的一系，成员多以奥林匹斯神祇为名，如阿尔忒弥斯、雅典娜、哈迪斯、波塞冬、阿波罗等。在盖亚世界中，奥山系修正者与欧莫菲斯等地的骑士团、议会等组织关系密切，风格上兼具古典神话的庄严与骑士式的秩序感。BWIKI 首页按神系陈列角色，奥山一系在一期图鉴中共收录 13 名修正者。",
       "sourceName": "BWIKI",
       "sourceUrl": "https://wiki.biligame.com/dhmmr/%E9%A6%96%E9%A1%B5"
     },
     {
       "name": "尼罗",
-      "color": "#3fc1b0",
-      "icon": "images/icons/niluo.webp",
+      "color": "#d29624",
+      "icon": "images/icons/niluo.webp?v=2",
       "description": "取材于古埃及神话的一系，成员以荷鲁斯、奥西里斯、阿努比斯、托特、塞赫麦特等尼罗河畔的神祇为名，意象多与冥界、王权和生死轮转相关。尼罗系修正者在故事中常与冥途旅团等处理侵蚀种视骸的团体有所关联。一期图鉴中共收录尼罗系修正者 13 名。",
       "sourceName": "BWIKI",
       "sourceUrl": "https://wiki.biligame.com/dhmmr/%E9%A6%96%E9%A1%B5"
     },
     {
       "name": "真樱",
-      "color": "#e77ca5",
-      "icon": "images/icons/zhenying.webp",
+      "color": "#d94b7a",
+      "icon": "images/icons/zhenying.webp?v=2",
       "description": "取材于日本神话与民间传说的一系，成员包括大国主、天狗、迦具土、伊邪那美、月读等，带有浓厚的和风色彩。真樱系的舞台多在笹波一带，与伊鹤、宫蛇、鸦越等家族势力交织。一期图鉴中共收录真樱系修正者 14 名。",
       "sourceName": "BWIKI",
       "sourceUrl": "https://wiki.biligame.com/dhmmr/%E9%A6%96%E9%A1%B5"
     },
     {
       "name": "圣树",
-      "color": "#5cc08a",
-      "icon": "images/icons/shengshu.webp",
+      "color": "#349e66",
+      "icon": "images/icons/shengshu.webp?v=2",
       "description": "取材于北欧神话的一系，以世界树为象征，成员包括霍德尔、海拉、提尔、托尔、海姆达尔、薇儿丹蒂等。圣树系修正者多与诺伊汉萨等地的势力往来，神话底色里既有诸神黄昏的宿命感，也有命运三女神编织的丝线。一期图鉴中共收录圣树系修正者 15 名。",
       "sourceName": "BWIKI",
       "sourceUrl": "https://wiki.biligame.com/dhmmr/%E9%A6%96%E9%A1%B5"
     },
     {
       "name": "众星",
-      "color": "#9d8fe0",
-      "icon": "images/icons/zhongxing.webp",
+      "color": "#2292b2",
+      "icon": "images/icons/zhongxing.webp?v=2",
       "description": "并非单一神话来源，而是汇聚多地神话的一系：印度神话的梵天、伽梨、帕尔瓦蒂，美索不达米亚的马尔杜克、恩利尔，以及利维坦、阿修罗、努阿达等都在其列，如群星并列。众星系修正者多与夏什瓦特的弥楼衍等组织相关。一期图鉴中共收录众星系修正者 15 名。",
       "sourceName": "BWIKI",
       "sourceUrl": "https://wiki.biligame.com/dhmmr/%E9%A6%96%E9%A1%B5"
     },
     {
       "name": "天垣",
-      "color": "#5aa9e6",
-      "icon": "images/icons/tianyuan.webp",
+      "color": "#357cc9",
+      "icon": "images/icons/tianyuan.webp?v=2",
       "description": "取材于中国神话与山海传说的一系，成员包括白泽、陆吾、英招、金乌、羲和、无常、执明等，舞台主要在国风原质区虚恒，与四方院、天禄贸易等势力关系密切。虚恒被称作盖亚生成的第一个原质区，天垣系也因此在世界观中地位特殊。一期图鉴中共收录天垣系修正者 14 名。",
       "sourceName": "BWIKI",
       "sourceUrl": "https://wiki.biligame.com/dhmmr/%E9%A6%96%E9%A1%B5"
