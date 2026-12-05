@@ -4,101 +4,145 @@
 <PageTitle>剧情档案 · 深空之眼档案馆</PageTitle>
 
 <div class="page-panels">
-        <section class="panel on" id="chapters">
-            <h2>主线章节阅读（v5.3.6 客户端全量收录）</h2>
-            <p class="count">共 @Archive.StoryChapters.Count 个章节 · 点击进入章节关卡剧情与对话文本</p>
-            <div class="grid">
-                @foreach (var ch in Archive.StoryChapters)
-                {
-                    var dlgCount = ch.Stages.Sum(s => s.Nodes.Sum(n => n.Dialogues.Count)) + ch.Dialogues.Count;
-                    <a class="card chapter-card" href="/story/@ch.Id">
-                        <div class="fbar" style="background:linear-gradient(90deg,var(--gold),var(--cyan))"></div>
-                        <div class="ch-title">@(string.IsNullOrEmpty(ch.ChapterNum) ? "" : $"第 {ch.ChapterNum} 章 · ")@ch.Title</div>
-                        @if (!string.IsNullOrEmpty(ch.ReleaseDate) || !string.IsNullOrEmpty(ch.Version))
+    <section class="panel on" id="chapters">
+        <div class="sec-head">
+            <div class="sec-head-main">
+                <span class="sec-code">STORY / 01</span>
+                <h2>主线章节阅读（v5.3.6 客户端全量收录）</h2>
+            </div>
+            <span class="sec-note">@Archive.StoryChapters.Count CHAPTERS</span>
+        </div>
+        <p class="count">共 @Archive.StoryChapters.Count 个章节 · 点击进入章节关卡剧情与对话文本</p>
+        <div class="grid">
+            @foreach (var ch in Archive.StoryChapters)
+            {
+                var dlgCount = ch.Stages.Sum(s => s.Nodes.Sum(n => n.Dialogues.Count)) + ch.Dialogues.Count;
+                <a class="card chapter-card" href="/story/@ch.Id">
+                    <div class="fbar" style="background:linear-gradient(90deg,var(--gold),var(--cyan))"></div>
+                    <div class="ch-title">@(string.IsNullOrEmpty(ch.ChapterNum) ? "" : $"第 {ch.ChapterNum} 章 · ")@ch.Title</div>
+                    @if (!string.IsNullOrEmpty(ch.ReleaseDate) || !string.IsNullOrEmpty(ch.Version))
+                    {
+                        <div class="st-meta-line">
+                            @ch.ReleaseDate@(!string.IsNullOrEmpty(ch.Version) ? $" · {ch.Version}" : "")
+                        </div>
+                    }
+                    <div class="meta">
+                        <span class="badge">@ch.Stages.Count 关卡</span>
+                        <span class="badge">@ch.Stages.Sum(s => s.Nodes.Count) 剧情节点</span>
+                        @if (dlgCount > 0)
                         {
-                            <div style="font-size:12px;color:var(--cyan);margin-top:4px;font-variant-numeric:tabular-nums">
-                                @ch.ReleaseDate@(!string.IsNullOrEmpty(ch.Version) ? $" · {ch.Version}" : "")
+                            <span class="badge S">@dlgCount 对白</span>
+                        }
+                    </div>
+                    <div class="ch-go">进入章节 →</div>
+                </a>
+            }
+        </div>
+    </section>
+
+    <section class="panel" id="main">
+        <div class="sec-head">
+            <div class="sec-head-main">
+                <span class="sec-code">STORY / 02</span>
+                <h2>主线剧情概览（官方时间线）</h2>
+            </div>
+            <span class="sec-note">@Archive.Story.Main.Count ARCS</span>
+        </div>
+        <table class="wt-table st-table">
+            <tr class="hd"><td>章节</td><td>标题</td><td>上线时间</td><td>版本</td><td>梗概</td></tr>
+            @for (var i = 0; i < Archive.Story.Main.Count; i++)
+            {
+                var item = Archive.Story.Main[i];
+                var chId = i < Archive.StoryChapters.Count ? Archive.StoryChapters[i].Id : (int?)null;
+                <tr>
+                    <td class="st-code">@item.Chapter</td>
+                    <td>
+                        @if (chId is not null)
+                        {
+                            <a href="/story/@chId" class="st-title-link">@item.Title</a>
+                        }
+                        else
+                        {
+                            <b>@item.Title</b>
+                        }
+                    </td>
+                    <td class="st-date">@item.ReleaseDate</td>
+                    <td class="st-ver">@item.Version</td>
+                    <td>
+                        @item.Summary
+                        <span class="st-inline-links">
+                            @if (chId is not null)
+                            {
+                                <a href="/story/@chId" class="st-read-link">阅读全文 →</a>
+                            }
+                            @if (!string.IsNullOrEmpty(item.BbsUrl))
+                            {
+                                <a href="@item.BbsUrl" target="_blank" rel="noopener noreferrer" class="st-ext-link">官方公告 ↗</a>
+                            }
+                        </span>
+                    </td>
+                </tr>
+            }
+        </table>
+    </section>
+
+    <section class="panel" id="events">
+        <div class="sec-head">
+            <div class="sec-head-main">
+                <span class="sec-code">STORY / 03</span>
+                <h2>版本与活动历程（共 @Archive.Story.Events.Count 期）</h2>
+            </div>
+            <span class="sec-note">@Archive.Story.Events.Count VERSIONS</span>
+        </div>
+        <table class="wt-table st-table">
+            <tr class="hd"><td>版本主题</td><td>版本号</td><td>上线时间</td><td>内容简介</td></tr>
+            @foreach (var item in Archive.Story.Events)
+            {
+                <tr>
+                    <td><b class="st-ev-title">@item.Title</b></td>
+                    <td class="st-code">@item.Version</td>
+                    <td class="st-date">@item.ReleaseDate</td>
+                    <td>
+                        @item.Summary
+                        @if (!string.IsNullOrEmpty(item.BbsUrl))
+                        {
+                            <a href="@item.BbsUrl" target="_blank" rel="noopener noreferrer" class="st-ext-link">官方公告 ↗</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </table>
+    </section>
+
+    <section class="panel" id="subtitles">
+        <div class="sec-head">
+            <div class="sec-head-main">
+                <span class="sec-code">STORY / 04</span>
+                <h2>过场动画字幕（@Archive.StorySubtitles.Count 部）</h2>
+            </div>
+            <span class="sec-note">@Archive.StorySubtitles.Count CUTSCENES</span>
+        </div>
+        <p class="count">收录游戏过场动画与剧情 PV 的带时间戳中文台词</p>
+        <div class="lore-list" style="margin-top:14px">
+            @foreach (var sub in Archive.StorySubtitles)
+            {
+                <details class="lore-folder">
+                    <summary>
+                        <span class="lore-id">@sub.Lines.Count 句</span>
+                        <span class="lore-name">@sub.Title</span>
+                    </summary>
+                    <div class="story-lines">
+                        @foreach (var ln in sub.Lines)
+                        {
+                            var ts = TimeSpan.FromSeconds(ln.StartSec);
+                            <div class="story-line">
+                                <span class="story-ts">[@($"{(int)ts.TotalMinutes:D2}:{ts.Seconds:D2}")]</span>
+                                @ln.Content
                             </div>
                         }
-                        <div class="meta">
-                            <span class="badge">@ch.Stages.Count 关卡</span>
-                            <span class="badge">@ch.Stages.Sum(s => s.Nodes.Count) 剧情节点</span>
-                            @if (dlgCount > 0)
-                            {
-                                <span class="badge S">@dlgCount 对白</span>
-                            }
-                        </div>
-                        <div class="ch-go">进入章节 →</div>
-                    </a>
-                }
-            </div>
-        </section>
-
-        <section class="panel" id="main">
-            <h2>主线剧情概览（官方时间线）</h2>
-            <table>
-                <tr class="hd"><td>章节</td><td>标题</td><td>上线时间</td><td>版本</td><td>梗概</td></tr>
-                @foreach (var item in Archive.Story.Main)
-                {
-                    <tr>
-                        <td>@item.Chapter</td>
-                        <td>@item.Title</td>
-                        <td style="white-space:nowrap;font-variant-numeric:tabular-nums">@item.ReleaseDate</td>
-                        <td style="white-space:nowrap">@item.Version</td>
-                        <td>
-                            @item.Summary
-                            @if (!string.IsNullOrEmpty(item.BbsUrl))
-                            {
-                                <a href="@item.BbsUrl" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);margin-left:8px;font-size:12px;white-space:nowrap">官方公告 ↗</a>
-                            }
-                        </td>
-                    </tr>
-                }
-            </table>
-        </section>
-
-        <section class="panel" id="events">
-            <h2>版本与活动历程（共 @Archive.Story.Events.Count 期）</h2>
-            <table>
-                <tr class="hd"><td>版本主题</td><td>版本号</td><td>上线时间</td><td>内容简介</td></tr>
-                @foreach (var item in Archive.Story.Events)
-                {
-                    <tr>
-                        <td><b>@item.Title</b></td>
-                        <td style="white-space:nowrap">@item.Version</td>
-                        <td style="white-space:nowrap;font-variant-numeric:tabular-nums">@item.ReleaseDate</td>
-                        <td>
-                            @item.Summary
-                            @if (!string.IsNullOrEmpty(item.BbsUrl))
-                            {
-                                <a href="@item.BbsUrl" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);margin-left:8px;font-size:12px;white-space:nowrap">官方公告 ↗</a>
-                            }
-                        </td>
-                    </tr>
-                }
-            </table>
-        </section>
-
-        <section class="panel" id="subtitles">
-            <h2>过场动画字幕（@Archive.StorySubtitles.Count 部）</h2>
-            <p class="count">收录游戏过场动画与剧情 PV 的带时间戳中文台词</p>
-            <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
-                @foreach (var sub in Archive.StorySubtitles)
-                {
-                    <details class="story-script" style="background:var(--panel);margin-top:0;padding:12px 16px">
-                        <summary style="color:var(--gold);font-size:15px">@sub.Title（@sub.Lines.Count 句）</summary>
-                        <div class="story-lines">
-                            @foreach (var ln in sub.Lines)
-                            {
-                                var ts = TimeSpan.FromSeconds(ln.StartSec);
-                                <div class="story-line">
-                                    <span class="story-ts">[@($"{(int)ts.TotalMinutes:D2}:{ts.Seconds:D2}")]</span>
-                                    @ln.Content
-                                </div>
-                            }
-                        </div>
-                    </details>
-                }
-            </div>
-        </section>
+                    </div>
+                </details>
+            }
+        </div>
+    </section>
 </div>
