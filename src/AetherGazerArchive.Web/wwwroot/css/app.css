@@ -4895,6 +4895,19 @@ body:has(.sc-shell) { padding-bottom: 0; }
 }
 .item-stage img { max-width: 88px; max-height: 88px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45)); }
 .item-fb { font-size: 28px; font-weight: 800; color: var(--gold); opacity: .7; }
+.item-id-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(10, 18, 38, 0.72);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
 .item-rare-tag {
   position: absolute;
   top: 8px;
@@ -5019,6 +5032,10 @@ body:has(.sc-shell) { padding-bottom: 0; }
 }
 :root[data-theme="light"] .item-modal-icon {
   background: radial-gradient(circle at 50% 45%, rgba(28, 120, 175, 0.08), #edf2fa);
+}
+:root[data-theme="light"] .item-id-tag {
+  background: rgba(255, 255, 255, 0.9);
+  color: #465773;
 }
 :root[data-theme="light"] .item-rare-tag {
   background: rgba(255, 255, 255, 0.9);

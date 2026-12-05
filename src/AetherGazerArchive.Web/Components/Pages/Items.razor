@@ -69,6 +69,7 @@
                             class="item-card rare-@r"
                             @onclick="@(() => SelectedItem = it)">
                         <div class="item-stage">
+                            <span class="item-id-tag">#@it.Id</span>
                             @if (!string.IsNullOrEmpty(it.Icon))
                             {
                                 <img loading="lazy" src="/@it.Icon" alt="@it.Name" />
@@ -177,7 +178,8 @@
                 var s = SearchQuery.Trim();
                 q = q.Where(i =>
                     i.Name.Contains(s, StringComparison.OrdinalIgnoreCase) ||
-                    i.Desc.Contains(s, StringComparison.OrdinalIgnoreCase));
+                    i.Desc.Contains(s, StringComparison.OrdinalIgnoreCase) ||
+                    i.Id.ToString().Contains(s, StringComparison.OrdinalIgnoreCase));
             }
             return q.ToList();
         }
