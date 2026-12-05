@@ -472,7 +472,13 @@
     var audio = document.getElementById('bgm-audio');
     var masterState = document.getElementById('bgm-state');
     var masterBtn = document.getElementById('bgm-master-btn');
+    var dock = document.getElementById('ost-dock') || document.querySelector('.ost-dock');
+    var mpEyebrow = document.getElementById('mp-eyebrow');
+    var mpStatus = document.getElementById('mp-bgm-status');
     if (audio) {
+      var playing = !audio.paused;
+      if (dock) dock.classList.toggle('is-playing', playing);
+      if (mpStatus) mpStatus.textContent = playing ? '已启用' : '已暂停';
       if (masterState) masterState.textContent = audio.paused ? '关' : '开';
       if (masterBtn) {
         masterBtn.style.borderColor = audio.paused ? 'var(--line)' : 'var(--gold)';
@@ -493,6 +499,7 @@
     var disc = document.getElementById('jb-disc');
     var miniDisc = document.getElementById('jb-mini-disc');
     var setBtn = document.getElementById('jb-set-bgm');
+    if (mpEyebrow) mpEyebrow.textContent = 'ORIGINAL SOUNDTRACK · TRACK ' + String(bgmIndex + 1).padStart(3, '0');
     if (mpTitle) mpTitle.textContent = t.title;
     if (mpCat) {
       var sub = [];
@@ -506,13 +513,21 @@
       if (mpCover.getAttribute('src') !== targetCover) mpCover.src = targetCover;
     }
     if (mpDl) mpDl.href = '/' + t.file;
-    if (mpPlay) mpPlay.textContent = audio.paused ? '▶' : '⏸';
+    if (mpPlay) {
+      if (mpPlay.dataset && mpPlay.dataset.svgPlay === '1') {
+        mpPlay.classList.toggle('is-playing', !audio.paused);
+        mpPlay.setAttribute('aria-pressed', !audio.paused ? 'true' : 'false');
+      } else {
+        mpPlay.textContent = audio.paused ? '▶' : '⏸';
+      }
+    }
     if (mpVol) mpVol.value = String(audio.volume);
     if (disc) disc.classList.toggle('spinning', !audio.paused);
     if (miniDisc) miniDisc.classList.toggle('spinning', !audio.paused);
     if (setBtn) {
       var saved = localStorage.getItem('aether_default_bgm');
       setBtn.textContent = (saved === t.key) ? '✓ 已设为背景音乐' : '设为背景音乐';
+      setBtn.classList.toggle('is-default', saved === t.key);
     }
 
     var curAlbumId = meta && meta.albumId != null ? String(meta.albumId) : '';
@@ -697,7 +712,7 @@
   window.toggleBgmMode = function () {
     bgmShuffle = !bgmShuffle;
     var btn = document.getElementById('mp-mode');
-    if (btn) btn.textContent = bgmShuffle ? '🔀' : '🔁';
+    if (btn) btn.textContent = bgmShuffle ? '⇄ 随机' : '↻ 顺序';
     if (btn) btn.title = bgmShuffle ? '当前：随机播放（点击切换）' : '当前：列表循环（点击切换）';
   };
 

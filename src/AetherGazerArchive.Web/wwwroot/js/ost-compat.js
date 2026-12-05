@@ -53,10 +53,21 @@ function installFallbacks() {
     const a = audio();
     const key = currentKey();
     const m = meta[key];
+    const dock = document.getElementById('ost-dock') || document.querySelector('.ost-dock');
+    const statusEl = document.getElementById('mp-bgm-status');
+    if (dock && a) dock.classList.toggle('is-playing', !a.paused);
+    if (statusEl && a) statusEl.textContent = a.paused ? '已暂停' : '已启用';
     const cover = document.getElementById('mp-cover');
     if (cover) cover.src = m && m.cover ? '/' + String(m.cover).replace(/^\/+/, '') : fallbackCover;
     const play = document.getElementById('mp-play');
-    if (play && a) play.textContent = a.paused ? '\u25B6' : '\u23F8';
+    if (play && a) {
+      if (play.dataset && play.dataset.svgPlay === '1') {
+        play.classList.toggle('is-playing', !a.paused);
+        play.setAttribute('aria-pressed', !a.paused ? 'true' : 'false');
+      } else {
+        play.textContent = a.paused ? '\u25B6' : '\u23F8';
+      }
+    }
     const albumId = m && m.albumId != null ? String(m.albumId) : '';
     document.querySelectorAll('.ost-album-item[data-album-id]').forEach((it) => {
       const on = !!albumId && String(it.getAttribute('data-album-id')) === albumId;

@@ -137,39 +137,78 @@
     </section>
 </div>
 
-<div class="ost-dock">
-    <div class="ost-dock-now">
-        <img id="mp-cover" class="ost-dock-cover" src="/@FirstCover" alt="" />
+<div class="ost-dock" id="ost-dock" role="region" aria-label="原声音乐播放器">
+    <div class="ost-dock-badge">MUSIC ARCHIVE / 05.3.6</div>
+
+    <div class="ost-dock-main">
+        <div class="ost-dock-cover-wrap">
+            <img id="mp-cover" class="ost-dock-cover" src="/@FirstCover" alt="" />
+            <span class="ost-dock-ag" aria-hidden="true">AG</span>
+        </div>
+
         <div class="ost-dock-meta">
+            <div id="mp-eyebrow" class="ost-dock-eyebrow">ORIGINAL SOUNDTRACK · TRACK 001</div>
             <div class="ost-dock-title-row">
                 <span id="mp-title" class="ost-dock-title">@(Archive.BgmTracks.FirstOrDefault()?.Title ?? "选择曲目播放")</span>
                 <button type="button" id="mp-now-fav" class="ost-fav-btn" title="收藏当前曲目" onclick="toggleFavCurrentTrack()">♥</button>
             </div>
             <div id="mp-cat" class="ost-dock-sub">点击上方曲目或「播放全部」开始收听</div>
         </div>
+
+        <div class="ost-dock-btns">
+            <button type="button" class="ost-dock-icon" onclick="prevBgm()" title="上一首" aria-label="上一首">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="6" x2="5" y2="18" />
+                    <polygon points="18,6 8,12 18,18" />
+                </svg>
+            </button>
+            <button type="button" class="ost-dock-play" id="mp-play" data-svg-play="1" onclick="toggleBgm()" title="播放 / 暂停" aria-label="播放 / 暂停">
+                <svg class="ost-svg-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <polygon points="8,5 19,12 8,19" />
+                </svg>
+                <svg class="ost-svg-pause" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="6.5" y="5.5" width="3.8" height="13" rx="1" />
+                    <rect x="13.7" y="5.5" width="3.8" height="13" rx="1" />
+                </svg>
+            </button>
+            <button type="button" class="ost-dock-icon" onclick="nextBgm()" title="下一首" aria-label="下一首">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="6,6 16,12 6,18" />
+                    <line x1="19" y1="6" x2="19" y2="18" />
+                </svg>
+            </button>
+        </div>
+
+        <button type="button" class="ost-dock-status" onclick="toggleBgm()" title="点击开关背景音乐" aria-label="背景音乐状态">
+            <span class="ost-status-dot" aria-hidden="true"></span>
+            <span class="ost-status-lines">
+                <span>背景</span>
+                <span>音乐</span>
+                <span id="mp-bgm-status" class="ost-status-state">已暂停</span>
+            </span>
+        </button>
     </div>
 
-    <div class="ost-dock-ctrl">
-        <div class="ost-dock-btns">
-            <button type="button" class="ost-dock-icon" onclick="prevBgm()" title="上一首">⏮</button>
-            <button type="button" class="ost-dock-play" id="mp-play" onclick="toggleBgm()" title="播放 / 暂停">▶</button>
-            <button type="button" class="ost-dock-icon" onclick="nextBgm()" title="下一首">⏭</button>
-            <button type="button" class="ost-dock-icon" id="mp-mode" onclick="toggleBgmMode()" title="切换列表循环 / 随机播放">🔁</button>
-        </div>
+    <div class="ost-dock-foot">
         <div class="ost-progress-row">
             <span id="mp-cur">00:00</span>
-            <div class="ost-bar" onclick="seekBgm(event)"><div id="mp-fill" class="ost-fill"></div></div>
+            <div class="ost-bar" onclick="seekBgm(event)" role="slider" aria-label="播放进度"><div id="mp-fill" class="ost-fill"></div></div>
             <span id="mp-dur">00:00</span>
         </div>
-    </div>
 
-    <div class="ost-dock-right">
-        <button type="button" class="ost-dock-pill" @onclick="LocatePlayingAlbumAsync" title="定位当前播放曲目所在专辑">定位专辑</button>
-        <button type="button" id="jb-set-bgm" class="ost-dock-pill gold" onclick="setDefaultBgm()">设为背景音乐</button>
-        <div class="ost-vol-wrap">
-            <span class="ost-vol-ic">🔊</span>
-            <input id="mp-vol" class="ost-vol" type="range" min="0" max="1" step="0.02" value="0.8"
-                   oninput="setBgmVolume(this.value)" aria-label="音量" />
+        <div class="ost-dock-tools">
+            <button type="button" class="ost-tool-btn" id="mp-mode" onclick="toggleBgmMode()" title="切换列表循环 / 随机播放">↻ 顺序</button>
+            <button type="button" class="ost-tool-btn" @onclick="LocatePlayingAlbumAsync" title="定位当前播放曲目所在专辑">定位专辑</button>
+            <button type="button" id="jb-set-bgm" class="ost-tool-btn gold" onclick="setDefaultBgm()">设为背景音乐</button>
+            <div class="ost-vol-wrap">
+                <svg class="ost-vol-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <input id="mp-vol" class="ost-vol" type="range" min="0" max="1" step="0.02" value="0.8"
+                       oninput="setBgmVolume(this.value)" aria-label="音量" />
+            </div>
         </div>
     </div>
 </div>
@@ -253,7 +292,7 @@
         {
             if (_ostMod is null)
             {
-                _ostMod = await JS.InvokeAsync<IJSObjectReference>("import", "/js/ost-compat.js?v=1");
+                _ostMod = await JS.InvokeAsync<IJSObjectReference>("import", "/js/ost-compat.js?v=2");
                 await _ostMod.InvokeVoidAsync("ensureOstHelpers", _ostMeta, "/" + FirstCover);
             }
             else
