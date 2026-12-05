@@ -1814,12 +1814,22 @@ body:has(.sc-shell) { padding-bottom: 0; }
 :root[data-theme="light"] .story-line { border-bottom-color: var(--line-soft); }
 :root[data-theme="light"] .gsearch-box { background: #fff; box-shadow: 0 20px 60px rgba(18, 34, 64, 0.22); }
 :root[data-theme="light"] .gsearch-item:hover { background: #edf3fb; }
+.social-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 .gh-btn {
   width: 34px;
   height: 34px;
   padding: 0;
   justify-content: center;
   text-decoration: none;
+}
+.sc-social-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 .sc-gh-btn {
   width: 44px;
