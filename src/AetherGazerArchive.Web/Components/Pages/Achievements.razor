@@ -1,0 +1,263 @@
+@page "/achievements"
+@rendermode InteractiveServer
+@inject ArchiveDataService Archive
+
+<PageTitle>成就系统 · 深空之眼档案馆</PageTitle>
+
+<div class="ach-layout">
+    <aside class="ach-sidebar" aria-label="成就分类">
+        <div class="ach-sb-head">
+            <h2>成就档案</h2>
+            <span>v5.3.6 官方收录</span>
+        </div>
+
+        <button type="button"
+                class="ach-cat-btn @(ActiveTab == "all" ? "on" : "")"
+                @onclick="@(() => SelectTab("all"))">
+            <span class="ach-cat-ic-box">✦</span>
+            <span class="ach-cat-name">全部成就</span>
+            <span class="ach-cat-cnt">@Archive.Achievements.Count</span>
+        </button>
+
+        @foreach (var cat in Archive.AchievementCategories)
+        {
+            <button type="button"
+                    class="ach-cat-btn @(ActiveTab == cat.Key ? "on" : "")"
+                    @onclick="@(() => SelectTab(cat.Key))">
+                <span class="ach-cat-ic-box">
+                    @if (!string.IsNullOrEmpty(cat.Icon))
+                    {
+                        <img src="/@cat.Icon" alt="@cat.Name" />
+                    }
+                    else
+                    {
+                        <span>◆</span>
+                    }
+                </span>
+                <span class="ach-cat-name">@cat.Name</span>
+                <span class="ach-cat-cnt">@cat.Count</span>
+            </button>
+        }
+
+        <div class="ach-sb-div"></div>
+
+        <button type="button"
+                class="ach-cat-btn @(ActiveTab == "stories" ? "on" : "")"
+                @onclick="@(() => SelectTab("stories"))">
+            <span class="ach-cat-ic-box">📖</span>
+            <span class="ach-cat-name">成就故事</span>
+            <span class="ach-cat-cnt">@Archive.AchievementStories.Count</span>
+        </button>
+    </aside>
+
+    <section class="ach-main">
+        <header class="ach-hud">
+            <div class="ach-hud-stats">
+                <div class="ach-stat-pill">
+                    <span class="k">成就收录</span>
+                    <strong class="v">@Archive.Achievements.Count</strong>
+                    <span class="sub">含隐藏 @Archive.Achievements.Count(a => a.IsHide) 项</span>
+                </div>
+                <div class="ach-stat-pill gold">
+                    <span class="k">❖ 累计偏移质素</span>
+                    <strong class="v">@Archive.TotalAchievementOffsetPoints</strong>
+                </div>
+            </div>
+
+            @if (ActiveTab != "stories")
+            {
+                <div class="ach-hud-tools">
+                    <div class="ach-filter-pills">
+                        <button type="button" class="@(HideFilter == "all" ? "on" : "")" @onclick="@(() => SetHideFilter("all"))">全部</button>
+                        <button type="button" class="@(HideFilter == "normal" ? "on" : "")" @onclick="@(() => SetHideFilter("normal"))">常规</button>
+                        <button type="button" class="@(HideFilter == "hidden" ? "on" : "")" @onclick="@(() => SetHideFilter("hidden"))">隐藏</button>
+                    </div>
+                    <input type="search"
+                           class="ach-search"
+                           placeholder="搜索成就名称、条件或奖励…"
+                           value="@SearchQuery"
+                           @oninput="OnSearchInput" />
+                </div>
+            }
+        </header>
+
+        @if (ActiveTab == "stories")
+        {
+            <div class="ach-story-list">
+                @foreach (var st in Archive.AchievementStories)
+                {
+                    <details class="ach-story-card" open="@(st.Id == 1)">
+                        <summary>
+                            <span class="ach-story-title">@st.Name</span>
+                            <span class="ach-story-pt">❖ 解锁需求：@st.UnlockPoint 偏移质素</span>
+                        </summary>
+                        <div class="ach-story-body">@st.Desc</div>
+                    </details>
+                }
+            </div>
+        }
+        else
+        {
+            var filtered = FilteredAchievements;
+            var totalPages = Math.Max(1, (filtered.Count + PageSize - 1) / PageSize);
+            var curPage = Math.Clamp(Page, 1, totalPages);
+            var pageItems = filtered.Skip((curPage - 1) * PageSize).Take(PageSize).ToList();
+
+            <div class="ach-list-meta">
+                <span>当前分类：<b>@ActiveCategoryLabel</b></span>
+                <span>共 @filtered.Count 条 · 第 @curPage / @totalPages 页</span>
+            </div>
+
+            <div class="ach-list">
+                @foreach (var a in pageItems)
+                {
+                    <article class="ach-row">
+                        <div class="ach-row-left">
+                            <div class="ach-row-icon">
+                                @if (!string.IsNullOrEmpty(a.TypeIcon))
+                                {
+                                    <img src="/@a.TypeIcon" alt="@a.TypeName" />
+                                }
+                                else
+                                {
+                                    <span>◆</span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="ach-row-mid">
+                            <div class="ach-row-title-line">
+                                <span class="ach-row-name">@a.Name</span>
+                                <span class="ach-type-badge">@a.TypeName</span>
+                                @if (a.IsHide)
+                                {
+                                    <span class="ach-hide-badge">隐藏成就</span>
+                                }
+                            </div>
+                            <div class="ach-row-desc">@a.Desc</div>
+                            <div class="ach-progress-wrap">
+                                <div class="ach-progress-bar"><span></span></div>
+                                <span class="ach-progress-num">目标：@a.Need</span>
+                            </div>
+                        </div>
+
+                        <div class="ach-row-rewards">
+                            @foreach (var rw in a.Rewards)
+                            {
+                                <div class="ach-rw-tile" title="@($"{rw.Name} ×{rw.Count}")">
+                                    @if (!string.IsNullOrEmpty(rw.Icon))
+                                    {
+                                        <img loading="lazy" src="/@rw.Icon" alt="@rw.Name" />
+                                    }
+                                    else
+                                    {
+                                        <span class="ach-rw-fb">@rw.Name[..1]</span>
+                                    }
+                                    <span class="ach-rw-cnt">@rw.Count</span>
+                                    <span class="ach-rw-name">@rw.Name</span>
+                                </div>
+                            }
+                        </div>
+                    </article>
+                }
+                @if (pageItems.Count == 0)
+                {
+                    <div class="ach-empty">没有匹配条件的成就条目</div>
+                }
+            </div>
+
+            @if (totalPages > 1)
+            {
+                <div class="pager-bar" aria-label="成就分页">
+                    <button type="button" class="pg-btn" disabled="@(curPage <= 1)" @onclick="@(() => Page = curPage - 1)">‹ 上一页</button>
+                    @for (var p = 1; p <= totalPages; p++)
+                    {
+                        if (p == 1 || p == totalPages || Math.Abs(p - curPage) <= 2)
+                        {
+                            var tp = p;
+                            <button type="button" class="pg-btn @(tp == curPage ? "on" : "")" @onclick="@(() => Page = tp)">@tp</button>
+                        }
+                        else if (p == 2 || p == totalPages - 1)
+                        {
+                            <span class="pg-ellipsis">…</span>
+                        }
+                    }
+                    <button type="button" class="pg-btn" disabled="@(curPage >= totalPages)" @onclick="@(() => Page = curPage + 1)">下一页 ›</button>
+                </div>
+            }
+        }
+    </section>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "cat")] public string? InitialCat { get; set; }
+
+    private const int PageSize = 24;
+    private string ActiveTab { get; set; } = "all";
+    private string HideFilter { get; set; } = "all";
+    private string SearchQuery { get; set; } = "";
+    private int Page { get; set; } = 1;
+    private string? _lastCat;
+
+    protected override void OnParametersSet()
+    {
+        if (!string.IsNullOrEmpty(InitialCat) && InitialCat != _lastCat)
+        {
+            _lastCat = InitialCat;
+            var valid = InitialCat == "all" || InitialCat == "stories" ||
+                        Archive.AchievementCategories.Any(c => c.Key == InitialCat);
+            if (valid)
+            {
+                ActiveTab = InitialCat;
+                Page = 1;
+            }
+        }
+    }
+
+    private string ActiveCategoryLabel => ActiveTab == "all"
+        ? "全部成就"
+        : Archive.AchievementCategories.FirstOrDefault(c => c.Key == ActiveTab)?.Name ?? "全部成就";
+
+    private List<AchievementItem> FilteredAchievements
+    {
+        get
+        {
+            IEnumerable<AchievementItem> q = Archive.Achievements;
+            if (ActiveTab != "all")
+                q = q.Where(a => a.TypeKey == ActiveTab);
+
+            if (HideFilter == "normal")
+                q = q.Where(a => !a.IsHide);
+            else if (HideFilter == "hidden")
+                q = q.Where(a => a.IsHide);
+
+            var kw = (SearchQuery ?? "").Trim();
+            if (!string.IsNullOrEmpty(kw))
+            {
+                q = q.Where(a =>
+                    a.Name.Contains(kw, StringComparison.OrdinalIgnoreCase) ||
+                    a.Desc.Contains(kw, StringComparison.OrdinalIgnoreCase) ||
+                    a.Rewards.Any(r => r.Name.Contains(kw, StringComparison.OrdinalIgnoreCase)));
+            }
+            return q.ToList();
+        }
+    }
+
+    private void SelectTab(string tab)
+    {
+        ActiveTab = tab;
+        Page = 1;
+    }
+
+    private void SetHideFilter(string f)
+    {
+        HideFilter = f;
+        Page = 1;
+    }
+
+    private void OnSearchInput(ChangeEventArgs e)
+    {
+        SearchQuery = e.Value?.ToString() ?? "";
+        Page = 1;
+    }
+}

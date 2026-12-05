@@ -23,6 +23,10 @@ public sealed class ArchiveDataService
     public IReadOnlyList<MusicAlbum> MusicAlbums { get; }
     public IReadOnlyList<AvatarItem> Avatars { get; }
     public IReadOnlyList<VideoItem> Videos { get; }
+    public IReadOnlyList<AchievementCategory> AchievementCategories { get; }
+    public IReadOnlyList<AchievementItem> Achievements { get; }
+    public IReadOnlyList<AchievementStoryItem> AchievementStories { get; }
+    public int TotalAchievementOffsetPoints { get; }
 
     public ArchiveDataService(IWebHostEnvironment env, IConfiguration config)
     {
@@ -66,6 +70,10 @@ public sealed class ArchiveDataService
         MusicAlbums = LoadMusicAlbums(conn);
         Avatars = LoadAvatars(conn);
         Videos = LoadVideos(conn);
+        AchievementCategories = LoadAchievementCategories(conn);
+        Achievements = LoadAchievements(conn);
+        AchievementStories = LoadAchievementStories(conn);
+        TotalAchievementOffsetPoints = Achievements.Sum(a => a.Rewards.Where(r => r.ItemId == 33).Sum(r => r.Count));
 
         _modifierBySlug = Modifiers.ToDictionary(m => m.Slug, StringComparer.OrdinalIgnoreCase);
         _chapterById = StoryChapters.ToDictionary(c => c.Id);
@@ -145,6 +153,16 @@ public sealed class ArchiveDataService
                 l.Content.Contains(q, StringComparison.OrdinalIgnoreCase))
             {
                 results.Add(new("文献", l.Name, l.Content.Length > 48 ? l.Content[..48] + "…" : l.Content, "/world#archives"));
+                if (results.Count >= limit) return results;
+            }
+        }
+
+        foreach (var a in Achievements)
+        {
+            if (a.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                a.Desc.Contains(q, StringComparison.OrdinalIgnoreCase))
+            {
+                results.Add(new("成就", a.Name, $"{a.TypeName} · {a.Desc}", $"/achievements?cat={a.TypeKey}", string.IsNullOrEmpty(a.TypeIcon) ? null : $"/{a.TypeIcon}"));
                 if (results.Count >= limit) return results;
             }
         }
@@ -659,6 +677,72 @@ public sealed class ArchiveDataService
                 PosterUrl = Str(r, 9),
                 SizeBytes = r.IsDBNull(10) ? 0 : r.GetInt64(10),
                 HasAudio = !r.IsDBNull(11) && r.GetInt32(11) != 0
+            });
+    }
+
+    private static List<AchievementCategory> LoadAchievementCategories(SqliteConnection conn)
+    {
+        using var chk = conn.CreateCommand();
+        chk.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='AchievementCategories' LIMIT 1";
+        if (chk.ExecuteScalar() is null) return [];
+
+        return ReadList(conn,
+            "SELECT Id, Key, Name, Icon, Count FROM AchievementCategories ORDER BY SortOrder",
+            r => new AchievementCategory
+            {
+                Id = r.GetInt32(0),
+                Key = Str(r, 1),
+                Name = Str(r, 2),
+                Icon = Str(r, 3),
+                Count = r.GetInt32(4)
+            });
+    }
+
+    private static List<AchievementItem> LoadAchievements(SqliteConnection conn)
+    {
+        using var chk = conn.CreateCommand();
+        chk.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='Achievements' LIMIT 1";
+        if (chk.ExecuteScalar() is null) return [];
+
+        var opts = new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        return ReadList(conn,
+            "SELECT Id, TypeId, TypeKey, TypeName, TypeIcon, Name, Desc, Need, IsHide, RewardsJson FROM Achievements ORDER BY SortOrder",
+            r =>
+            {
+                var rjson = Str(r, 9);
+                var rewards = string.IsNullOrWhiteSpace(rjson)
+                    ? []
+                    : System.Text.Json.JsonSerializer.Deserialize<List<AchievementReward>>(rjson, opts) ?? [];
+                return new AchievementItem
+                {
+                    Id = r.GetInt32(0),
+                    TypeId = r.GetInt32(1),
+                    TypeKey = Str(r, 2),
+                    TypeName = Str(r, 3),
+                    TypeIcon = Str(r, 4),
+                    Name = Str(r, 5),
+                    Desc = Str(r, 6),
+                    Need = r.GetInt32(7),
+                    IsHide = !r.IsDBNull(8) && r.GetInt32(8) != 0,
+                    Rewards = rewards
+                };
+            });
+    }
+
+    private static List<AchievementStoryItem> LoadAchievementStories(SqliteConnection conn)
+    {
+        using var chk = conn.CreateCommand();
+        chk.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='AchievementStories' LIMIT 1";
+        if (chk.ExecuteScalar() is null) return [];
+
+        return ReadList(conn,
+            "SELECT Id, Name, UnlockPoint, Desc FROM AchievementStories ORDER BY SortOrder",
+            r => new AchievementStoryItem
+            {
+                Id = r.GetInt32(0),
+                Name = Str(r, 1),
+                UnlockPoint = r.GetInt32(2),
+                Desc = Str(r, 3)
             });
     }
 }

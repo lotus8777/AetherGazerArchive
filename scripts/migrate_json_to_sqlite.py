@@ -358,9 +358,44 @@ CREATE TABLE IF NOT EXISTS Videos (
     HasAudio INTEGER NOT NULL DEFAULT 1
 );
 CREATE INDEX IF NOT EXISTS IX_Videos_Category ON Videos(Category, SortOrder);
+
+CREATE TABLE IF NOT EXISTS AchievementCategories (
+    Id INTEGER PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Key TEXT NOT NULL DEFAULT '',
+    Name TEXT NOT NULL DEFAULT '',
+    Icon TEXT NOT NULL DEFAULT '',
+    Count INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS Achievements (
+    Id INTEGER PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    TypeId INTEGER NOT NULL,
+    TypeKey TEXT NOT NULL DEFAULT '',
+    TypeName TEXT NOT NULL DEFAULT '',
+    TypeIcon TEXT NOT NULL DEFAULT '',
+    Name TEXT NOT NULL DEFAULT '',
+    Desc TEXT NOT NULL DEFAULT '',
+    Need INTEGER NOT NULL DEFAULT 1,
+    IsHide INTEGER NOT NULL DEFAULT 0,
+    RewardsJson TEXT NOT NULL DEFAULT '[]'
+);
+CREATE INDEX IF NOT EXISTS IX_Achievements_TypeId ON Achievements(TypeId, SortOrder);
+
+CREATE TABLE IF NOT EXISTS AchievementStories (
+    Id INTEGER PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT '',
+    UnlockPoint INTEGER NOT NULL DEFAULT 0,
+    Desc TEXT NOT NULL DEFAULT ''
+);
 """
 
 CATALOG_TABLES = [
+    "AchievementStories",
+    "Achievements",
+    "AchievementCategories",
     "Videos",
     "Avatars",
     "MusicAlbumTracks",
@@ -687,6 +722,32 @@ def migrate(data_dir: Path, db_path: Path) -> None:
                         s(v.get("skinName")), s(v.get("videoUrl")), s(v.get("posterUrl")),
                         i(v.get("sizeBytes")), 1 if v.get("hasAudio", True) else 0,
                     ),
+                )
+
+        # 16. achievements.json (optional)
+        ach_path = data_dir / "achievements.json"
+        if ach_path.is_file():
+            ach_data = load_json(data_dir, "achievements.json")
+            for idx, c in enumerate(ach_data.get("categories") or []):
+                cur.execute(
+                    "INSERT INTO AchievementCategories (Id, SortOrder, Key, Name, Icon, Count) VALUES (?, ?, ?, ?, ?, ?)",
+                    (i(c.get("id")), idx, s(c.get("key")), s(c.get("name")), s(c.get("icon")), i(c.get("count"))),
+                )
+            for idx, a in enumerate(ach_data.get("achievements") or []):
+                cur.execute(
+                    """INSERT INTO Achievements (
+                        Id, SortOrder, TypeId, TypeKey, TypeName, TypeIcon, Name, Desc, Need, IsHide, RewardsJson
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        i(a.get("id")), idx, i(a.get("typeId")), s(a.get("typeKey")), s(a.get("typeName")),
+                        s(a.get("typeIcon")), s(a.get("name")), s(a.get("desc")), i(a.get("need")),
+                        1 if a.get("isHide") else 0, json.dumps(a.get("rewards") or [], ensure_ascii=False),
+                    ),
+                )
+            for idx, st in enumerate(ach_data.get("stories") or []):
+                cur.execute(
+                    "INSERT INTO AchievementStories (Id, SortOrder, Name, UnlockPoint, Desc) VALUES (?, ?, ?, ?, ?)",
+                    (i(st.get("id")), idx, s(st.get("name")), i(st.get("unlockPoint")), s(st.get("desc"))),
                 )
 
         conn.commit()

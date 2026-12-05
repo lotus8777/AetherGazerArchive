@@ -302,3 +302,42 @@ public sealed class VideoItem
     public long SizeBytes { get; set; }
     public bool HasAudio { get; set; }
 }
+
+public sealed class AchievementCategory
+{
+    public int Id { get; set; }
+    public string Key { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Icon { get; set; } = "";
+    public int Count { get; set; }
+}
+
+public sealed class AchievementReward
+{
+    public int ItemId { get; set; }
+    public string Name { get; set; } = "";
+    public string Icon { get; set; } = "";
+    public int Count { get; set; }
+}
+
+public sealed class AchievementItem
+{
+    public int Id { get; set; }
+    public int TypeId { get; set; }
+    public string TypeKey { get; set; } = "";
+    public string TypeName { get; set; } = "";
+    public string TypeIcon { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Desc { get; set; } = "";
+    public int Need { get; set; }
+    public bool IsHide { get; set; }
+    public List<AchievementReward> Rewards { get; set; } = [];
+}
+
+public sealed class AchievementStoryItem
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public int UnlockPoint { get; set; }
+    public string Desc { get; set; } = "";
+}
