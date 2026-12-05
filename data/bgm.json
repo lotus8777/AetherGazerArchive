@@ -3,3084 +3,3598 @@
     "key": "bgm_promotion_1_0_promise_long",
     "title": "主题曲 · Promise (完整版)",
     "category": "经典主题",
-    "file": "audio/bgm/bgm_promotion_1_0_promise_long.mp3"
+    "file": "audio/bgm/bgm_promotion_1_0_promise_long.mp3",
+    "duration": "04:33"
   },
   {
     "key": "bgm_login_4_0",
     "title": "4.0 登录界面主题曲",
     "category": "经典主题",
-    "file": "audio/bgm/bgm_login_4_0.mp3"
+    "file": "audio/bgm/bgm_login_4_0.mp3",
+    "duration": "01:12"
   },
   {
     "key": "bgm_main_01",
     "title": "主界面 · 经典旋律 I",
     "category": "经典主题",
-    "file": "audio/bgm/bgm_main_01.mp3"
+    "file": "audio/bgm/bgm_main_01.mp3",
+    "duration": "03:42"
   },
   {
     "key": "bgm_main_02",
     "title": "主界面 · 经典旋律 II",
     "category": "经典主题",
-    "file": "audio/bgm/bgm_main_02.mp3"
+    "file": "audio/bgm/bgm_main_02.mp3",
+    "duration": "03:48"
   },
   {
     "key": "bgm_story_office_new",
     "title": "深空之眼事务所",
     "category": "经典主题",
-    "file": "audio/bgm/bgm_story_office_new.mp3"
+    "file": "audio/bgm/bgm_story_office_new.mp3",
+    "duration": "01:42"
   },
   {
     "key": "bgm_activity_5_0_ui",
     "title": "5.0 周年 · 览宙合主界面",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_0_ui.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_ui.mp3",
+    "duration": "01:59"
   },
   {
     "key": "bgm_activity_5_1_battle_jianzhong",
     "title": "5.1 战斗 · 剑冢",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_1_battle_jianzhong.mp3"
+    "file": "audio/bgm/bgm_activity_5_1_battle_jianzhong.mp3",
+    "duration": "02:01"
   },
   {
     "key": "bgm_activity_5_2_remake_ui_story",
     "title": "5.2 剧情 · 重逢",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_2_remake_ui_story.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_remake_ui_story.mp3",
+    "duration": "02:16"
   },
   {
     "key": "bgm_activity_5_2_story_remake_daily",
     "title": "5.2 日常 · 宁静时光",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_2_story_remake_daily.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_story_remake_daily.mp3",
+    "duration": "01:43"
   },
   {
     "key": "bgm_activity_5_2_story_source",
     "title": "5.2 源层 · 溯源",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_2_story_source.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_story_source.mp3",
+    "duration": "02:21"
   },
   {
     "key": "bgm_activity_5_2_story_nervous",
     "title": "5.2 剧情 · 暗流涌动",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_2_story_nervous.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_story_nervous.mp3",
+    "duration": "01:39"
   },
   {
     "key": "bgm_activity_5_2_battle_1",
     "title": "5.2 战斗 · 破晓交锋 I",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_2_battle_1.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_battle_1.mp3",
+    "duration": "01:54"
   },
   {
     "key": "bgm_activity_5_2_battle_2",
     "title": "5.2 战斗 · 破晓交锋 II",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_2_battle_2.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_battle_2.mp3",
+    "duration": "01:48"
   },
   {
     "key": "bgm_activity_5_3_story_sophia",
     "title": "5.3 剧情 · 索菲亚",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_3_story_sophia.mp3"
+    "file": "audio/bgm/bgm_activity_5_3_story_sophia.mp3",
+    "duration": "01:34"
   },
   {
     "key": "bgm_activity_5_3_story_wangshu_ms2601",
     "title": "5.3 剧情 · 望舒",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_3_story_wangshu_ms2601.mp3"
+    "file": "audio/bgm/bgm_activity_5_3_story_wangshu_ms2601.mp3",
+    "duration": "02:37"
   },
   {
     "key": "bgm_activity_5_3_story_taize",
     "title": "5.3 剧情 · 太泽",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_3_story_taize.mp3"
+    "file": "audio/bgm/bgm_activity_5_3_story_taize.mp3",
+    "duration": "02:01"
   },
   {
     "key": "bgm_activity_5_3_story_xingxia",
     "title": "5.3 剧情 · 星夏",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_3_story_xingxia.mp3"
+    "file": "audio/bgm/bgm_activity_5_3_story_xingxia.mp3",
+    "duration": "01:11"
   },
   {
     "key": "bgm_activity_5_3_story_xuheng_intense",
     "title": "5.3 虚恒 · 激战前夕",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_3_story_xuheng_intense.mp3"
+    "file": "audio/bgm/bgm_activity_5_3_story_xuheng_intense.mp3",
+    "duration": "02:24"
   },
   {
     "key": "bgm_battle_revise_aoshan",
     "title": "神系主题 · 奥山",
     "category": "神系主题",
-    "file": "audio/bgm/bgm_battle_revise_aoshan.mp3"
+    "file": "audio/bgm/bgm_battle_revise_aoshan.mp3",
+    "duration": "00:16"
   },
   {
     "key": "bgm_battle_revise_niluo",
     "title": "神系主题 · 尼罗",
     "category": "神系主题",
-    "file": "audio/bgm/bgm_battle_revise_niluo.mp3"
+    "file": "audio/bgm/bgm_battle_revise_niluo.mp3",
+    "duration": "00:12"
   },
   {
     "key": "bgm_battle_revise_zhenying",
     "title": "神系主题 · 真樱",
     "category": "神系主题",
-    "file": "audio/bgm/bgm_battle_revise_zhenying.mp3"
+    "file": "audio/bgm/bgm_battle_revise_zhenying.mp3",
+    "duration": "00:14"
   },
   {
     "key": "bgm_battle_revise_shengshu",
     "title": "神系主题 · 圣树",
     "category": "神系主题",
-    "file": "audio/bgm/bgm_battle_revise_shengshu.mp3"
+    "file": "audio/bgm/bgm_battle_revise_shengshu.mp3",
+    "duration": "00:16"
   },
   {
     "key": "bgm_battle_revise_zhongxing",
     "title": "神系主题 · 众星",
     "category": "神系主题",
-    "file": "audio/bgm/bgm_battle_revise_zhongxing.mp3"
+    "file": "audio/bgm/bgm_battle_revise_zhongxing.mp3",
+    "duration": "00:16"
   },
   {
     "key": "bgm_battle_revise_tianyuan",
     "title": "神系主题 · 天垣",
     "category": "神系主题",
-    "file": "audio/bgm/bgm_battle_revise_tianyuan.mp3"
+    "file": "audio/bgm/bgm_battle_revise_tianyuan.mp3",
+    "duration": "00:16"
   },
   {
     "key": "bgm_normal_battle",
     "title": "常规战斗 · 出击",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_normal_battle.mp3"
+    "file": "audio/bgm/bgm_normal_battle.mp3",
+    "duration": "03:06"
   },
   {
     "key": "bgm_boss_battle_01",
     "title": "强敌讨伐 · Boss 战",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_boss_battle_01.mp3"
+    "file": "audio/bgm/bgm_boss_battle_01.mp3",
+    "duration": "04:17"
   },
   {
     "key": "bgm_battle_revise_normal",
     "title": "修正模式 · 爆发",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_battle_revise_normal.mp3"
+    "file": "audio/bgm/bgm_battle_revise_normal.mp3",
+    "duration": "00:16"
   },
   {
     "key": "bgm_story_quiet_1",
     "title": "剧情 · 静谧回忆",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_story_quiet_1.mp3"
+    "file": "audio/bgm/bgm_story_quiet_1.mp3",
+    "duration": "02:37"
   },
   {
     "key": "bgm_side_daily01",
     "title": "日常 · 闲暇时光 I",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_side_daily01.mp3"
+    "file": "audio/bgm/bgm_side_daily01.mp3",
+    "duration": "01:45"
   },
   {
     "key": "bgm_side_daily04",
     "title": "日常 · 闲暇时光 II",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_side_daily04.mp3"
+    "file": "audio/bgm/bgm_side_daily04.mp3",
+    "duration": "01:37"
   },
   {
     "key": "bgm_side_daily05",
     "title": "日常 · 闲暇时光 III",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_side_daily05.mp3"
+    "file": "audio/bgm/bgm_side_daily05.mp3",
+    "duration": "01:31"
   },
   {
     "key": "bgm_victory_count",
     "title": "作战胜利 · 结算 I",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_victory_count.mp3"
+    "file": "audio/bgm/bgm_victory_count.mp3",
+    "duration": "01:11"
   },
   {
     "key": "bgm_victory_count_2",
     "title": "作战胜利 · 结算 II",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_victory_count_2.mp3"
+    "file": "audio/bgm/bgm_victory_count_2.mp3",
+    "duration": "01:46"
   },
   {
     "key": "bgm_login_4_0_s2",
     "title": "4.0 登录界面主题曲 (变奏 2)",
     "category": "经典主题",
-    "file": "audio/bgm/bgm_login_4_0_s2.mp3"
+    "file": "audio/bgm/bgm_login_4_0_s2.mp3",
+    "duration": "00:52"
   },
   {
     "key": "bgm_login_4_0_s3",
     "title": "4.0 登录界面主题曲 (变奏 3)",
     "category": "经典主题",
-    "file": "audio/bgm/bgm_login_4_0_s3.mp3"
+    "file": "audio/bgm/bgm_login_4_0_s3.mp3",
+    "duration": "00:11"
   },
   {
     "key": "bgm_login_4_0_s4",
     "title": "4.0 登录界面主题曲 (变奏 4)",
     "category": "经典主题",
-    "file": "audio/bgm/bgm_login_4_0_s4.mp3"
+    "file": "audio/bgm/bgm_login_4_0_s4.mp3",
+    "duration": "01:16"
   },
   {
     "key": "bgm_story_office_new_s2",
     "title": "深空之眼事务所 (变奏 2)",
     "category": "经典主题",
-    "file": "audio/bgm/bgm_story_office_new_s2.mp3"
+    "file": "audio/bgm/bgm_story_office_new_s2.mp3",
+    "duration": "01:42"
   },
   {
     "key": "bgm_activity_5_0_ui_s2",
     "title": "5.0 周年 · 览宙合主界面 (变奏 2)",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_0_ui_s2.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_ui_s2.mp3",
+    "duration": "01:48"
   },
   {
     "key": "bgm_activity_5_1_battle_jianzhong_s2",
     "title": "5.1 战斗 · 剑冢 (变奏 2)",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_1_battle_jianzhong_s2.mp3"
+    "file": "audio/bgm/bgm_activity_5_1_battle_jianzhong_s2.mp3",
+    "duration": "02:01"
   },
   {
     "key": "bgm_activity_5_2_remake_ui_story_s2",
     "title": "5.2 剧情 · 重逢 (变奏 2)",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_2_remake_ui_story_s2.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_remake_ui_story_s2.mp3",
+    "duration": "01:55"
   },
   {
     "key": "bgm_activity_5_2_remake_ui_story_s3",
     "title": "5.2 剧情 · 重逢 (变奏 3)",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_2_remake_ui_story_s3.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_remake_ui_story_s3.mp3",
+    "duration": "02:16"
   },
   {
     "key": "bgm_activity_5_2_remake_ui_story_s4",
     "title": "5.2 剧情 · 重逢 (变奏 4)",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_2_remake_ui_story_s4.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_remake_ui_story_s4.mp3",
+    "duration": "01:55"
   },
   {
     "key": "bgm_activity_5_2_story_remake_daily_s2",
     "title": "5.2 日常 · 宁静时光 (变奏 2)",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_2_story_remake_daily_s2.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_story_remake_daily_s2.mp3",
+    "duration": "01:31"
   },
   {
     "key": "bgm_activity_5_2_story_source_s2",
     "title": "5.2 源层 · 溯源 (变奏 2)",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_2_story_source_s2.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_story_source_s2.mp3",
+    "duration": "02:18"
   },
   {
     "key": "bgm_activity_5_2_story_nervous_s2",
     "title": "5.2 剧情 · 暗流涌动 (变奏 2)",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_2_story_nervous_s2.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_story_nervous_s2.mp3",
+    "duration": "01:35"
   },
   {
     "key": "bgm_activity_5_2_battle_1_s2",
     "title": "5.2 战斗 · 破晓交锋 I (变奏 2)",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_2_battle_1_s2.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_battle_1_s2.mp3",
+    "duration": "01:53"
   },
   {
     "key": "bgm_activity_5_2_battle_2_s2",
     "title": "5.2 战斗 · 破晓交锋 II (变奏 2)",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_2_battle_2_s2.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_battle_2_s2.mp3",
+    "duration": "01:48"
   },
   {
     "key": "bgm_activity_5_3_story_sophia_s2",
     "title": "5.3 剧情 · 索菲亚 (变奏 2)",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_3_story_sophia_s2.mp3"
+    "file": "audio/bgm/bgm_activity_5_3_story_sophia_s2.mp3",
+    "duration": "01:34"
   },
   {
     "key": "bgm_activity_5_3_story_wangshu_ms2601_s2",
     "title": "5.3 剧情 · 望舒 (变奏 2)",
     "category": "版本活动",
-    "file": "audio/bgm/bgm_activity_5_3_story_wangshu_ms2601_s2.mp3"
+    "file": "audio/bgm/bgm_activity_5_3_story_wangshu_ms2601_s2.mp3",
+    "duration": "01:49"
   },
   {
     "key": "bgm_battle_revise_aoshan_s2",
     "title": "神系主题 · 奥山 (变奏 2)",
     "category": "神系主题",
-    "file": "audio/bgm/bgm_battle_revise_aoshan_s2.mp3"
+    "file": "audio/bgm/bgm_battle_revise_aoshan_s2.mp3",
+    "duration": "00:27"
   },
   {
     "key": "bgm_battle_revise_niluo_s2",
     "title": "神系主题 · 尼罗 (变奏 2)",
     "category": "神系主题",
-    "file": "audio/bgm/bgm_battle_revise_niluo_s2.mp3"
+    "file": "audio/bgm/bgm_battle_revise_niluo_s2.mp3",
+    "duration": "00:06"
   },
   {
     "key": "bgm_battle_revise_zhenying_s2",
     "title": "神系主题 · 真樱 (变奏 2)",
     "category": "神系主题",
-    "file": "audio/bgm/bgm_battle_revise_zhenying_s2.mp3"
+    "file": "audio/bgm/bgm_battle_revise_zhenying_s2.mp3",
+    "duration": "00:06"
   },
   {
     "key": "bgm_battle_revise_shengshu_s2",
     "title": "神系主题 · 圣树 (变奏 2)",
     "category": "神系主题",
-    "file": "audio/bgm/bgm_battle_revise_shengshu_s2.mp3"
+    "file": "audio/bgm/bgm_battle_revise_shengshu_s2.mp3",
+    "duration": "00:07"
   },
   {
     "key": "bgm_battle_revise_zhongxing_s2",
     "title": "神系主题 · 众星 (变奏 2)",
     "category": "神系主题",
-    "file": "audio/bgm/bgm_battle_revise_zhongxing_s2.mp3"
+    "file": "audio/bgm/bgm_battle_revise_zhongxing_s2.mp3",
+    "duration": "00:31"
   },
   {
     "key": "bgm_battle_revise_tianyuan_s2",
     "title": "神系主题 · 天垣 (变奏 2)",
     "category": "神系主题",
-    "file": "audio/bgm/bgm_battle_revise_tianyuan_s2.mp3"
+    "file": "audio/bgm/bgm_battle_revise_tianyuan_s2.mp3",
+    "duration": "00:56"
   },
   {
     "key": "bgm_normal_battle_s2",
     "title": "常规战斗 · 出击 (变奏 2)",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_normal_battle_s2.mp3"
+    "file": "audio/bgm/bgm_normal_battle_s2.mp3",
+    "duration": "01:04"
   },
   {
     "key": "bgm_battle_revise_normal_s2",
     "title": "修正模式 · 爆发 (变奏 2)",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_battle_revise_normal_s2.mp3"
+    "file": "audio/bgm/bgm_battle_revise_normal_s2.mp3",
+    "duration": "00:10"
   },
   {
     "key": "bgm_side_daily01_s2",
     "title": "日常 · 闲暇时光 I (变奏 2)",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_side_daily01_s2.mp3"
+    "file": "audio/bgm/bgm_side_daily01_s2.mp3",
+    "duration": "01:57"
   },
   {
     "key": "bgm_side_daily04_s2",
     "title": "日常 · 闲暇时光 II (变奏 2)",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_side_daily04_s2.mp3"
+    "file": "audio/bgm/bgm_side_daily04_s2.mp3",
+    "duration": "01:46"
   },
   {
     "key": "bgm_side_daily05_s2",
     "title": "日常 · 闲暇时光 III (变奏 2)",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_side_daily05_s2.mp3"
+    "file": "audio/bgm/bgm_side_daily05_s2.mp3",
+    "duration": "01:31"
   },
   {
     "key": "bgm_victory_count_s2",
     "title": "作战胜利 · 结算 I (变奏 2)",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_victory_count_s2.mp3"
+    "file": "audio/bgm/bgm_victory_count_s2.mp3",
+    "duration": "00:09"
   },
   {
     "key": "bgm_victory_count_2_s2",
     "title": "作战胜利 · 结算 II (变奏 2)",
     "category": "剧情与战斗",
-    "file": "audio/bgm/bgm_victory_count_2_s2.mp3"
+    "file": "audio/bgm/bgm_victory_count_2_s2.mp3",
+    "duration": "00:08"
   },
   {
     "key": "bgm_promotion_1_0_promise_short",
     "title": "Promise (Short Ver.)",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_promotion_1_0_promise_short.mp3"
+    "file": "audio/bgm/bgm_promotion_1_0_promise_short.mp3",
+    "duration": "01:38"
   },
   {
     "key": "bgm_login",
     "title": "Intro",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_login.mp3"
+    "file": "audio/bgm/bgm_login.mp3",
+    "duration": "01:12"
   },
   {
     "key": "bgm_battle_choose_01",
     "title": "Make a Choice",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_battle_choose_01.mp3"
+    "file": "audio/bgm/bgm_battle_choose_01.mp3",
+    "duration": "02:05"
   },
   {
     "key": "bgm_theme_muluoniya_01",
     "title": "Neuhansa",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_theme_muluoniya_01.mp3"
+    "file": "audio/bgm/bgm_theme_muluoniya_01.mp3",
+    "duration": "02:07"
   },
   {
     "key": "bgm_boss_theme_phase",
     "title": "Block Off (Phase 1)",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_boss_theme_phase.mp3"
+    "file": "audio/bgm/bgm_boss_theme_phase.mp3",
+    "duration": "02:18"
   },
   {
     "key": "bgm_boss_theme_phase_s2",
     "title": "Block Off (Phase 2)",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_boss_theme_phase_s2.mp3"
+    "file": "audio/bgm/bgm_boss_theme_phase_s2.mp3",
+    "duration": "02:18"
   },
   {
     "key": "bgm_battle_sipierte_01",
     "title": "Spealght",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_battle_sipierte_01.mp3"
+    "file": "audio/bgm/bgm_battle_sipierte_01.mp3",
+    "duration": "02:30"
   },
   {
     "key": "bgm_battle_xinmo",
     "title": "Fight For Me",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_battle_xinmo.mp3"
+    "file": "audio/bgm/bgm_battle_xinmo.mp3",
+    "duration": "02:30"
   },
   {
     "key": "bgm_boss_battle_02",
     "title": "Halphas (Phase 1)",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_boss_battle_02.mp3"
+    "file": "audio/bgm/bgm_boss_battle_02.mp3",
+    "duration": "02:29"
   },
   {
     "key": "bgm_boss_battle_02_s2",
     "title": "Halphas (Phase 2)",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_boss_battle_02_s2.mp3"
+    "file": "audio/bgm/bgm_boss_battle_02_s2.mp3",
+    "duration": "00:32"
   },
   {
     "key": "bgm_warchess_01_factory",
     "title": "Searching",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_warchess_01_factory.mp3"
+    "file": "audio/bgm/bgm_warchess_01_factory.mp3",
+    "duration": "02:09"
   },
   {
     "key": "bgm_theme_yujing_01",
     "title": "Sasanami Theme",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_theme_yujing_01.mp3"
+    "file": "audio/bgm/bgm_theme_yujing_01.mp3",
+    "duration": "02:40"
   },
   {
     "key": "bgm_battle_yujing_01",
     "title": "Fighting in Sasanami 1",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_battle_yujing_01.mp3"
+    "file": "audio/bgm/bgm_battle_yujing_01.mp3",
+    "duration": "02:33"
   },
   {
     "key": "bgm_battle_yujing_02",
     "title": "Fighting in Sasanami 2",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_battle_yujing_02.mp3"
+    "file": "audio/bgm/bgm_battle_yujing_02.mp3",
+    "duration": "02:29"
   },
   {
     "key": "bgm_boss_battle_03",
     "title": "Orochi (Phase 1)",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_boss_battle_03.mp3"
+    "file": "audio/bgm/bgm_boss_battle_03.mp3",
+    "duration": "02:41"
   },
   {
     "key": "bgm_boss_battle_03_s2",
     "title": "Orochi (Phase 2)",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_boss_battle_03_s2.mp3"
+    "file": "audio/bgm/bgm_boss_battle_03_s2.mp3",
+    "duration": "02:41"
   },
   {
     "key": "bgm_story_v0_prologue",
     "title": "Gaea",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_story_v0_prologue.mp3"
+    "file": "audio/bgm/bgm_story_v0_prologue.mp3",
+    "duration": "01:35"
   },
   {
     "key": "bgm_story_v0_battleground",
     "title": "Digofaint Gaea",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_story_v0_battleground.mp3"
+    "file": "audio/bgm/bgm_story_v0_battleground.mp3",
+    "duration": "01:06"
   },
   {
     "key": "bgm_story_v1_battleground_1",
     "title": "Ffatri Wail",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_story_v1_battleground_1.mp3"
+    "file": "audio/bgm/bgm_story_v1_battleground_1.mp3",
+    "duration": "01:13"
   },
   {
     "key": "bgm_story_v1_battleground_2",
     "title": "Crisis coming",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_story_v1_battleground_2.mp3"
+    "file": "audio/bgm/bgm_story_v1_battleground_2.mp3",
+    "duration": "01:19"
   },
   {
     "key": "bgm_story_scheme",
     "title": "Cynllun",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_story_scheme.mp3"
+    "file": "audio/bgm/bgm_story_scheme.mp3",
+    "duration": "01:12"
   },
   {
     "key": "bgm_story_v1_qiaolin",
     "title": "The old man",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_story_v1_qiaolin.mp3"
+    "file": "audio/bgm/bgm_story_v1_qiaolin.mp3",
+    "duration": "01:12"
   },
   {
     "key": "bgm_story_office",
     "title": "Office",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_story_office.mp3"
+    "file": "audio/bgm/bgm_story_office.mp3",
+    "duration": "01:05"
   },
   {
     "key": "bgm_story_mood_daily",
     "title": "Daily",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_story_mood_daily.mp3"
+    "file": "audio/bgm/bgm_story_mood_daily.mp3",
+    "duration": "01:26"
   },
   {
     "key": "bgm_story_mood_warm",
     "title": "Warmth",
     "category": "深空之眼",
-    "file": "audio/bgm/bgm_story_mood_warm.mp3"
+    "file": "audio/bgm/bgm_story_mood_warm.mp3",
+    "duration": "01:47"
   },
   {
     "key": "bgm_activity_1_0_1_osiris_ui",
     "title": "Osiris",
     "category": "碧蔷红薇",
-    "file": "audio/bgm/bgm_activity_1_0_1_osiris_ui.mp3"
+    "file": "audio/bgm/bgm_activity_1_0_1_osiris_ui.mp3",
+    "duration": "02:29"
   },
   {
     "key": "bgm_activity_1_1_hel_ui",
     "title": "Dancing With Helena",
     "category": "迷蝶所归处",
-    "file": "audio/bgm/bgm_activity_1_1_hel_ui.mp3"
+    "file": "audio/bgm/bgm_activity_1_1_hel_ui.mp3",
+    "duration": "02:26"
   },
   {
     "key": "bgm_activity_1_1_hel_story_warm",
     "title": "Your Love",
     "category": "迷蝶所归处",
-    "file": "audio/bgm/bgm_activity_1_1_hel_story_warm.mp3"
+    "file": "audio/bgm/bgm_activity_1_1_hel_story_warm.mp3",
+    "duration": "01:17"
   },
   {
     "key": "bgm_activity_1_1_hel_story",
     "title": "Lucid Dreams",
     "category": "迷蝶所归处",
-    "file": "audio/bgm/bgm_activity_1_1_hel_story.mp3"
+    "file": "audio/bgm/bgm_activity_1_1_hel_story.mp3",
+    "duration": "01:34"
   },
   {
     "key": "bgm_activity_1_1_hel_warchess",
     "title": "Lose Yourself",
     "category": "迷蝶所归处",
-    "file": "audio/bgm/bgm_activity_1_1_hel_warchess.mp3"
+    "file": "audio/bgm/bgm_activity_1_1_hel_warchess.mp3",
+    "duration": "01:59"
   },
   {
     "key": "bgm_activity_1_1_hel_battle_city",
     "title": "Where",
     "category": "迷蝶所归处",
-    "file": "audio/bgm/bgm_activity_1_1_hel_battle_city.mp3"
+    "file": "audio/bgm/bgm_activity_1_1_hel_battle_city.mp3",
+    "duration": "01:45"
   },
   {
     "key": "bgm_activity_1_1_hel_battle_graveyard",
     "title": "Did You",
     "category": "迷蝶所归处",
-    "file": "audio/bgm/bgm_activity_1_1_hel_battle_graveyard.mp3"
+    "file": "audio/bgm/bgm_activity_1_1_hel_battle_graveyard.mp3",
+    "duration": "01:44"
   },
   {
     "key": "bgm_activity_1_1_hel_battle_lab",
     "title": "Red Light (From WDYG)",
     "category": "迷蝶所归处",
-    "file": "audio/bgm/bgm_activity_1_1_hel_battle_lab.mp3"
+    "file": "audio/bgm/bgm_activity_1_1_hel_battle_lab.mp3",
+    "duration": "02:00"
   },
   {
     "key": "bgm_activity_1_1_1_hermes_parkour",
     "title": "GOGOGO!Hermes!",
     "category": "迷蝶所归处",
-    "file": "audio/bgm/bgm_activity_1_1_1_hermes_parkour.mp3"
+    "file": "audio/bgm/bgm_activity_1_1_1_hermes_parkour.mp3",
+    "duration": "00:57"
   },
   {
     "key": "bgm_activity_1_1_1_hermes_story",
     "title": "Hermes",
     "category": "迷蝶所归处",
-    "file": "audio/bgm/bgm_activity_1_1_1_hermes_story.mp3"
+    "file": "audio/bgm/bgm_activity_1_1_1_hermes_story.mp3",
+    "duration": "01:12"
   },
   {
     "key": "bgm_warchess_02_sasanami",
     "title": "Salvatio",
     "category": "迷蝶所归处",
-    "file": "audio/bgm/bgm_warchess_02_sasanami.mp3"
+    "file": "audio/bgm/bgm_warchess_02_sasanami.mp3",
+    "duration": "01:52"
   },
   {
     "key": "bgm_activity_1_2_summer1_ui",
     "title": "Summer Holiday",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_summer1_ui.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_summer1_ui.mp3",
+    "duration": "02:50"
   },
   {
     "key": "bgm_activity_1_2_summer1_battle_beach",
     "title": "Beach Party",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_summer1_battle_beach.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_summer1_battle_beach.mp3",
+    "duration": "01:36"
   },
   {
     "key": "bgm_activity_1_2_summer1_battle_jungle",
     "title": "Chasing",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_summer1_battle_jungle.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_summer1_battle_jungle.mp3",
+    "duration": "01:49"
   },
   {
     "key": "bgm_activity_1_2_summer1_battle_deck",
     "title": "Violent Movement",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_summer1_battle_deck.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_summer1_battle_deck.mp3",
+    "duration": "01:41"
   },
   {
     "key": "bgm_activity_1_2_1_summer2_story_boss1",
     "title": "Siren Silence",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_1_summer2_story_boss1.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_1_summer2_story_boss1.mp3",
+    "duration": "02:45"
   },
   {
     "key": "bgm_activity_1_2_1_summer2_story_boss2",
     "title": "Siren Silence Plus",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_1_summer2_story_boss2.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_1_summer2_story_boss2.mp3",
+    "duration": "02:45"
   },
   {
     "key": "bgm_activity_1_2_1_summer2_battle",
     "title": "Siren: Remotum Punctum",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_1_summer2_battle.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_1_summer2_battle.mp3",
+    "duration": "01:53"
   },
   {
     "key": "bgm_activity_1_2_summer1_minigame_racing",
     "title": "Game Start",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_summer1_minigame_racing.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_summer1_minigame_racing.mp3",
+    "duration": "01:20"
   },
   {
     "key": "bgm_activity_1_2_summer1_minigame_fishing",
     "title": "Taste",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_summer1_minigame_fishing.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_summer1_minigame_fishing.mp3",
+    "duration": "01:04"
   },
   {
     "key": "bgm_activity_1_2_summer1_story_relax",
     "title": "Dream For You",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_summer1_story_relax.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_summer1_story_relax.mp3",
+    "duration": "01:27"
   },
   {
     "key": "bgm_activity_1_2_summer1_story_intense",
     "title": "Ambush",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_summer1_story_intense.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_summer1_story_intense.mp3",
+    "duration": "01:26"
   },
   {
     "key": "bgm_activity_1_2_summer1_story_beach",
     "title": "Lullaby, for a stranded heart",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_summer1_story_beach.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_summer1_story_beach.mp3",
+    "duration": "01:54"
   },
   {
     "key": "bgm_activity_1_2_summer1_story_ghost",
     "title": "Get spooked!! Wait…",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_summer1_story_ghost.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_summer1_story_ghost.mp3",
+    "duration": "01:25"
   },
   {
     "key": "bgm_activity_1_2_1_summer2_story_general",
     "title": "Aspire",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_1_summer2_story_general.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_1_summer2_story_general.mp3",
+    "duration": "01:34"
   },
   {
     "key": "bgm_activity_1_2_1_summer2_story_2_1",
     "title": "Break through, and dive deeper (Part 1)",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_1_summer2_story_2_1.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_1_summer2_story_2_1.mp3",
+    "duration": "00:32"
   },
   {
     "key": "bgm_activity_1_2_1_summer2_story_2_1_wave",
     "title": "Break through, and dive deeper (Part 2)",
     "category": "逆潮鲸歌",
-    "file": "audio/bgm/bgm_activity_1_2_1_summer2_story_2_1_wave.mp3"
+    "file": "audio/bgm/bgm_activity_1_2_1_summer2_story_2_1_wave.mp3",
+    "duration": "01:10"
   },
   {
     "key": "bgm_activity_1_3_ui",
     "title": "Arena",
     "category": "铃兰灯下影",
-    "file": "audio/bgm/bgm_activity_1_3_ui.mp3"
+    "file": "audio/bgm/bgm_activity_1_3_ui.mp3",
+    "duration": "02:08"
   },
   {
     "key": "bgm_activity_1_3_battle1",
     "title": "Gladiatorial Drumming",
     "category": "铃兰灯下影",
-    "file": "audio/bgm/bgm_activity_1_3_battle1.mp3"
+    "file": "audio/bgm/bgm_activity_1_3_battle1.mp3",
+    "duration": "02:12"
   },
   {
     "key": "bgm_activity_1_3_boss_4023",
     "title": "Athena Sonatina",
     "category": "铃兰灯下影",
-    "file": "audio/bgm/bgm_activity_1_3_boss_4023.mp3"
+    "file": "audio/bgm/bgm_activity_1_3_boss_4023.mp3",
+    "duration": "02:42"
   },
   {
     "key": "bgm_activity_1_3_warchess",
     "title": "Checkerboard Chaconne",
     "category": "铃兰灯下影",
-    "file": "audio/bgm/bgm_activity_1_3_warchess.mp3"
+    "file": "audio/bgm/bgm_activity_1_3_warchess.mp3",
+    "duration": "02:11"
   },
   {
     "key": "bgm_activity_1_3_story_indoor",
     "title": "Minuet of Art",
     "category": "铃兰灯下影",
-    "file": "audio/bgm/bgm_activity_1_3_story_indoor.mp3"
+    "file": "audio/bgm/bgm_activity_1_3_story_indoor.mp3",
+    "duration": "01:46"
   },
   {
     "key": "bgm_activity_1_3_story_outdoor",
     "title": "Gigue on the Street",
     "category": "铃兰灯下影",
-    "file": "audio/bgm/bgm_activity_1_3_story_outdoor.mp3"
+    "file": "audio/bgm/bgm_activity_1_3_story_outdoor.mp3",
+    "duration": "01:36"
   },
   {
     "key": "bgm_activity_1_3_story_battle",
     "title": "Combat Prelude",
     "category": "铃兰灯下影",
-    "file": "audio/bgm/bgm_activity_1_3_story_battle.mp3"
+    "file": "audio/bgm/bgm_activity_1_3_story_battle.mp3",
+    "duration": "01:37"
   },
   {
     "key": "bgm_activity_1_3_story_destroyed",
     "title": "Ars Fracta",
     "category": "铃兰灯下影",
-    "file": "audio/bgm/bgm_activity_1_3_story_destroyed.mp3"
+    "file": "audio/bgm/bgm_activity_1_3_story_destroyed.mp3",
+    "duration": "01:24"
   },
   {
     "key": "bgm_activity_1_3_1_minigame_open",
     "title": "Zenkibo no Itazura",
     "category": "铃兰灯下影",
-    "file": "audio/bgm/bgm_activity_1_3_1_minigame_open.mp3"
+    "file": "audio/bgm/bgm_activity_1_3_1_minigame_open.mp3",
+    "duration": "00:29"
   },
   {
     "key": "bgm_activity_1_3_1_minigame_main",
     "title": "Zenkibo no Haisou",
     "category": "铃兰灯下影",
-    "file": "audio/bgm/bgm_activity_1_3_1_minigame_main.mp3"
+    "file": "audio/bgm/bgm_activity_1_3_1_minigame_main.mp3",
+    "duration": "01:01"
   },
   {
     "key": "bgm_activity_1_4_ui",
     "title": "Theatre Flame",
     "category": "百年盛典",
-    "file": "audio/bgm/bgm_activity_1_4_ui.mp3"
+    "file": "audio/bgm/bgm_activity_1_4_ui.mp3",
+    "duration": "02:07"
   },
   {
     "key": "bgm_activity_1_4_battle_source2",
     "title": "Origin1",
     "category": "百年盛典",
-    "file": "audio/bgm/bgm_activity_1_4_battle_source2.mp3"
+    "file": "audio/bgm/bgm_activity_1_4_battle_source2.mp3",
+    "duration": "01:56"
   },
   {
     "key": "bgm_activity_1_4_battle_source1",
     "title": "Origin2",
     "category": "百年盛典",
-    "file": "audio/bgm/bgm_activity_1_4_battle_source1.mp3"
+    "file": "audio/bgm/bgm_activity_1_4_battle_source1.mp3",
+    "duration": "01:56"
   },
   {
     "key": "bgm_activity_1_4_boss_4025_1",
     "title": "Artistic Danger",
     "category": "百年盛典",
-    "file": "audio/bgm/bgm_activity_1_4_boss_4025_1.mp3"
+    "file": "audio/bgm/bgm_activity_1_4_boss_4025_1.mp3",
+    "duration": "02:19"
   },
   {
     "key": "bgm_activity_1_4_boss_4025_2",
     "title": "Monster Within",
     "category": "百年盛典",
-    "file": "audio/bgm/bgm_activity_1_4_boss_4025_2.mp3"
+    "file": "audio/bgm/bgm_activity_1_4_boss_4025_2.mp3",
+    "duration": "02:08"
   },
   {
     "key": "bgm_activity_1_4_story_source",
     "title": "Concert in the Dark",
     "category": "百年盛典",
-    "file": "audio/bgm/bgm_activity_1_4_story_source.mp3"
+    "file": "audio/bgm/bgm_activity_1_4_story_source.mp3",
+    "duration": "01:47"
   },
   {
     "key": "bgm_activity_1_4_story_surface",
     "title": "Hidden Conflict",
     "category": "百年盛典",
-    "file": "audio/bgm/bgm_activity_1_4_story_surface.mp3"
+    "file": "audio/bgm/bgm_activity_1_4_story_surface.mp3",
+    "duration": "01:32"
   },
   {
     "key": "bgm_side_daily02",
     "title": "Moment of Relaxation",
     "category": "百年盛典",
-    "file": "audio/bgm/bgm_side_daily02.mp3"
+    "file": "audio/bgm/bgm_side_daily02.mp3",
+    "duration": "01:33"
   },
   {
     "key": "bgm_side_daily03",
     "title": "Digital Heartbeats",
     "category": "百年盛典",
-    "file": "audio/bgm/bgm_side_daily03.mp3"
+    "file": "audio/bgm/bgm_side_daily03.mp3",
+    "duration": "01:42"
   },
   {
     "key": "bgm_side_daily06",
     "title": "Information Intermission",
     "category": "百年盛典",
-    "file": "audio/bgm/bgm_side_daily06.mp3"
+    "file": "audio/bgm/bgm_side_daily06.mp3",
+    "duration": "01:15"
   },
   {
     "key": "bgm_activity_1_5_login",
     "title": "Lost in waves",
     "category": "荒怒之决",
-    "file": "audio/bgm/bgm_activity_1_5_login.mp3"
+    "file": "audio/bgm/bgm_activity_1_5_login.mp3",
+    "duration": "02:22"
   },
   {
     "key": "bgm_activity_1_5_battle_1",
     "title": "Warning!Warning!",
     "category": "荒怒之决",
-    "file": "audio/bgm/bgm_activity_1_5_battle_1.mp3"
+    "file": "audio/bgm/bgm_activity_1_5_battle_1.mp3",
+    "duration": "01:50"
   },
   {
     "key": "bgm_activity_1_5_battle_2",
     "title": "Modern shuffle slayer",
     "category": "荒怒之决",
-    "file": "audio/bgm/bgm_activity_1_5_battle_2.mp3"
+    "file": "audio/bgm/bgm_activity_1_5_battle_2.mp3",
+    "duration": "02:02"
   },
   {
     "key": "bgm_activity_1_5_boss_4029",
     "title": "S.L.A.Y",
     "category": "荒怒之决",
-    "file": "audio/bgm/bgm_activity_1_5_boss_4029.mp3"
+    "file": "audio/bgm/bgm_activity_1_5_boss_4029.mp3",
+    "duration": "02:11"
   },
   {
     "key": "bgm_activity_1_5_story_1",
     "title": "9et 0ut of neuro",
     "category": "荒怒之决",
-    "file": "audio/bgm/bgm_activity_1_5_story_1.mp3"
+    "file": "audio/bgm/bgm_activity_1_5_story_1.mp3",
+    "duration": "01:58"
   },
   {
     "key": "bgm_activity_1_5_story_2",
     "title": "Nomorecrash",
     "category": "荒怒之决",
-    "file": "audio/bgm/bgm_activity_1_5_story_2.mp3"
+    "file": "audio/bgm/bgm_activity_1_5_story_2.mp3",
+    "duration": "01:41"
   },
   {
     "key": "bgm_activity_1_5_story_3",
     "title": "Heavy-Neuro-Pr0gram",
     "category": "荒怒之决",
-    "file": "audio/bgm/bgm_activity_1_5_story_3.mp3"
+    "file": "audio/bgm/bgm_activity_1_5_story_3.mp3",
+    "duration": "01:30"
   },
   {
     "key": "bgm_activity_1_6_ui",
     "title": "Avant un rêve",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_ui.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_ui.mp3",
+    "duration": "03:15"
   },
   {
     "key": "bgm_activity_1_6_battle_skzy",
     "title": "Headquarters",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_battle_skzy.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_battle_skzy.mp3",
+    "duration": "02:17"
   },
   {
     "key": "bgm_activity_1_6_battle_park_plaza",
     "title": "Valleyrand Park",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_battle_park_plaza.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_battle_park_plaza.mp3",
+    "duration": "02:23"
   },
   {
     "key": "bgm_activity_1_6_battle_corg",
     "title": "The Supreme Scheme",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_battle_corg.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_battle_corg.mp3",
+    "duration": "01:43"
   },
   {
     "key": "bgm_activity_1_6_boss_4031_1",
     "title": "Dans mille rêves",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_boss_4031_1.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_boss_4031_1.mp3",
+    "duration": "01:45"
   },
   {
     "key": "bgm_activity_1_6_boss_4031_2",
     "title": "Après mille rêves",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_boss_4031_2.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_boss_4031_2.mp3",
+    "duration": "02:12"
   },
   {
     "key": "bgm_activity_1_6_story_skuld",
     "title": "Rêves de retrouvailles",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_story_skuld.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_story_skuld.mp3",
+    "duration": "01:42"
   },
   {
     "key": "bgm_activity_1_6_story_story",
     "title": "Rêves d'extérieur",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_story_story.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_story_story.mp3",
+    "duration": "01:17"
   },
   {
     "key": "bgm_activity_1_6_story_story_s2",
     "title": "Rêves d'intérieur",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_story_story_s2.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_story_story_s2.mp3",
+    "duration": "01:14"
   },
   {
     "key": "bgm_activity_1_6_story_story_s3",
     "title": "Rêves de rêves",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_story_story_s3.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_story_story_s3.mp3",
+    "duration": "01:17"
   },
   {
     "key": "bgm_activity_1_6_story_intense",
     "title": "Unsettling Corridor",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_story_intense.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_story_intense.mp3",
+    "duration": "02:14"
   },
   {
     "key": "bgm_activity_1_6_park_theme",
     "title": "Valleyrand Park (Story ver.)",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_park_theme.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_park_theme.mp3",
+    "duration": "03:16"
   },
   {
     "key": "bgm_activity_1_6_spring_ui",
     "title": "金瓯照影",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_spring_ui.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_spring_ui.mp3",
+    "duration": "01:38"
   },
   {
     "key": "bgm_activity_1_6_spring_restaurant",
     "title": "且笑桑田 (Ver. 1)",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_spring_restaurant.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_spring_restaurant.mp3",
+    "duration": "01:58"
   },
   {
     "key": "bgm_activity_1_6_spring_restaurant_s2",
     "title": "且笑桑田 (Ver. 2)",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_spring_restaurant_s2.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_spring_restaurant_s2.mp3",
+    "duration": "00:32"
   },
   {
     "key": "bgm_activity_1_6_spring_boss",
     "title": "鼓焰鸣夕",
     "category": "空白之梦",
-    "file": "audio/bgm/bgm_activity_1_6_spring_boss.mp3"
+    "file": "audio/bgm/bgm_activity_1_6_spring_boss.mp3",
+    "duration": "01:50"
   },
   {
     "key": "bgm_activity_1_7_ui",
     "title": "Ominous Countdown",
     "category": "塔列朗往事",
-    "file": "audio/bgm/bgm_activity_1_7_ui.mp3"
+    "file": "audio/bgm/bgm_activity_1_7_ui.mp3",
+    "duration": "02:06"
   },
   {
     "key": "bgm_activity_1_7_battle_firehouse",
     "title": "Trial in Flame",
     "category": "塔列朗往事",
-    "file": "audio/bgm/bgm_activity_1_7_battle_firehouse.mp3"
+    "file": "audio/bgm/bgm_activity_1_7_battle_firehouse.mp3",
+    "duration": "02:21"
   },
   {
     "key": "bgm_activity_1_7_story_firehouse",
     "title": "Imbalanced Revenge",
     "category": "塔列朗往事",
-    "file": "audio/bgm/bgm_activity_1_7_story_firehouse.mp3"
+    "file": "audio/bgm/bgm_activity_1_7_story_firehouse.mp3",
+    "duration": "01:29"
   },
   {
     "key": "bgm_promotion_2_0_yungexing_full",
     "title": "云歌行",
     "category": "暮起云歌",
-    "file": "audio/bgm/bgm_promotion_2_0_yungexing_full.mp3"
+    "file": "audio/bgm/bgm_promotion_2_0_yungexing_full.mp3",
+    "duration": "05:54"
   },
   {
     "key": "bgm_promotion_2_0_yungexing_game",
     "title": "云歌行 (激奏版)",
     "category": "暮起云歌",
-    "file": "audio/bgm/bgm_promotion_2_0_yungexing_game.mp3"
+    "file": "audio/bgm/bgm_promotion_2_0_yungexing_game.mp3",
+    "duration": "03:12"
   },
   {
     "key": "bgm_promotion_2_0_yungexing",
     "title": "云歌行 (前瞻版)",
     "category": "暮起云歌",
-    "file": "audio/bgm/bgm_promotion_2_0_yungexing.mp3"
+    "file": "audio/bgm/bgm_promotion_2_0_yungexing.mp3",
+    "duration": "01:38"
   },
   {
     "key": "bgm_activity_2_0_ui",
     "title": "坐看云起",
     "category": "暮起云歌",
-    "file": "audio/bgm/bgm_activity_2_0_ui.mp3"
+    "file": "audio/bgm/bgm_activity_2_0_ui.mp3",
+    "duration": "02:07"
   },
   {
     "key": "bgm_activity_2_0_battle_oldtown",
     "title": "再起尘嚣",
     "category": "暮起云歌",
-    "file": "audio/bgm/bgm_activity_2_0_battle_oldtown.mp3"
+    "file": "audio/bgm/bgm_activity_2_0_battle_oldtown.mp3",
+    "duration": "01:47"
   },
   {
     "key": "bgm_activity_2_0_battle_jingdu",
     "title": "形机变",
     "category": "暮起云歌",
-    "file": "audio/bgm/bgm_activity_2_0_battle_jingdu.mp3"
+    "file": "audio/bgm/bgm_activity_2_0_battle_jingdu.mp3",
+    "duration": "01:44"
   },
   {
     "key": "bgm_activity_2_0_battle_jingdu_boss",
     "title": "却疾难",
     "category": "暮起云歌",
-    "file": "audio/bgm/bgm_activity_2_0_battle_jingdu_boss.mp3"
+    "file": "audio/bgm/bgm_activity_2_0_battle_jingdu_boss.mp3",
+    "duration": "01:44"
   },
   {
     "key": "bgm_activity_2_0_battle_tianlu",
     "title": "既醉也",
     "category": "暮起云歌",
-    "file": "audio/bgm/bgm_activity_2_0_battle_tianlu.mp3"
+    "file": "audio/bgm/bgm_activity_2_0_battle_tianlu.mp3",
+    "duration": "01:45"
   },
   {
     "key": "bgm_activity_2_0_story_oldtown",
     "title": "问旧年",
     "category": "暮起云歌",
-    "file": "audio/bgm/bgm_activity_2_0_story_oldtown.mp3"
+    "file": "audio/bgm/bgm_activity_2_0_story_oldtown.mp3",
+    "duration": "01:39"
   },
   {
     "key": "bgm_activity_2_0_story_jingdu",
     "title": "见青山",
     "category": "暮起云歌",
-    "file": "audio/bgm/bgm_activity_2_0_story_jingdu.mp3"
+    "file": "audio/bgm/bgm_activity_2_0_story_jingdu.mp3",
+    "duration": "01:44"
   },
   {
     "key": "bgm_activity_2_0_story_tianlu",
     "title": "客如云",
     "category": "暮起云歌",
-    "file": "audio/bgm/bgm_activity_2_0_story_tianlu.mp3"
+    "file": "audio/bgm/bgm_activity_2_0_story_tianlu.mp3",
+    "duration": "01:40"
   },
   {
     "key": "bgm_activity_2_0_warchess",
     "title": "自逍遥",
     "category": "暮起云歌",
-    "file": "audio/bgm/bgm_activity_2_0_warchess.mp3"
+    "file": "audio/bgm/bgm_activity_2_0_warchess.mp3",
+    "duration": "02:05"
   },
   {
     "key": "bgm_dorm_01",
     "title": "A Glimpse of World",
     "category": "暮起云歌",
-    "file": "audio/bgm/bgm_dorm_01.mp3"
+    "file": "audio/bgm/bgm_dorm_01.mp3",
+    "duration": "02:11"
   },
   {
     "key": "bgm_activity_2_1_ui",
     "title": "逆断沧澜",
     "category": "赤宵天倾",
-    "file": "audio/bgm/bgm_activity_2_1_ui.mp3"
+    "file": "audio/bgm/bgm_activity_2_1_ui.mp3",
+    "duration": "01:59"
   },
   {
     "key": "bgm_activity_2_0_battle_source_xuheng",
     "title": "衍神工",
     "category": "赤宵天倾",
-    "file": "audio/bgm/bgm_activity_2_0_battle_source_xuheng.mp3"
+    "file": "audio/bgm/bgm_activity_2_0_battle_source_xuheng.mp3",
+    "duration": "01:56"
   },
   {
     "key": "bgm_activity_2_1_battle_city",
     "title": "镇天阙",
     "category": "赤宵天倾",
-    "file": "audio/bgm/bgm_activity_2_1_battle_city.mp3"
+    "file": "audio/bgm/bgm_activity_2_1_battle_city.mp3",
+    "duration": "01:46"
   },
   {
     "key": "bgm_activity_2_1_battle_boss_4038_1",
     "title": "双星·启原 - Binary Birth",
     "category": "赤宵天倾",
-    "file": "audio/bgm/bgm_activity_2_1_battle_boss_4038_1.mp3"
+    "file": "audio/bgm/bgm_activity_2_1_battle_boss_4038_1.mp3",
+    "duration": "01:08"
   },
   {
     "key": "bgm_activity_2_1_battle_boss_4038_2",
     "title": "双星·轮舞 - Binary Gyration",
     "category": "赤宵天倾",
-    "file": "audio/bgm/bgm_activity_2_1_battle_boss_4038_2.mp3"
+    "file": "audio/bgm/bgm_activity_2_1_battle_boss_4038_2.mp3",
+    "duration": "02:08"
   },
   {
     "key": "bgm_activity_2_1_battle_boss_4038_3",
     "title": "双星·热寂 - Binary Oblivion",
     "category": "赤宵天倾",
-    "file": "audio/bgm/bgm_activity_2_1_battle_boss_4038_3.mp3"
+    "file": "audio/bgm/bgm_activity_2_1_battle_boss_4038_3.mp3",
+    "duration": "02:08"
   },
   {
     "key": "bgm_activity_2_0_story_source_xuheng",
     "title": "涉九渊",
     "category": "赤宵天倾",
-    "file": "audio/bgm/bgm_activity_2_0_story_source_xuheng.mp3"
+    "file": "audio/bgm/bgm_activity_2_0_story_source_xuheng.mp3",
+    "duration": "01:15"
   },
   {
     "key": "bgm_activity_2_1_story_sifangyuan",
     "title": "晏山河",
     "category": "赤宵天倾",
-    "file": "audio/bgm/bgm_activity_2_1_story_sifangyuan.mp3"
+    "file": "audio/bgm/bgm_activity_2_1_story_sifangyuan.mp3",
+    "duration": "01:45"
   },
   {
     "key": "bgm_activity_2_1_story_city",
     "title": "越阡陌",
     "category": "赤宵天倾",
-    "file": "audio/bgm/bgm_activity_2_1_story_city.mp3"
+    "file": "audio/bgm/bgm_activity_2_1_story_city.mp3",
+    "duration": "01:46"
   },
   {
     "key": "bgm_activity_2_1_story_farewell",
     "title": "胡不归",
     "category": "赤宵天倾",
-    "file": "audio/bgm/bgm_activity_2_1_story_farewell.mp3"
+    "file": "audio/bgm/bgm_activity_2_1_story_farewell.mp3",
+    "duration": "01:42"
   },
   {
     "key": "bgm_activity_2_1_story_beforebattle",
     "title": "问终尽",
     "category": "赤宵天倾",
-    "file": "audio/bgm/bgm_activity_2_1_story_beforebattle.mp3"
+    "file": "audio/bgm/bgm_activity_2_1_story_beforebattle.mp3",
+    "duration": "01:27"
   },
   {
     "key": "bgm_activity_2_1_story_afterbattle",
     "title": "应作吾",
     "category": "赤宵天倾",
-    "file": "audio/bgm/bgm_activity_2_1_story_afterbattle.mp3"
+    "file": "audio/bgm/bgm_activity_2_1_story_afterbattle.mp3",
+    "duration": "01:21"
   },
   {
     "key": "bgm_activity_2_1_minigame_connect",
     "title": "万象同鸣",
     "category": "赤宵天倾",
-    "file": "audio/bgm/bgm_activity_2_1_minigame_connect.mp3"
+    "file": "audio/bgm/bgm_activity_2_1_minigame_connect.mp3",
+    "duration": "01:31"
   },
   {
     "key": "bgm_activity_2_2_battle_boss_4036_2",
     "title": "Promise (2023 Mix)",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_battle_boss_4036_2.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_battle_boss_4036_2.mp3",
+    "duration": "02:24"
   },
   {
     "key": "bgm_activity_2_2_battle_boss_4036_2_s2",
     "title": "Promise (2023 Mix) (Inst. Ver.)",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_battle_boss_4036_2_s2.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_battle_boss_4036_2_s2.mp3",
+    "duration": "02:24"
   },
   {
     "key": "bgm_activity_2_2_ui",
     "title": "饮剑重霄",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_ui.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_ui.mp3",
+    "duration": "02:20"
   },
   {
     "key": "bgm_activity_2_2_story_tiantongyinqing",
     "title": "通六合",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_story_tiantongyinqing.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_story_tiantongyinqing.mp3",
+    "duration": "01:33"
   },
   {
     "key": "bgm_activity_2_2_battle_tiantongyinqing",
     "title": "揽乾坤",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_battle_tiantongyinqing.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_battle_tiantongyinqing.mp3",
+    "duration": "02:12"
   },
   {
     "key": "bgm_activity_2_2_story_ruomuhuajing",
     "title": "墨下春秋",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_story_ruomuhuajing.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_story_ruomuhuajing.mp3",
+    "duration": "01:46"
   },
   {
     "key": "bgm_activity_2_2_battle_ruomuhuajing",
     "title": "太虚淋漓",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_battle_ruomuhuajing.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_battle_ruomuhuajing.mp3",
+    "duration": "01:46"
   },
   {
     "key": "bgm_activity_2_2_battle_boss_4036_1",
     "title": "失落彼岸 - Wildered Lycoris",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_battle_boss_4036_1.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_battle_boss_4036_1.mp3",
+    "duration": "01:40"
   },
   {
     "key": "bgm_activity_2_2_battle_boss_4037_1",
     "title": "启示·降临 - Paradoxical Nemesis",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_battle_boss_4037_1.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_battle_boss_4037_1.mp3",
+    "duration": "02:02"
   },
   {
     "key": "bgm_activity_2_2_battle_boss_4037_2",
     "title": "启示·混沌 - Unrevealed Chaos",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_battle_boss_4037_2.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_battle_boss_4037_2.mp3",
+    "duration": "02:02"
   },
   {
     "key": "bgm_activity_2_2_battle_boss_4037_chase",
     "title": "启示·超限 - Transfinite Distance",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_battle_boss_4037_chase.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_battle_boss_4037_chase.mp3",
+    "duration": "01:37"
   },
   {
     "key": "bgm_activity_2_2_minigame_cruise",
     "title": "Stýri-Maðr Skaði",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_minigame_cruise.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_minigame_cruise.mp3",
+    "duration": "01:41"
   },
   {
     "key": "bgm_activity_2_2_minigame_watergun",
     "title": "Splash Championship",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_minigame_watergun.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_minigame_watergun.mp3",
+    "duration": "01:44"
   },
   {
     "key": "bgm_activity_2_2_story_ver_1",
     "title": "(Un)forgotten Promise",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_story_ver_1.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_story_ver_1.mp3",
+    "duration": "01:29"
   },
   {
     "key": "bgm_activity_2_2_story_ver_1_short",
     "title": "(Un)forgotten Promise (Short Ver.)",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_story_ver_1_short.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_story_ver_1_short.mp3",
+    "duration": "01:05"
   },
   {
     "key": "bgm_activity_2_2_story_promise_orgel",
     "title": "Promise (Orgel Ver.)",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_story_promise_orgel.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_story_promise_orgel.mp3",
+    "duration": "01:27"
   },
   {
     "key": "bgm_activity_2_2_story_ygx",
     "title": "云歌徐行",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_story_ygx.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_story_ygx.mp3",
+    "duration": "03:43"
   },
   {
     "key": "bgm_activity_2_2_story_meeting",
     "title": "Clear NIL Up",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_story_meeting.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_story_meeting.mp3",
+    "duration": "01:26"
   },
   {
     "key": "bgm_activity_2_2_story_talk",
     "title": "Intro: 22A1FB9A",
     "category": "龙偃夜明",
-    "file": "audio/bgm/bgm_activity_2_2_story_talk.mp3"
+    "file": "audio/bgm/bgm_activity_2_2_story_talk.mp3",
+    "duration": "00:54"
   },
   {
     "key": "bgm_activity_2_4_ui",
     "title": "Sequestered Rite",
     "category": "百兽夜行",
-    "file": "audio/bgm/bgm_activity_2_4_ui.mp3"
+    "file": "audio/bgm/bgm_activity_2_4_ui.mp3",
+    "duration": "02:39"
   },
   {
     "key": "bgm_activity_2_4_battle_forest",
     "title": "Incessant Contagion",
     "category": "百兽夜行",
-    "file": "audio/bgm/bgm_activity_2_4_battle_forest.mp3"
+    "file": "audio/bgm/bgm_activity_2_4_battle_forest.mp3",
+    "duration": "01:43"
   },
   {
     "key": "bgm_activity_2_4_battle_xiajingqu",
     "title": "Through the Crowd",
     "category": "百兽夜行",
-    "file": "audio/bgm/bgm_activity_2_4_battle_xiajingqu.mp3"
+    "file": "audio/bgm/bgm_activity_2_4_battle_xiajingqu.mp3",
+    "duration": "01:54"
   },
   {
     "key": "bgm_activity_2_4_battle_wall",
     "title": "We're the Wall",
     "category": "百兽夜行",
-    "file": "audio/bgm/bgm_activity_2_4_battle_wall.mp3"
+    "file": "audio/bgm/bgm_activity_2_4_battle_wall.mp3",
+    "duration": "01:38"
   },
   {
     "key": "bgm_activity_2_4_battle_boss_4030",
     "title": "Decay Is Thriving",
     "category": "百兽夜行",
-    "file": "audio/bgm/bgm_activity_2_4_battle_boss_4030.mp3"
+    "file": "audio/bgm/bgm_activity_2_4_battle_boss_4030.mp3",
+    "duration": "02:12"
   },
   {
     "key": "bgm_activity_2_4_story_forest",
     "title": "Germinating Shadow",
     "category": "百兽夜行",
-    "file": "audio/bgm/bgm_activity_2_4_story_forest.mp3"
+    "file": "audio/bgm/bgm_activity_2_4_story_forest.mp3",
+    "duration": "01:57"
   },
   {
     "key": "bgm_activity_2_4_story_xiajingqu",
     "title": "Among the Crowd",
     "category": "百兽夜行",
-    "file": "audio/bgm/bgm_activity_2_4_story_xiajingqu.mp3"
+    "file": "audio/bgm/bgm_activity_2_4_story_xiajingqu.mp3",
+    "duration": "01:48"
   },
   {
     "key": "bgm_activity_2_4_story_wall",
     "title": "Watch the Horizon",
     "category": "百兽夜行",
-    "file": "audio/bgm/bgm_activity_2_4_story_wall.mp3"
+    "file": "audio/bgm/bgm_activity_2_4_story_wall.mp3",
+    "duration": "01:35"
   },
   {
     "key": "bgm_activity_2_4_story_firework",
     "title": "Inochi no Hanabi",
     "category": "百兽夜行",
-    "file": "audio/bgm/bgm_activity_2_4_story_firework.mp3"
+    "file": "audio/bgm/bgm_activity_2_4_story_firework.mp3",
+    "duration": "01:49"
   },
   {
     "key": "bgm_activity_2_6_ui_vocal",
     "title": "Spring's Banquet",
     "category": "鸦杀荧惑",
-    "file": "audio/bgm/bgm_activity_2_6_ui_vocal.mp3"
+    "file": "audio/bgm/bgm_activity_2_6_ui_vocal.mp3",
+    "duration": "01:55"
   },
   {
     "key": "bgm_activity_2_6_ui",
     "title": "Spring's Banquet (Inst. Ver.)",
     "category": "鸦杀荧惑",
-    "file": "audio/bgm/bgm_activity_2_6_ui.mp3"
+    "file": "audio/bgm/bgm_activity_2_6_ui.mp3",
+    "duration": "01:33"
   },
   {
     "key": "bgm_activity_2_6_minigame_kagutsuchi",
     "title": "Hamon no Yume",
     "category": "鸦杀荧惑",
-    "file": "audio/bgm/bgm_activity_2_6_minigame_kagutsuchi.mp3"
+    "file": "audio/bgm/bgm_activity_2_6_minigame_kagutsuchi.mp3",
+    "duration": "01:50"
   },
   {
     "key": "bgm_activity_2_6_battle_karasugo_garden",
     "title": "Inaudible Crow",
     "category": "鸦杀荧惑",
-    "file": "audio/bgm/bgm_activity_2_6_battle_karasugo_garden.mp3"
+    "file": "audio/bgm/bgm_activity_2_6_battle_karasugo_garden.mp3",
+    "duration": "01:49"
   },
   {
     "key": "bgm_activity_2_6_battle_karasugo_tokoyo",
     "title": "Deranged Circuit",
     "category": "鸦杀荧惑",
-    "file": "audio/bgm/bgm_activity_2_6_battle_karasugo_tokoyo.mp3"
+    "file": "audio/bgm/bgm_activity_2_6_battle_karasugo_tokoyo.mp3",
+    "duration": "02:11"
   },
   {
     "key": "bgm_activity_2_6_battle_biwuchang",
     "title": "Blazing",
     "category": "鸦杀荧惑",
-    "file": "audio/bgm/bgm_activity_2_6_battle_biwuchang.mp3"
+    "file": "audio/bgm/bgm_activity_2_6_battle_biwuchang.mp3",
+    "duration": "01:48"
   },
   {
     "key": "bgm_activity_2_6_battle_boss_4039",
     "title": "Undying Prophecy",
     "category": "鸦杀荧惑",
-    "file": "audio/bgm/bgm_activity_2_6_battle_boss_4039.mp3"
+    "file": "audio/bgm/bgm_activity_2_6_battle_boss_4039.mp3",
+    "duration": "01:58"
   },
   {
     "key": "bgm_activity_2_6_battle_boss_4039_s2",
     "title": "Unfading Mirage",
     "category": "鸦杀荧惑",
-    "file": "audio/bgm/bgm_activity_2_6_battle_boss_4039_s2.mp3"
+    "file": "audio/bgm/bgm_activity_2_6_battle_boss_4039_s2.mp3",
+    "duration": "01:52"
   },
   {
     "key": "bgm_activity_2_6_story_karasugo_garden",
     "title": "Invisible Plume",
     "category": "鸦杀荧惑",
-    "file": "audio/bgm/bgm_activity_2_6_story_karasugo_garden.mp3"
+    "file": "audio/bgm/bgm_activity_2_6_story_karasugo_garden.mp3",
+    "duration": "01:10"
   },
   {
     "key": "bgm_activity_2_6_story_karasugo_tokoyo",
     "title": "Chaotic Verity",
     "category": "鸦杀荧惑",
-    "file": "audio/bgm/bgm_activity_2_6_story_karasugo_tokoyo.mp3"
+    "file": "audio/bgm/bgm_activity_2_6_story_karasugo_tokoyo.mp3",
+    "duration": "02:08"
   },
   {
     "key": "bgm_activity_2_6_story_biwuchang",
     "title": "Calcining",
     "category": "鸦杀荧惑",
-    "file": "audio/bgm/bgm_activity_2_6_story_biwuchang.mp3"
+    "file": "audio/bgm/bgm_activity_2_6_story_biwuchang.mp3",
+    "duration": "01:57"
   },
   {
     "key": "bgm_activity_2_6_story_sasanami_quiet",
     "title": "Taiyou o Saegiru",
     "category": "鸦杀荧惑",
-    "file": "audio/bgm/bgm_activity_2_6_story_sasanami_quiet.mp3"
+    "file": "audio/bgm/bgm_activity_2_6_story_sasanami_quiet.mp3",
+    "duration": "02:04"
   },
   {
     "key": "bgm_activity_2_7_story_death",
     "title": "Humanus, Nomen est",
     "category": "鸦杀荧惑",
-    "file": "audio/bgm/bgm_activity_2_7_story_death.mp3"
+    "file": "audio/bgm/bgm_activity_2_7_story_death.mp3",
+    "duration": "01:29"
   },
   {
     "key": "bgm_activity_2_6_story_izanami_piano",
     "title": "Spring's Banquet (Another Ver.)",
     "category": "鸦杀荧惑",
-    "file": "audio/bgm/bgm_activity_2_6_story_izanami_piano.mp3"
+    "file": "audio/bgm/bgm_activity_2_6_story_izanami_piano.mp3",
+    "duration": "01:41"
   },
   {
     "key": "bgm_activity_2_8_ui",
     "title": "Trudge Up My Creed",
     "category": "平生意",
-    "file": "audio/bgm/bgm_activity_2_8_ui.mp3"
+    "file": "audio/bgm/bgm_activity_2_8_ui.mp3",
+    "duration": "02:02"
   },
   {
     "key": "bgm_activity_2_8_battle_jivitabad_slum",
     "title": "Ashen Mud",
     "category": "平生意",
-    "file": "audio/bgm/bgm_activity_2_8_battle_jivitabad_slum.mp3"
+    "file": "audio/bgm/bgm_activity_2_8_battle_jivitabad_slum.mp3",
+    "duration": "01:37"
   },
   {
     "key": "bgm_activity_2_8_battle_tara_garden",
     "title": "Jail on Hostility",
     "category": "平生意",
-    "file": "audio/bgm/bgm_activity_2_8_battle_tara_garden.mp3"
+    "file": "audio/bgm/bgm_activity_2_8_battle_tara_garden.mp3",
+    "duration": "01:28"
   },
   {
     "key": "bgm_activity_2_8_battle_tara_building",
     "title": "Degrading Soma",
     "category": "平生意",
-    "file": "audio/bgm/bgm_activity_2_8_battle_tara_building.mp3"
+    "file": "audio/bgm/bgm_activity_2_8_battle_tara_building.mp3",
+    "duration": "02:02"
   },
   {
     "key": "bgm_activity_2_8_battle_boss_4032",
     "title": "Duellum Zabolicum",
     "category": "平生意",
-    "file": "audio/bgm/bgm_activity_2_8_battle_boss_4032.mp3"
+    "file": "audio/bgm/bgm_activity_2_8_battle_boss_4032.mp3",
+    "duration": "02:11"
   },
   {
     "key": "bgm_activity_2_8_story_meruism",
     "title": "Lotus Illuminat Inanitatem",
     "category": "平生意",
-    "file": "audio/bgm/bgm_activity_2_8_story_meruism.mp3"
+    "file": "audio/bgm/bgm_activity_2_8_story_meruism.mp3",
+    "duration": "02:03"
   },
   {
     "key": "bgm_activity_2_8_story_jivitabad_slum",
     "title": "Slum Dog",
     "category": "平生意",
-    "file": "audio/bgm/bgm_activity_2_8_story_jivitabad_slum.mp3"
+    "file": "audio/bgm/bgm_activity_2_8_story_jivitabad_slum.mp3",
+    "duration": "01:39"
   },
   {
     "key": "bgm_activity_2_8_story_tara_garden",
     "title": "Inorganic Swamp",
     "category": "平生意",
-    "file": "audio/bgm/bgm_activity_2_8_story_tara_garden.mp3"
+    "file": "audio/bgm/bgm_activity_2_8_story_tara_garden.mp3",
+    "duration": "01:44"
   },
   {
     "key": "bgm_activity_2_8_story_tara_building",
     "title": "Bioenergy Source",
     "category": "平生意",
-    "file": "audio/bgm/bgm_activity_2_8_story_tara_building.mp3"
+    "file": "audio/bgm/bgm_activity_2_8_story_tara_building.mp3",
+    "duration": "02:10"
   },
   {
     "key": "bgm_activity_2_8_minigame_valentine",
     "title": "Dancing to the Moon",
     "category": "平生意",
-    "file": "audio/bgm/bgm_activity_2_8_minigame_valentine.mp3"
+    "file": "audio/bgm/bgm_activity_2_8_minigame_valentine.mp3",
+    "duration": "01:21"
   },
   {
     "key": "bgm_activity_2_9_minigame_spring",
     "title": "问雪寻春",
     "category": "平生意",
-    "file": "audio/bgm/bgm_activity_2_9_minigame_spring.mp3"
+    "file": "audio/bgm/bgm_activity_2_9_minigame_spring.mp3",
+    "duration": "01:38"
   },
   {
     "key": "bgm_side_daily07",
     "title": "Lingering Memories",
     "category": "平生意",
-    "file": "audio/bgm/bgm_side_daily07.mp3"
+    "file": "audio/bgm/bgm_side_daily07.mp3",
+    "duration": "02:26"
   },
   {
     "key": "bgm_activity_2_10_ui",
     "title": "Sakura no Saisei",
     "category": "人神倾落",
-    "file": "audio/bgm/bgm_activity_2_10_ui.mp3"
+    "file": "audio/bgm/bgm_activity_2_10_ui.mp3",
+    "duration": "01:53"
   },
   {
     "key": "bgm_activity_2_10_battle_reiten",
     "title": "Drifting Without Wind",
     "category": "人神倾落",
-    "file": "audio/bgm/bgm_activity_2_10_battle_reiten.mp3"
+    "file": "audio/bgm/bgm_activity_2_10_battle_reiten.mp3",
+    "duration": "02:09"
   },
   {
     "key": "bgm_activity_2_10_battle_sasanamijyou",
     "title": "Mutated Heaven",
     "category": "人神倾落",
-    "file": "audio/bgm/bgm_activity_2_10_battle_sasanamijyou.mp3"
+    "file": "audio/bgm/bgm_activity_2_10_battle_sasanamijyou.mp3",
+    "duration": "02:39"
   },
   {
     "key": "bgm_activity_2_10_battle_visbane_factory",
     "title": "Assembly Darkness",
     "category": "人神倾落",
-    "file": "audio/bgm/bgm_activity_2_10_battle_visbane_factory.mp3"
+    "file": "audio/bgm/bgm_activity_2_10_battle_visbane_factory.mp3",
+    "duration": "02:27"
   },
   {
     "key": "bgm_activity_2_10_battle_sasanami_photonrail",
     "title": "Penetrating the Crux",
     "category": "人神倾落",
-    "file": "audio/bgm/bgm_activity_2_10_battle_sasanami_photonrail.mp3"
+    "file": "audio/bgm/bgm_activity_2_10_battle_sasanami_photonrail.mp3",
+    "duration": "02:21"
   },
   {
     "key": "bgm_activity_2_10_battle_boss_4022",
     "title": "天下独尊 - Tenka Dokuson",
     "category": "人神倾落",
-    "file": "audio/bgm/bgm_activity_2_10_battle_boss_4022.mp3"
+    "file": "audio/bgm/bgm_activity_2_10_battle_boss_4022.mp3",
+    "duration": "02:29"
   },
   {
     "key": "bgm_activity_2_10_battle_boss_4016",
     "title": "天上诛灭 - Tenjou Chuumetsu",
     "category": "人神倾落",
-    "file": "audio/bgm/bgm_activity_2_10_battle_boss_4016.mp3"
+    "file": "audio/bgm/bgm_activity_2_10_battle_boss_4016.mp3",
+    "duration": "02:50"
   },
   {
     "key": "bgm_activity_2_10_story_reiten",
     "title": "Walking Without Path",
     "category": "人神倾落",
-    "file": "audio/bgm/bgm_activity_2_10_story_reiten.mp3"
+    "file": "audio/bgm/bgm_activity_2_10_story_reiten.mp3",
+    "duration": "01:46"
   },
   {
     "key": "bgm_activity_2_10_story_sasanamijyou",
     "title": "Hidden Heaven",
     "category": "人神倾落",
-    "file": "audio/bgm/bgm_activity_2_10_story_sasanamijyou.mp3"
+    "file": "audio/bgm/bgm_activity_2_10_story_sasanamijyou.mp3",
+    "duration": "02:00"
   },
   {
     "key": "bgm_activity_2_10_story_visbane_factory",
     "title": "Stationary Darkness",
     "category": "人神倾落",
-    "file": "audio/bgm/bgm_activity_2_10_story_visbane_factory.mp3"
+    "file": "audio/bgm/bgm_activity_2_10_story_visbane_factory.mp3",
+    "duration": "01:32"
   },
   {
     "key": "bgm_activity_2_10_story_sasanami_photonrail",
     "title": "Unraveling the Crux",
     "category": "人神倾落",
-    "file": "audio/bgm/bgm_activity_2_10_story_sasanami_photonrail.mp3"
+    "file": "audio/bgm/bgm_activity_2_10_story_sasanami_photonrail.mp3",
+    "duration": "01:41"
   },
   {
     "key": "bgm_activity_2_10_story_buzenbo",
     "title": "Sakura no Saisei (Piano Ver.)",
     "category": "人神倾落",
-    "file": "audio/bgm/bgm_activity_2_10_story_buzenbo.mp3"
+    "file": "audio/bgm/bgm_activity_2_10_story_buzenbo.mp3",
+    "duration": "01:26"
   },
   {
     "key": "bgm_activity_2_10_story_sekhmet",
     "title": "Humanus, Nomen erit",
     "category": "人神倾落",
-    "file": "audio/bgm/bgm_activity_2_10_story_sekhmet.mp3"
+    "file": "audio/bgm/bgm_activity_2_10_story_sekhmet.mp3",
+    "duration": "01:04"
   },
   {
     "key": "bgm_activity_2_10_minigame_special",
     "title": "Sakura Fubuki",
     "category": "人神倾落",
-    "file": "audio/bgm/bgm_activity_2_10_minigame_special.mp3"
+    "file": "audio/bgm/bgm_activity_2_10_minigame_special.mp3",
+    "duration": "02:03"
   },
   {
     "key": "bgm_promotion_3_0_mpf",
     "title": "My Precious Friend",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_promotion_3_0_mpf.mp3"
+    "file": "audio/bgm/bgm_promotion_3_0_mpf.mp3",
+    "duration": "04:03"
   },
   {
     "key": "bgm_promotion_3_0_mpf_inst",
     "title": "My Precious Friend (Inst. Ver.)",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_promotion_3_0_mpf_inst.mp3"
+    "file": "audio/bgm/bgm_promotion_3_0_mpf_inst.mp3",
+    "duration": "04:03"
   },
   {
     "key": "bgm_activity_3_0_ui",
     "title": "Above Sapphire Horizon",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_ui.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_ui.mp3",
+    "duration": "02:43"
   },
   {
     "key": "bgm_activity_3_0_battle_northblock",
     "title": "Ruins of the Town",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_battle_northblock.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_battle_northblock.mp3",
+    "duration": "01:45"
   },
   {
     "key": "bgm_activity_3_0_battle_forbidden_space",
     "title": "Everlasting-exist Hymn",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_battle_forbidden_space.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_battle_forbidden_space.mp3",
+    "duration": "01:36"
   },
   {
     "key": "bgm_activity_3_0_story_northblock",
     "title": "Remains of the Town",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_northblock.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_northblock.mp3",
+    "duration": "01:48"
   },
   {
     "key": "bgm_activity_3_0_story_forbidden_space",
     "title": "Everlasting-void Psalter",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_forbidden_space.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_forbidden_space.mp3",
+    "duration": "01:02"
   },
   {
     "key": "bgm_activity_3_0_battle_south_outside",
     "title": "Vivid Emulation",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_battle_south_outside.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_battle_south_outside.mp3",
+    "duration": "01:22"
   },
   {
     "key": "bgm_activity_3_0_battle_south_inside",
     "title": "Glassy Reflection",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_battle_south_inside.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_battle_south_inside.mp3",
+    "duration": "02:05"
   },
   {
     "key": "bgm_activity_3_0_battle_boss_4040",
     "title": "GAMER NO.10",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_battle_boss_4040.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_battle_boss_4040.mp3",
+    "duration": "01:59"
   },
   {
     "key": "bgm_activity_3_0_battle_boss_4041",
     "title": "Branch Ruler",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_battle_boss_4041.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_battle_boss_4041.mp3",
+    "duration": "02:07"
   },
   {
     "key": "bgm_activity_3_0_story_special_tallina",
     "title": "rainy, rainy, osmanthus.",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_special_tallina.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_special_tallina.mp3",
+    "duration": "01:48"
   },
   {
     "key": "bgm_activity_3_0_story_daily_leisure",
     "title": "Morland‘s Autumn",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_daily_leisure.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_daily_leisure.mp3",
+    "duration": "02:04"
   },
   {
     "key": "bgm_activity_3_0_story_intense_piano",
     "title": "Sensitive Corner",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_intense_piano.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_intense_piano.mp3",
+    "duration": "01:38"
   },
   {
     "key": "bgm_activity_3_0_story_daily_quiet",
     "title": "Gentle Sidewalk",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_daily_quiet.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_daily_quiet.mp3",
+    "duration": "02:38"
   },
   {
     "key": "bgm_activity_3_0_story_moon",
     "title": "Dream on the Moon",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_moon.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_moon.mp3",
+    "duration": "02:22"
   },
   {
     "key": "bgm_activity_3_0_story_data",
     "title": "Protospace",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_data.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_data.mp3",
+    "duration": "01:42"
   },
   {
     "key": "bgm_activity_3_0_story_hospital",
     "title": "Our Path to Home",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_hospital.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_hospital.mp3",
+    "duration": "01:32"
   },
   {
     "key": "bgm_activity_3_0_story_sad",
     "title": "Lost Moments",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_sad.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_sad.mp3",
+    "duration": "01:50"
   },
   {
     "key": "bgm_activity_3_0_story_quiet",
     "title": "Story Flowing to Next Page",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_quiet.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_quiet.mp3",
+    "duration": "02:22"
   },
   {
     "key": "bgm_activity_3_0_story_hospital_room",
     "title": "A Heartbeat Away",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_hospital_room.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_hospital_room.mp3",
+    "duration": "02:19"
   },
   {
     "key": "bgm_activity_3_0_story_special_seaside",
     "title": "Wordless Song for a Starry Night",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_special_seaside.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_special_seaside.mp3",
+    "duration": "02:33"
   },
   {
     "key": "bgm_activity_3_0_story_intense_argue",
     "title": "ATTENTION",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_intense_argue.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_intense_argue.mp3",
+    "duration": "01:58"
   },
   {
     "key": "bgm_activity_3_0_story_special_death",
     "title": "White Annihilation",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_special_death.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_special_death.mp3",
+    "duration": "01:13"
   },
   {
     "key": "bgm_activity_3_0_story_ominous",
     "title": "Retrograde Raindrop",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_ominous.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_ominous.mp3",
+    "duration": "01:51"
   },
   {
     "key": "bgm_activity_3_0_story_theme_orgel",
     "title": "My Precious Friend (Orgel Ver.)",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_theme_orgel.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_theme_orgel.mp3",
+    "duration": "02:17"
   },
   {
     "key": "bgm_activity_3_0_story_theme_piano",
     "title": "Your Fragile Future",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_theme_piano.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_theme_piano.mp3",
+    "duration": "02:12"
   },
   {
     "key": "bgm_activity_3_0_story_theme_piano_orc",
     "title": "Our Little World",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_theme_piano_orc.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_theme_piano_orc.mp3",
+    "duration": "02:36"
   },
   {
     "key": "bgm_activity_3_0_dorm_idol_1",
     "title": "Rocking Spotlight",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_dorm_idol_1.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_dorm_idol_1.mp3",
+    "duration": "01:20"
   },
   {
     "key": "bgm_activity_3_0_story_return_song",
     "title": "Sing For You",
     "category": "远遥空庭",
-    "file": "audio/bgm/bgm_activity_3_0_story_return_song.mp3"
+    "file": "audio/bgm/bgm_activity_3_0_story_return_song.mp3",
+    "duration": "00:42"
   },
   {
     "key": "bgm_activity_3_2_ui",
     "title": "Read A Dream",
     "category": "甜梦之旅",
-    "file": "audio/bgm/bgm_activity_3_2_ui.mp3"
+    "file": "audio/bgm/bgm_activity_3_2_ui.mp3",
+    "duration": "02:31"
   },
   {
     "key": "bgm_activity_3_2_battle_corridor_dream",
     "title": "Painted March",
     "category": "甜梦之旅",
-    "file": "audio/bgm/bgm_activity_3_2_battle_corridor_dream.mp3"
+    "file": "audio/bgm/bgm_activity_3_2_battle_corridor_dream.mp3",
+    "duration": "01:40"
   },
   {
     "key": "bgm_activity_3_2_story_corridor_dream",
     "title": "Pillow·Window·Rainbow",
     "category": "甜梦之旅",
-    "file": "audio/bgm/bgm_activity_3_2_story_corridor_dream.mp3"
+    "file": "audio/bgm/bgm_activity_3_2_story_corridor_dream.mp3",
+    "duration": "02:03"
   },
   {
     "key": "bgm_activity_3_2_story_corridor_slow",
     "title": "Melting Candy",
     "category": "甜梦之旅",
-    "file": "audio/bgm/bgm_activity_3_2_story_corridor_slow.mp3"
+    "file": "audio/bgm/bgm_activity_3_2_story_corridor_slow.mp3",
+    "duration": "01:39"
   },
   {
     "key": "bgm_activity_3_2_story_house_nightmare",
     "title": "Bitter Candy",
     "category": "甜梦之旅",
-    "file": "audio/bgm/bgm_activity_3_2_story_house_nightmare.mp3"
+    "file": "audio/bgm/bgm_activity_3_2_story_house_nightmare.mp3",
+    "duration": "01:44"
   },
   {
     "key": "bgm_minigame_2",
     "title": "Recess Time",
     "category": "甜梦之旅",
-    "file": "audio/bgm/bgm_minigame_2.mp3"
+    "file": "audio/bgm/bgm_minigame_2.mp3",
+    "duration": "01:35"
   },
   {
     "key": "bgm_activity_3_3_2024summer_ui",
     "title": "Summer Revelry",
     "category": "夏日竞技：热浪狂欢！",
-    "file": "audio/bgm/bgm_activity_3_3_2024summer_ui.mp3"
+    "file": "audio/bgm/bgm_activity_3_3_2024summer_ui.mp3",
+    "duration": "02:01"
   },
   {
     "key": "bgm_activity_3_3_2024summer_game",
     "title": "Delighted Joy",
     "category": "夏日竞技：热浪狂欢！",
-    "file": "audio/bgm/bgm_activity_3_3_2024summer_game.mp3"
+    "file": "audio/bgm/bgm_activity_3_3_2024summer_game.mp3",
+    "duration": "01:57"
   },
   {
     "key": "bgm_activity_3_3_minigame_warchess",
     "title": "Vibrant Journey",
     "category": "夏日竞技：热浪狂欢！",
-    "file": "audio/bgm/bgm_activity_3_3_minigame_warchess.mp3"
+    "file": "audio/bgm/bgm_activity_3_3_minigame_warchess.mp3",
+    "duration": "02:01"
   },
   {
     "key": "bgm_activity_3_3_minigame_warchess_stage",
     "title": "Festive Beat",
     "category": "夏日竞技：热浪狂欢！",
-    "file": "audio/bgm/bgm_activity_3_3_minigame_warchess_stage.mp3"
+    "file": "audio/bgm/bgm_activity_3_3_minigame_warchess_stage.mp3",
+    "duration": "01:52"
   },
   {
     "key": "bgm_activity_3_3_promotional_2024summer",
     "title": "Bubble Word",
     "category": "夏日竞技：热浪狂欢！",
-    "file": "audio/bgm/bgm_activity_3_3_promotional_2024summer.mp3"
+    "file": "audio/bgm/bgm_activity_3_3_promotional_2024summer.mp3",
+    "duration": "01:31"
   },
   {
     "key": "bgm_minigame_3",
     "title": "Flurry Tap",
     "category": "夏日竞技：热浪狂欢！",
-    "file": "audio/bgm/bgm_minigame_3.mp3"
+    "file": "audio/bgm/bgm_minigame_3.mp3",
+    "duration": "01:18"
   },
   {
     "key": "bgm_activity_3_4_ui",
     "title": "Chords Before Aurora",
     "category": "拂晓剑歌",
-    "file": "audio/bgm/bgm_activity_3_4_ui.mp3"
+    "file": "audio/bgm/bgm_activity_3_4_ui.mp3",
+    "duration": "02:09"
   },
   {
     "key": "bgm_activity_3_4_battle_crete",
     "title": "Harbinger of Torment",
     "category": "拂晓剑歌",
-    "file": "audio/bgm/bgm_activity_3_4_battle_crete.mp3"
+    "file": "audio/bgm/bgm_activity_3_4_battle_crete.mp3",
+    "duration": "01:35"
   },
   {
     "key": "bgm_activity_3_4_battle_deck",
     "title": "Tide of Calamity",
     "category": "拂晓剑歌",
-    "file": "audio/bgm/bgm_activity_3_4_battle_deck.mp3"
+    "file": "audio/bgm/bgm_activity_3_4_battle_deck.mp3",
+    "duration": "01:54"
   },
   {
     "key": "bgm_activity_3_4_battle_seabed",
     "title": "Transcend the Abyss",
     "category": "拂晓剑歌",
-    "file": "audio/bgm/bgm_activity_3_4_battle_seabed.mp3"
+    "file": "audio/bgm/bgm_activity_3_4_battle_seabed.mp3",
+    "duration": "02:02"
   },
   {
     "key": "bgm_activity_3_4_battle_boss_4042_1",
     "title": "Maiden of Brume",
     "category": "拂晓剑歌",
-    "file": "audio/bgm/bgm_activity_3_4_battle_boss_4042_1.mp3"
+    "file": "audio/bgm/bgm_activity_3_4_battle_boss_4042_1.mp3",
+    "duration": "01:48"
   },
   {
     "key": "bgm_activity_3_4_battle_boss_4042_2",
     "title": "Knell of Banshee",
     "category": "拂晓剑歌",
-    "file": "audio/bgm/bgm_activity_3_4_battle_boss_4042_2.mp3"
+    "file": "audio/bgm/bgm_activity_3_4_battle_boss_4042_2.mp3",
+    "duration": "02:14"
   },
   {
     "key": "bgm_activity_3_4_story_crete",
     "title": "Prelude of Gloaming",
     "category": "拂晓剑歌",
-    "file": "audio/bgm/bgm_activity_3_4_story_crete.mp3"
+    "file": "audio/bgm/bgm_activity_3_4_story_crete.mp3",
+    "duration": "01:37"
   },
   {
     "key": "bgm_activity_3_4_story_deckbridge",
     "title": "Swaying in the Mist",
     "category": "拂晓剑歌",
-    "file": "audio/bgm/bgm_activity_3_4_story_deckbridge.mp3"
+    "file": "audio/bgm/bgm_activity_3_4_story_deckbridge.mp3",
+    "duration": "03:04"
   },
   {
     "key": "bgm_activity_3_4_story_crete_intense",
     "title": "The Shadow Menace",
     "category": "拂晓剑歌",
-    "file": "audio/bgm/bgm_activity_3_4_story_crete_intense.mp3"
+    "file": "audio/bgm/bgm_activity_3_4_story_crete_intense.mp3",
+    "duration": "01:30"
   },
   {
     "key": "bgm_activity_3_4_story_seabed_short",
     "title": "Aqua End",
     "category": "拂晓剑歌",
-    "file": "audio/bgm/bgm_activity_3_4_story_seabed_short.mp3"
+    "file": "audio/bgm/bgm_activity_3_4_story_seabed_short.mp3",
+    "duration": "00:43"
   },
   {
     "key": "bgm_activity_3_4_story_seabed",
     "title": "Deeper than Deeper",
     "category": "拂晓剑歌",
-    "file": "audio/bgm/bgm_activity_3_4_story_seabed.mp3"
+    "file": "audio/bgm/bgm_activity_3_4_story_seabed.mp3",
+    "duration": "02:01"
   },
   {
     "key": "bgm_activity_3_6_ui",
     "title": "Sarvaloka",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_6_ui.mp3"
+    "file": "audio/bgm/bgm_activity_3_6_ui.mp3",
+    "duration": "02:03"
   },
   {
     "key": "bgm_activity_3_6_battle_new_industry",
     "title": "Immotus",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_6_battle_new_industry.mp3"
+    "file": "audio/bgm/bgm_activity_3_6_battle_new_industry.mp3",
+    "duration": "02:10"
   },
   {
     "key": "bgm_activity_3_6_battle_rich_area",
     "title": "Stray into Shrine",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_6_battle_rich_area.mp3"
+    "file": "audio/bgm/bgm_activity_3_6_battle_rich_area.mp3",
+    "duration": "02:06"
   },
   {
     "key": "bgm_activity_3_6_story_new_industry",
     "title": "Irresistible Change",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_6_story_new_industry.mp3"
+    "file": "audio/bgm/bgm_activity_3_6_story_new_industry.mp3",
+    "duration": "02:41"
   },
   {
     "key": "bgm_activity_3_6_story_rich_area",
     "title": "Ab Aeterno",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_6_story_rich_area.mp3"
+    "file": "audio/bgm/bgm_activity_3_6_story_rich_area.mp3",
+    "duration": "02:20"
   },
   {
     "key": "bgm_activity_3_6_story_brahma_enter",
     "title": "Inviolability",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_6_story_brahma_enter.mp3"
+    "file": "audio/bgm/bgm_activity_3_6_story_brahma_enter.mp3",
+    "duration": "00:50"
   },
   {
     "key": "bgm_activity_3_6_story_shashvat_quiet",
     "title": "Kaalasya Nadii",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_6_story_shashvat_quiet.mp3"
+    "file": "audio/bgm/bgm_activity_3_6_story_shashvat_quiet.mp3",
+    "duration": "02:14"
   },
   {
     "key": "bgm_activity_3_6_rogue_xuheng_title",
     "title": "绕重山",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_6_rogue_xuheng_title.mp3"
+    "file": "audio/bgm/bgm_activity_3_6_rogue_xuheng_title.mp3",
+    "duration": "01:54"
   },
   {
     "key": "bgm_activity_3_6_rogue_xuheng_rest",
     "title": "卧云烟",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_6_rogue_xuheng_rest.mp3"
+    "file": "audio/bgm/bgm_activity_3_6_rogue_xuheng_rest.mp3",
+    "duration": "01:35"
   },
   {
     "key": "bgm_activity_3_6_rogue_xuheng_ne",
     "title": "行路远",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_6_rogue_xuheng_ne.mp3"
+    "file": "audio/bgm/bgm_activity_3_6_rogue_xuheng_ne.mp3",
+    "duration": "01:35"
   },
   {
     "key": "bgm_minigame_4",
     "title": "Happiness in Hand",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_minigame_4.mp3"
+    "file": "audio/bgm/bgm_minigame_4.mp3",
+    "duration": "01:34"
   },
   {
     "key": "bgm_side_daily08",
     "title": "Mild in Mind",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_side_daily08.mp3"
+    "file": "audio/bgm/bgm_side_daily08.mp3",
+    "duration": "01:32"
   },
   {
     "key": "bgm_activity_3_6_battle_biotech",
     "title": "Dominant Mutation",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_6_battle_biotech.mp3"
+    "file": "audio/bgm/bgm_activity_3_6_battle_biotech.mp3",
+    "duration": "02:07"
   },
   {
     "key": "bgm_activity_3_6_story_biotech",
     "title": "Molecular Evolution",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_6_story_biotech.mp3"
+    "file": "audio/bgm/bgm_activity_3_6_story_biotech.mp3",
+    "duration": "02:07"
   },
   {
     "key": "bgm_activity_3_6_story_brahma_restore",
     "title": "Reversibility",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_6_story_brahma_restore.mp3"
+    "file": "audio/bgm/bgm_activity_3_6_story_brahma_restore.mp3",
+    "duration": "00:44"
   },
   {
     "key": "bgm_activity_3_6_battle_boss_4043",
     "title": "Daitya Karan",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_6_battle_boss_4043.mp3"
+    "file": "audio/bgm/bgm_activity_3_6_battle_boss_4043.mp3",
+    "duration": "01:46"
   },
   {
     "key": "bgm_activity_3_7_story_109502_star",
     "title": "Murmurs of Nebulae",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_7_story_109502_star.mp3"
+    "file": "audio/bgm/bgm_activity_3_7_story_109502_star.mp3",
+    "duration": "02:40"
   },
   {
     "key": "bgm_activity_3_7_scene_109502_day",
     "title": "Morningtime Stories",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_7_scene_109502_day.mp3"
+    "file": "audio/bgm/bgm_activity_3_7_scene_109502_day.mp3",
+    "duration": "02:50"
   },
   {
     "key": "bgm_activity_3_7_scene_109502_night",
     "title": "Look, the rain...outside.",
     "category": "高墙上下",
-    "file": "audio/bgm/bgm_activity_3_7_scene_109502_night.mp3"
+    "file": "audio/bgm/bgm_activity_3_7_scene_109502_night.mp3",
+    "duration": "03:32"
   },
   {
     "key": "bgm_activity_3_8_ui",
     "title": "Mists Maze",
     "category": "雾魇迷途",
-    "file": "audio/bgm/bgm_activity_3_8_ui.mp3"
+    "file": "audio/bgm/bgm_activity_3_8_ui.mp3",
+    "duration": "02:45"
   },
   {
     "key": "bgm_activity_3_8_battle_northwake",
     "title": "Warning Line",
     "category": "雾魇迷途",
-    "file": "audio/bgm/bgm_activity_3_8_battle_northwake.mp3"
+    "file": "audio/bgm/bgm_activity_3_8_battle_northwake.mp3",
+    "duration": "01:50"
   },
   {
     "key": "bgm_activity_3_8_battle_tide",
     "title": "Restless Tide",
     "category": "雾魇迷途",
-    "file": "audio/bgm/bgm_activity_3_8_battle_tide.mp3"
+    "file": "audio/bgm/bgm_activity_3_8_battle_tide.mp3",
+    "duration": "01:41"
   },
   {
     "key": "bgm_activity_3_8_story_northwake_1",
     "title": "Diffusing Mists",
     "category": "雾魇迷途",
-    "file": "audio/bgm/bgm_activity_3_8_story_northwake_1.mp3"
+    "file": "audio/bgm/bgm_activity_3_8_story_northwake_1.mp3",
+    "duration": "01:36"
   },
   {
     "key": "bgm_activity_3_8_story_northwake_2",
     "title": "The Coast without Lights",
     "category": "雾魇迷途",
-    "file": "audio/bgm/bgm_activity_3_8_story_northwake_2.mp3"
+    "file": "audio/bgm/bgm_activity_3_8_story_northwake_2.mp3",
+    "duration": "01:52"
   },
   {
     "key": "bgm_activity_3_8_story_village",
     "title": "Shore Memories",
     "category": "雾魇迷途",
-    "file": "audio/bgm/bgm_activity_3_8_story_village.mp3"
+    "file": "audio/bgm/bgm_activity_3_8_story_village.mp3",
+    "duration": "02:16"
   },
   {
     "key": "bgm_activity_3_8_story_corg",
     "title": "Line of Defense",
     "category": "雾魇迷途",
-    "file": "audio/bgm/bgm_activity_3_8_story_corg.mp3"
+    "file": "audio/bgm/bgm_activity_3_8_story_corg.mp3",
+    "duration": "01:33"
   },
   {
     "key": "bgm_activity_3_8_story_tide",
     "title": "Shadows Behind",
     "category": "雾魇迷途",
-    "file": "audio/bgm/bgm_activity_3_8_story_tide.mp3"
+    "file": "audio/bgm/bgm_activity_3_8_story_tide.mp3",
+    "duration": "02:36"
   },
   {
     "key": "bgm_activity_3_8_story_tide_battle",
     "title": "A Swindle",
     "category": "雾魇迷途",
-    "file": "audio/bgm/bgm_activity_3_8_story_tide_battle.mp3"
+    "file": "audio/bgm/bgm_activity_3_8_story_tide_battle.mp3",
+    "duration": "02:12"
   },
   {
     "key": "bgm_activity_3_9_battle_boss_4044_1",
     "title": "Curtain Unveiled",
     "category": "雾魇迷途",
-    "file": "audio/bgm/bgm_activity_3_9_battle_boss_4044_1.mp3"
+    "file": "audio/bgm/bgm_activity_3_9_battle_boss_4044_1.mp3",
+    "duration": "00:57"
   },
   {
     "key": "bgm_activity_3_9_battle_boss_4044_2",
     "title": "Fatal Trick",
     "category": "雾魇迷途",
-    "file": "audio/bgm/bgm_activity_3_9_battle_boss_4044_2.mp3"
+    "file": "audio/bgm/bgm_activity_3_9_battle_boss_4044_2.mp3",
+    "duration": "02:13"
   },
   {
     "key": "bgm_activity_3_9_minigame_ball",
     "title": "Wander in the Deep Wild",
     "category": "雾魇迷途",
-    "file": "audio/bgm/bgm_activity_3_9_minigame_ball.mp3"
+    "file": "audio/bgm/bgm_activity_3_9_minigame_ball.mp3",
+    "duration": "02:34"
   },
   {
     "key": "bgm_activity_3_10_ui",
     "title": "Riffle",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_ui.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_ui.mp3",
+    "duration": "02:52"
   },
   {
     "key": "bgm_activity_3_10_ui_clean",
     "title": "Riffle -Pure Version-",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_ui_clean.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_ui_clean.mp3",
+    "duration": "02:52"
   },
   {
     "key": "bgm_activity_3_10_battle",
     "title": "Unjust Bullet",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_battle.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_battle.mp3",
+    "duration": "01:41"
   },
   {
     "key": "bgm_activity_3_10_story_yard",
     "title": "Through the Gloaming",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_story_yard.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_story_yard.mp3",
+    "duration": "01:52"
   },
   {
     "key": "bgm_activity_3_10_story_daily_acoustic",
     "title": "That's the Way We Survive",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_story_daily_acoustic.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_story_daily_acoustic.mp3",
+    "duration": "02:48"
   },
   {
     "key": "bgm_activity_3_10_story_daily",
     "title": "Keep the Shadow Breathing",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_story_daily.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_story_daily.mp3",
+    "duration": "02:48"
   },
   {
     "key": "bgm_activity_3_10_story_corg_base",
     "title": "Walled Garden",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_story_corg_base.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_story_corg_base.mp3",
+    "duration": "02:09"
   },
   {
     "key": "bgm_activity_3_10_story_scheme_1",
     "title": "Final Agenda",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_story_scheme_1.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_story_scheme_1.mp3",
+    "duration": "02:28"
   },
   {
     "key": "bgm_activity_3_10_story_scheme_2",
     "title": "Recesses of Secrets",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_story_scheme_2.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_story_scheme_2.mp3",
+    "duration": "01:42"
   },
   {
     "key": "bgm_activity_3_10_story_mountain",
     "title": "Silverpine",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_story_mountain.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_story_mountain.mp3",
+    "duration": "02:14"
   },
   {
     "key": "bgm_activity_3_10_story_prison",
     "title": "Answer the Choice",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_story_prison.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_story_prison.mp3",
+    "duration": "01:49"
   },
   {
     "key": "bgm_activity_3_10_story_dock",
     "title": "Divergency",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_story_dock.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_story_dock.mp3",
+    "duration": "01:57"
   },
   {
     "key": "bgm_side_daily10",
     "title": "Our Diaries",
     "category": "雨声",
-    "file": "audio/bgm/bgm_side_daily10.mp3"
+    "file": "audio/bgm/bgm_side_daily10.mp3",
+    "duration": "02:00"
   },
   {
     "key": "bgm_activity_3_10_spring_day_1",
     "title": "画中客",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_spring_day_1.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_spring_day_1.mp3",
+    "duration": "02:06"
   },
   {
     "key": "bgm_activity_3_10_spring_day_2",
     "title": "不知处",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_spring_day_2.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_spring_day_2.mp3",
+    "duration": "01:29"
   },
   {
     "key": "bgm_activity_3_10_spring_night",
     "title": "天街游",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_10_spring_night.mp3"
+    "file": "audio/bgm/bgm_activity_3_10_spring_night.mp3",
+    "duration": "01:58"
   },
   {
     "key": "bgm_activity_3_11_battle_boss_4046_1",
     "title": "Tempestuous",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_11_battle_boss_4046_1.mp3"
+    "file": "audio/bgm/bgm_activity_3_11_battle_boss_4046_1.mp3",
+    "duration": "02:02"
   },
   {
     "key": "bgm_activity_3_11_battle_boss_4046_2",
     "title": "Inertia",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_11_battle_boss_4046_2.mp3"
+    "file": "audio/bgm/bgm_activity_3_11_battle_boss_4046_2.mp3",
+    "duration": "02:02"
   },
   {
     "key": "bgm_activity_3_11_minigame_music_2",
     "title": "MUSEDASH!!!!",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_11_minigame_music_2.mp3"
+    "file": "audio/bgm/bgm_activity_3_11_minigame_music_2.mp3",
+    "duration": "01:57"
   },
   {
     "key": "bgm_activity_3_11_minigame_music_4",
     "title": "Comet Coaster",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_11_minigame_music_4.mp3"
+    "file": "audio/bgm/bgm_activity_3_11_minigame_music_4.mp3",
+    "duration": "02:35"
   },
   {
     "key": "bgm_activity_3_11_minigame_music_6",
     "title": "Tanuki Step",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_11_minigame_music_6.mp3"
+    "file": "audio/bgm/bgm_activity_3_11_minigame_music_6.mp3",
+    "duration": "02:24"
   },
   {
     "key": "bgm_activity_3_11_minigame_music_7",
     "title": "Reverie on World Strings",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_11_minigame_music_7.mp3"
+    "file": "audio/bgm/bgm_activity_3_11_minigame_music_7.mp3",
+    "duration": "03:12"
   },
   {
     "key": "bgm_activity_3_11_minigame_music_8",
     "title": "; ne m'oublie pas",
     "category": "雨声",
-    "file": "audio/bgm/bgm_activity_3_11_minigame_music_8.mp3"
+    "file": "audio/bgm/bgm_activity_3_11_minigame_music_8.mp3",
+    "duration": "02:21"
   },
   {
     "key": "bgm_activity_4_0_promotional_citong",
     "title": "斗阵七桃游逍遥",
     "category": "刺桐依旧",
-    "file": "audio/bgm/bgm_activity_4_0_promotional_citong.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_promotional_citong.mp3",
+    "duration": "01:40"
   },
   {
     "key": "bgm_activity_4_0_scene_citong",
     "title": "客舟来",
     "category": "刺桐依旧",
-    "file": "audio/bgm/bgm_activity_4_0_scene_citong.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_scene_citong.mp3",
+    "duration": "02:48"
   },
   {
     "key": "bgm_activity_4_0_story_citong_daily",
     "title": "棹歌遥",
     "category": "刺桐依旧",
-    "file": "audio/bgm/bgm_activity_4_0_story_citong_daily.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_citong_daily.mp3",
+    "duration": "01:46"
   },
   {
     "key": "bgm_activity_4_0_story_citong_intense",
     "title": "风满襟",
     "category": "刺桐依旧",
-    "file": "audio/bgm/bgm_activity_4_0_story_citong_intense.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_citong_intense.mp3",
+    "duration": "01:50"
   },
   {
     "key": "bgm_activity_4_0_story_citong_sail",
     "title": "踏浪行",
     "category": "刺桐依旧",
-    "file": "audio/bgm/bgm_activity_4_0_story_citong_sail.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_citong_sail.mp3",
+    "duration": "01:41"
   },
   {
     "key": "bgm_activity_4_0_promotional_1085",
     "title": "Redemption",
     "category": "溯梦之隙",
-    "file": "audio/bgm/bgm_activity_4_0_promotional_1085.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_promotional_1085.mp3",
+    "duration": "02:24"
   },
   {
     "key": "bgm_activity_4_0_promotional_1085_inst",
     "title": "Redemption (Inst. Ver.)",
     "category": "溯梦之隙",
-    "file": "audio/bgm/bgm_activity_4_0_promotional_1085_inst.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_promotional_1085_inst.mp3",
+    "duration": "02:24"
   },
   {
     "key": "bgm_activity_4_0_ui_1085_inst",
     "title": "Ease into blank",
     "category": "溯梦之隙",
-    "file": "audio/bgm/bgm_activity_4_0_ui_1085_inst.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_ui_1085_inst.mp3",
+    "duration": "02:02"
   },
   {
     "key": "bgm_activity_4_0_ui_1085_vocal",
     "title": "Wake with colors",
     "category": "溯梦之隙",
-    "file": "audio/bgm/bgm_activity_4_0_ui_1085_vocal.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_ui_1085_vocal.mp3",
+    "duration": "02:02"
   },
   {
     "key": "bgm_activity_4_0_story_intro",
     "title": "Droplets of memories, merging into a stream",
     "category": "溯梦之隙",
-    "file": "audio/bgm/bgm_activity_4_0_story_intro.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_intro.mp3",
+    "duration": "01:40"
   },
   {
     "key": "bgm_activity_4_0_story_lab",
     "title": "Seek the origin",
     "category": "溯梦之隙",
-    "file": "audio/bgm/bgm_activity_4_0_story_lab.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_lab.mp3",
+    "duration": "02:46"
   },
   {
     "key": "bgm_activity_4_0_story_daily",
     "title": "Dancing world on your touch",
     "category": "溯梦之隙",
-    "file": "audio/bgm/bgm_activity_4_0_story_daily.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_daily.mp3",
+    "duration": "02:03"
   },
   {
     "key": "bgm_activity_4_0_story_park_night",
     "title": "Hold the moment with all I can",
     "category": "溯梦之隙",
-    "file": "audio/bgm/bgm_activity_4_0_story_park_night.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_park_night.mp3",
+    "duration": "02:44"
   },
   {
     "key": "bgm_activity_4_0_story_loop_intense",
     "title": "Shadow fades behind, quietly in secret",
     "category": "溯梦之隙",
-    "file": "audio/bgm/bgm_activity_4_0_story_loop_intense.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_loop_intense.mp3",
+    "duration": "02:05"
   },
   {
     "key": "bgm_activity_4_0_story_sad",
     "title": "Lost alone, in where memories sleep",
     "category": "溯梦之隙",
-    "file": "audio/bgm/bgm_activity_4_0_story_sad.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_sad.mp3",
+    "duration": "02:17"
   },
   {
     "key": "bgm_activity_4_0_story_park_heart",
     "title": "The place in memories",
     "category": "溯梦之隙",
-    "file": "audio/bgm/bgm_activity_4_0_story_park_heart.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_park_heart.mp3",
+    "duration": "00:55"
   },
   {
     "key": "bgm_activity_4_0_story_found",
     "title": "With you, till the end",
     "category": "溯梦之隙",
-    "file": "audio/bgm/bgm_activity_4_0_story_found.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_found.mp3",
+    "duration": "01:24"
   },
   {
     "key": "bgm_activity_4_0_ui_shashvat",
     "title": "Transcendence of Suffering",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_ui_shashvat.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_ui_shashvat.mp3",
+    "duration": "02:05"
   },
   {
     "key": "bgm_activity_4_0_battle_shashvat_sewer",
     "title": "Hunt in Hub",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_battle_shashvat_sewer.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_battle_shashvat_sewer.mp3",
+    "duration": "02:03"
   },
   {
     "key": "bgm_activity_4_0_battle_shashvat_source",
     "title": "Shifting Realm",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_battle_shashvat_source.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_battle_shashvat_source.mp3",
+    "duration": "02:23"
   },
   {
     "key": "bgm_activity_4_0_battle_boss_4047_1",
     "title": "The Forgotten Forbidden",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_battle_boss_4047_1.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_battle_boss_4047_1.mp3",
+    "duration": "01:58"
   },
   {
     "key": "bgm_activity_4_0_battle_boss_4047_2",
     "title": "Burst Through Oblivion, Defy the Doom",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_battle_boss_4047_2.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_battle_boss_4047_2.mp3",
+    "duration": "02:52"
   },
   {
     "key": "bgm_activity_4_0_battle_shashvat_city",
     "title": "Striving after Apocalypse",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_battle_shashvat_city.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_battle_shashvat_city.mp3",
+    "duration": "02:09"
   },
   {
     "key": "bgm_activity_4_0_story_shashvat_sewer",
     "title": "Veiled Beneath Dust",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_story_shashvat_sewer.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_shashvat_sewer.mp3",
+    "duration": "02:24"
   },
   {
     "key": "bgm_activity_4_0_story_quake_unsettled",
     "title": "Drifting Through Unknowns",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_story_quake_unsettled.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_quake_unsettled.mp3",
+    "duration": "02:03"
   },
   {
     "key": "bgm_activity_4_0_story_quake_daily",
     "title": "City Falls Asleep",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_story_quake_daily.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_quake_daily.mp3",
+    "duration": "02:18"
   },
   {
     "key": "bgm_activity_4_0_story_quake_battle",
     "title": "Hostile Homeland",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_story_quake_battle.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_quake_battle.mp3",
+    "duration": "01:52"
   },
   {
     "key": "bgm_activity_4_0_story_shashvat_source",
     "title": "Exile to the Root",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_story_shashvat_source.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_shashvat_source.mp3",
+    "duration": "02:00"
   },
   {
     "key": "bgm_activity_4_0_story_osiris_room",
     "title": "Whispering Labyrinth",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_story_osiris_room.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_story_osiris_room.mp3",
+    "duration": "01:56"
   },
   {
     "key": "bgm_activity_4_0_battle_boss_4048",
     "title": "Entangle",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_battle_boss_4048.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_battle_boss_4048.mp3",
+    "duration": "01:56"
   },
   {
     "key": "bgm_activity_4_0_battle_boss_4048_s2",
     "title": "Intereflect",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_battle_boss_4048_s2.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_battle_boss_4048_s2.mp3",
+    "duration": "01:53"
   },
   {
     "key": "bgm_activity_4_0_scene_102003_normal",
     "title": "Private Gaming Room",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_scene_102003_normal.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_scene_102003_normal.mp3",
+    "duration": "03:19"
   },
   {
     "key": "bgm_activity_4_0_scene_102003_normal_ingame",
     "title": "Private Gaming Room (Background Ver.)",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_scene_102003_normal_ingame.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_scene_102003_normal_ingame.mp3",
+    "duration": "03:19"
   },
   {
     "key": "bgm_activity_4_0_scene_102003_minigame",
     "title": "The King of Shashvat Street",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_scene_102003_minigame.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_scene_102003_minigame.mp3",
+    "duration": "01:15"
   },
   {
     "key": "bgm_activity_4_0_scene_102003_story",
     "title": "Play the Life Story",
     "category": "苦岸行旅",
-    "file": "audio/bgm/bgm_activity_4_0_scene_102003_story.mp3"
+    "file": "audio/bgm/bgm_activity_4_0_scene_102003_story.mp3",
+    "duration": "02:20"
   },
   {
     "key": "bgm_activity_4_2_battle",
     "title": "Recapture the Barren",
     "category": "神谕绝响",
-    "file": "audio/bgm/bgm_activity_4_2_battle.mp3"
+    "file": "audio/bgm/bgm_activity_4_2_battle.mp3",
+    "duration": "01:30"
   },
   {
     "key": "bgm_activity_4_2_story_daily",
     "title": "For Those Living Behind",
     "category": "神谕绝响",
-    "file": "audio/bgm/bgm_activity_4_2_story_daily.mp3"
+    "file": "audio/bgm/bgm_activity_4_2_story_daily.mp3",
+    "duration": "01:40"
   },
   {
     "key": "bgm_activity_4_2_story_battle",
     "title": "Hold My Blade",
     "category": "神谕绝响",
-    "file": "audio/bgm/bgm_activity_4_2_story_battle.mp3"
+    "file": "audio/bgm/bgm_activity_4_2_story_battle.mp3",
+    "duration": "01:32"
   },
   {
     "key": "bgm_activity_4_3_summer_ui",
     "title": "Fantasy Summer Feast",
     "category": "食与异世界",
-    "file": "audio/bgm/bgm_activity_4_3_summer_ui.mp3"
+    "file": "audio/bgm/bgm_activity_4_3_summer_ui.mp3",
+    "duration": "02:02"
   },
   {
     "key": "bgm_activity_4_3_battle_boss_402501",
     "title": "As the Legend Goes",
     "category": "食与异世界",
-    "file": "audio/bgm/bgm_activity_4_3_battle_boss_402501.mp3"
+    "file": "audio/bgm/bgm_activity_4_3_battle_boss_402501.mp3",
+    "duration": "02:26"
   },
   {
     "key": "bgm_activity_4_3_story_tavern",
     "title": "Where Heroes Gather",
     "category": "食与异世界",
-    "file": "audio/bgm/bgm_activity_4_3_story_tavern.mp3"
+    "file": "audio/bgm/bgm_activity_4_3_story_tavern.mp3",
+    "duration": "01:42"
   },
   {
     "key": "bgm_activity_4_3_story_castle",
     "title": "Invitation from the Darkness",
     "category": "食与异世界",
-    "file": "audio/bgm/bgm_activity_4_3_story_castle.mp3"
+    "file": "audio/bgm/bgm_activity_4_3_story_castle.mp3",
+    "duration": "01:44"
   },
   {
     "key": "bgm_activity_4_3_story_duel",
     "title": "Decisive Moment!",
     "category": "食与异世界",
-    "file": "audio/bgm/bgm_activity_4_3_story_duel.mp3"
+    "file": "audio/bgm/bgm_activity_4_3_story_duel.mp3",
+    "duration": "01:53"
   },
   {
     "key": "bgm_activity_4_3_selket_ui",
     "title": "Vaganada, 8:30 p.m.",
     "category": "浪游迷城",
-    "file": "audio/bgm/bgm_activity_4_3_selket_ui.mp3"
+    "file": "audio/bgm/bgm_activity_4_3_selket_ui.mp3",
+    "duration": "02:03"
   },
   {
     "key": "bgm_activity_4_3_battle_city",
     "title": "Toss All the Chips",
     "category": "浪游迷城",
-    "file": "audio/bgm/bgm_activity_4_3_battle_city.mp3"
+    "file": "audio/bgm/bgm_activity_4_3_battle_city.mp3",
+    "duration": "01:45"
   },
   {
     "key": "bgm_activity_4_3_battle_vault",
     "title": "Outsiders Invasion",
     "category": "浪游迷城",
-    "file": "audio/bgm/bgm_activity_4_3_battle_vault.mp3"
+    "file": "audio/bgm/bgm_activity_4_3_battle_vault.mp3",
+    "duration": "02:21"
   },
   {
     "key": "bgm_activity_4_3_story_club",
     "title": "Extravagant and Decadent",
     "category": "浪游迷城",
-    "file": "audio/bgm/bgm_activity_4_3_story_club.mp3"
+    "file": "audio/bgm/bgm_activity_4_3_story_club.mp3",
+    "duration": "02:15"
   },
   {
     "key": "bgm_activity_4_3_story_city",
     "title": "An Area of Luxury",
     "category": "浪游迷城",
-    "file": "audio/bgm/bgm_activity_4_3_story_city.mp3"
+    "file": "audio/bgm/bgm_activity_4_3_story_city.mp3",
+    "duration": "02:00"
   },
   {
     "key": "bgm_activity_4_3_story_talk",
     "title": "Happy Cooperation, My Friend",
     "category": "浪游迷城",
-    "file": "audio/bgm/bgm_activity_4_3_story_talk.mp3"
+    "file": "audio/bgm/bgm_activity_4_3_story_talk.mp3",
+    "duration": "02:03"
   },
   {
     "key": "bgm_activity_4_3_story_star",
     "title": "To the Far Galaxy",
     "category": "浪游迷城",
-    "file": "audio/bgm/bgm_activity_4_3_story_star.mp3"
+    "file": "audio/bgm/bgm_activity_4_3_story_star.mp3",
+    "duration": "02:20"
   },
   {
     "key": "bgm_activity_4_4_ekshwa_ui",
     "title": "Our Wild Ride",
     "category": "一场好戏",
-    "file": "audio/bgm/bgm_activity_4_4_ekshwa_ui.mp3"
+    "file": "audio/bgm/bgm_activity_4_4_ekshwa_ui.mp3",
+    "duration": "02:00"
   },
   {
     "key": "bgm_activity_4_4_battle_1",
     "title": "Risky Show",
     "category": "一场好戏",
-    "file": "audio/bgm/bgm_activity_4_4_battle_1.mp3"
+    "file": "audio/bgm/bgm_activity_4_4_battle_1.mp3",
+    "duration": "01:37"
   },
   {
     "key": "bgm_activity_4_4_battle_2",
     "title": "Only Bullet Knows",
     "category": "一场好戏",
-    "file": "audio/bgm/bgm_activity_4_4_battle_2.mp3"
+    "file": "audio/bgm/bgm_activity_4_4_battle_2.mp3",
+    "duration": "01:34"
   },
   {
     "key": "bgm_activity_4_4_story_street",
     "title": "Feral Outland",
     "category": "一场好戏",
-    "file": "audio/bgm/bgm_activity_4_4_story_street.mp3"
+    "file": "audio/bgm/bgm_activity_4_4_story_street.mp3",
+    "duration": "01:32"
   },
   {
     "key": "bgm_activity_4_4_story_hotel",
     "title": "Dreamful Oasis",
     "category": "一场好戏",
-    "file": "audio/bgm/bgm_activity_4_4_story_hotel.mp3"
+    "file": "audio/bgm/bgm_activity_4_4_story_hotel.mp3",
+    "duration": "01:57"
   },
   {
     "key": "bgm_activity_4_4_story_nervous",
     "title": "Arriving High Noon",
     "category": "一场好戏",
-    "file": "audio/bgm/bgm_activity_4_4_story_nervous.mp3"
+    "file": "audio/bgm/bgm_activity_4_4_story_nervous.mp3",
+    "duration": "01:29"
   },
   {
     "key": "bgm_activity_4_4_story_narrate",
     "title": "The Everlasting Voyage",
     "category": "一场好戏",
-    "file": "audio/bgm/bgm_activity_4_4_story_narrate.mp3"
+    "file": "audio/bgm/bgm_activity_4_4_story_narrate.mp3",
+    "duration": "01:59"
   },
   {
     "key": "bgm_activity_4_4_rogue_xuheng_ge",
     "title": "拂尘去",
     "category": "一场好戏",
-    "file": "audio/bgm/bgm_activity_4_4_rogue_xuheng_ge.mp3"
+    "file": "audio/bgm/bgm_activity_4_4_rogue_xuheng_ge.mp3",
+    "duration": "01:13"
   },
   {
     "key": "bgm_activity_4_5_ui",
     "title": "Crossed the Wrath of Gods",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_ui.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_ui.mp3",
+    "duration": "01:57"
   },
   {
     "key": "bgm_activity_4_5_battle_normal",
     "title": "Onslaught of Perils",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_battle_normal.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_battle_normal.mp3",
+    "duration": "02:02"
   },
   {
     "key": "bgm_activity_4_5_battle_3055",
     "title": "City Trembling in Inferno",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_battle_3055.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_battle_3055.mp3",
+    "duration": "01:29"
   },
   {
     "key": "bgm_activity_4_5_battle_boss_4052_1",
     "title": "Shadow of the Unsetting Eclipse",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_battle_boss_4052_1.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_battle_boss_4052_1.mp3",
+    "duration": "01:39"
   },
   {
     "key": "bgm_activity_4_5_battle_boss_4052_2",
     "title": "Wings That Shatter the Long Night",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_battle_boss_4052_2.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_battle_boss_4052_2.mp3",
+    "duration": "02:28"
   },
   {
     "key": "bgm_activity_4_5_story_serious",
     "title": "Earth Silent Under Shadowed Veil",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_story_serious.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_story_serious.mp3",
+    "duration": "02:56"
   },
   {
     "key": "bgm_activity_4_5_story_serious_s2",
     "title": "Struggle Galloping Through Shadows",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_story_serious_s2.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_story_serious_s2.mp3",
+    "duration": "02:56"
   },
   {
     "key": "bgm_activity_4_5_story_source",
     "title": "Seam of Life and Death",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_story_source.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_story_source.mp3",
+    "duration": "02:25"
   },
   {
     "key": "bgm_activity_4_5_story_source_s2",
     "title": "Fleeing Death's Hunt",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_story_source_s2.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_story_source_s2.mp3",
+    "duration": "02:25"
   },
   {
     "key": "bgm_activity_4_5_story_conference",
     "title": "Beneath the Crisis",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_story_conference.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_story_conference.mp3",
+    "duration": "01:43"
   },
   {
     "key": "bgm_activity_4_5_story_ainsoph_first",
     "title": "Era of Genesis",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_story_ainsoph_first.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_story_ainsoph_first.mp3",
+    "duration": "02:08"
   },
   {
     "key": "bgm_activity_4_5_story_ainsoph_first_battle",
     "title": "Source No Longer Pure",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_story_ainsoph_first_battle.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_story_ainsoph_first_battle.mp3",
+    "duration": "02:08"
   },
   {
     "key": "bgm_activity_4_5_story_watcher_ruin",
     "title": "Vigil in Sacred Stillness",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_story_watcher_ruin.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_story_watcher_ruin.mp3",
+    "duration": "03:28"
   },
   {
     "key": "bgm_activity_4_5_story_ra_piano",
     "title": "Aeons Trodden in Silence",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_story_ra_piano.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_story_ra_piano.mp3",
+    "duration": "02:08"
   },
   {
     "key": "bgm_activity_4_5_story_ra",
     "title": "Parting at Future's Threshold",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_story_ra.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_story_ra.mp3",
+    "duration": "02:17"
   },
   {
     "key": "bgm_activity_4_5_story_ms2209",
     "title": "Yet Tomorrow Dawns",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_story_ms2209.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_story_ms2209.mp3",
+    "duration": "02:12"
   },
   {
     "key": "bgm_story_sad_1",
     "title": "Unspoken Elegy",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_story_sad_1.mp3"
+    "file": "audio/bgm/bgm_story_sad_1.mp3",
+    "duration": "01:58"
   },
   {
     "key": "bgm_activity_4_5_minigame_duel_ui",
     "title": "Countdown to Duel: Final Ignition!",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_minigame_duel_ui.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_minigame_duel_ui.mp3",
+    "duration": "01:48"
   },
   {
     "key": "bgm_activity_4_5_minigame_duel_battle",
     "title": "Dazzling! Fierce! Duel King Now!",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_minigame_duel_battle.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_minigame_duel_battle.mp3",
+    "duration": "01:59"
   },
   {
     "key": "bgm_activity_4_5_scene_108502_room",
     "title": "Valse de la nuit éternelle",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_scene_108502_room.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_scene_108502_room.mp3",
+    "duration": "04:25"
   },
   {
     "key": "bgm_activity_4_5_scene_108502_room_ingame",
     "title": "Valse de la nuit éternelle (Background Ver.)",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_scene_108502_room_ingame.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_scene_108502_room_ingame.mp3",
+    "duration": "04:25"
   },
   {
     "key": "bgm_activity_4_5_scene_108502_story",
     "title": "The Embrace Through Time",
     "category": "劫乘大千",
-    "file": "audio/bgm/bgm_activity_4_5_scene_108502_story.mp3"
+    "file": "audio/bgm/bgm_activity_4_5_scene_108502_story.mp3",
+    "duration": "02:29"
   },
   {
     "key": "bgm_activity_4_6_ui",
     "title": "Requiem Realm",
     "category": "明日殇歌",
-    "file": "audio/bgm/bgm_activity_4_6_ui.mp3"
+    "file": "audio/bgm/bgm_activity_4_6_ui.mp3",
+    "duration": "02:53"
   },
   {
     "key": "bgm_activity_4_6_story_saddaily",
     "title": "Silence Day",
     "category": "明日殇歌",
-    "file": "audio/bgm/bgm_activity_4_6_story_saddaily.mp3"
+    "file": "audio/bgm/bgm_activity_4_6_story_saddaily.mp3",
+    "duration": "02:04"
   },
   {
     "key": "bgm_activity_4_6_story_daily",
     "title": "Unfinished Journey",
     "category": "明日殇歌",
-    "file": "audio/bgm/bgm_activity_4_6_story_daily.mp3"
+    "file": "audio/bgm/bgm_activity_4_6_story_daily.mp3",
+    "duration": "01:58"
   },
   {
     "key": "bgm_activity_4_6_story_hel",
     "title": "Whisper of the Underworld",
     "category": "明日殇歌",
-    "file": "audio/bgm/bgm_activity_4_6_story_hel.mp3"
+    "file": "audio/bgm/bgm_activity_4_6_story_hel.mp3",
+    "duration": "01:54"
   },
   {
     "key": "bgm_activity_4_6_story_battle",
     "title": "Path of Condolence",
     "category": "明日殇歌",
-    "file": "audio/bgm/bgm_activity_4_6_story_battle.mp3"
+    "file": "audio/bgm/bgm_activity_4_6_story_battle.mp3",
+    "duration": "01:35"
   },
   {
     "key": "bgm_activity_4_6_story_suspense",
     "title": "Scheming in the Shadows",
     "category": "明日殇歌",
-    "file": "audio/bgm/bgm_activity_4_6_story_suspense.mp3"
+    "file": "audio/bgm/bgm_activity_4_6_story_suspense.mp3",
+    "duration": "01:35"
   },
   {
     "key": "bgm_story_scheme_2",
     "title": "Murmur of Deceit",
     "category": "明日殇歌",
-    "file": "audio/bgm/bgm_story_scheme_2.mp3"
+    "file": "audio/bgm/bgm_story_scheme_2.mp3",
+    "duration": "02:16"
   },
   {
     "key": "bgm_activity_4_6_minigame_music_1",
     "title": "双重间谍",
     "category": "明日殇歌",
-    "file": "audio/bgm/bgm_activity_4_6_minigame_music_1.mp3"
+    "file": "audio/bgm/bgm_activity_4_6_minigame_music_1.mp3",
+    "duration": "02:32"
   },
   {
     "key": "bgm_activity_4_6_minigame_music_2",
     "title": "神圣之光",
     "category": "明日殇歌",
-    "file": "audio/bgm/bgm_activity_4_6_minigame_music_2.mp3"
+    "file": "audio/bgm/bgm_activity_4_6_minigame_music_2.mp3",
+    "duration": "02:29"
   },
   {
     "key": "bgm_activity_4_6_minigame_music_3",
     "title": "龙阕谣",
     "category": "明日殇歌",
-    "file": "audio/bgm/bgm_activity_4_6_minigame_music_3.mp3"
+    "file": "audio/bgm/bgm_activity_4_6_minigame_music_3.mp3",
+    "duration": "02:40"
   },
   {
     "key": "bgm_activity_4_6_minigame_music_4",
     "title": "永夜城",
     "category": "明日殇歌",
-    "file": "audio/bgm/bgm_activity_4_6_minigame_music_4.mp3"
+    "file": "audio/bgm/bgm_activity_4_6_minigame_music_4.mp3",
+    "duration": "02:35"
   },
   {
     "key": "bgm_activity_4_6_minigame_music_5",
     "title": "天河激流",
     "category": "明日殇歌",
-    "file": "audio/bgm/bgm_activity_4_6_minigame_music_5.mp3"
+    "file": "audio/bgm/bgm_activity_4_6_minigame_music_5.mp3",
+    "duration": "02:31"
   },
   {
     "key": "bgm_activity_4_6_minigame_music_6",
     "title": "狄拉克之海",
     "category": "明日殇歌",
-    "file": "audio/bgm/bgm_activity_4_6_minigame_music_6.mp3"
+    "file": "audio/bgm/bgm_activity_4_6_minigame_music_6.mp3",
+    "duration": "02:36"
   },
   {
     "key": "bgm_activity_4_7_ui",
     "title": "Legacy of Noah",
     "category": "诺亚之遗",
-    "file": "audio/bgm/bgm_activity_4_7_ui.mp3"
+    "file": "audio/bgm/bgm_activity_4_7_ui.mp3",
+    "duration": "02:24"
   },
   {
     "key": "bgm_activity_4_7_battle",
     "title": "Light in the Whiteout",
     "category": "诺亚之遗",
-    "file": "audio/bgm/bgm_activity_4_7_battle.mp3"
+    "file": "audio/bgm/bgm_activity_4_7_battle.mp3",
+    "duration": "01:57"
   },
   {
     "key": "bgm_activity_4_7_story_snowy",
     "title": "Snow and Ash",
     "category": "诺亚之遗",
-    "file": "audio/bgm/bgm_activity_4_7_story_snowy.mp3"
+    "file": "audio/bgm/bgm_activity_4_7_story_snowy.mp3",
+    "duration": "02:18"
   },
   {
     "key": "bgm_activity_4_7_story_interrogation_1",
     "title": "Shackled to Glowering Malice: Part 1",
     "category": "诺亚之遗",
-    "file": "audio/bgm/bgm_activity_4_7_story_interrogation_1.mp3"
+    "file": "audio/bgm/bgm_activity_4_7_story_interrogation_1.mp3",
+    "duration": "01:57"
   },
   {
     "key": "bgm_activity_4_7_story_interrogation_2",
     "title": "Shackled to Glowering Malice: Part 2",
     "category": "诺亚之遗",
-    "file": "audio/bgm/bgm_activity_4_7_story_interrogation_2.mp3"
+    "file": "audio/bgm/bgm_activity_4_7_story_interrogation_2.mp3",
+    "duration": "01:57"
   },
   {
     "key": "bgm_activity_4_7_story_interrogation_3",
     "title": "Shackled to Glowering Malice: Part 3",
     "category": "诺亚之遗",
-    "file": "audio/bgm/bgm_activity_4_7_story_interrogation_3.mp3"
+    "file": "audio/bgm/bgm_activity_4_7_story_interrogation_3.mp3",
+    "duration": "01:17"
   },
   {
     "key": "bgm_activity_4_7_story_garden",
     "title": "Blossom in Her Heart",
     "category": "诺亚之遗",
-    "file": "audio/bgm/bgm_activity_4_7_story_garden.mp3"
+    "file": "audio/bgm/bgm_activity_4_7_story_garden.mp3",
+    "duration": "02:30"
   },
   {
     "key": "bgm_activity_4_7_story_information_swamp",
     "title": "Cognitive Abyss",
     "category": "诺亚之遗",
-    "file": "audio/bgm/bgm_activity_4_7_story_information_swamp.mp3"
+    "file": "audio/bgm/bgm_activity_4_7_story_information_swamp.mp3",
+    "duration": "02:19"
   },
   {
     "key": "bgm_activity_4_8_ui",
     "title": "问剑何从",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_ui.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_ui.mp3",
+    "duration": "02:03"
   },
   {
     "key": "bgm_activity_4_8_cg_shanbei",
     "title": "大荒远去",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_cg_shanbei.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_cg_shanbei.mp3",
+    "duration": "01:44"
   },
   {
     "key": "bgm_activity_4_8_battle_mountain",
     "title": "克险道",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_battle_mountain.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_battle_mountain.mp3",
+    "duration": "02:07"
   },
   {
     "key": "bgm_activity_4_8_battle_dahuang_jianmenguan",
     "title": "塞外声",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_battle_dahuang_jianmenguan.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_battle_dahuang_jianmenguan.mp3",
+    "duration": "02:16"
   },
   {
     "key": "bgm_activity_4_8_battle_jianchi",
     "title": "试青锋",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_battle_jianchi.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_battle_jianchi.mp3",
+    "duration": "01:58"
   },
   {
     "key": "bgm_activity_4_8_story_dahuang_daily",
     "title": "黄土生根",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_dahuang_daily.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_dahuang_daily.mp3",
+    "duration": "02:28"
   },
   {
     "key": "bgm_activity_4_8_story_dahuang_jianmenguan",
     "title": "征戍百年",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_dahuang_jianmenguan.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_dahuang_jianmenguan.mp3",
+    "duration": "02:09"
   },
   {
     "key": "bgm_activity_4_8_story_dahuang_pingyuan",
     "title": "长河落日",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_dahuang_pingyuan.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_dahuang_pingyuan.mp3",
+    "duration": "01:36"
   },
   {
     "key": "bgm_activity_4_8_story_dahuang_pingyuan_s2",
     "title": "大漠孤烟",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_dahuang_pingyuan_s2.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_dahuang_pingyuan_s2.mp3",
+    "duration": "01:37"
   },
   {
     "key": "bgm_activity_4_8_story_wangshu_first",
     "title": "流玉清影",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_wangshu_first.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_wangshu_first.mp3",
+    "duration": "03:09"
   },
   {
     "key": "bgm_activity_4_8_story_wangshu",
     "title": "秋水听尘",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_wangshu.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_wangshu.mp3",
+    "duration": "03:21"
   },
   {
     "key": "bgm_activity_4_8_story_taixu",
     "title": "无涯处",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_taixu.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_taixu.mp3",
+    "duration": "02:34"
   },
   {
     "key": "bgm_activity_4_8_story_yaochi",
     "title": "尘世之畔",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_yaochi.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_yaochi.mp3",
+    "duration": "02:29"
   },
   {
     "key": "bgm_activity_4_8_story_mountain",
     "title": "溪山见我",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_mountain.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_mountain.mp3",
+    "duration": "01:53"
   },
   {
     "key": "bgm_activity_4_8_story_ruomugong",
     "title": "晓暮空林",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_ruomugong.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_ruomugong.mp3",
+    "duration": "02:58"
   },
   {
     "key": "bgm_activity_4_8_story_mountain_kunlun",
     "title": "千嶂孤白",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_mountain_kunlun.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_mountain_kunlun.mp3",
+    "duration": "02:08"
   },
   {
     "key": "bgm_activity_4_8_story_xuheng_daily",
     "title": "清平乐",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_xuheng_daily.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_xuheng_daily.mp3",
+    "duration": "01:58"
   },
   {
     "key": "bgm_activity_4_8_story_xuheng_leisure",
     "title": "徜徉云间",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_xuheng_leisure.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_xuheng_leisure.mp3",
+    "duration": "02:40"
   },
   {
     "key": "bgm_activity_4_8_story_jianchi",
     "title": "铸神工",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_jianchi.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_jianchi.mp3",
+    "duration": "02:16"
   },
   {
     "key": "bgm_activity_4_8_story_wedding_ui",
     "title": "Eternal Moment",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_wedding_ui.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_wedding_ui.mp3",
+    "duration": "01:30"
   },
   {
     "key": "bgm_activity_4_8_story_wedding_story",
     "title": "Every Word for You",
     "category": "知北游",
-    "file": "audio/bgm/bgm_activity_4_8_story_wedding_story.mp3"
+    "file": "audio/bgm/bgm_activity_4_8_story_wedding_story.mp3",
+    "duration": "02:52"
   },
   {
     "key": "bgm_activity_5_0_cg_jinwu",
     "title": "望大荒-边城",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_cg_jinwu.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_cg_jinwu.mp3",
+    "duration": "01:23"
   },
   {
     "key": "bgm_activity_5_0_cg_shanbei",
     "title": "凶祸再起",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_cg_shanbei.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_cg_shanbei.mp3",
+    "duration": "01:15"
   },
   {
     "key": "bgm_activity_5_0_battle_dilao",
     "title": "锁幽冥",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_battle_dilao.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_battle_dilao.mp3",
+    "duration": "01:31"
   },
   {
     "key": "bgm_activity_5_0_battle_boss_4053",
     "title": "斗穷奇",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_battle_boss_4053.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_battle_boss_4053.mp3",
+    "duration": "02:22"
   },
   {
     "key": "bgm_activity_5_0_story_dahuaishucun",
     "title": "归垄头",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_story_dahuaishucun.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_story_dahuaishucun.mp3",
+    "duration": "01:59"
   },
   {
     "key": "bgm_activity_5_0_story_qiuyunshan",
     "title": "云不渡",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_story_qiuyunshan.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_story_qiuyunshan.mp3",
+    "duration": "01:35"
   },
   {
     "key": "bgm_activity_5_0_story_huatian",
     "title": "满庭芳",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_story_huatian.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_story_huatian.mp3",
+    "duration": "01:57"
   },
   {
     "key": "bgm_activity_5_0_story_qiulingong",
     "title": "天溢久",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_story_qiulingong.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_story_qiulingong.mp3",
+    "duration": "01:52"
   },
   {
     "key": "bgm_activity_5_0_story_dilao",
     "title": "不见天",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_story_dilao.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_story_dilao.mp3",
+    "duration": "01:46"
   },
   {
     "key": "bgm_activity_5_0_ui_wuchang",
     "title": "为君扫花",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_ui_wuchang.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_ui_wuchang.mp3",
+    "duration": "02:03"
   },
   {
     "key": "bgm_activity_5_0_story_xuheng_quiet",
     "title": "难得清欢",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_story_xuheng_quiet.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_story_xuheng_quiet.mp3",
+    "duration": "02:02"
   },
   {
     "key": "bgm_activity_5_0_story_beach",
     "title": "That sea, that we",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_story_beach.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_story_beach.mp3",
+    "duration": "04:23"
   },
   {
     "key": "bgm_activity_5_0_ui_minigame_wuchang_story",
     "title": "诡谈夜话",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_ui_minigame_wuchang_story.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_ui_minigame_wuchang_story.mp3",
+    "duration": "01:49"
   },
   {
     "key": "bgm_activity_5_0_ui_minigame_wuchang_battle",
     "title": "奇迹变量",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_ui_minigame_wuchang_battle.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_ui_minigame_wuchang_battle.mp3",
+    "duration": "01:36"
   },
   {
     "key": "bgm_activity_5_0_promotional_104402_cn",
     "title": "One Step (中文版)",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_promotional_104402_cn.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_promotional_104402_cn.mp3",
+    "duration": "01:24"
   },
   {
     "key": "bgm_activity_5_0_promotional_104402_jp",
     "title": "One Step (日文版)",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_promotional_104402_jp.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_promotional_104402_jp.mp3",
+    "duration": "01:24"
   },
   {
     "key": "bgm_activity_5_0_promotional_104402_inst",
     "title": "One Step (伴奏)",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_promotional_104402_inst.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_promotional_104402_inst.mp3",
+    "duration": "01:24"
   },
   {
     "key": "bgm_activity_5_0_scene_104402_room",
     "title": "Big Party Big House",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_scene_104402_room.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_scene_104402_room.mp3",
+    "duration": "02:25"
   },
   {
     "key": "bgm_activity_5_0_scene_104402_room_s2",
     "title": "Big Party Big House (Background Ver.)",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_scene_104402_room_s2.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_scene_104402_room_s2.mp3",
+    "duration": "02:19"
   },
   {
     "key": "bgm_activity_5_0_scene_104402_story",
     "title": "Allow You In",
     "category": "览宙合",
-    "file": "audio/bgm/bgm_activity_5_0_scene_104402_story.mp3"
+    "file": "audio/bgm/bgm_activity_5_0_scene_104402_story.mp3",
+    "duration": "01:58"
   },
   {
     "key": "bgm_activity_5_1_cg_shanbei",
     "title": "九剑神通",
     "category": "入无间",
-    "file": "audio/bgm/bgm_activity_5_1_cg_shanbei.mp3"
+    "file": "audio/bgm/bgm_activity_5_1_cg_shanbei.mp3",
+    "duration": "01:30"
   },
   {
     "key": "bgm_activity_5_1_story_jianzhong",
     "title": "陷荒冢",
     "category": "入无间",
-    "file": "audio/bgm/bgm_activity_5_1_story_jianzhong.mp3"
+    "file": "audio/bgm/bgm_activity_5_1_story_jianzhong.mp3",
+    "duration": "02:38"
   },
   {
     "key": "bgm_activity_5_1_story_zhujianlu",
     "title": "捭洪炉",
     "category": "入无间",
-    "file": "audio/bgm/bgm_activity_5_1_story_zhujianlu.mp3"
+    "file": "audio/bgm/bgm_activity_5_1_story_zhujianlu.mp3",
+    "duration": "01:38"
   },
   {
     "key": "bgm_activity_5_1_story_kushulin",
     "title": "照枯寂",
     "category": "入无间",
-    "file": "audio/bgm/bgm_activity_5_1_story_kushulin.mp3"
+    "file": "audio/bgm/bgm_activity_5_1_story_kushulin.mp3",
+    "duration": "02:43"
   },
   {
     "key": "bgm_activity_5_1_story_boss",
     "title": "道难辩",
     "category": "入无间",
-    "file": "audio/bgm/bgm_activity_5_1_story_boss.mp3"
+    "file": "audio/bgm/bgm_activity_5_1_story_boss.mp3",
+    "duration": "02:22"
   },
   {
     "key": "bgm_activity_5_1_battle_boss",
     "title": "破万法",
     "category": "入无间",
-    "file": "audio/bgm/bgm_activity_5_1_battle_boss.mp3"
+    "file": "audio/bgm/bgm_activity_5_1_battle_boss.mp3",
+    "duration": "01:51"
   },
   {
     "key": "bgm_activity_5_2_remake_ui",
     "title": "From Initiation to Infinity",
     "category": "源·世界",
-    "file": "audio/bgm/bgm_activity_5_2_remake_ui.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_remake_ui.mp3",
+    "duration": "02:16"
   },
   {
     "key": "bgm_activity_5_2_remake_ui_s2",
     "title": "Down the Loop",
     "category": "源·世界",
-    "file": "audio/bgm/bgm_activity_5_2_remake_ui_s2.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_remake_ui_s2.mp3",
+    "duration": "01:55"
   },
   {
     "key": "bgm_activity_5_2_summer_ui",
     "title": "Everlasting Carnival",
     "category": "源·世界",
-    "file": "audio/bgm/bgm_activity_5_2_summer_ui.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_summer_ui.mp3",
+    "duration": "01:39"
   },
   {
     "key": "bgm_activity_5_2_story_daily",
     "title": "Sunkissed Citywalk",
     "category": "源·世界",
-    "file": "audio/bgm/bgm_activity_5_2_story_daily.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_story_daily.mp3",
+    "duration": "01:48"
   },
   {
     "key": "bgm_activity_5_2_story_racetrack",
     "title": "Racing Groove",
     "category": "源·世界",
-    "file": "audio/bgm/bgm_activity_5_2_story_racetrack.mp3"
+    "file": "audio/bgm/bgm_activity_5_2_story_racetrack.mp3",
+    "duration": "02:14"
   }
 ]

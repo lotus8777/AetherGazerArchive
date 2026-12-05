@@ -555,15 +555,34 @@ public sealed class ArchiveDataService
         return list;
     }
 
-    private static List<BgmTrack> LoadBgmTracks(SqliteConnection conn) => ReadList(conn,
-        "SELECT Key, Title, Category, File FROM BgmTracks ORDER BY SortOrder",
-        r => new BgmTrack
+    private static bool HasColumn(SqliteConnection conn, string table, string column)
+    {
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = $"PRAGMA table_info({table})";
+        using var r = cmd.ExecuteReader();
+        while (r.Read())
+        {
+            if (string.Equals(Str(r, 1), column, StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+        return false;
+    }
+
+    private static List<BgmTrack> LoadBgmTracks(SqliteConnection conn)
+    {
+        var hasDur = HasColumn(conn, "BgmTracks", "Duration");
+        var sql = hasDur
+            ? "SELECT Key, Title, Category, File, Duration FROM BgmTracks ORDER BY SortOrder"
+            : "SELECT Key, Title, Category, File FROM BgmTracks ORDER BY SortOrder";
+        return ReadList(conn, sql, r => new BgmTrack
         {
             Key = Str(r, 0),
             Title = Str(r, 1),
             Category = Str(r, 2),
-            File = Str(r, 3)
+            File = Str(r, 3),
+            Duration = hasDur ? Str(r, 4) : ""
         });
+    }
 
     private static List<MusicAlbum> LoadMusicAlbums(SqliteConnection conn)
     {
@@ -576,7 +595,12 @@ public sealed class ArchiveDataService
         });
         var map = list.ToDictionary(a => a.Id);
 
-        ReadEach(conn, "SELECT TrackId, AlbumId, Title, Author, Detail, Key, File, Playable FROM MusicAlbumTracks ORDER BY SortOrder", r =>
+        var hasDur = HasColumn(conn, "MusicAlbumTracks", "Duration");
+        var trSql = hasDur
+            ? "SELECT TrackId, AlbumId, Title, Author, Detail, Key, File, Playable, Duration FROM MusicAlbumTracks ORDER BY SortOrder"
+            : "SELECT TrackId, AlbumId, Title, Author, Detail, Key, File, Playable FROM MusicAlbumTracks ORDER BY SortOrder";
+
+        ReadEach(conn, trSql, r =>
         {
             if (map.TryGetValue(r.GetInt32(1), out var album))
                 album.Tracks.Add(new MusicAlbumTrack
@@ -587,7 +611,8 @@ public sealed class ArchiveDataService
                     Detail = Str(r, 4),
                     Key = Str(r, 5),
                     File = Str(r, 6),
-                    Playable = r.GetInt32(7) != 0
+                    Playable = r.GetInt32(7) != 0,
+                    Duration = hasDur ? Str(r, 8) : ""
                 });
         });
 

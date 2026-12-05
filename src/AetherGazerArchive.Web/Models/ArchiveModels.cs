@@ -102,6 +102,7 @@ public sealed class BgmTrack
     public string Title { get; set; } = "";
     public string Category { get; set; } = "";
     public string File { get; set; } = "";
+    public string Duration { get; set; } = "";
 }
 
 public sealed class MusicAlbum
@@ -122,6 +123,7 @@ public sealed class MusicAlbumTrack
     public string Key { get; set; } = "";
     public string File { get; set; } = "";
     public bool Playable { get; set; }
+    public string Duration { get; set; } = "";
 }
 
 public sealed class SkinGalleryItem

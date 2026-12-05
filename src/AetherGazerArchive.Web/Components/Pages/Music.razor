@@ -99,6 +99,7 @@
                 <div class="ost-tr-head">
                     <span>#</span>
                     <span>曲目标题</span>
+                    <span class="ost-th-right">时长</span>
                     <span class="ost-th-center">收藏</span>
                     <span class="ost-th-right">操作</span>
                 </div>
@@ -122,10 +123,6 @@
                     }
                     else
                     {
-                        <div class="ost-disc-bar">
-                            <span class="ost-disc-ic">◉</span>
-                            <span>Disc 1 · @CurrentAlbum.VerName</span>
-                        </div>
                         @for (var i = 0; i < CurrentAlbum.Tracks.Count; i++)
                         {
                             @RenderTrackRow(CurrentAlbum.Tracks[i], i + 1)
@@ -254,7 +251,8 @@
                 Author = b.Category,
                 Key = b.Key,
                 File = b.File,
-                Playable = true
+                Playable = true,
+                Duration = b.Duration
             }).ToList()
         });
         AllAlbums = list;
@@ -369,6 +367,8 @@
                     <div class="ost-tr-detail" @onclick:stopPropagation="true">@t.Detail</div>
                 }
             </div>
+
+            <div class="ost-tr-dur-col">@(string.IsNullOrEmpty(t.Duration) ? "--:--" : t.Duration)</div>
 
             <div class="ost-tr-fav-col">
                 @if (!string.IsNullOrEmpty(t.Key))
