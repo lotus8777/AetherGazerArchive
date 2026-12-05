@@ -1,54 +1,227 @@
 @page "/videos"
 @page "/videos.html"
+@rendermode InteractiveServer
 @inject ArchiveDataService Archive
 
 <PageTitle>影像馆 · 深空之眼档案馆</PageTitle>
 
-<div class="page-panels">
-    <section class="panel on" id="all">
-        <div class="vid-top-bar">
-            <div>
-                <h2>全部游戏影像</h2>
-                <p class="count">共 @Archive.Videos.Count 部官方视频（剧情过场 · 皮肤动态 · 角色抽卡 · 活动动画）</p>
-            </div>
-            <input type="search"
-                   class="vid-search"
-                   placeholder="搜索标题、角色或皮肤…"
-                   oninput="filterVideoCards(this.value)" />
-        </div>
-        <div class="vid-grid" data-paginate="18">
-            @foreach (var v in Archive.Videos)
-            {
-                @RenderVideoCard(v)
-            }
-        </div>
-    </section>
+<div class="sec-head">
+    <div class="sec-head-main">
+        <span class="sec-code">MEDIA ARCHIVE / VIDEOS</span>
+        <h2>官方影像馆</h2>
+    </div>
+    <span class="sec-note">TOTAL @Archive.Videos.Count RECORDS</span>
+</div>
 
-    @foreach (var cat in Categories)
+@{
+    var filtered = FilteredVideos;
+    var totalPages = Math.Max(1, (int)Math.Ceiling(filtered.Count / (double)PageSize));
+    var safePage = Math.Clamp(CurrentPage, 1, totalPages);
+    var pageItems = filtered.Skip((safePage - 1) * PageSize).Take(PageSize).ToList();
+    var activeFilters = GetActiveFilters();
+}
+
+<div class="mod-layout">
+    @if (IsFilterDrawerOpen)
     {
-        var list = Archive.Videos.Where(v => v.Category == cat.Id).ToList();
-        <section class="panel" id="@cat.Id">
-            <div class="vid-top-bar">
-                <div>
-                    <h2>@cat.Name</h2>
-                    <p class="count">共 @list.Count 部视频</p>
-                </div>
-                <input type="search"
-                       class="vid-search"
-                       placeholder="搜索@cat.Name…"
-                       oninput="filterVideoCards(this.value)" />
-            </div>
-            <div class="vid-grid" data-paginate="18">
-                @foreach (var v in list)
+        <div class="mod-drawer-backdrop" @onclick="() => IsFilterDrawerOpen = false"></div>
+    }
+
+    <aside class="mod-sidebar @(IsFilterDrawerOpen ? "open" : "")" aria-label="筛选影像档案">
+        <div class="mod-sb-head">
+            <div class="mod-sb-title">
+                <span class="sec-code">FILTER INDEX</span>
+                <strong>筛选影像</strong>
+                @if (ActiveFilterCount > 0)
                 {
-                    @RenderVideoCard(v)
+                    <span class="mod-sb-badge">@ActiveFilterCount</span>
                 }
             </div>
-        </section>
-    }
+            <div class="mod-sb-actions">
+                @if (HasAnyFilter)
+                {
+                    <button type="button" class="mod-clear-btn" @onclick="ResetFilters">清除</button>
+                }
+                <button type="button" class="mod-sb-close" @onclick="() => IsFilterDrawerOpen = false" aria-label="收起筛选">✕</button>
+            </div>
+        </div>
+
+        <div class="mod-filter-groups">
+            <div class="mod-filter-group">
+                <div class="mfg-label">影像分类</div>
+                <div class="ft-opts">
+                    @foreach (var c in Categories)
+                    {
+                        var val = c.Id;
+                        var cnt = Archive.Videos.Count(v => v.Category == val);
+                        <button type="button"
+                                class="ft-btn @(SelCategory == val ? "on" : "")"
+                                @onclick="@(() => ToggleFilter(nameof(SelCategory), val))">
+                            @c.Name <span class="vid-ft-cnt">@cnt</span>
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="mod-filter-group">
+                <div class="mfg-label">章节时期（按时间顺序）</div>
+                <div class="ft-opts">
+                    @foreach (var ch in AvailableChapters)
+                    {
+                        var val = ch.Key;
+                        <button type="button"
+                                class="ft-btn @(SelChapter == val ? "on" : "")"
+                                @onclick="@(() => ToggleFilter(nameof(SelChapter), val))">
+                            @ch.ShortLabel <span class="vid-ft-cnt">@ch.Count</span>
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="mod-filter-group">
+                <div class="mfg-label">阵营神系</div>
+                <div class="ft-opts">
+                    @foreach (var f in Factions)
+                    {
+                        var val = f;
+                        <button type="button"
+                                class="ft-btn @(SelFaction == val ? "on" : "")"
+                                @onclick="@(() => ToggleFilter(nameof(SelFaction), val))">
+                            <img class="ic" src="/@ArchiveDataService.GetFactionIcon(val)" alt="" />@val
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="mod-filter-group">
+                <div class="mfg-label">音频轨道</div>
+                <div class="ft-opts">
+                    <button type="button" class="ft-btn @(SelAudio == "yes" ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelAudio), "yes"))">含配音/音效</button>
+                    <button type="button" class="ft-btn @(SelAudio == "no" ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelAudio), "no"))">无声动态</button>
+                </div>
+            </div>
+
+            <div class="mod-filter-group">
+                <div class="mfg-label">排列顺序</div>
+                <div class="ft-opts">
+                    <button type="button" class="ft-btn @(SortMode == "chrono" ? "on" : "")" @onclick="@(() => SetSort("chrono"))">章节时间正序</button>
+                    <button type="button" class="ft-btn @(SortMode == "chrono_desc" ? "on" : "")" @onclick="@(() => SetSort("chrono_desc"))">时间倒序</button>
+                    <button type="button" class="ft-btn @(SortMode == "size" ? "on" : "")" @onclick="@(() => SetSort("size"))">体积优先</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mod-sb-foot">
+            <button type="button" class="btn-primary" style="width:100%;justify-content:center" @onclick="() => IsFilterDrawerOpen = false">
+                完成 · 查看 @filtered.Count 项
+            </button>
+        </div>
+    </aside>
+
+    <div class="mod-main">
+        <div class="list-toolbar">
+            <div class="lt-left">
+                <button type="button" class="mod-drawer-toggle" @onclick="() => IsFilterDrawerOpen = true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                    </svg>
+                    <span>筛选影像</span>
+                    @if (ActiveFilterCount > 0)
+                    {
+                        <span class="mod-sb-badge">@ActiveFilterCount</span>
+                    }
+                </button>
+                <input type="search" id="q" placeholder="搜索标题、章节、角色或皮肤…" value="@Query" @oninput="OnQueryInput" />
+            </div>
+            <span class="count">共 @filtered.Count / @Archive.Videos.Count 部影像</span>
+        </div>
+
+        @if (activeFilters.Count > 0)
+        {
+            <div class="active-filters">
+                @foreach (var af in activeFilters)
+                {
+                    <button type="button" class="af-chip" @onclick="af.Clear">
+                        <span>@af.Label</span>
+                        <span class="x">✕</span>
+                    </button>
+                }
+                <button type="button" class="af-reset" @onclick="ResetFilters">重置全部</button>
+            </div>
+        }
+
+        @if (pageItems.Count == 0)
+        {
+            <div class="ach-empty">没有符合筛选条件的影像记录。</div>
+        }
+        else
+        {
+            <div class="vid-grid">
+                @foreach (var entry in pageItems)
+                {
+                    var v = entry.Video;
+                    <article class="vid-card">
+                        <div class="vid-thumb"
+                             data-video-src="/@v.VideoUrl"
+                             data-video-title="@v.Title"
+                             onclick="openVideoEl(this)">
+                            @if (!string.IsNullOrEmpty(v.PosterUrl))
+                            {
+                                <img loading="lazy" src="/@v.PosterUrl" alt="@v.Title" />
+                            }
+                            else
+                            {
+                                <div class="vid-thumb-fallback">🎬</div>
+                            }
+                            <span class="vid-play-badge" aria-hidden="true">▶</span>
+                            <span class="vid-cat-pill">@v.CategoryName</span>
+                            <span class="vid-size-pill">@FormatMb(v.SizeBytes)</span>
+                        </div>
+                        <div class="vid-body">
+                            <div class="vid-title" title="@v.Title">@v.Title</div>
+                            <div class="vid-meta">
+                                <span class="vid-meta-left">
+                                    @if (!string.IsNullOrEmpty(entry.ChapterLabel))
+                                    {
+                                        <span class="vid-ch-pill">@entry.ChapterLabel</span>
+                                    }
+                                    @if (!string.IsNullOrEmpty(v.ModifierSlug))
+                                    {
+                                        <a href="/modifiers/@v.ModifierSlug">@v.ModifierName</a>
+                                    }
+                                    else if (string.IsNullOrEmpty(entry.ChapterLabel))
+                                    {
+                                        <span>@v.CategoryName</span>
+                                    }
+                                </span>
+                                <a href="/@v.VideoUrl" download class="vid-dl-link" onclick="event.stopPropagation()">MP4</a>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+
+            @if (totalPages > 1)
+            {
+                <div class="item-pager" style="margin-top:16px">
+                    <button type="button" disabled="@(safePage <= 1)" @onclick="@(() => CurrentPage = 1)">首页</button>
+                    <button type="button" disabled="@(safePage <= 1)" @onclick="@(() => CurrentPage--)">上一页</button>
+                    <span>第 @safePage / @totalPages 页</span>
+                    <button type="button" disabled="@(safePage >= totalPages)" @onclick="@(() => CurrentPage++)">下一页</button>
+                    <button type="button" disabled="@(safePage >= totalPages)" @onclick="@(() => CurrentPage = totalPages)">末页</button>
+                </div>
+            }
+        }
+    </div>
 </div>
 
 @code {
+    [SupplyParameterFromQuery(Name = "cat")] public string? CatParam { get; set; }
+    [SupplyParameterFromQuery(Name = "ch")] public string? ChParam { get; set; }
+    [SupplyParameterFromQuery(Name = "q")] public string? QParam { get; set; }
+
+    private const int PageSize = 24;
+
     private static readonly (string Id, string Name)[] Categories =
     [
         ("story", "剧情过场"),
@@ -57,47 +230,234 @@
         ("activity", "活动与卡池")
     ];
 
+    private static readonly string[] Factions = ["奥山", "尼罗", "真樱", "圣树", "众星", "天垣"];
+
+    private sealed record ChapterOption(string Key, string ShortLabel, int Order, int Count);
+    private sealed record IndexedVideo(
+        VideoItem Video,
+        int CatOrder,
+        int ChapterOrder,
+        long StageOrder,
+        string ChapterKey,
+        string ChapterLabel
+    );
+    private sealed record ActiveFilterChip(string Label, Action Clear);
+
+    private List<IndexedVideo> _indexed = [];
+    private Dictionary<string, string> _chapterTitles = [];
+
+    private string SelCategory { get; set; } = "";
+    private string SelChapter { get; set; } = "";
+    private string SelFaction { get; set; } = "";
+    private string SelAudio { get; set; } = "";
+    private string SortMode { get; set; } = "chrono";
+    private string Query { get; set; } = "";
+    private int CurrentPage { get; set; } = 1;
+    private bool IsFilterDrawerOpen { get; set; }
+
+    protected override void OnInitialized()
+    {
+        _chapterTitles = Archive.StoryChapters
+            .GroupBy(c => ParseMainChapterNum(c.ChapterNum))
+            .Where(g => g.Key >= 0)
+            .ToDictionary(g => g.Key.ToString(), g => g.First().Title.Split('·')[0].Split('-')[0].Split('(')[0].Trim());
+
+        _indexed = Archive.Videos.Select(BuildIndexed).ToList();
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (!string.IsNullOrWhiteSpace(CatParam))
+            SelCategory = CatParam.Trim();
+        if (!string.IsNullOrWhiteSpace(ChParam))
+            SelChapter = ChParam.Trim();
+        if (!string.IsNullOrWhiteSpace(QParam))
+            Query = QParam.Trim();
+    }
+
+    private static int ParseMainChapterNum(string chapterNum)
+    {
+        if (string.IsNullOrWhiteSpace(chapterNum)) return -1;
+        var head = chapterNum.Split('-')[0].Trim();
+        return int.TryParse(head, out var n) ? n : -1;
+    }
+
+    private IndexedVideo BuildIndexed(VideoItem v)
+    {
+        if (v.Category == "story")
+        {
+            var raw = v.Id.StartsWith("story/", StringComparison.OrdinalIgnoreCase) ? v.Id[6..] : v.Id;
+            var code = raw.StartsWith("story_", StringComparison.OrdinalIgnoreCase) ? raw[6..] : raw;
+
+            if (code.StartsWith("11100", StringComparison.Ordinal))
+                return new(v, 0, 1, ExtractDigits(code), "ch01", "第1章 智械危机");
+
+            if (code == "103000101")
+                return new(v, 0, 0, ExtractDigits(code), "ch00", "第0章 源世界");
+
+            if (code.StartsWith("210", StringComparison.Ordinal))
+                return new(v, 0, 100, ExtractDigits(code), "heart", "角色支线");
+
+            if (code.Length >= 6 && (code.StartsWith("101") || code.StartsWith("103") || code.StartsWith("104") || code.StartsWith("111")))
+            {
+                if (int.TryParse(code.AsSpan(3, 2), out var chNum))
+                {
+                    var title = _chapterTitles.TryGetValue(chNum.ToString(), out var t) ? $"第{chNum}章 {t}" : $"第{chNum}章";
+                    return new(v, 0, chNum, ExtractDigits(code), $"ch{chNum:D2}", title);
+                }
+            }
+
+            return new(v, 0, 110, ExtractDigits(code), "extra", "活动与外传");
+        }
+
+        if (v.Category == "activity")
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(v.Id, @"v(\d+)[_.](\d+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            if (m.Success && int.TryParse(m.Groups[1].Value, out var maj) && int.TryParse(m.Groups[2].Value, out var min))
+            {
+                return new(v, 1, 200 + maj * 10 + min, ExtractDigits(v.Id), $"v{maj}_{min}", $"v{maj}.{min} 版本");
+            }
+            return new(v, 1, 299, ExtractDigits(v.Id), "act_other", "活动动画");
+        }
+
+        if (v.Category == "draw")
+            return new(v, 2, 300, ExtractDigits(v.Id), "", "");
+
+        return new(v, 3, 400, ExtractDigits(v.Id), "", "");
+    }
+
+    private static long ExtractDigits(string s)
+    {
+        long acc = 0;
+        foreach (var ch in s)
+        {
+            if (char.IsAsciiDigit(ch))
+            {
+                if (acc > 999_999_999_999L) break;
+                acc = acc * 10 + (ch - '0');
+            }
+        }
+        return acc;
+    }
+
+    private IReadOnlyList<ChapterOption> AvailableChapters => _indexed
+        .Where(x => !string.IsNullOrEmpty(x.ChapterKey))
+        .GroupBy(x => x.ChapterKey)
+        .Select(g => new ChapterOption(g.Key, g.First().ChapterLabel, g.Min(x => x.ChapterOrder), g.Count()))
+        .OrderBy(c => c.Order)
+        .ThenBy(c => c.Key, StringComparer.Ordinal)
+        .ToList();
+
+    private bool HasAnyFilter =>
+        !string.IsNullOrEmpty(SelCategory) ||
+        !string.IsNullOrEmpty(SelChapter) ||
+        !string.IsNullOrEmpty(SelFaction) ||
+        !string.IsNullOrEmpty(SelAudio) ||
+        !string.IsNullOrWhiteSpace(Query);
+
+    private int ActiveFilterCount =>
+        (string.IsNullOrEmpty(SelCategory) ? 0 : 1) +
+        (string.IsNullOrEmpty(SelChapter) ? 0 : 1) +
+        (string.IsNullOrEmpty(SelFaction) ? 0 : 1) +
+        (string.IsNullOrEmpty(SelAudio) ? 0 : 1);
+
+    private List<IndexedVideo> FilteredVideos
+    {
+        get
+        {
+            IEnumerable<IndexedVideo> q = _indexed;
+            if (!string.IsNullOrEmpty(SelCategory))
+                q = q.Where(x => x.Video.Category == SelCategory);
+            if (!string.IsNullOrEmpty(SelChapter))
+                q = q.Where(x => x.ChapterKey == SelChapter);
+            if (!string.IsNullOrEmpty(SelFaction))
+                q = q.Where(x => string.Equals(x.Video.Faction, SelFaction, StringComparison.OrdinalIgnoreCase));
+            if (SelAudio == "yes")
+                q = q.Where(x => x.Video.HasAudio);
+            else if (SelAudio == "no")
+                q = q.Where(x => !x.Video.HasAudio);
+
+            if (!string.IsNullOrWhiteSpace(Query))
+            {
+                var s = Query.Trim();
+                q = q.Where(x =>
+                    x.Video.Title.Contains(s, StringComparison.OrdinalIgnoreCase) ||
+                    x.Video.ModifierName.Contains(s, StringComparison.OrdinalIgnoreCase) ||
+                    x.Video.SkinName.Contains(s, StringComparison.OrdinalIgnoreCase) ||
+                    x.Video.Faction.Contains(s, StringComparison.OrdinalIgnoreCase) ||
+                    x.Video.CategoryName.Contains(s, StringComparison.OrdinalIgnoreCase) ||
+                    x.ChapterLabel.Contains(s, StringComparison.OrdinalIgnoreCase));
+            }
+
+            q = SortMode switch
+            {
+                "chrono_desc" => q.OrderBy(x => x.CatOrder).ThenByDescending(x => x.ChapterOrder).ThenByDescending(x => x.StageOrder).ThenByDescending(x => x.Video.Id, StringComparer.Ordinal),
+                "size" => q.OrderByDescending(x => x.Video.SizeBytes),
+                _ => q.OrderBy(x => x.CatOrder).ThenBy(x => x.ChapterOrder).ThenBy(x => x.StageOrder).ThenBy(x => x.Video.Id, StringComparer.Ordinal)
+            };
+
+            return q.ToList();
+        }
+    }
+
+    private List<ActiveFilterChip> GetActiveFilters()
+    {
+        var list = new List<ActiveFilterChip>();
+        if (!string.IsNullOrEmpty(SelCategory))
+        {
+            var label = Categories.FirstOrDefault(c => c.Id == SelCategory).Name ?? SelCategory;
+            list.Add(new($"分类: {label}", () => { SelCategory = ""; CurrentPage = 1; }));
+        }
+        if (!string.IsNullOrEmpty(SelChapter))
+        {
+            var label = AvailableChapters.FirstOrDefault(c => c.Key == SelChapter)?.ShortLabel ?? SelChapter;
+            list.Add(new($"章节: {label}", () => { SelChapter = ""; CurrentPage = 1; }));
+        }
+        if (!string.IsNullOrEmpty(SelFaction))
+            list.Add(new($"神系: {SelFaction}", () => { SelFaction = ""; CurrentPage = 1; }));
+        if (!string.IsNullOrEmpty(SelAudio))
+            list.Add(new(SelAudio == "yes" ? "含配音/音效" : "无声动态", () => { SelAudio = ""; CurrentPage = 1; }));
+        if (!string.IsNullOrWhiteSpace(Query))
+            list.Add(new($"搜索: {Query.Trim()}", () => { Query = ""; CurrentPage = 1; }));
+        return list;
+    }
+
+    private void ToggleFilter(string prop, string val)
+    {
+        switch (prop)
+        {
+            case nameof(SelCategory): SelCategory = SelCategory == val ? "" : val; break;
+            case nameof(SelChapter): SelChapter = SelChapter == val ? "" : val; break;
+            case nameof(SelFaction): SelFaction = SelFaction == val ? "" : val; break;
+            case nameof(SelAudio): SelAudio = SelAudio == val ? "" : val; break;
+        }
+        CurrentPage = 1;
+    }
+
+    private void SetSort(string mode)
+    {
+        SortMode = mode;
+        CurrentPage = 1;
+    }
+
+    private void ResetFilters()
+    {
+        SelCategory = "";
+        SelChapter = "";
+        SelFaction = "";
+        SelAudio = "";
+        Query = "";
+        CurrentPage = 1;
+    }
+
+    private void OnQueryInput(ChangeEventArgs e)
+    {
+        Query = e.Value?.ToString() ?? "";
+        CurrentPage = 1;
+    }
+
     private static string FormatMb(long bytes) =>
         bytes >= 1024 * 1024
             ? $"{bytes / (1024.0 * 1024.0):F1} MB"
             : $"{Math.Max(1, bytes / 1024)} KB";
-
-    private static RenderFragment RenderVideoCard(VideoItem v) => __builder =>
-    {
-        var searchText = $"{v.Title} {v.ModifierName} {v.SkinName} {v.Faction} {v.CategoryName}".ToLowerInvariant();
-        <article class="vid-card" data-search="@searchText">
-            <div class="vid-thumb"
-                 data-video-src="/@v.VideoUrl"
-                 data-video-title="@v.Title"
-                 onclick="openVideoEl(this)">
-                @if (!string.IsNullOrEmpty(v.PosterUrl))
-                {
-                    <img loading="lazy" src="/@v.PosterUrl" alt="@v.Title" />
-                }
-                else
-                {
-                    <div class="vid-thumb-fallback">🎬</div>
-                }
-                <span class="vid-play-badge" aria-hidden="true">▶</span>
-                <span class="vid-cat-pill">@v.CategoryName</span>
-                <span class="vid-size-pill">@FormatMb(v.SizeBytes)</span>
-            </div>
-            <div class="vid-body">
-                <div class="vid-title" title="@v.Title">@v.Title</div>
-                <div class="vid-meta">
-                    <span>
-                        @if (!string.IsNullOrEmpty(v.ModifierSlug))
-                        {
-                            <a href="/modifiers/@v.ModifierSlug">@v.ModifierName</a>
-                        }
-                        else
-                        {
-                            <span>@v.CategoryName</span>
-                        }
-                    </span>
-                    <a href="/@v.VideoUrl" download class="vid-dl-link" onclick="event.stopPropagation()">MP4</a>
-                </div>
-            </div>
-        </article>
-    };
 }
