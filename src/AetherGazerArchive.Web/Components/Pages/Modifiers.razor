@@ -4,138 +4,324 @@
 
 <PageTitle>修正者图鉴 · 深空之眼档案馆</PageTitle>
 
-<h2>修正者图鉴</h2>
-
-<table class="filter-table" id="mod-filter-table">
-    <tr>
-        <td class="ft-label">查看全部</td>
-        <td class="ft-opts">
-            <button type="button" class="ft-btn @(HasAnyFilter ? "" : "on")" @onclick="ResetFilters">查看全部</button>
-        </td>
-    </tr>
-    <tr>
-        <td class="ft-label">稀有度</td>
-        <td class="ft-opts">
-            @foreach (var r in Rarities)
-            {
-                <button type="button" class="ft-btn @(SelRarity == r ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelRarity), r))">@r</button>
-            }
-        </td>
-    </tr>
-    <tr>
-        <td class="ft-label">获取方式</td>
-        <td class="ft-opts">
-            @foreach (var o in Obtains)
-            {
-                <button type="button" class="ft-btn @(SelObtain == o.Val ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelObtain), o.Val))">@o.Label</button>
-            }
-        </td>
-    </tr>
-    <tr>
-        <td class="ft-label">阵营神系</td>
-        <td class="ft-opts">
-            @foreach (var f in Factions)
-            {
-                <button type="button" class="ft-btn @(SelFaction == f ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelFaction), f))">
-                    <img class="ic" src="/@ArchiveDataService.GetFactionIcon(f)" alt="" />@f
-                </button>
-            }
-        </td>
-    </tr>
-    <tr>
-        <td class="ft-label">作战类型</td>
-        <td class="ft-opts">
-            @foreach (var c in CombatTypes)
-            {
-                <button type="button" class="ft-btn @(SelCombat == c ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelCombat), c))">@c</button>
-            }
-        </td>
-    </tr>
-    <tr>
-        <td class="ft-label">机制类型</td>
-        <td class="ft-opts">
-            @foreach (var mech in Mechanisms)
-            {
-                <button type="button" class="ft-btn @(SelMech == mech ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelMech), mech))">@mech</button>
-            }
-        </td>
-    </tr>
-    <tr>
-        <td class="ft-label">元素属性</td>
-        <td class="ft-opts">
-            @foreach (var el in Elements)
-            {
-                var eIcon = ArchiveDataService.GetElementIcon(el);
-                <button type="button" class="ft-btn @(SelElement == el ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelElement), el))">
-                    @if (!string.IsNullOrEmpty(eIcon))
-                    {
-                        <img class="ic" src="/@eIcon" alt="" />
-                    }
-                    @el
-                </button>
-            }
-        </td>
-    </tr>
-    <tr>
-        <td class="ft-label">所属组织</td>
-        <td class="ft-opts">
-            @foreach (var org in Orgs)
-            {
-                <button type="button" class="ft-btn @(SelOrg == org ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelOrg), org))">@org</button>
-            }
-        </td>
-    </tr>
-</table>
+<div class="sec-head">
+    <div class="sec-head-main">
+        <span class="sec-code">ENTITY RECORD / MODIFIER</span>
+        <h2>修正者图鉴</h2>
+    </div>
+    <span class="sec-note">TOTAL @Archive.Modifiers.Count RECORDS</span>
+</div>
 
 @{
+    var indexBySlug = Archive.Modifiers
+        .Select((m, idx) => (m.Slug, Idx: idx + 1))
+        .ToDictionary(x => x.Slug, x => x.Idx, StringComparer.OrdinalIgnoreCase);
+
     var filtered = FilteredModifiers;
     var totalPages = Math.Max(1, (int)Math.Ceiling(filtered.Count / (double)PageSize));
     var safePage = Math.Clamp(CurrentPage, 1, totalPages);
     var pageItems = filtered.Skip((safePage - 1) * PageSize).Take(PageSize).ToList();
+    var activeFilters = GetActiveFilters();
 }
 
-<div class="list-toolbar">
-    <input type="search" id="q" placeholder="搜索修正者名称、属性、神系、组织…" value="@Query" @oninput="OnQueryInput" />
-    <p class="count" id="count" style="margin:0">共 @filtered.Count 名修正者@(totalPages > 1 ? $" · 第 {safePage}/{totalPages} 页" : "")</p>
-</div>
-
-<div class="char-grid" id="modifier-grid">
-    @foreach (var m in pageItems)
+<div class="mod-layout">
+    @if (IsFilterDrawerOpen)
     {
-        var fColor = ArchiveDataService.GetFactionColor(m.Faction);
-        var fIcon = ArchiveDataService.GetFactionIcon(m.Faction);
-        var eIcon = ArchiveDataService.GetElementIcon(m.Element);
-        <a class="char-card r-@m.Rarity" href="/modifiers/@m.Slug" style="--fc:@fColor" title="@m.Name">
-            <img loading="lazy" src="/@m.Portrait" alt="@m.Name" />
-            <span class="cc-rarity">@m.Rarity</span>
-            <span class="cc-icons">
-                <img src="/@fIcon" alt="@m.Faction" title="@m.Faction" />
-                @if (!string.IsNullOrEmpty(eIcon))
-                {
-                    <img src="/@eIcon" alt="@m.Element" title="@m.Element" />
-                }
-            </span>
-            <span class="cc-foot">
-                <div class="cc-name">@m.Name</div>
-                <div class="cc-sub">@m.Faction · @m.Element@(string.IsNullOrEmpty(m.CombatType) ? "" : " · " + m.CombatType)</div>
-            </span>
-        </a>
+        <div class="mod-drawer-backdrop" @onclick="() => IsFilterDrawerOpen = false"></div>
     }
-</div>
 
-@if (totalPages > 1)
-{
-    <div class="pager-bar" aria-label="分页导航">
-        <button type="button" class="pg-btn" disabled="@(safePage <= 1)" @onclick="() => CurrentPage = safePage - 1">‹ 上一页</button>
-        @for (var p = 1; p <= totalPages; p++)
+    <aside class="mod-sidebar @(IsFilterDrawerOpen ? "open" : "")" aria-label="筛选修正者档案">
+        <div class="mod-sb-head">
+            <div class="mod-sb-title">
+                <span class="sec-code">FILTER INDEX</span>
+                <strong>筛选档案</strong>
+                @if (ActiveFilterCount > 0)
+                {
+                    <span class="mod-sb-badge">@ActiveFilterCount</span>
+                }
+            </div>
+            <div class="mod-sb-actions">
+                @if (HasAnyFilter)
+                {
+                    <button type="button" class="mod-clear-btn" @onclick="ResetFilters">清除</button>
+                }
+                <button type="button" class="mod-sb-close" @onclick="() => IsFilterDrawerOpen = false" aria-label="收起筛选">✕</button>
+            </div>
+        </div>
+
+        <div class="mod-filter-groups">
+            <div class="mod-filter-group">
+                <div class="mfg-label">稀有度</div>
+                <div class="ft-opts">
+                    @foreach (var r in Rarities)
+                    {
+                        var val = r;
+                        <button type="button" class="ft-btn @(SelRarity == val ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelRarity), val))">@val</button>
+                    }
+                </div>
+            </div>
+
+            <div class="mod-filter-group">
+                <div class="mfg-label">阵营神系</div>
+                <div class="ft-opts">
+                    @foreach (var f in Factions)
+                    {
+                        var val = f;
+                        <button type="button" class="ft-btn @(SelFaction == val ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelFaction), val))">
+                            <img class="ic" src="/@ArchiveDataService.GetFactionIcon(val)" alt="" />@val
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="mod-filter-group">
+                <div class="mfg-label">元素属性</div>
+                <div class="ft-opts">
+                    @foreach (var el in Elements)
+                    {
+                        var val = el;
+                        var eIcon = ArchiveDataService.GetElementIcon(val);
+                        <button type="button" class="ft-btn @(SelElement == val ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelElement), val))">
+                            @if (!string.IsNullOrEmpty(eIcon))
+                            {
+                                <img class="ic" src="/@eIcon" alt="" />
+                            }
+                            @val
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="mod-filter-group">
+                <div class="mfg-label">作战类型</div>
+                <div class="ft-opts">
+                    @foreach (var c in CombatTypes)
+                    {
+                        var val = c;
+                        <button type="button" class="ft-btn @(SelCombat == val ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelCombat), val))">@val</button>
+                    }
+                </div>
+            </div>
+
+            <div class="mod-filter-group">
+                <div class="mfg-label">机制类型</div>
+                <div class="ft-opts">
+                    @foreach (var mech in Mechanisms)
+                    {
+                        var val = mech;
+                        <button type="button" class="ft-btn @(SelMech == val ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelMech), val))">@val</button>
+                    }
+                </div>
+            </div>
+
+            <div class="mod-filter-group">
+                <div class="mfg-label">获取方式</div>
+                <div class="ft-opts">
+                    @foreach (var o in Obtains)
+                    {
+                        var val = o.Val;
+                        var lbl = o.Label;
+                        <button type="button" class="ft-btn @(SelObtain == val ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelObtain), val))">@lbl</button>
+                    }
+                </div>
+            </div>
+
+            <div class="mod-filter-group">
+                <div class="mfg-label">所属组织</div>
+                <div class="ft-opts">
+                    @foreach (var org in Orgs)
+                    {
+                        var val = org;
+                        <button type="button" class="ft-btn @(SelOrg == val ? "on" : "")" @onclick="@(() => ToggleFilter(nameof(SelOrg), val))">@val</button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="mod-sb-foot">
+            <button type="button" class="btn-primary" style="width:100%;justify-content:center" @onclick="() => IsFilterDrawerOpen = false">
+                完成 · 查看 @filtered.Count 项
+            </button>
+        </div>
+    </aside>
+
+    <div class="mod-main">
+        <div class="list-toolbar">
+            <div class="lt-left">
+                <button type="button" class="mod-drawer-toggle" @onclick="() => IsFilterDrawerOpen = true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                    </svg>
+                    <span>筛选档案</span>
+                    @if (ActiveFilterCount > 0)
+                    {
+                        <span class="mod-sb-badge">@ActiveFilterCount</span>
+                    }
+                </button>
+                <input type="search" id="q" placeholder="检索修正者名称、神系、元素、机制、组织…" value="@Query" @oninput="OnQueryInput" />
+            </div>
+
+            <div class="view-switch" role="group" aria-label="浏览模式">
+                <button type="button" class="vs-btn @(ViewMode == "wall" ? "on" : "")" @onclick="@(() => ViewMode = "wall")">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" />
+                    </svg>
+                    <span>图鉴墙</span>
+                </button>
+                <button type="button" class="vs-btn @(ViewMode == "table" ? "on" : "")" @onclick="@(() => ViewMode = "table")">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" />
+                        <line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" />
+                    </svg>
+                    <span>目录表</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="mod-active-bar">
+            <span class="count" id="count">
+                检索结果 <b>@filtered.Count</b> / @Archive.Modifiers.Count 名修正者@(totalPages > 1 ? $" · 第 {safePage}/{totalPages} 页" : "")
+            </span>
+
+            @if (HasAnyFilter)
+            {
+                <div class="mod-active-chips">
+                    @foreach (var af in activeFilters)
+                    {
+                        var key = af.Key;
+                        <button type="button" class="active-filter-tag" @onclick="@(() => ClearSingleFilter(key))" title="移除此筛选">
+                            <span class="aft-k">@af.Label:</span>
+                            <span class="aft-v">@af.Value</span>
+                            <span class="aft-x">×</span>
+                        </button>
+                    }
+                    <button type="button" class="mod-clear-all" @onclick="ResetFilters">一键清除</button>
+                </div>
+            }
+        </div>
+
+        @if (filtered.Count == 0)
         {
-            var pg = p;
-            <button type="button" class="pg-btn @(pg == safePage ? "on" : "")" @onclick="() => CurrentPage = pg">@pg</button>
+            <div class="mod-empty">
+                <div class="sec-code">NO MATCHING RECORD</div>
+                <p>当前筛选条件下暂无匹配的修正者档案。</p>
+                <button type="button" class="btn-ghost" @onclick="ResetFilters">重置全部筛选条件</button>
+            </div>
         }
-        <button type="button" class="pg-btn" disabled="@(safePage >= totalPages)" @onclick="() => CurrentPage = safePage + 1">下一页 ›</button>
-        <span class="pg-info">第 @safePage / @totalPages 页 · 共 @filtered.Count 项</span>
+        else if (ViewMode == "wall")
+        {
+            <div class="char-grid" id="modifier-grid">
+                @foreach (var m in pageItems)
+                {
+                    var fColor = ArchiveDataService.GetFactionColor(m.Faction);
+                    var fIcon = ArchiveDataService.GetFactionIcon(m.Faction);
+                    var eIcon = ArchiveDataService.GetElementIcon(m.Element);
+                    var recNo = indexBySlug.TryGetValue(m.Slug, out var n) ? n : 0;
+                    <a class="char-card r-@m.Rarity" href="/modifiers/@m.Slug" style="--fc:@fColor" title="@m.Name">
+                        <span class="cc-ribbon" aria-hidden="true"></span>
+                        <img loading="lazy" src="/@m.Portrait" alt="@m.Name" />
+                        <span class="cc-rarity">@m.Rarity</span>
+                        <span class="cc-idx">#@recNo.ToString("D2")</span>
+                        <span class="cc-icons">
+                            <img src="/@fIcon" alt="@m.Faction" title="@m.Faction" />
+                            @if (!string.IsNullOrEmpty(eIcon))
+                            {
+                                <img src="/@eIcon" alt="@m.Element" title="@m.Element" />
+                            }
+                        </span>
+                        <span class="cc-foot">
+                            <div class="cc-name">@m.Name</div>
+                            <div class="cc-sub">@m.Faction · @m.Element</div>
+                            <div class="cc-tags">
+                                @if (!string.IsNullOrEmpty(m.CombatType))
+                                {
+                                    <span>@m.CombatType</span>
+                                }
+                                @if (!string.IsNullOrEmpty(m.Mechanism) && m.Mechanism != "无")
+                                {
+                                    <span>@m.Mechanism</span>
+                                }
+                                @if (!string.IsNullOrEmpty(m.Obtain))
+                                {
+                                    <span>@FormatObtainShort(m.Obtain)</span>
+                                }
+                            </div>
+                        </span>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="mod-table-wrap">
+                <table class="mod-table">
+                    <thead>
+                        <tr>
+                            <th>编号</th>
+                            <th>修正者</th>
+                            <th>稀有度</th>
+                            <th>神系</th>
+                            <th>元素</th>
+                            <th>作战 / 机制</th>
+                            <th>所属组织</th>
+                            <th>获取</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var m in pageItems)
+                        {
+                            var fIcon = ArchiveDataService.GetFactionIcon(m.Faction);
+                            var eIcon = ArchiveDataService.GetElementIcon(m.Element);
+                            var org = GetOrg(m);
+                            var recNo = indexBySlug.TryGetValue(m.Slug, out var n) ? n : 0;
+                            <tr>
+                                <td class="mt-mono">#@recNo.ToString("D2")</td>
+                                <td>
+                                    <a class="mt-entity" href="/modifiers/@m.Slug">
+                                        <img loading="lazy" src="/@m.Portrait" alt="@m.Name" />
+                                        <span>@m.Name</span>
+                                    </a>
+                                </td>
+                                <td><span class="badge @m.Rarity">@m.Rarity</span></td>
+                                <td>
+                                    <span class="mt-icon-cell">
+                                        <img src="/@fIcon" alt="" />@m.Faction
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="mt-icon-cell">
+                                        @if (!string.IsNullOrEmpty(eIcon))
+                                        {
+                                            <img src="/@eIcon" alt="" />
+                                        }
+                                        @m.Element
+                                    </span>
+                                </td>
+                                <td>@m.CombatType@(string.IsNullOrEmpty(m.Mechanism) ? "" : " · " + m.Mechanism)</td>
+                                <td>@org</td>
+                                <td class="mt-mono">@FormatObtainShort(m.Obtain)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        @if (totalPages > 1)
+        {
+            <div class="pager-bar" aria-label="分页导航">
+                <button type="button" class="pg-btn" disabled="@(safePage <= 1)" @onclick="() => CurrentPage = safePage - 1">‹ 上一页</button>
+                @for (var p = 1; p <= totalPages; p++)
+                {
+                    var pg = p;
+                    <button type="button" class="pg-btn @(pg == safePage ? "on" : "")" @onclick="() => CurrentPage = pg">@pg</button>
+                }
+                <button type="button" class="pg-btn" disabled="@(safePage >= totalPages)" @onclick="() => CurrentPage = safePage + 1">下一页 ›</button>
+                <span class="pg-info">第 @safePage / @totalPages 页 · 共 @filtered.Count 项</span>
+            </div>
+        }
     </div>
-}
+</div>
 
 @code {
     private const int PageSize = 24;
@@ -152,6 +338,8 @@
     private string? SelOrg { get; set; }
     private string Query { get; set; } = "";
     private int CurrentPage { get; set; } = 1;
+    private string ViewMode { get; set; } = "wall";
+    private bool IsFilterDrawerOpen { get; set; }
 
     private static readonly string[] Rarities = ["S", "A", "B"];
     private static readonly (string Val, string Label)[] Obtains = [("常驻卡池", "常驻"), ("限定卡池", "限定"), ("联动卡池", "联动")];
@@ -184,6 +372,22 @@
         CurrentPage = 1;
     }
 
+    private void ClearSingleFilter(string key)
+    {
+        switch (key)
+        {
+            case nameof(SelRarity): SelRarity = null; break;
+            case nameof(SelObtain): SelObtain = null; break;
+            case nameof(SelFaction): SelFaction = null; break;
+            case nameof(SelCombat): SelCombat = null; break;
+            case nameof(SelMech): SelMech = null; break;
+            case nameof(SelElement): SelElement = null; break;
+            case nameof(SelOrg): SelOrg = null; break;
+            case nameof(Query): Query = ""; break;
+        }
+        CurrentPage = 1;
+    }
+
     private void OnQueryInput(ChangeEventArgs e)
     {
         Query = e.Value?.ToString() ?? "";
@@ -195,6 +399,30 @@
         SelCombat is not null || SelMech is not null || SelElement is not null ||
         SelOrg is not null || !string.IsNullOrWhiteSpace(Query);
 
+    private int ActiveFilterCount =>
+        (SelRarity is not null ? 1 : 0) +
+        (SelObtain is not null ? 1 : 0) +
+        (SelFaction is not null ? 1 : 0) +
+        (SelCombat is not null ? 1 : 0) +
+        (SelMech is not null ? 1 : 0) +
+        (SelElement is not null ? 1 : 0) +
+        (SelOrg is not null ? 1 : 0) +
+        (!string.IsNullOrWhiteSpace(Query) ? 1 : 0);
+
+    private List<(string Key, string Label, string Value)> GetActiveFilters()
+    {
+        var list = new List<(string, string, string)>();
+        if (SelRarity is not null) list.Add((nameof(SelRarity), "稀有度", SelRarity));
+        if (SelFaction is not null) list.Add((nameof(SelFaction), "神系", SelFaction));
+        if (SelElement is not null) list.Add((nameof(SelElement), "元素", SelElement));
+        if (SelCombat is not null) list.Add((nameof(SelCombat), "作战", SelCombat));
+        if (SelMech is not null) list.Add((nameof(SelMech), "机制", SelMech));
+        if (SelObtain is not null) list.Add((nameof(SelObtain), "获取", FormatObtainShort(SelObtain)));
+        if (SelOrg is not null) list.Add((nameof(SelOrg), "组织", SelOrg));
+        if (!string.IsNullOrWhiteSpace(Query)) list.Add((nameof(Query), "关键词", Query.Trim()));
+        return list;
+    }
+
     private void ResetFilters()
     {
         SelRarity = SelObtain = SelFaction = SelCombat = SelMech = SelElement = SelOrg = null;
@@ -202,8 +430,19 @@
         CurrentPage = 1;
     }
 
+    private static string GetOrg(ModifierInfo m) =>
+        m.Archive.FirstOrDefault(a => a.Label == "组织")?.Value ?? "无";
+
+    private static string FormatObtainShort(string obtain) => obtain switch
+    {
+        "常驻卡池" => "常驻",
+        "限定卡池" => "限定",
+        "联动卡池" => "联动",
+        _ => obtain
+    };
+
     private List<string> Orgs => Archive.Modifiers
-        .Select(m => m.Archive.FirstOrDefault(a => a.Label == "组织")?.Value ?? "无")
+        .Select(GetOrg)
         .Distinct()
         .OrderByDescending(o => o == "深空之眼")
         .ThenBy(o => o)
@@ -222,7 +461,7 @@
                 if (SelCombat is not null && m.CombatType != SelCombat) return false;
                 if (SelMech is not null && m.Mechanism != SelMech) return false;
                 if (SelElement is not null && m.Element != SelElement) return false;
-                var org = m.Archive.FirstOrDefault(a => a.Label == "组织")?.Value ?? "无";
+                var org = GetOrg(m);
                 if (SelOrg is not null && org != SelOrg) return false;
                 if (!string.IsNullOrEmpty(q))
                 {

@@ -4,55 +4,82 @@
 <PageTitle>世界观 · 深空之眼档案馆</PageTitle>
 
 <div class="page-panels">
-        <section class="panel on" id="factions">
-            <h2>六大神系</h2>
-            <div class="grid">
-                @foreach (var f in Archive.World.Factions)
-                {
-                    <div class="card">
-                        <div class="fbar" style="background:@f.Color"></div>
-                        <a><img class="icb" src="/@f.Icon" alt="@f.Name" />@f.Name</a>
-                        <div class="meta">@f.Description</div>
-                        @if (!string.IsNullOrEmpty(f.SourceUrl))
-                        {
-                            <div class="src">来源：<a href="@f.SourceUrl" target="_blank" rel="nofollow">@f.SourceName</a></div>
-                        }
-                    </div>
-                }
+    <section class="panel on" id="factions">
+        <div class="sec-head">
+            <div class="sec-head-main">
+                <span class="sec-code">WORLD / 01</span>
+                <h2>六大神系</h2>
             </div>
-        </section>
+            <span class="sec-note">@Archive.World.Factions.Count FACTIONS</span>
+        </div>
+        <div class="grid">
+            @foreach (var f in Archive.World.Factions)
+            {
+                <div class="card">
+                    <div class="fbar" style="background:@f.Color"></div>
+                    <a><img class="icb" src="/@f.Icon" alt="@f.Name" />@f.Name</a>
+                    <div class="meta">@f.Description</div>
+                    @if (!string.IsNullOrEmpty(f.SourceUrl))
+                    {
+                        <div class="src">来源：<a href="@f.SourceUrl" target="_blank" rel="nofollow">@f.SourceName</a></div>
+                    }
+                </div>
+            }
+        </div>
+    </section>
 
-        <section class="panel" id="glossary">
-            <h2>设定名词</h2>
-            <table data-paginate="20">
-                @foreach (var g in Archive.World.Glossary)
-                {
-                    <tr><td>@g.Term</td><td>@g.Definition</td></tr>
-                }
-            </table>
-        </section>
-
-        <section class="panel" id="timeline">
-            <h2>世界线</h2>
-            <table>
-                @foreach (var t in Archive.World.Timeline)
-                {
-                    <tr><td>@t.Era</td><td>@t.Event</td></tr>
-                }
-            </table>
-        </section>
-
-        <section class="panel" id="archives">
-            <h2>官方档案文献（v5.3.6 客户端解包）</h2>
-            <p class="count">共 @Archive.LoreArchives.Count 份文献记录</p>
-            <div data-paginate="20" style="display:flex;flex-direction:column;gap:10px">
-                @foreach (var item in Archive.LoreArchives)
-                {
-                    <details style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px">
-                        <summary style="cursor:pointer;font-weight:700;color:var(--cyan);font-size:14.5px">@item.Name <span style="color:var(--muted);font-weight:400;font-size:12px">#@item.Id</span></summary>
-                        <div style="margin-top:10px;line-height:1.85;color:var(--text-body);white-space:pre-line;font-size:13.5px">@item.Content</div>
-                    </details>
-                }
+    <section class="panel" id="glossary">
+        <div class="sec-head">
+            <div class="sec-head-main">
+                <span class="sec-code">WORLD / 02</span>
+                <h2>设定名词</h2>
             </div>
-        </section>
+            <span class="sec-note">@Archive.World.Glossary.Count TERMS</span>
+        </div>
+        <table data-paginate="20">
+            @foreach (var g in Archive.World.Glossary)
+            {
+                <tr><td>@g.Term</td><td>@g.Definition</td></tr>
+            }
+        </table>
+    </section>
+
+    <section class="panel" id="timeline">
+        <div class="sec-head">
+            <div class="sec-head-main">
+                <span class="sec-code">WORLD / 03</span>
+                <h2>世界线</h2>
+            </div>
+            <span class="sec-note">@Archive.World.Timeline.Count EVENTS</span>
+        </div>
+        <table>
+            @foreach (var t in Archive.World.Timeline)
+            {
+                <tr><td>@t.Era</td><td>@t.Event</td></tr>
+            }
+        </table>
+    </section>
+
+    <section class="panel" id="archives">
+        <div class="sec-head">
+            <div class="sec-head-main">
+                <span class="sec-code">WORLD / 04</span>
+                <h2>官方档案文献（v5.3.6 客户端解包）</h2>
+            </div>
+            <span class="sec-note">@Archive.LoreArchives.Count DOCUMENTS</span>
+        </div>
+        <p class="count">共 @Archive.LoreArchives.Count 份文献记录</p>
+        <div data-paginate="20" class="lore-list">
+            @foreach (var item in Archive.LoreArchives)
+            {
+                <details class="lore-folder">
+                    <summary>
+                        <span class="lore-id">DOC #@item.Id.ToString("D3")</span>
+                        <span class="lore-name">@item.Name</span>
+                    </summary>
+                    <div class="lore-body">@item.Content</div>
+                </details>
+            }
+        </div>
+    </section>
 </div>

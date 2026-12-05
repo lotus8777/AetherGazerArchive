@@ -7,31 +7,22 @@
     var isAuthed = user?.Identity?.IsAuthenticated == true;
     var authName = user?.FindFirstValue(ClaimTypes.Name) ?? "管理员";
     var authAvatar = user?.FindFirstValue("avatar") ?? "";
+    var cgTotal = Archive.CgCategories.Sum(c => c.Items.Count);
+    var wpTotal = Archive.WallpaperCategories.Sum(w => w.Items.Count);
 }
 
 <header class="topbar">
     <div class="topbar-inner">
-        <a href="/" class="brand">
+        <a href="/home" class="brand">
             <img class="brand-icon" src="/favicon.png?v=12003" alt="深空之眼档案馆" />
             <span class="brand-text">
                 <b>深空之眼档案馆</b>
                 <small>AETHER GAZER ARCHIVE</small>
             </span>
         </a>
-        <nav class="mainnav">
-            <NavLink href="" Match="NavLinkMatch.All" ActiveClass="on">展示页</NavLink>
-            <NavLink href="home" ActiveClass="on">概览</NavLink>
-            <NavLink href="modifiers" ActiveClass="on">修正者</NavLink>
 
-            <div class="nav-dd">
-                <NavLink href="world" ActiveClass="on">世界观<span class="nav-caret">▾</span></NavLink>
-                <div class="nav-dd-menu">
-                    <a href="/world#factions" onclick="return navTabClick('/world','factions',this)"><span>六大神系</span><span class="n">@Archive.World.Factions.Count</span></a>
-                    <a href="/world#glossary" onclick="return navTabClick('/world','glossary',this)"><span>设定名词</span><span class="n">@Archive.World.Glossary.Count</span></a>
-                    <a href="/world#timeline" onclick="return navTabClick('/world','timeline',this)"><span>世界线</span><span class="n">@Archive.World.Timeline.Count</span></a>
-                    <a href="/world#archives" onclick="return navTabClick('/world','archives',this)"><span>档案文献</span><span class="n">@Archive.LoreArchives.Count</span></a>
-                </div>
-            </div>
+        <nav class="mainnav" aria-label="主导航">
+            <NavLink href="modifiers" ActiveClass="on">修正者</NavLink>
 
             <div class="nav-dd">
                 <NavLink href="story" ActiveClass="on">剧情<span class="nav-caret">▾</span></NavLink>
@@ -44,141 +35,69 @@
             </div>
 
             <div class="nav-dd">
-                <NavLink href="skins" ActiveClass="on">皮肤<span class="nav-caret">▾</span></NavLink>
+                <NavLink href="world" ActiveClass="on">世界观<span class="nav-caret">▾</span></NavLink>
                 <div class="nav-dd-menu">
-                    <a href="/skins#all" onclick="return navTabClick('/skins','all',this)"><span>全部皮肤</span><span class="n">@Archive.Skins.Count</span></a>
-                    @foreach (var f in Factions)
-                    {
-                        var cnt = Archive.Skins.Count(s => s.Faction == f);
-                        <a href="/skins#@f" onclick="return navTabClick('/skins','@f',this)">
-                            <span><img class="ic" src="/@ArchiveDataService.GetFactionIcon(f)" alt="" />@f</span>
-                            <span class="n">@cnt</span>
-                        </a>
-                    }
+                    <a href="/world#factions" onclick="return navTabClick('/world','factions',this)"><span>六大神系</span><span class="n">@Archive.World.Factions.Count</span></a>
+                    <a href="/world#glossary" onclick="return navTabClick('/world','glossary',this)"><span>设定名词</span><span class="n">@Archive.World.Glossary.Count</span></a>
+                    <a href="/world#timeline" onclick="return navTabClick('/world','timeline',this)"><span>世界线</span><span class="n">@Archive.World.Timeline.Count</span></a>
+                    <a href="/world#archives" onclick="return navTabClick('/world','archives',this)"><span>档案文献</span><span class="n">@Archive.LoreArchives.Count</span></a>
                 </div>
             </div>
 
             <div class="nav-dd">
-                <NavLink href="sigils" ActiveClass="on">刻印<span class="nav-caret">▾</span></NavLink>
+                <NavLink href="cg" ActiveClass="on">媒体库<span class="nav-caret">▾</span></NavLink>
                 <div class="nav-dd-menu">
-                    <a href="/sigils#all" onclick="return navTabClick('/sigils','all',this)"><span>全部刻印</span><span class="n">@Archive.Sigils.Count</span></a>
-                    @foreach (var cat in SigilCategories)
-                    {
-                        var cnt = Archive.Sigils.Count(s => s.Category == cat);
-                        <a href="/sigils#@cat" onclick="return navTabClick('/sigils','@cat',this)"><span>@cat</span><span class="n">@cnt</span></a>
-                    }
+                    <a href="/cg"><span>CG 画廊</span><span class="n">@cgTotal</span></a>
+                    <a href="/wallpapers"><span>壁纸库</span><span class="n">@wpTotal</span></a>
+                    <a href="/skins"><span>皮肤画廊</span><span class="n">@Archive.Skins.Count</span></a>
+                    <a href="/videos"><span>游戏影像</span><span class="n">@Archive.Videos.Count</span></a>
+                    <a href="/music"><span>原声音乐</span><span class="n">@Archive.BgmTracks.Count</span></a>
                 </div>
             </div>
 
             <div class="nav-dd">
-                <NavLink href="functors" ActiveClass="on">权钥<span class="nav-caret">▾</span></NavLink>
+                <button type="button" class="nav-dd-trigger" aria-haspopup="true">档案分类<span class="nav-caret">▾</span></button>
                 <div class="nav-dd-menu">
-                    <a href="/functors#all" onclick="return navTabClick('/functors','all',this)"><span>全部权钥</span><span class="n">@Archive.Functors.Count</span></a>
-                    @foreach (var f in Factions)
-                    {
-                        var cnt = Archive.Functors.Count(x => x.Faction == f);
-                        <a href="/functors#@f" onclick="return navTabClick('/functors','@f',this)">
-                            <span><img class="ic" src="/@ArchiveDataService.GetFactionIcon(f)" alt="" />@f</span>
-                            <span class="n">@cnt</span>
-                        </a>
-                    }
+                    <a href="/home"><span>档案馆首页</span><span class="n">INDEX</span></a>
+                    <a href="/"><span>纪念展示页</span><span class="n">INTRO</span></a>
+                    <a href="/functors"><span>权钥图鉴</span><span class="n">@Archive.Functors.Count</span></a>
+                    <a href="/keyfroms"><span>钥从图鉴</span><span class="n">@Archive.Functors.Count</span></a>
+                    <a href="/sigils"><span>刻印图鉴</span><span class="n">@Archive.Sigils.Count</span></a>
+                    <a href="/guestbook"><span>纪念留言墙</span><span class="n">WALL</span></a>
                 </div>
             </div>
-
-            <div class="nav-dd">
-                <NavLink href="keyfroms" ActiveClass="on">钥从<span class="nav-caret">▾</span></NavLink>
-                <div class="nav-dd-menu">
-                    <a href="/keyfroms#all" onclick="return navTabClick('/keyfroms','all',this)"><span>全部钥从</span><span class="n">@Archive.Functors.Count</span></a>
-                    @foreach (var f in Factions)
-                    {
-                        var cnt = Archive.Functors.Count(x => x.Faction == f);
-                        <a href="/keyfroms#@f" onclick="return navTabClick('/keyfroms','@f',this)">
-                            <span><img class="ic" src="/@ArchiveDataService.GetFactionIcon(f)" alt="" />@f</span>
-                            <span class="n">@cnt</span>
-                        </a>
-                    }
-                </div>
-            </div>
-
-            <div class="nav-dd">
-                <NavLink href="wallpapers" ActiveClass="on">壁纸<span class="nav-caret">▾</span></NavLink>
-                <div class="nav-dd-menu">
-                    @foreach (var cat in Archive.WallpaperCategories)
-                    {
-                        var label = cat.Id switch
-                        {
-                            "official" => "官方壁纸",
-                            "art" => "角色立绘",
-                            "hd-skins" => "涂装精选",
-                            _ => cat.Name
-                        };
-                        <a href="/wallpapers#@cat.Id" onclick="return navTabClick('/wallpapers','@cat.Id',this)"><span>@label</span><span class="n">@cat.Items.Count</span></a>
-                    }
-                </div>
-            </div>
-
-            <div class="nav-dd">
-                <NavLink href="cg" ActiveClass="on">CG<span class="nav-caret">▾</span></NavLink>
-                <div class="nav-dd-menu">
-                    @foreach (var cat in Archive.CgCategories)
-                    {
-                        <a href="/cg#@cat.Id" onclick="return navTabClick('/cg','@cat.Id',this)"><span>@cat.Name</span><span class="n">@cat.Items.Count</span></a>
-                    }
-                </div>
-            </div>
-
-            <div class="nav-dd">
-                <NavLink href="videos" ActiveClass="on">影像<span class="nav-caret">▾</span></NavLink>
-                <div class="nav-dd-menu">
-                    <a href="/videos#all" onclick="return navTabClick('/videos','all',this)"><span>全部影像</span><span class="n">@Archive.Videos.Count</span></a>
-                    <a href="/videos#story" onclick="return navTabClick('/videos','story',this)"><span>剧情过场</span><span class="n">@Archive.Videos.Count(v => v.Category == "story")</span></a>
-                    <a href="/videos#dlc" onclick="return navTabClick('/videos','dlc',this)"><span>皮肤动态</span><span class="n">@Archive.Videos.Count(v => v.Category == "dlc")</span></a>
-                    <a href="/videos#draw" onclick="return navTabClick('/videos','draw',this)"><span>角色抽卡</span><span class="n">@Archive.Videos.Count(v => v.Category == "draw")</span></a>
-                    <a href="/videos#activity" onclick="return navTabClick('/videos','activity',this)"><span>活动与卡池</span><span class="n">@Archive.Videos.Count(v => v.Category == "activity")</span></a>
-                </div>
-            </div>
-
-            <NavLink href="music" ActiveClass="on">原声</NavLink>
-            <NavLink href="guestbook" ActiveClass="on">留言</NavLink>
         </nav>
+
         <div class="head-actions">
-            <div class="theme-switch" id="theme-switch" data-permanent role="group" aria-label="主题切换">
-                <button type="button" data-theme-opt="auto" onclick="setThemeMode('auto')" title="自动（跟随系统）" aria-label="自动（跟随系统）"><b>A</b></button>
-                <button type="button" data-theme-opt="dark" onclick="setThemeMode('dark')" title="深色模式" aria-label="深色模式">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                </button>
-                <button type="button" data-theme-opt="light" onclick="setThemeMode('light')" title="浅色模式" aria-label="浅色模式">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-                </button>
-            </div>
-            <button type="button" id="bgm-master-btn" class="gsearch-btn icon-btn" data-permanent onclick="toggleBgm()" title="开关背景音乐">
-                <span>🎵 <b id="bgm-state">关</b></span>
-            </button>
-            <audio id="bgm-audio" data-permanent preload="none"></audio>
-            <button type="button" class="gsearch-btn" onclick="openGlobalSearch()" title="全站搜索">
-                <span>🔍 搜索</span>
+            <button type="button" class="gsearch-bar" onclick="openGlobalSearch()" title="全站档案检索 (Ctrl+K)" aria-label="检索档案">
+                <svg class="gs-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M21 21l-4.35-4.35" />
+                </svg>
+                <span class="gs-text">检索档案 / 输入角色、章节、物品</span>
+                <span class="gs-short">检索档案</span>
                 <kbd>Ctrl+K</kbd>
             </button>
-            <div class="social-links" data-permanent aria-label="社交与项目链接">
-                <a href="https://t.me/kirbyofpopstar" target="_blank" rel="noopener noreferrer"
-                   class="gsearch-btn gh-btn" title="Telegram" aria-label="Telegram">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/>
-                    </svg>
-                </a>
-                <a href="https://x.com/capybalago" target="_blank" rel="noopener noreferrer"
-                   class="gsearch-btn gh-btn" title="X" aria-label="X">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                    </svg>
-                </a>
-                <a href="https://github.com/lotus8777/AetherGazerArchive" target="_blank" rel="noopener noreferrer"
-                   class="gsearch-btn gh-btn" title="GitHub 仓库" aria-label="GitHub 仓库">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
-                    </svg>
-                </a>
+
+            <div class="theme-switch" id="theme-switch" data-permanent role="group" aria-label="档案室主题切换">
+                <button type="button" data-theme-opt="dark" onclick="setThemeMode('dark')" title="夜间档案库（深色主题）" aria-label="夜间档案库">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+                    <span>夜间档案库</span>
+                </button>
+                <button type="button" data-theme-opt="light" onclick="setThemeMode('light')" title="纸质卷宗（浅色主题）" aria-label="纸质卷宗">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg>
+                    <span>纸质卷宗</span>
+                </button>
+                <button type="button" data-theme-opt="auto" onclick="setThemeMode('auto')" title="自动（跟随系统）" aria-label="自动">
+                    <span>自动</span>
+                </button>
             </div>
+
+            <button type="button" id="bgm-master-btn" class="gsearch-btn icon-btn" data-permanent onclick="toggleBgm()" title="开关背景音乐">
+                <span>♪ <b id="bgm-state">关</b></span>
+            </button>
+            <audio id="bgm-audio" data-permanent preload="none"></audio>
+
             <div id="nav-auth-slot" data-permanent>
                 @if (isAuthed)
                 {
@@ -192,8 +111,47 @@
                 }
                 else
                 {
-                    <a href="/auth" class="nav-auth-btn">登录 / 注册</a>
+                    <a href="/auth" class="nav-auth-btn">登录</a>
                 }
+            </div>
+
+            <button type="button" class="mnav-toggle" id="mnav-toggle" onclick="toggleMobileNav()" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="展开档案目录">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+                <span>目录</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mnav-drawer" aria-hidden="true">
+        <div class="mnav-grid">
+            <div class="mnav-group">
+                <div class="mnav-label">一级馆藏</div>
+                <a href="/home" onclick="closeMobileNav()">档案馆首页</a>
+                <a href="/modifiers" onclick="closeMobileNav()">修正者图鉴</a>
+                <a href="/story" onclick="closeMobileNav()">主线与活动剧情</a>
+                <a href="/world" onclick="closeMobileNav()">世界观与文献</a>
+            </div>
+            <div class="mnav-group">
+                <div class="mnav-label">媒体与装备</div>
+                <a href="/cg" onclick="closeMobileNav()">CG 画廊</a>
+                <a href="/wallpapers" onclick="closeMobileNav()">壁纸库</a>
+                <a href="/skins" onclick="closeMobileNav()">皮肤画廊</a>
+                <a href="/videos" onclick="closeMobileNav()">游戏影像</a>
+                <a href="/music" onclick="closeMobileNav()">原声音乐馆</a>
+                <a href="/functors" onclick="closeMobileNav()">权钥图鉴</a>
+                <a href="/keyfroms" onclick="closeMobileNav()">钥从图鉴</a>
+                <a href="/sigils" onclick="closeMobileNav()">刻印图鉴</a>
+                <a href="/guestbook" onclick="closeMobileNav()">纪念留言墙</a>
+                <a href="/" onclick="closeMobileNav()">纪念展示页</a>
+            </div>
+        </div>
+        <div class="mnav-tools">
+            <div class="mnav-theme" role="group" aria-label="移动端主题切换">
+                <button type="button" data-theme-opt="dark" onclick="setThemeMode('dark')">夜间档案库</button>
+                <button type="button" data-theme-opt="light" onclick="setThemeMode('light')">纸质卷宗</button>
+                <button type="button" data-theme-opt="auto" onclick="setThemeMode('auto')">自动</button>
             </div>
         </div>
     </div>
@@ -203,9 +161,43 @@
     @Body
 </main>
 
-<footer>非官方同人资料站 · 《深空之眼》版权归勇仕网络所有 · 数据来源：深空之眼 BWIKI · Powered by .NET 10 Blazor</footer>
-
-@code {
-    private static readonly string[] Factions = ["真樱", "天垣", "众星", "圣树", "尼罗", "奥山"];
-    private static readonly string[] SigilCategories = ["机制值类", "属性类", "特殊", "未标注"];
-}
+<footer class="site-footer">
+    <div class="ft-col">
+        <div class="ft-kicker">ARCHIVE COLOPHON · v5.3.6</div>
+        <div class="ft-desc">
+            深空之眼纪念档案馆（非官方同人资料站）· 《深空之眼》版权归勇仕网络所有 · 数据来源：深空之眼 BWIKI 与客户端解包 · Powered by .NET 10 Blazor
+        </div>
+        <div class="ft-nav">
+            <a href="/home">档案馆首页</a>
+            <span>/</span>
+            <a href="/">纪念展示页</a>
+            <span>/</span>
+            <a href="/guestbook">留言墙</a>
+            <span>/</span>
+            <a href="/world#archives">官方文献</a>
+        </div>
+    </div>
+    <div class="ft-links" aria-label="外部联系与开源仓库">
+        <span class="ft-kicker">EXTERNAL LINKS · 联系与开源</span>
+        <div class="ft-social">
+            <a href="https://t.me/kirbyofpopstar" target="_blank" rel="noopener noreferrer" class="ft-link-btn" title="Telegram" aria-label="Telegram">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z" />
+                </svg>
+                <span>Telegram</span>
+            </a>
+            <a href="https://x.com/capybalago" target="_blank" rel="noopener noreferrer" class="ft-link-btn" title="X" aria-label="X">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+                <span>X</span>
+            </a>
+            <a href="https://github.com/lotus8777/AetherGazerArchive" target="_blank" rel="noopener noreferrer" class="ft-link-btn" title="GitHub 仓库" aria-label="GitHub 仓库">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                </svg>
+                <span>GitHub</span>
+            </a>
+        </div>
+    </div>
+</footer>

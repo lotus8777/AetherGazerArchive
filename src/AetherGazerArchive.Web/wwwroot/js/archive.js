@@ -5,8 +5,8 @@
     if (!currentBgUrl) return;
     var isLight = document.documentElement.dataset.theme === 'light';
     var veil = isLight
-      ? 'linear-gradient(rgba(235,241,249,.88),rgba(241,245,251,.94))'
-      : 'linear-gradient(rgba(7,11,22,.85),rgba(7,11,22,.93))';
+      ? 'linear-gradient(rgba(242,239,231,.91),rgba(242,239,231,.96))'
+      : 'linear-gradient(rgba(11,15,23,.89),rgba(11,15,23,.96))';
     document.body.style.backgroundImage = veil + ',url(' + currentBgUrl + ')';
   }
 
@@ -30,7 +30,7 @@
     var root = document.documentElement;
     if (root.dataset.themeMode !== mode) root.dataset.themeMode = mode;
     if (root.dataset.theme !== eff) root.dataset.theme = eff;
-    document.querySelectorAll('#theme-switch button[data-theme-opt]').forEach(function (btn) {
+    document.querySelectorAll('#theme-switch button[data-theme-opt], .mnav-theme button[data-theme-opt]').forEach(function (btn) {
       btn.classList.toggle('on', btn.getAttribute('data-theme-opt') === mode);
     });
     applyBodyBg();
@@ -55,6 +55,26 @@
       }).observe(document.body, { attributes: true, attributeFilter: ['style'] });
     }
   }
+
+  window.toggleMobileNav = function () {
+    var drawer = document.getElementById('mobile-nav-drawer');
+    var btn = document.getElementById('mnav-toggle');
+    if (!drawer) return;
+    var open = !drawer.classList.contains('open');
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+
+  window.closeMobileNav = function () {
+    var drawer = document.getElementById('mobile-nav-drawer');
+    var btn = document.getElementById('mnav-toggle');
+    if (drawer) {
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  };
 
   window.setThemeMode = function (mode) {
     if (mode !== 'auto' && mode !== 'dark' && mode !== 'light') mode = 'auto';
@@ -221,7 +241,7 @@
     clearTimeout(searchTimer);
     var box = document.getElementById('gsearch-results');
     if (!val || !val.trim()) {
-      box.innerHTML = '<div class="gsearch-empty">输入修正者、皮肤、权钥、刻印或设定关键词…</div>';
+      box.innerHTML = '<div class="gsearch-empty">检索档案 / 输入角色、章节、皮肤、权钥、刻印或设定关键词…</div>';
       return;
     }
     searchTimer = setTimeout(function () {
@@ -251,6 +271,7 @@
     } else if (e.key === 'Escape') {
       closeGlobalSearch();
       closeLightbox();
+      closeMobileNav();
       if (window.closePvModal) window.closePvModal();
     }
   });
@@ -922,6 +943,7 @@
   };
 
   function onEnhancedLoad() {
+    closeMobileNav();
     syncThemeUi();
     syncMusicDeck();
     updateShowcaseCounters();

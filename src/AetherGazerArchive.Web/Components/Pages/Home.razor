@@ -4,9 +4,31 @@
 
 <PageTitle>深空之眼档案馆</PageTitle>
 
+@{
+    var cgCount = Archive.CgCategories.Sum(c => c.Items.Count);
+    var wpCount = Archive.WallpaperCategories.Sum(w => w.Items.Count);
+    var totalMediaCount = cgCount + wpCount + Archive.Skins.Count + Archive.BgmTracks.Count + Archive.Videos.Count;
+    var voiceCount = Archive.Modifiers.Sum(m => m.AudioFiles.Count);
+    var stageCount = Archive.StoryChapters.Sum(c => c.Stages.Count);
+    var dialogueCount = Archive.StoryChapters.Sum(c => c.Dialogues.Count);
+}
+
+<div class="archive-status-bar" role="region" aria-label="档案馆藏状态">
+    <div class="asb-left">
+        <span class="asb-dot" aria-hidden="true"></span>
+        <span class="asb-mono">ARCHIVE STATUS · v5.3.6 · @Archive.Modifiers.Count 名修正者 · @Archive.StoryChapters.Count 章主线 · @totalMediaCount 件音画馆藏 · 最后整理于 2026.12.05</span>
+    </div>
+    <span class="asb-seal">COMPANION ERA · 封存留档</span>
+</div>
+
 <section class="home-hero">
+    @if (!string.IsNullOrEmpty(HeroBg))
+    {
+        <img class="hh-bg" src="/@HeroBg" alt="" aria-hidden="true" />
+    }
+    <div class="hh-veil" aria-hidden="true"></div>
     <div class="hh-copy">
-        <div class="hh-kicker">AETHER GAZER MEMORIAL ARCHIVE</div>
+        <div class="hh-kicker">ARCHIVE / 00 · AETHER GAZER MEMORIAL ARCHIVE</div>
         <h1 class="hh-title">致所有在盖亚世界<br />同行过的管理员</h1>
         <p class="hh-desc">
             本站为《深空之眼》非官方同人纪念档案馆，完整保存修正者设定、权钥与钥从背景、心链档案、主线剧情、美术立绘、CG 与游戏原声。
@@ -15,77 +37,302 @@
         <div class="hh-actions">
             <a href="/modifiers" class="btn-primary">浏览修正者图鉴 →</a>
             <a href="/story" class="btn-ghost">阅读主线剧情</a>
-            <a href="/guestbook" class="btn-ghost">留言墙 · @GuestbookCount</a>
+            <a href="/guestbook" class="btn-link-subtle">纪念留言墙 · @GuestbookCount 条记录</a>
         </div>
     </div>
-    <div class="hh-cast">
-        @foreach (var m in Featured)
+    <div class="hh-cast" aria-label="馆藏精选修正者">
+        @for (var i = 0; i < Featured.Count; i++)
         {
-            <a href="/modifiers/@m.Slug" title="@m.Name">
+            var m = Featured[i];
+            var fc = ArchiveDataService.GetFactionColor(m.Faction);
+            <a href="/modifiers/@m.Slug" class="hh-plate" style="--fc:@fc" title="@m.Name">
+                <span class="hh-plate-num">@((i + 1).ToString("D2"))</span>
                 <img src="/@m.Portrait" alt="@m.Name" />
-                <span>@m.Name</span>
+                <div class="hh-plate-meta">
+                    <span class="hh-plate-name">@m.Name</span>
+                    <span class="hh-plate-sub">@m.Faction · @m.Element</span>
+                </div>
             </a>
         }
     </div>
 </section>
 
-<div class="stat-grid">
-    <a href="/modifiers" class="stat-tile" style="--c:var(--gold)">
-        <div class="stat-num">@Archive.Modifiers.Count</div>
-        <div class="stat-label">修正者档案</div>
-        <div class="stat-sub">含心链全文与 @Archive.Modifiers.Sum(m => m.AudioFiles.Count) 条中文语音</div>
+<section class="guide-strip" aria-label="档案引导入口">
+    <div class="guide-card guide-daily">
+        <div class="guide-hd">
+            <span class="sec-code">INDEX 01</span>
+            <span class="guide-tag">今日推荐档案</span>
+        </div>
+        @if (DailyPick is not null)
+        {
+            <a href="/modifiers/@DailyPick.Slug" class="guide-daily-body">
+                <img class="guide-thumb" src="/@DailyPick.Portrait" alt="@DailyPick.Name" />
+                <div class="guide-daily-info">
+                    <div class="guide-title">@DailyPick.Name</div>
+                    <div class="guide-meta">@DailyPick.Rarity · @DailyPick.Faction · @DailyPick.Element</div>
+                    <p class="guide-excerpt">@GetExcerpt(DailyPick)</p>
+                    <span class="guide-cta">调阅档案 →</span>
+                </div>
+            </a>
+        }
+    </div>
+
+    <div class="guide-card">
+        <div class="guide-hd">
+            <span class="sec-code">INDEX 02</span>
+            <span class="guide-tag">最近整理</span>
+        </div>
+        <ul class="guide-list">
+            <li>
+                <a href="/wallpapers">
+                    <span class="gl-date">2026.12</span>
+                    <span class="gl-txt">新增 @wpCount 张壁纸库（含官方 KV 补全）</span>
+                </a>
+            </li>
+            <li>
+                <a href="/videos">
+                    <span class="gl-date">2026.12</span>
+                    <span class="gl-txt">归档 @Archive.Videos.Count 部剧情过场与皮肤动态影像</span>
+                </a>
+            </li>
+            <li>
+                <a href="/story">
+                    <span class="gl-date">2026.11</span>
+                    <span class="gl-txt">整理 @Archive.StoryChapters.Count 章主线剧情与 @Archive.StorySubtitles.Count 部字幕</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="guide-card">
+        <div class="guide-hd">
+            <span class="sec-code">INDEX 03</span>
+            <span class="guide-tag">从这里开始回顾</span>
+        </div>
+        <ul class="guide-list guide-steps">
+            <li>
+                <a href="/world">
+                    <span class="gl-step">01</span>
+                    <span class="gl-txt">了解六大神系、设定名词与盖亚世界线</span>
+                </a>
+            </li>
+            <li>
+                <a href="/story">
+                    <span class="gl-step">02</span>
+                    <span class="gl-txt">从序章开始阅读主线剧情与关键节点</span>
+                </a>
+            </li>
+            <li>
+                <a href="/music">
+                    <span class="gl-step">03</span>
+                    <span class="gl-txt">打开原声唱片机，重温版本旋律</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<div class="sec-head">
+    <div class="sec-head-main">
+        <span class="sec-code">ARCHIVE / 01</span>
+        <h2>馆藏目录</h2>
+    </div>
+    <span class="sec-note">6 COLLECTIONS · CLASSIFIED INDEX</span>
+</div>
+
+<div class="col-grid">
+    <a href="/modifiers" class="col-card cat-entity" style="--c:var(--gold)">
+        <div class="col-top">
+            <span class="col-id">COLLECTION 01</span>
+            <span class="col-cat">ENTITY / 人物</span>
+        </div>
+        <div class="col-body">
+            @if (!string.IsNullOrEmpty(EntityThumb))
+            {
+                <img class="col-thumb" src="/@EntityThumb" alt="" />
+            }
+            <div class="col-info">
+                <div class="col-num">@Archive.Modifiers.Count</div>
+                <div class="col-title">修正者档案</div>
+            </div>
+        </div>
+        <div class="col-sub">含心链全文、立绘、技能与 @voiceCount 条中文语音</div>
     </a>
-    <a href="/story" class="stat-tile" style="--c:var(--cyan)">
-        <div class="stat-num">@Archive.StoryChapters.Count</div>
-        <div class="stat-label">主线剧情章节</div>
-        <div class="stat-sub">@Archive.StoryChapters.Sum(c => c.Stages.Count) 个关卡 · @Archive.StoryChapters.Sum(c => c.Dialogues.Count) 条对白</div>
+
+    <a href="/story" class="col-card cat-story" style="--c:var(--cyan)">
+        <div class="col-top">
+            <span class="col-id">COLLECTION 02</span>
+            <span class="col-cat">STORY / 剧情</span>
+        </div>
+        <div class="col-body">
+            @if (!string.IsNullOrEmpty(StoryThumb))
+            {
+                <img class="col-thumb wide" src="/@StoryThumb" alt="" />
+            }
+            <div class="col-info">
+                <div class="col-num">@Archive.StoryChapters.Count</div>
+                <div class="col-title">主线剧情卷宗</div>
+            </div>
+        </div>
+        <div class="col-sub">@stageCount 个关卡 · @dialogueCount 条对白记录</div>
     </a>
-    <a href="/skins" class="stat-tile" style="--c:var(--pink)">
-        <div class="stat-num">@Archive.Skins.Count</div>
-        <div class="stat-label">皮肤与涂装</div>
-        <div class="stat-sub">六大神系换装与活动限定涂装</div>
+
+    <a href="/world#archives" class="col-card cat-codex" style="--c:var(--gold)">
+        <div class="col-top">
+            <span class="col-id">COLLECTION 03</span>
+            <span class="col-cat">CODEX / 设定</span>
+        </div>
+        <div class="col-body">
+            @if (!string.IsNullOrEmpty(LoreThumb))
+            {
+                <img class="col-thumb icon" src="/@LoreThumb" alt="" />
+            }
+            <div class="col-info">
+                <div class="col-num">@Archive.LoreArchives.Count</div>
+                <div class="col-title">官方档案文献</div>
+            </div>
+        </div>
+        <div class="col-sub">@Archive.World.Factions.Count 大神系 · @Archive.World.Glossary.Count 条设定名词</div>
     </a>
-    <a href="/cg" class="stat-tile" style="--c:var(--purple)">
-        <div class="stat-num">@(Archive.CgCategories.Sum(c => c.Items.Count) + Archive.WallpaperCategories.Sum(w => w.Items.Count))</div>
-        <div class="stat-label">CG 与壁纸</div>
-        <div class="stat-sub">@Archive.CgCategories.Sum(c => c.Items.Count) 张剧情 CG · @Archive.WallpaperCategories.Sum(w => w.Items.Count) 张壁纸</div>
+
+    <a href="/functors" class="col-card cat-codex" style="--c:var(--teal)">
+        <div class="col-top">
+            <span class="col-id">COLLECTION 04</span>
+            <span class="col-cat">ARSENAL / 装备</span>
+        </div>
+        <div class="col-body">
+            @if (!string.IsNullOrEmpty(FunctorThumb))
+            {
+                <img class="col-thumb icon" src="/@FunctorThumb" alt="" />
+            }
+            <div class="col-info">
+                <div class="col-num">@Archive.Functors.Count <small>/ @Archive.Sigils.Count</small></div>
+                <div class="col-title">权钥 · 钥从 · 刻印</div>
+            </div>
+        </div>
+        <div class="col-sub">@Archive.Functors.Count 件权钥（含 3D 模型）· @Archive.Sigils.Count 套刻印</div>
     </a>
-    <a href="/functors" class="stat-tile" style="--c:var(--teal)">
-        <div class="stat-num">@Archive.Functors.Count / @Archive.Sigils.Count</div>
-        <div class="stat-label">权钥 · 钥从 · 刻印</div>
-        <div class="stat-sub">@Archive.Functors.Count 件权钥与专属钥从 · @Archive.Sigils.Count 套刻印</div>
+
+    <a href="/cg" class="col-card cat-media" style="--c:var(--cyan)">
+        <div class="col-top">
+            <span class="col-id">COLLECTION 05</span>
+            <span class="col-cat">VISUAL / 美术</span>
+        </div>
+        <div class="col-body">
+            @if (!string.IsNullOrEmpty(VisualThumb))
+            {
+                <img class="col-thumb wide" src="/@VisualThumb" alt="" />
+            }
+            <div class="col-info">
+                <div class="col-num">@(cgCount + wpCount + Archive.Skins.Count)</div>
+                <div class="col-title">CG · 壁纸 · 皮肤</div>
+            </div>
+        </div>
+        <div class="col-sub">@cgCount 张 CG · @wpCount 张壁纸 · @Archive.Skins.Count 套皮肤涂装</div>
     </a>
-    <a href="/world#archives" class="stat-tile" style="--c:var(--sky)">
-        <div class="stat-num">@Archive.LoreArchives.Count</div>
-        <div class="stat-label">官方档案文献</div>
-        <div class="stat-sub">@Archive.World.Glossary.Count 条设定名词 · @Archive.BgmTracks.Count 首原声</div>
+
+    <a href="/music" class="col-card cat-media" style="--c:var(--gold)">
+        <div class="col-top">
+            <span class="col-id">COLLECTION 06</span>
+            <span class="col-cat">AUDIO &amp; VIDEO / 音画</span>
+        </div>
+        <div class="col-body">
+            @if (!string.IsNullOrEmpty(MusicThumb))
+            {
+                <img class="col-thumb" src="/@MusicThumb" alt="" />
+            }
+            <div class="col-info">
+                <div class="col-num">@Archive.BgmTracks.Count <small>/ @Archive.Videos.Count</small></div>
+                <div class="col-title">原声音乐与影像</div>
+            </div>
+        </div>
+        <div class="col-sub">@Archive.MusicAlbums.Count 张专辑 · @Archive.Videos.Count 部游戏影像</div>
     </a>
 </div>
 
 <div class="two-col">
     <div>
-        <h2>深空之眼组织介绍</h2>
+        <div class="sec-head">
+            <div class="sec-head-main">
+                <span class="sec-code">ARCHIVE / 02</span>
+                <h2>盖亚世界势力与组织架构</h2>
+            </div>
+        </div>
+
         <div class="info-panel">
-            <p>
-                <b>深空之眼</b>是由原初修正者<b>奥丁</b>创立、<b>休</b>统筹实务管理的修正者核心组织，也是各原质区对抗「视骸」侵蚀的主力防线。
-                奥丁主导设立了同名跨产业公司作为外围掩护，同时依托<b>弥弥尔系统</b>为小队提供「零时空间」等关键作战支援。
-            </p>
+            <div class="org-diagram-wrap">
+                <div class="org-diagram-cap">RELATIONSHIP MATRIX · 原质区与防线协作网络</div>
+                <svg class="org-diagram" viewBox="0 0 640 264" role="img" aria-label="深空之眼与各原质区势力关系图">
+                    <line class="od-link" x1="320" y1="74" x2="320" y2="128" />
+                    <line class="od-link" x1="210" y1="154" x2="108" y2="104" />
+                    <line class="od-link" x1="430" y1="154" x2="532" y2="104" />
+                    <line class="od-link" x1="226" y1="184" x2="130" y2="220" />
+                    <line class="od-link-dashed" x1="414" y1="184" x2="510" y2="220" />
+
+                    <text class="od-rel" x="328" y="106">算力支援</text>
+                    <text class="od-rel" x="150" y="114">协力</text>
+                    <text class="od-rel" x="466" y="114">联络</text>
+                    <text class="od-rel" x="164" y="214">同盟</text>
+                    <text class="od-rel" x="454" y="214">协力 / 制衡</text>
+
+                    <g transform="translate(216,14)">
+                        <rect class="od-node od-node-accent" width="208" height="58" rx="4" />
+                        <text class="od-sub" x="104" y="21" text-anchor="middle">TACTICAL TERMINAL</text>
+                        <text class="od-label" x="104" y="42" text-anchor="middle">弥弥尔系统（零时空间）</text>
+                    </g>
+
+                    <g transform="translate(190,128)">
+                        <rect class="od-node od-node-hub" width="260" height="62" rx="4" />
+                        <text class="od-sub" x="130" y="21" text-anchor="middle">CENTRAL COMMAND · 第九部门</text>
+                        <text class="od-label" x="130" y="44" text-anchor="middle">深空之眼（奥丁 / 休 / 管理员）</text>
+                    </g>
+
+                    <g transform="translate(16,66)">
+                        <rect class="od-node" width="166" height="54" rx="4" />
+                        <text class="od-sub" x="83" y="20" text-anchor="middle">虚恒原质区</text>
+                        <text class="od-label" x="83" y="40" text-anchor="middle">四方院 · 天禄贸易</text>
+                    </g>
+
+                    <g transform="translate(458,66)">
+                        <rect class="od-node" width="166" height="54" rx="4" />
+                        <text class="od-sub" x="83" y="20" text-anchor="middle">欧莫菲斯</text>
+                        <text class="od-label" x="83" y="40" text-anchor="middle">铃兰骑士团 · 缪斯协会</text>
+                    </g>
+
+                    <g transform="translate(28,198)">
+                        <rect class="od-node" width="176" height="54" rx="4" />
+                        <text class="od-sub" x="88" y="20" text-anchor="middle">夏什瓦特</text>
+                        <text class="od-label" x="88" y="40" text-anchor="middle">弥楼衍</text>
+                    </g>
+
+                    <g transform="translate(436,198)">
+                        <rect class="od-node" width="188" height="54" rx="4" />
+                        <text class="od-sub" x="94" y="20" text-anchor="middle">外围 / 独立势力</text>
+                        <text class="od-label" x="94" y="40" text-anchor="middle">科尔盖 · 灯塔 · 迷铁之家</text>
+                    </g>
+                </svg>
+            </div>
+
             <div class="mini-grid" style="grid-template-columns:1fr">
                 <div class="mini-card" style="--c:var(--gold)">
+                    <div class="mc-code">ORG-01</div>
                     <h4>第九部门（总指挥部）</h4>
-                    <p>位于深空之眼大楼顶层的机密作战中枢，下设<b>领导层、特别作战科、综合科、情报科</b>与<b>隐科组</b>，由管理员与休协同调度各小队应对骸震危机。</p>
+                    <p>位于深空之眼大楼顶层的机密作战中枢，下设领导层、特别作战科、综合科、情报科与隐科组，由管理员与休协同调度各小队应对骸震危机。</p>
                 </div>
                 <div class="mini-card" style="--c:var(--cyan)">
+                    <div class="mc-code">SYS-02</div>
                     <h4>弥弥尔系统（Mimir）</h4>
                     <p>由智能终端「弥弥尔」承载的战术支援体系，负责算力协调、吸收移转之花与触发零时空间，是管理员指挥战斗的核心伙伴。</p>
                 </div>
                 <div class="mini-card" style="--c:var(--teal)">
-                    <h4>原质区协力势力</h4>
-                    <p>与虚恒<b>四方院 / 天禄贸易</b>、欧莫菲斯<b>铃兰骑士团 / 缪斯协会</b>、夏什瓦特<b>弥楼衍</b>及<b>科尔盖</b>等机构保持合作或制衡。</p>
+                    <div class="mc-code">ALLY-03</div>
+                    <h4>原质区协力与制衡势力</h4>
+                    <p>奥丁以同名跨产业公司作为外围掩护，并与虚恒四方院 / 天禄贸易、欧莫菲斯铃兰骑士团 / 缪斯协会、夏什瓦特弥楼衍及科尔盖保持协作或制衡。</p>
                 </div>
             </div>
+
             <div class="chip-row">
-                <span class="lbl">按组织查看成员：</span>
+                <span class="lbl">按组织调阅成员：</span>
                 @foreach (var org in FeaturedOrgs)
                 {
                     <a href="/modifiers?org=@Uri.EscapeDataString(org)" class="chip">@org</a>
@@ -93,16 +340,39 @@
             </div>
         </div>
     </div>
+
     <div>
-        <h2>《深空之眼》大事记</h2>
-        <div class="timeline">
+        <div class="sec-head">
+            <div class="sec-head-main">
+                <span class="sec-code">TIMELINE / 2022–2026</span>
+                <h2>《深空之眼》大事记</h2>
+            </div>
+        </div>
+
+        <div class="timeline-v2">
+            @{
+                string? lastYear = null;
+            }
             @foreach (var ev in Chronicle)
             {
-                <div class="tl-item" style="--c:@ev.Color">
-                    <div class="tl-date">@ev.DateOrVersion</div>
+                if (ev.YearGroup != lastYear)
+                {
+                    lastYear = ev.YearGroup;
+                    <div class="tl-year-anchor">
+                        <span>@ev.YearGroup</span>
+                    </div>
+                }
+                <article class="tl-item @ev.Tier" style="--c:@ev.Color">
+                    <div class="tl-head">
+                        <span class="tl-date">@ev.DateOrVersion</span>
+                        @if (!string.IsNullOrEmpty(ev.StampLabel))
+                        {
+                            <span class="tl-stamp">@ev.StampLabel</span>
+                        }
+                    </div>
                     <div class="tl-title">@ev.Title</div>
                     <div class="tl-sum">@ev.Summary</div>
-                </div>
+                </article>
             }
         </div>
     </div>
@@ -111,38 +381,85 @@
 @code {
     private int GuestbookCount { get; set; }
     private List<ModifierInfo> Featured { get; set; } = [];
+    private ModifierInfo? DailyPick { get; set; }
+    private string HeroBg { get; set; } = "";
+    private string EntityThumb { get; set; } = "";
+    private string StoryThumb { get; set; } = "";
+    private string LoreThumb { get; set; } = "";
+    private string FunctorThumb { get; set; } = "";
+    private string VisualThumb { get; set; } = "";
+    private string MusicThumb { get; set; } = "";
+
     private static readonly string[] FeaturedOrgs = ["深空之眼", "四方院", "天禄贸易", "缪斯协会", "科尔盖", "弥楼衍", "灯塔骑士团", "铃兰骑士团", "迷铁之家"];
 
-    private sealed record ChronicleItem(string DateOrVersion, string Title, string Summary, string Color);
+    private sealed record ChronicleItem(
+        string YearGroup,
+        string DateOrVersion,
+        string Title,
+        string Summary,
+        string Color,
+        string Tier,
+        string? StampLabel = null);
 
     private static readonly ChronicleItem[] Chronicle =
     [
-        new("2022.04.22 · 全平台公测", "《深空之眼》中国大陆正式公测", "全平台公测开启，上线首日登顶 App Store 免费榜并跻身畅销榜前十。以 3D 同屏连携动作玩法开篇，推出圣树、真樱、尼罗、奥山、众星五大初始神系及序章至第九章主线。", "var(--gold)"),
-        new("2022.05 - 07 · V1.0 - 1.2", "「碧蔷红薇」「谜蝶所归处」「逆潮鲸歌」", "公测初期三大经典主题活动接连上线，围绕奥西里斯与冥王羁绊、骸震废墟黑蝶及夏日荒岛迷踪展开，留下早期最具代表性的活动记忆。", "var(--teal)"),
-        new("2022.10.11 - 10.21", "国际服首次测试开启", "由悠星网络（Yostar）代理的《Aether Gazer》全球版开启首次测试，正式拉开海外发行序幕。", "var(--cyan)"),
-        new("2022.12.22 · V1.6", "「空白之梦」——实验体 0704 与诗蔻蒂", "主线第十二章「空白之梦」（梦纱/游园/追忆三篇）上线，围绕夺取权钥事件与少女诗蔻蒂展开，成为玩家公认的剧情高光篇章。", "var(--purple)"),
-        new("2023 春季 · V2.0 一周年", "「暮起云歌」——国风原质区虚恒揭幕", "一周年庆典开启，盖亚生成的第一个原质区「虚恒」登场，天垣神系青君·孟章、十曜·金乌、太一·庚辰（V2.1 赤宵天倾）、澄心·陵光等角色陆续亮相。", "var(--sky)"),
-        new("2023.05.23 · 全球发行", "国际服正式上线", "《深空之眼》国际服面向日韩、北美等全球多地区同步正式上线。", "var(--cyan)"),
-        new("2024 - 2025 · 3.x - 4.x", "世界版图扩展与多元机制迭代", "推出九司·陆吾、玄机·执明、天诫·白泽等天垣及各神系角色，经历「龙偃夜明」「百年盛典」「枪火剧场」「知北游」，主线推进至第十八章「人神倾落」。", "var(--pink)"),
-        new("2026.03 · V5.0 - V5.1", "五周年庆「览宙合」与「入无间」", "五周年庆典版本上线，推出昭阳·金乌、双司镇命·无常与锻玉·武罗（5.1）等压轴修正者及主线终段内容。", "var(--green)"),
-        new("2026.07.09 · 重要公告", "发布运营调整及转入「陪伴服」公告", "官方宣布终止常规版本更新并转入「陪伴服」长期运营模式；同日 11:00 起停止全平台账号注册与充值功能。", "var(--pink)"),
-        new("2026.07.23 · V5.2", "V5.2 终末版本与感恩谢礼", "上线感恩特别谢礼（精确探测凭证×90、誓约之戒×1、换装券×168 等）及「心选时刻」自选活动；自此停止新内容常规开发。", "var(--purple)"),
-        new("2026.08.06 - 09.06", "开放未使用「移转之花」退款通道", "面向公测以来账号内尚存未使用「移转之花」的玩家开放为期一个月的退款申请。", "var(--muted)"),
-        new("2026.09.17 · 陪伴服", "「与君相伴」陪伴服版本正式上线", "全面调整活动玩法、卡池轮换与资源产出，正式步入「停更不停服」的陪伴服长线运营阶段。", "var(--teal)"),
-        new("2026.10.17", "关闭各平台客户端下载入口", "各平台客户端下载入口陆续关闭，已有客户端的管理员仍可继续登录陪伴服游玩。", "var(--muted)"),
-        new("2026 下半年 · 终章补全", "大荒篇收尾与主线终章《人间世》", "项目组调配剩余资源追加更新大荒篇收尾及主线《人间世》，为盖亚世界的故事画上完整句号。", "var(--sky)"),
-        new("2026.12.01 · 国际服", "国际服同步迎来 V5.2 最终版本", "国际服同步进入停更不停服的陪伴服养老运营阶段。", "var(--cyan)"),
-        new("v5.3.6 · 档案馆留存", "深空之眼纪念档案馆长期留存", "本站完成 v5.3.6 客户端核心配置、40 个主线章节、84 名修正者心链与中文语音、157 份文献、14 张高清涂装立绘及 62 首原声 BGM 的结构化归档，伴随管理员随时回望。", "var(--gold)")
+        new("2022", "2022.04.22 · 全平台公测", "《深空之眼》中国大陆正式公测", "全平台公测开启，上线首日登顶 App Store 免费榜并跻身畅销榜前十。以 3D 同屏连携动作玩法开篇，推出圣树、真樱、尼罗、奥山、众星五大初始神系及序章至第九章主线。", "var(--gold)", "major", "公测启程"),
+        new("2022", "2022.05 - 07 · V1.0 - 1.2", "「碧蔷红薇」「谜蝶所归处」「逆潮鲸歌」", "公测初期三大经典主题活动接连上线，围绕奥西里斯与冥王羁绊、骸震废墟黑蝶及夏日荒岛迷踪展开。", "var(--teal)", "compact"),
+        new("2022", "2022.10.11 - 10.21", "国际服首次测试开启", "悠星网络（Yostar）代理的《Aether Gazer》全球版开启首次测试，拉开海外发行序幕。", "var(--cyan)", "compact"),
+        new("2022", "2022.12.22 · V1.6", "「空白之梦」——实验体 0704 与诗蔻蒂", "主线第十二章「空白之梦」（梦纱/游园/追忆三篇）上线，围绕夺取权钥事件与少女诗蔻蒂展开，成为玩家公认的剧情高光篇章。", "var(--gold)", "major"),
+        new("2023", "2023 春季 · V2.0 一周年", "「暮起云歌」——国风原质区虚恒揭幕", "一周年庆典开启，盖亚生成的第一个原质区「虚恒」登场，天垣神系青君·孟章、十曜·金乌、太一·庚辰（V2.1 赤宵天倾）、澄心·陵光陆续亮相。", "var(--cyan)", "major"),
+        new("2023", "2023.05.23 · 全球发行", "国际服正式上线", "《深空之眼》国际服面向日韩、北美等全球多地区同步正式上线。", "var(--cyan)", "compact"),
+        new("2024–2025", "2024 - 2025 · V3.x - 4.x", "世界版图扩展与多元机制迭代", "推出九司·陆吾、玄机·执明、天诫·白泽等修正者，经历「龙偃夜明」「百年盛典」「枪火剧场」「知北游」，主线推进至第十八章「人神倾落」。", "var(--teal)", "compact"),
+        new("2026", "2026.03 · V5.0 - V5.1", "五周年庆「览宙合」与「入无间」", "五周年庆典版本上线，推出昭阳·金乌、双司镇命·无常与锻玉·武罗（5.1）等压轴修正者及主线终段内容。", "var(--gold)", "major"),
+        new("2026", "2026.07.09 · 重要公告", "发布运营调整及转入「陪伴服」公告", "官方宣布终止常规版本更新并转入「陪伴服」长期运营模式；同日 11:00 起停止全平台账号注册与充值功能。", "var(--stamp-red)", "memorial", "停更通告"),
+        new("2026", "2026.07.23 · V5.2", "V5.2 终末版本与感恩谢礼", "上线感恩特别谢礼（精确探测凭证×90、誓约之戒×1、换装券×168 等）及「心选时刻」自选活动；自此停止新内容常规开发。", "var(--stamp-red)", "memorial", "封存节点 · V5.2"),
+        new("2026", "2026.08.06 - 09.06", "开放未使用「移转之花」退款通道", "面向公测以来账号内尚存未使用「移转之花」的玩家开放为期一个月的退款申请。", "var(--muted)", "compact"),
+        new("2026", "2026.09.17 · 陪伴服", "「与君相伴」陪伴服版本正式上线", "全面调整活动玩法、卡池轮换与资源产出，正式步入「停更不停服」的陪伴服长线运营阶段。", "var(--gold)", "memorial", "陪伴服 · ARCHIVED"),
+        new("2026", "2026.10.17", "关闭各平台客户端下载入口", "各平台客户端下载入口陆续关闭，已有客户端的管理员仍可继续登录陪伴服游玩。", "var(--muted)", "compact"),
+        new("2026", "2026 下半年 · 终章补全", "大荒篇收尾与主线终章《人间世》", "项目组调配剩余资源追加更新大荒篇收尾及主线《人间世》，为盖亚世界的故事画上完整句号。", "var(--gold)", "memorial", "终章 · FINALE"),
+        new("2026", "2026.12.01 · 国际服", "国际服同步迎来 V5.2 最终版本", "国际服同步进入停更不停服的陪伴服养老运营阶段。", "var(--cyan)", "compact"),
+        new("ARCHIVE", "v5.3.6 · 档案馆留存", "深空之眼纪念档案馆长期留存", "本站完成 v5.3.6 客户端核心配置、全量主线章节、84 名修正者心链与中文语音、157 份文献、高清立绘及原声音乐的结构化归档，伴随管理员随时回望。", "var(--gold)", "memorial", "永久馆藏")
     ];
+
+    private static string GetExcerpt(ModifierInfo m)
+    {
+        var raw = !string.IsNullOrWhiteSpace(m.OfficialDesc) ? m.OfficialDesc : m.Bio;
+        if (string.IsNullOrWhiteSpace(raw)) return "点击调阅该修正者的完整档案、心链记录与语音台词。";
+        var cleaned = raw.Replace("\r", " ").Replace("\n", " ").Trim();
+        return cleaned.Length > 52 ? cleaned[..52] + "…" : cleaned;
+    }
 
     protected override async Task OnInitializedAsync()
     {
         var entries = await Db.GetGuestbookEntriesAsync(1000);
         GuestbookCount = entries.Count;
-        Featured = Archive.Modifiers
+
+        var sRank = Archive.Modifiers
             .Where(m => m.Rarity == "S" && !string.IsNullOrEmpty(m.Portrait))
-            .OrderBy(_ => Random.Shared.Next())
-            .Take(6)
             .ToList();
+
+        Featured = sRank
+            .OrderBy(_ => Random.Shared.Next())
+            .Take(5)
+            .ToList();
+
+        if (sRank.Count > 0)
+        {
+            var today = DateOnly.FromDateTime(DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(8)).Date);
+            DailyPick = sRank[Math.Abs(today.DayNumber) % sRank.Count];
+        }
+
+        HeroBg = Archive.WallpaperCategories
+            .FirstOrDefault(c => c.Id == "official")?.Items.FirstOrDefault()?.Image
+            ?? Archive.WallpaperCategories.SelectMany(c => c.Items).FirstOrDefault()?.Image
+            ?? Archive.CgCategories.SelectMany(c => c.Items).FirstOrDefault()?.Image
+            ?? "";
+
+        EntityThumb = DailyPick?.Portrait ?? sRank.FirstOrDefault()?.Portrait ?? "";
+        StoryThumb = Archive.CgCategories.SelectMany(c => c.Items).FirstOrDefault()?.Image ?? "";
+        LoreThumb = Archive.World.Factions.FirstOrDefault()?.Icon ?? "";
+        FunctorThumb = Archive.Functors.FirstOrDefault(f => !string.IsNullOrEmpty(f.FunctorIcon))?.FunctorIcon ?? "";
+        VisualThumb = Archive.WallpaperCategories.SelectMany(c => c.Items).Skip(2).FirstOrDefault()?.Image ?? HeroBg;
+        MusicThumb = Archive.MusicAlbums.FirstOrDefault(a => !string.IsNullOrEmpty(a.Cover))?.Cover ?? "";
     }
 }
