@@ -7,7 +7,7 @@
 @{
     var cgCount = Archive.CgCategories.Sum(c => c.Items.Count);
     var wpCount = Archive.WallpaperCategories.Sum(w => w.Items.Count);
-    var totalMediaCount = cgCount + wpCount + Archive.Skins.Count + Archive.BgmTracks.Count + Archive.Videos.Count;
+    var totalMediaCount = cgCount + wpCount + Archive.Skins.Count + Archive.BgmTracks.Count + Archive.Videos.Count + Archive.Decorations.Count;
     var voiceCount = Archive.Modifiers.Sum(m => m.AudioFiles.Count);
     var stageCount = Archive.StoryChapters.Sum(c => c.Stages.Count);
     var dialogueCount = Archive.StoryChapters.Sum(c => c.Dialogues.Count);
@@ -16,7 +16,7 @@
 <div class="archive-status-bar" role="region" aria-label="档案馆藏状态">
     <div class="asb-left">
         <span class="asb-dot" aria-hidden="true"></span>
-        <span class="asb-mono">ARCHIVE STATUS · v5.3.6 · @Archive.Modifiers.Count 名修正者 · @Archive.StoryChapters.Count 章主线 · @totalMediaCount 件音画馆藏 · 最后整理于 2026.12.05</span>
+        <span class="asb-mono">ARCHIVE STATUS · v5.3.6 · @Archive.Modifiers.Count 名修正者 · @Archive.StoryChapters.Count 章主线 · @totalMediaCount 件音画馆藏 · 最后整理于 2026.12.06</span>
     </div>
     <span class="asb-seal">COMPANION ERA · 封存留档</span>
 </div>
@@ -84,6 +84,12 @@
         </div>
         <ul class="guide-list">
             <li>
+                <a href="/decorations">
+                    <span class="gl-date">2026.12</span>
+                    <span class="gl-txt">收录 @Archive.Decorations.Count 件官方档案装扮（头像/头像框/贴纸/气泡/背景板）</span>
+                </a>
+            </li>
+            <li>
                 <a href="/wallpapers">
                     <span class="gl-date">2026.12</span>
                     <span class="gl-txt">新增 @wpCount 张壁纸库（含官方 KV 补全）</span>
@@ -93,12 +99,6 @@
                 <a href="/videos">
                     <span class="gl-date">2026.12</span>
                     <span class="gl-txt">归档 @Archive.Videos.Count 部剧情过场与皮肤动态影像</span>
-                </a>
-            </li>
-            <li>
-                <a href="/story">
-                    <span class="gl-date">2026.11</span>
-                    <span class="gl-txt">整理 @Archive.StoryChapters.Count 章主线剧情与 @Archive.StorySubtitles.Count 部字幕</span>
                 </a>
             </li>
         </ul>
@@ -137,7 +137,7 @@
         <span class="sec-code">ARCHIVE / 01</span>
         <h2>馆藏目录</h2>
     </div>
-    <span class="sec-note">6 COLLECTIONS · CLASSIFIED INDEX</span>
+    <span class="sec-note">9 COLLECTIONS · CLASSIFIED INDEX</span>
 </div>
 
 <div class="col-grid">
@@ -247,6 +247,56 @@
             </div>
         </div>
         <div class="col-sub">@Archive.MusicAlbums.Count 张专辑 · @Archive.Videos.Count 部游戏影像</div>
+    </a>
+
+    <a href="/decorations" class="col-card cat-media" style="--c:var(--cyan)">
+        <div class="col-top">
+            <span class="col-id">COLLECTION 07</span>
+            <span class="col-cat">PROFILE / 装扮</span>
+        </div>
+        <div class="col-body">
+            @if (!string.IsNullOrEmpty(DecThumb))
+            {
+                <img class="col-thumb icon" src="/@DecThumb" alt="" />
+            }
+            <div class="col-info">
+                <div class="col-num">@Archive.Decorations.Count</div>
+                <div class="col-title">官方档案装扮</div>
+            </div>
+        </div>
+        <div class="col-sub">头像 · 头像框 · 贴纸 · 聊天气泡 · 名片背景板</div>
+    </a>
+
+    <a href="/achievements" class="col-card cat-codex" style="--c:var(--gold)">
+        <div class="col-top">
+            <span class="col-id">COLLECTION 08</span>
+            <span class="col-cat">HONOR / 成就</span>
+        </div>
+        <div class="col-body">
+            @if (!string.IsNullOrEmpty(AchThumb))
+            {
+                <img class="col-thumb icon" src="/@AchThumb" alt="" />
+            }
+            <div class="col-info">
+                <div class="col-num">@Archive.Achievements.Count</div>
+                <div class="col-title">官方成就系统</div>
+            </div>
+        </div>
+        <div class="col-sub">@Archive.AchievementCategories.Count 大分类 · @Archive.AchievementStories.Count 篇成就故事</div>
+    </a>
+
+    <a href="/guestbook" class="col-card cat-story" style="--c:var(--teal)">
+        <div class="col-top">
+            <span class="col-id">COLLECTION 09</span>
+            <span class="col-cat">MEMORIAL / 留言</span>
+        </div>
+        <div class="col-body">
+            <div class="col-info">
+                <div class="col-num">@GuestbookCount</div>
+                <div class="col-title">管理员纪念留言墙</div>
+            </div>
+        </div>
+        <div class="col-sub">封存同行记忆 · 致敬榜单与管理员个人头像</div>
     </a>
 </div>
 
@@ -389,6 +439,8 @@
     private string FunctorThumb { get; set; } = "";
     private string VisualThumb { get; set; } = "";
     private string MusicThumb { get; set; } = "";
+    private string DecThumb { get; set; } = "";
+    private string AchThumb { get; set; } = "";
 
     private static readonly string[] FeaturedOrgs = ["深空之眼", "四方院", "天禄贸易", "缪斯协会", "科尔盖", "弥楼衍", "灯塔骑士团", "铃兰骑士团", "迷铁之家"];
 
@@ -461,5 +513,9 @@
         FunctorThumb = Archive.Functors.FirstOrDefault(f => !string.IsNullOrEmpty(f.FunctorIcon))?.FunctorIcon ?? "";
         VisualThumb = Archive.WallpaperCategories.SelectMany(c => c.Items).Skip(2).FirstOrDefault()?.Image ?? HeroBg;
         MusicThumb = Archive.MusicAlbums.FirstOrDefault(a => !string.IsNullOrEmpty(a.Cover))?.Cover ?? "";
+        DecThumb = Archive.Decorations.FirstOrDefault(d => d.Category == "sticker")?.Image
+            ?? Archive.Decorations.FirstOrDefault()?.Image
+            ?? "";
+        AchThumb = Archive.AchievementCategories.FirstOrDefault(c => !string.IsNullOrEmpty(c.Icon))?.Icon ?? "";
     }
 }

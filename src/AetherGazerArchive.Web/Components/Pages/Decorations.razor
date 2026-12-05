@@ -1,0 +1,254 @@
+@page "/decorations"
+@rendermode InteractiveServer
+@inject ArchiveDataService Archive
+
+<PageTitle>档案装扮 · 深空之眼档案馆</PageTitle>
+
+<div class="dec-layout">
+    <aside class="dec-sidebar" aria-label="档案装扮分类">
+        <div class="dec-sb-head">
+            <h2>档案装扮</h2>
+            <span>v5.3.6 官方收录</span>
+        </div>
+
+        <button type="button"
+                class="dec-cat-btn @(ActiveCat == "all" ? "on" : "")"
+                @onclick="@(() => SelectCat("all"))">
+            <span class="dec-cat-ic">✦</span>
+            <span class="dec-cat-name">全部装扮</span>
+            <span class="dec-cat-cnt">@Archive.Decorations.Count</span>
+        </button>
+
+        @foreach (var cat in Archive.DecorationCategories)
+        {
+            <button type="button"
+                    class="dec-cat-btn @(ActiveCat == cat.Key ? "on" : "")"
+                    @onclick="@(() => SelectCat(cat.Key))">
+                <span class="dec-cat-ic">@GetCategoryGlyph(cat.Key)</span>
+                <span class="dec-cat-name">@cat.Name</span>
+                <span class="dec-cat-cnt">@cat.Count</span>
+            </button>
+        }
+    </aside>
+
+    <section class="dec-main">
+        <header class="dec-hud">
+            <div class="dec-hud-stats">
+                <div class="dec-stat-pill">
+                    <span class="k">装扮总收录</span>
+                    <strong class="v">@Archive.Decorations.Count</strong>
+                    <span class="sub">含 6 大档案装扮品类</span>
+                </div>
+                <div class="dec-stat-pill gold">
+                    <span class="k">✦ 动态装扮</span>
+                    <strong class="v">@Archive.Decorations.Count(d => d.IsDynamic)</strong>
+                </div>
+            </div>
+
+            <div class="dec-hud-tools">
+                <div class="dec-filter-pills">
+                    <button type="button" class="@(DynFilter == "all" ? "on" : "")" @onclick="@(() => SetDynFilter("all"))">全部</button>
+                    <button type="button" class="@(DynFilter == "static" ? "on" : "")" @onclick="@(() => SetDynFilter("static"))">静态</button>
+                    <button type="button" class="@(DynFilter == "dynamic" ? "on" : "")" @onclick="@(() => SetDynFilter("dynamic"))">动态</button>
+                </div>
+                <input type="search"
+                       class="dec-search"
+                       placeholder="搜索装扮名称、描述或获取途径…"
+                       value="@SearchQuery"
+                       @oninput="OnSearchInput" />
+            </div>
+        </header>
+
+        @{
+            var filtered = FilteredItems;
+            var totalPages = Math.Max(1, (filtered.Count + PageSize - 1) / PageSize);
+            var curPage = Math.Clamp(Page, 1, totalPages);
+            var pageItems = filtered.Skip((curPage - 1) * PageSize).Take(PageSize).ToList();
+            var isWideOnly = ActiveCat is "sticker_bg" or "card_bg";
+        }
+
+        <div class="dec-list-meta">
+            <span>当前分类：<b>@ActiveCategoryLabel</b></span>
+            <span>共 @filtered.Count 件 · 第 @curPage / @totalPages 页</span>
+        </div>
+
+        @if (pageItems.Count == 0)
+        {
+            <div class="dec-empty">没有匹配条件的装扮条目</div>
+        }
+        else
+        {
+            <div class="dec-grid @(isWideOnly ? "wide" : "")">
+                @foreach (var item in pageItems)
+                {
+                    var isWideCard = item.Category is "sticker_bg" or "card_bg";
+                    var lbTitle = string.IsNullOrEmpty(item.Obtain) ? $"{item.CategoryName} · {item.Name}" : $"{item.Name}（{item.Obtain}）";
+                    <article class="dec-card @(isWideCard ? "is-wide" : "")">
+                        <div class="dec-stage stage-@item.Category"
+                             role="button"
+                             tabindex="0"
+                             title="点击查看大图：@item.Name"
+                             data-lb-src="/@item.Image"
+                             data-lb-title="@lbTitle"
+                             onclick="openLightbox(this.getAttribute('data-lb-src'), this.getAttribute('data-lb-title'))">
+                            @if (item.Category == "avatar")
+                            {
+                                <div class="dec-avatar-ring">
+                                    <img loading="lazy" src="/@item.Image" alt="@item.Name" />
+                                </div>
+                            }
+                            else
+                            {
+                                <img loading="lazy" src="/@item.Image" alt="@item.Name" />
+                            }
+
+                            @if (item.IsDynamic)
+                            {
+                                <span class="dec-dyn-badge">动态</span>
+                            }
+                            @if (!string.IsNullOrEmpty(item.SubGroup))
+                            {
+                                <span class="dec-sub-badge">@item.SubGroup</span>
+                            }
+                        </div>
+
+                        <div class="dec-body">
+                            <div class="dec-head-row">
+                                <h3 class="dec-name" title="@item.Name">@item.Name</h3>
+                                <span class="dec-cat-tag">@item.CategoryName</span>
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(item.Desc))
+                            {
+                                <p class="dec-desc">@item.Desc</p>
+                            }
+
+                            <div class="dec-foot">
+                                <span class="dec-obtain" title="@item.Obtain">
+                                    @(string.IsNullOrEmpty(item.Obtain) ? "游戏内档案收集" : item.Obtain)
+                                </span>
+                                <a href="/@item.Image" download class="dec-dl-btn">下载</a>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+
+        @if (totalPages > 1)
+        {
+            <div class="pager-bar" aria-label="装扮分页">
+                <button type="button" class="pg-btn" disabled="@(curPage <= 1)" @onclick="@(() => Page = curPage - 1)">‹ 上一页</button>
+                @for (var p = 1; p <= totalPages; p++)
+                {
+                    if (p == 1 || p == totalPages || Math.Abs(p - curPage) <= 2)
+                    {
+                        var tp = p;
+                        <button type="button" class="pg-btn @(tp == curPage ? "on" : "")" @onclick="@(() => Page = tp)">@tp</button>
+                    }
+                    else if (p == 2 || p == totalPages - 1)
+                    {
+                        <span class="pg-ellipsis">…</span>
+                    }
+                }
+                <button type="button" class="pg-btn" disabled="@(curPage >= totalPages)" @onclick="@(() => Page = curPage + 1)">下一页 ›</button>
+            </div>
+        }
+    </section>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "cat")] public string? InitialCat { get; set; }
+    [SupplyParameterFromQuery(Name = "q")] public string? InitialQuery { get; set; }
+
+    private const int PageSize = 24;
+    private string ActiveCat { get; set; } = "all";
+    private string DynFilter { get; set; } = "all";
+    private string SearchQuery { get; set; } = "";
+    private int Page { get; set; } = 1;
+    private string? _lastCat;
+    private string? _lastQ;
+
+    protected override void OnParametersSet()
+    {
+        if (!string.IsNullOrEmpty(InitialCat) && InitialCat != _lastCat)
+        {
+            _lastCat = InitialCat;
+            var valid = InitialCat == "all" || Archive.DecorationCategories.Any(c => c.Key == InitialCat);
+            if (valid)
+            {
+                ActiveCat = InitialCat;
+                Page = 1;
+            }
+        }
+        if (InitialQuery != _lastQ)
+        {
+            _lastQ = InitialQuery;
+            if (!string.IsNullOrEmpty(InitialQuery))
+            {
+                SearchQuery = InitialQuery;
+                Page = 1;
+            }
+        }
+    }
+
+    private string ActiveCategoryLabel => ActiveCat == "all"
+        ? "全部装扮"
+        : Archive.DecorationCategories.FirstOrDefault(c => c.Key == ActiveCat)?.Name ?? "全部装扮";
+
+    private List<DecorationItem> FilteredItems
+    {
+        get
+        {
+            IEnumerable<DecorationItem> q = Archive.Decorations;
+            if (ActiveCat != "all")
+                q = q.Where(d => d.Category == ActiveCat);
+
+            if (DynFilter == "static")
+                q = q.Where(d => !d.IsDynamic);
+            else if (DynFilter == "dynamic")
+                q = q.Where(d => d.IsDynamic);
+
+            var kw = (SearchQuery ?? "").Trim();
+            if (!string.IsNullOrEmpty(kw))
+            {
+                q = q.Where(d =>
+                    d.Name.Contains(kw, StringComparison.OrdinalIgnoreCase) ||
+                    d.Desc.Contains(kw, StringComparison.OrdinalIgnoreCase) ||
+                    d.Obtain.Contains(kw, StringComparison.OrdinalIgnoreCase) ||
+                    d.SubGroup.Contains(kw, StringComparison.OrdinalIgnoreCase) ||
+                    d.CategoryName.Contains(kw, StringComparison.OrdinalIgnoreCase));
+            }
+            return q.ToList();
+        }
+    }
+
+    private static string GetCategoryGlyph(string key) => key switch
+    {
+        "avatar" => "👤",
+        "frame" => "⭕",
+        "sticker" => "🏷",
+        "bubble" => "💬",
+        "sticker_bg" => "🖼",
+        "card_bg" => "🪪",
+        _ => "◆"
+    };
+
+    private void SelectCat(string cat)
+    {
+        ActiveCat = cat;
+        Page = 1;
+    }
+
+    private void SetDynFilter(string f)
+    {
+        DynFilter = f;
+        Page = 1;
+    }
+
+    private void OnSearchInput(ChangeEventArgs e)
+    {
+        SearchQuery = e.Value?.ToString() ?? "";
+        Page = 1;
+    }
+}

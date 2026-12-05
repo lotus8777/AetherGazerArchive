@@ -87,6 +87,9 @@ app.MapGet("/api/bgm", (ArchiveDataService archive) =>
 app.MapGet("/api/avatars", (ArchiveDataService archive) =>
     Results.Ok(archive.Avatars));
 
+app.MapGet("/api/decorations", (ArchiveDataService archive) =>
+    Results.Ok(new { categories = archive.DecorationCategories, items = archive.Decorations }));
+
 app.MapGet("/api/tribute/{slug}", async (string slug, MemorialDbService db) =>
     Results.Ok(new { slug, count = await db.GetTributeCountAsync(slug) }));
 

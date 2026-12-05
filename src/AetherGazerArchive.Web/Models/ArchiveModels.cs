@@ -341,3 +341,35 @@ public sealed class AchievementStoryItem
     public int UnlockPoint { get; set; }
     public string Desc { get; set; } = "";
 }
+
+public sealed class DecorationCategory
+{
+    public string Key { get; set; } = "";
+    public string Name { get; set; } = "";
+    public int Count { get; set; }
+}
+
+public sealed class DecorationItem
+{
+    public int Id { get; set; }
+    public string Category { get; set; } = "";
+    public string CategoryName { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Desc { get; set; } = "";
+    public string Obtain { get; set; } = "";
+    public string Image { get; set; } = "";
+    public bool IsDynamic { get; set; }
+    public string Resource { get; set; } = "";
+    public string SubGroup { get; set; } = "";
+}
+
+public sealed class GameItem
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public string Category { get; set; } = "";
+    public string CategoryName { get; set; } = "";
+    public int Rare { get; set; }
+    public string Desc { get; set; } = "";
+    public string Icon { get; set; } = "";
+}

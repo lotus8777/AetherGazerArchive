@@ -390,9 +390,46 @@ CREATE TABLE IF NOT EXISTS AchievementStories (
     UnlockPoint INTEGER NOT NULL DEFAULT 0,
     Desc TEXT NOT NULL DEFAULT ''
 );
+
+CREATE TABLE IF NOT EXISTS DecorationCategories (
+    Key TEXT PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT '',
+    Count INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS Decorations (
+    Id INTEGER PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Category TEXT NOT NULL DEFAULT '',
+    CategoryName TEXT NOT NULL DEFAULT '',
+    Name TEXT NOT NULL DEFAULT '',
+    Desc TEXT NOT NULL DEFAULT '',
+    Obtain TEXT NOT NULL DEFAULT '',
+    Image TEXT NOT NULL DEFAULT '',
+    IsDynamic INTEGER NOT NULL DEFAULT 0,
+    Resource TEXT NOT NULL DEFAULT '',
+    SubGroup TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_Decorations_Category ON Decorations(Category, SortOrder);
+
+CREATE TABLE IF NOT EXISTS Items (
+    Id INTEGER PRIMARY KEY,
+    SortOrder INTEGER NOT NULL,
+    Name TEXT NOT NULL DEFAULT '',
+    Category TEXT NOT NULL DEFAULT '',
+    CategoryName TEXT NOT NULL DEFAULT '',
+    Rare INTEGER NOT NULL DEFAULT 1,
+    Desc TEXT NOT NULL DEFAULT '',
+    Icon TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS IX_Items_Category ON Items(Category, SortOrder);
 """
 
 CATALOG_TABLES = [
+    "Items",
+    "Decorations",
+    "DecorationCategories",
     "AchievementStories",
     "Achievements",
     "AchievementCategories",
@@ -748,6 +785,41 @@ def migrate(data_dir: Path, db_path: Path) -> None:
                 cur.execute(
                     "INSERT INTO AchievementStories (Id, SortOrder, Name, UnlockPoint, Desc) VALUES (?, ?, ?, ?, ?)",
                     (i(st.get("id")), idx, s(st.get("name")), i(st.get("unlockPoint")), s(st.get("desc"))),
+                )
+
+        # 17. decorations.json (optional)
+        dec_path = data_dir / "decorations.json"
+        if dec_path.is_file():
+            dec_data = load_json(data_dir, "decorations.json")
+            for idx, c in enumerate(dec_data.get("categories") or []):
+                cur.execute(
+                    "INSERT INTO DecorationCategories (Key, SortOrder, Name, Count) VALUES (?, ?, ?, ?)",
+                    (s(c.get("key")), idx, s(c.get("name")), i(c.get("count"))),
+                )
+            for idx, d in enumerate(dec_data.get("items") or []):
+                cur.execute(
+                    """INSERT INTO Decorations (
+                        Id, SortOrder, Category, CategoryName, Name, Desc, Obtain, Image, IsDynamic, Resource, SubGroup
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        i(d.get("id")), idx, s(d.get("category")), s(d.get("categoryName")),
+                        s(d.get("name")), s(d.get("desc")), s(d.get("obtain")), s(d.get("image")),
+                        1 if d.get("isDynamic") else 0, s(d.get("resource")), s(d.get("subGroup")),
+                    ),
+                )
+
+        # 18. items.json (optional)
+        items_path = data_dir / "items.json"
+        if items_path.is_file():
+            for idx, it in enumerate(load_json(data_dir, "items.json")):
+                cur.execute(
+                    """INSERT INTO Items (
+                        Id, SortOrder, Name, Category, CategoryName, Rare, Desc, Icon
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        i(it.get("id")), idx, s(it.get("name")), s(it.get("category")),
+                        s(it.get("categoryName")), i(it.get("rare")), s(it.get("desc")), s(it.get("icon")),
+                    ),
                 )
 
         conn.commit()

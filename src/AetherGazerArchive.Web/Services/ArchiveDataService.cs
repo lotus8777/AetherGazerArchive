@@ -27,6 +27,9 @@ public sealed class ArchiveDataService
     public IReadOnlyList<AchievementItem> Achievements { get; }
     public IReadOnlyList<AchievementStoryItem> AchievementStories { get; }
     public int TotalAchievementOffsetPoints { get; }
+    public IReadOnlyList<DecorationCategory> DecorationCategories { get; }
+    public IReadOnlyList<DecorationItem> Decorations { get; }
+    public IReadOnlyList<GameItem> Items { get; }
 
     public ArchiveDataService(IWebHostEnvironment env, IConfiguration config)
     {
@@ -74,6 +77,9 @@ public sealed class ArchiveDataService
         Achievements = LoadAchievements(conn);
         AchievementStories = LoadAchievementStories(conn);
         TotalAchievementOffsetPoints = Achievements.Sum(a => a.Rewards.Where(r => r.ItemId == 33).Sum(r => r.Count));
+        DecorationCategories = LoadDecorationCategories(conn);
+        Decorations = LoadDecorations(conn);
+        Items = LoadItems(conn);
 
         _modifierBySlug = Modifiers.ToDictionary(m => m.Slug, StringComparer.OrdinalIgnoreCase);
         _chapterById = StoryChapters.ToDictionary(c => c.Id);
@@ -173,6 +179,30 @@ public sealed class ArchiveDataService
                 ch.ChapterNum.Contains(q, StringComparison.OrdinalIgnoreCase))
             {
                 results.Add(new("剧情", $"{ch.ChapterNum} · {ch.Title}", $"共 {ch.Stages.Count} 关", $"/story/{ch.Id}"));
+                if (results.Count >= limit) return results;
+            }
+        }
+
+        foreach (var d in Decorations)
+        {
+            if (d.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                d.Desc.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                d.Obtain.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                d.SubGroup.Contains(q, StringComparison.OrdinalIgnoreCase))
+            {
+                var sub = string.IsNullOrEmpty(d.Obtain) ? d.CategoryName : $"{d.CategoryName} · {d.Obtain}";
+                results.Add(new("装扮", d.Name, sub, $"/decorations?cat={d.Category}&q={Uri.EscapeDataString(d.Name)}", string.IsNullOrEmpty(d.Image) ? null : $"/{d.Image}"));
+                if (results.Count >= limit) return results;
+            }
+        }
+
+        foreach (var it in Items)
+        {
+            if (it.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                it.Desc.Contains(q, StringComparison.OrdinalIgnoreCase))
+            {
+                var sub = string.IsNullOrEmpty(it.Desc) ? it.CategoryName : $"{it.CategoryName} · {(it.Desc.Length > 40 ? it.Desc[..40] + "…" : it.Desc)}";
+                results.Add(new("道具", it.Name, sub, $"/items?cat={it.Category}&q={Uri.EscapeDataString(it.Name)}", string.IsNullOrEmpty(it.Icon) ? null : $"/{it.Icon}"));
                 if (results.Count >= limit) return results;
             }
         }
@@ -743,6 +773,65 @@ public sealed class ArchiveDataService
                 Name = Str(r, 1),
                 UnlockPoint = r.GetInt32(2),
                 Desc = Str(r, 3)
+            });
+    }
+
+    private static List<DecorationCategory> LoadDecorationCategories(SqliteConnection conn)
+    {
+        using var chk = conn.CreateCommand();
+        chk.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='DecorationCategories' LIMIT 1";
+        if (chk.ExecuteScalar() is null) return [];
+
+        return ReadList(conn,
+            "SELECT Key, Name, Count FROM DecorationCategories ORDER BY SortOrder",
+            r => new DecorationCategory
+            {
+                Key = Str(r, 0),
+                Name = Str(r, 1),
+                Count = r.GetInt32(2)
+            });
+    }
+
+    private static List<DecorationItem> LoadDecorations(SqliteConnection conn)
+    {
+        using var chk = conn.CreateCommand();
+        chk.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='Decorations' LIMIT 1";
+        if (chk.ExecuteScalar() is null) return [];
+
+        return ReadList(conn,
+            "SELECT Id, Category, CategoryName, Name, Desc, Obtain, Image, IsDynamic, Resource, SubGroup FROM Decorations ORDER BY SortOrder",
+            r => new DecorationItem
+            {
+                Id = r.GetInt32(0),
+                Category = Str(r, 1),
+                CategoryName = Str(r, 2),
+                Name = Str(r, 3),
+                Desc = Str(r, 4),
+                Obtain = Str(r, 5),
+                Image = Str(r, 6),
+                IsDynamic = !r.IsDBNull(7) && r.GetInt32(7) != 0,
+                Resource = Str(r, 8),
+                SubGroup = Str(r, 9)
+            });
+    }
+
+    private static List<GameItem> LoadItems(SqliteConnection conn)
+    {
+        using var chk = conn.CreateCommand();
+        chk.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='Items' LIMIT 1";
+        if (chk.ExecuteScalar() is null) return [];
+
+        return ReadList(conn,
+            "SELECT Id, Name, Category, CategoryName, Rare, Desc, Icon FROM Items ORDER BY SortOrder",
+            r => new GameItem
+            {
+                Id = r.GetInt32(0),
+                Name = Str(r, 1),
+                Category = Str(r, 2),
+                CategoryName = Str(r, 3),
+                Rare = r.GetInt32(4),
+                Desc = Str(r, 5),
+                Icon = Str(r, 6)
             });
     }
 }

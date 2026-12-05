@@ -91,6 +91,7 @@ public sealed class UserAuthService
         if (string.IsNullOrEmpty(av)) return _defaultAvatar;
         if (av.Contains("..") || av.Contains('\\') || av.Length > 200) return _defaultAvatar;
         if (av.StartsWith("images/avatars/", StringComparison.OrdinalIgnoreCase) ||
+            av.StartsWith("images/decorations/avatars/", StringComparison.OrdinalIgnoreCase) ||
             av.StartsWith("images/icons/", StringComparison.OrdinalIgnoreCase))
         {
             return av;
