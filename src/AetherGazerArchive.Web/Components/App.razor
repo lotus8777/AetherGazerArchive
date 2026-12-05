@@ -69,7 +69,9 @@
         </div>
     </div>
 
-    <audio id="bgm-audio" preload="none"></audio>
+    <div id="bgm-audio-host" data-permanent hidden>
+        <audio id="bgm-audio" preload="none"></audio>
+    </div>
     <script src="@Assets["js/archive.js"]"></script>
     <script src="@Assets["_framework/blazor.web.js"]"></script>
 </body>

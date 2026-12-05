@@ -593,7 +593,7 @@
             audio.volume = 0.8;
             audio.dataset.volInit = '1';
           }
-          if (!audio.getAttribute('src')) {
+          if (!audio.getAttribute('src') && !audio.currentSrc) {
             audio.src = '/' + list[startIdx].file;
           }
         }
@@ -614,7 +614,7 @@
     if (bgmTracks.length === 0) {
       ensureBgmTracks();
     } else {
-      if (!audio.getAttribute('src') && bgmTracks[bgmIndex]) {
+      if (!audio.getAttribute('src') && !audio.currentSrc && bgmTracks[bgmIndex]) {
         audio.src = '/' + bgmTracks[bgmIndex].file;
       }
       syncMusicDeck();
