@@ -737,7 +737,7 @@ public sealed class ArchiveDataService
         if (chk.ExecuteScalar() is null) return [];
 
         return ReadList(conn,
-            "SELECT Id, Name, Category, Faction, Image FROM Avatars ORDER BY SortOrder",
+            "SELECT Id, Name, Category, Faction, Image FROM Avatars WHERE Category IN ('游戏头像', '官方Q版') ORDER BY SortOrder",
             r => new AvatarItem
             {
                 Id = Str(r, 0),

@@ -17,7 +17,7 @@
                 <div class="ap-v">@(current?.Name ?? "默认头像")</div>
             </div>
         </div>
-        <input type="search" class="avatar-search" placeholder="搜索修正者名或表情系列…"
+        <input type="search" class="avatar-search" placeholder="搜索头像名称…"
                @bind="SearchQuery" @bind:event="oninput" />
     </div>
 
@@ -26,13 +26,11 @@
         {
             var cnt = tab switch
             {
-                "全部" => Archive.Avatars.Count,
-                "游戏头像" => Archive.Avatars.Count(a => a.Category == "游戏头像"),
+                "官方游戏头像" => Archive.Avatars.Count(a => a.Category == "游戏头像"),
                 "官方Q版" => Archive.Avatars.Count(a => a.Category == "官方Q版"),
-                "游戏表情" => Archive.Avatars.Count(a => a.Category == "游戏表情"),
-                _ => Archive.Avatars.Count(a => a.Category == "修正者" && a.Faction == tab)
+                _ => 0
             };
-            if (cnt > 0 || tab == "全部")
+            if (cnt > 0)
             {
                 <button type="button" class="ap-pill @(ActiveFilter == tab ? "on" : "")"
                         @onclick="() => ActiveFilter = tab">
@@ -66,8 +64,8 @@
     [Parameter] public string SelectedAvatar { get; set; } = "";
     [Parameter] public EventCallback<string> SelectedAvatarChanged { get; set; }
 
-    private static readonly string[] FilterTabs = ["全部", "游戏头像", "奥山", "尼罗", "真樱", "圣树", "众星", "天垣", "官方Q版", "游戏表情"];
-    private string ActiveFilter { get; set; } = "全部";
+    private static readonly string[] FilterTabs = ["官方游戏头像", "官方Q版"];
+    private string ActiveFilter { get; set; } = "官方游戏头像";
     private string SearchQuery { get; set; } = "";
 
     protected override void OnParametersSet()
@@ -83,11 +81,9 @@
         {
             var catOk = ActiveFilter switch
             {
-                "全部" => true,
-                "游戏头像" => a.Category == "游戏头像",
+                "官方游戏头像" => a.Category == "游戏头像",
                 "官方Q版" => a.Category == "官方Q版",
-                "游戏表情" => a.Category == "游戏表情",
-                _ => a.Category == "修正者" && a.Faction == ActiveFilter
+                _ => false
             };
             if (!catOk) return false;
             if (string.IsNullOrWhiteSpace(SearchQuery)) return true;
