@@ -42,6 +42,9 @@ builder.Services.AddHttpClient("sso", client =>
 {
     client.Timeout = TimeSpan.FromSeconds(10);
     client.DefaultRequestHeaders.UserAgent.ParseAdd("AetherGazerArchive/1.0");
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+{
+    UseCookies = false,
 });
 builder.Services.AddSingleton<ArchiveDataService>();
 builder.Services.AddSingleton<MemorialDbService>();
@@ -58,6 +61,65 @@ if (!app.Environment.IsDevelopment())
 app.UseStatusCodePagesWithReExecute("/not-found");
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.Use(async (ctx, next) =>
+{
+    if (ctx.User?.Identity?.IsAuthenticated != true && !HttpMethods.IsHead(ctx.Request.Method))
+    {
+        var p = ctx.Request.Path;
+        var skip =
+            p.StartsWithSegments("/css") ||
+            p.StartsWithSegments("/js") ||
+            p.StartsWithSegments("/images") ||
+            p.StartsWithSegments("/audio") ||
+            p.StartsWithSegments("/videos") ||
+            p.StartsWithSegments("/_framework") ||
+            p.StartsWithSegments("/_blazor") ||
+            p.StartsWithSegments("/auth") ||
+            p.StartsWithSegments("/api/auth/logout") ||
+            p.Equals("/favicon.ico", StringComparison.OrdinalIgnoreCase) ||
+            p.Equals("/favicon.png", StringComparison.OrdinalIgnoreCase) ||
+            p.Equals("/apple-touch-icon.png", StringComparison.OrdinalIgnoreCase);
+
+        if (!skip && ctx.Request.Cookies.TryGetValue("orbital_sso", out var ssoCookie) && !string.IsNullOrWhiteSpace(ssoCookie))
+        {
+            try
+            {
+                var cfg = ctx.RequestServices.GetRequiredService<IConfiguration>();
+                var sso = GetSsoConfig(cfg);
+                var client = ctx.RequestServices.GetRequiredService<IHttpClientFactory>().CreateClient("sso");
+                using var req = new HttpRequestMessage(HttpMethod.Get, $"{sso.Authority}/api/me");
+                req.Headers.Add("Cookie", $"orbital_sso={ssoCookie}");
+                using var cts = CancellationTokenSource.CreateLinkedTokenSource(ctx.RequestAborted);
+                cts.CancelAfter(TimeSpan.FromSeconds(3));
+                using var resp = await client.SendAsync(req, cts.Token);
+                if (resp.IsSuccessStatusCode)
+                {
+                    using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(cts.Token));
+                    var root = doc.RootElement;
+                    if (root.TryGetProperty("authenticated", out var authEl) &&
+                        authEl.ValueKind == JsonValueKind.True &&
+                        root.TryGetProperty("user", out var uEl) &&
+                        uEl.ValueKind == JsonValueKind.Object)
+                    {
+                        var email = uEl.TryGetProperty("email", out var em) ? em.GetString() : null;
+                        var uname = uEl.TryGetProperty("username", out var un) ? un.GetString() : null;
+                        var dname = uEl.TryGetProperty("display_name", out var dn) ? dn.GetString() : null;
+                        var authSvc = ctx.RequestServices.GetRequiredService<UserAuthService>();
+                        var profile = await authSvc.UpsertSsoUserAsync(email, uname, dname);
+                        await SignInUserAsync(ctx, profile);
+                    }
+                }
+            }
+            catch
+            {
+                // Best-effort auto-SSO; ignore transient hub errors
+            }
+        }
+    }
+    await next();
+});
+
 app.UseAntiforgery();
 
 app.MapStaticAssets();
@@ -76,9 +138,11 @@ static Task SignInUserAsync(HttpContext ctx, UserProfile user)
         new("game_id", user.GameId)
     };
     var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+    var principal = new ClaimsPrincipal(identity);
+    ctx.User = principal;
     return ctx.SignInAsync(
         CookieAuthenticationDefaults.AuthenticationScheme,
-        new ClaimsPrincipal(identity),
+        principal,
         new AuthenticationProperties
         {
             IsPersistent = true,
@@ -178,9 +242,34 @@ app.MapPost("/api/auth/profile", async (UpdateProfileReq req, HttpContext ctx, U
     return Results.Ok(new { success = true, message = res.Message, user = res.User });
 });
 
-app.MapPost("/api/auth/logout", async (HttpContext ctx) =>
+app.MapPost("/api/auth/logout", async (HttpContext ctx, IConfiguration cfg, IHttpClientFactory httpFactory) =>
 {
     await ctx.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+    if (ctx.Request.Cookies.TryGetValue("orbital_sso", out var ssoCookie) && !string.IsNullOrWhiteSpace(ssoCookie))
+    {
+        try
+        {
+            var sso = GetSsoConfig(cfg);
+            var client = httpFactory.CreateClient("sso");
+            using var req = new HttpRequestMessage(HttpMethod.Post, $"{sso.Authority}/api/logout");
+            req.Headers.Add("Cookie", $"orbital_sso={ssoCookie}");
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(3));
+            await client.SendAsync(req, cts.Token);
+        }
+        catch
+        {
+            // ignore
+        }
+        ctx.Response.Cookies.Append("orbital_sso", "", new CookieOptions
+        {
+            Domain = ".1x2y.uk",
+            Path = "/",
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.Lax,
+            Expires = DateTimeOffset.UnixEpoch,
+        });
+    }
     return Results.Ok(new { success = true });
 });
 
@@ -191,6 +280,16 @@ static (string Authority, string ClientId, string ClientSecret, string RedirectU
     var clientSecret = cfg["Sso:ClientSecret"] ?? "";
     var redirectUri = cfg["Sso:RedirectUri"] ?? "https://skzy.us.ci/auth/callback";
     return (authority, clientId, clientSecret, redirectUri);
+}
+
+static string GetRequestRedirectUri(HttpContext ctx, string fallbackRedirectUri)
+{
+    var host = ctx.Request.Host.Host.ToLowerInvariant();
+    if (host == "aether.1x2y.uk")
+        return "https://aether.1x2y.uk/auth/callback";
+    if (host == "skzy.us.ci")
+        return "https://skzy.us.ci/auth/callback";
+    return fallbackRedirectUri;
 }
 
 static string NormalizeReturnUrl(string? raw)
@@ -204,6 +303,7 @@ static string NormalizeReturnUrl(string? raw)
 app.MapGet("/auth", (HttpContext ctx, IConfiguration cfg, string? mode, string? returnUrl) =>
 {
     var sso = GetSsoConfig(cfg);
+    var redirectUri = GetRequestRedirectUri(ctx, sso.RedirectUri);
     var safeReturn = NormalizeReturnUrl(returnUrl);
     var state = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
     ctx.Response.Cookies.Append("ag_sso_state", $"{state}|{safeReturn}", new CookieOptions
@@ -217,7 +317,7 @@ app.MapGet("/auth", (HttpContext ctx, IConfiguration cfg, string? mode, string? 
 
     var authorizeUrl =
         $"{sso.Authority}/#/authorize?client_id={Uri.EscapeDataString(sso.ClientId)}" +
-        $"&redirect_uri={Uri.EscapeDataString(sso.RedirectUri)}" +
+        $"&redirect_uri={Uri.EscapeDataString(redirectUri)}" +
         $"&state={Uri.EscapeDataString(state)}" +
         $"&scope=openid+profile+email&auto=1";
 
@@ -249,13 +349,14 @@ app.MapGet("/auth/callback", async (HttpContext ctx, IConfiguration cfg, IHttpCl
     if (string.IsNullOrWhiteSpace(sso.ClientSecret))
         return Results.Problem("SSO ClientSecret is not configured", statusCode: 500);
 
+    var redirectUri = GetRequestRedirectUri(ctx, sso.RedirectUri);
     var client = httpFactory.CreateClient("sso");
     var tokResp = await client.PostAsJsonAsync($"{sso.Authority}/oauth/token", new
     {
         code,
         client_id = sso.ClientId,
         client_secret = sso.ClientSecret,
-        redirect_uri = sso.RedirectUri,
+        redirect_uri = redirectUri,
     });
     if (!tokResp.IsSuccessStatusCode)
         return Results.Redirect("/auth");
