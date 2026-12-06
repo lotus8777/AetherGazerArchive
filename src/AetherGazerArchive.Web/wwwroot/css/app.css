@@ -1280,12 +1280,20 @@ a.chapter-card:hover .ch-go { color: var(--gold); transform: translateX(3px); }
 /* =========================================================
    Official-style full-screen Showcase page (/)
    ========================================================= */
-.sc-shell { min-height: 100vh; }
-body:has(.sc-shell) { padding-bottom: 0; }
+main.sc-shell {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+body:has(.sc-shell) { padding-bottom: 0; overflow-x: hidden; }
 .sc-stage {
   position: relative;
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
   background-color: #090d16;
   display: flex;
