@@ -32,7 +32,7 @@
                 <strong>表情系列</strong>
             </div>
             <div class="mod-sb-actions">
-                @if (SelCatId != 0 || !string.IsNullOrWhiteSpace(Query))
+                @if (SelCatId != 0 || !string.IsNullOrEmpty(SelChar) || !string.IsNullOrWhiteSpace(Query))
                 {
                     <button type="button" class="mod-clear-btn" @onclick="ResetFilters">清除</button>
                 }
@@ -42,13 +42,26 @@
 
         <div class="mod-filter-groups">
             <div class="mod-filter-group">
-                <div class="mfg-label">角色与专题系列</div>
+                <div class="mfg-label">官方合集</div>
                 <div class="ft-opts">
                     @foreach (var c in Categories)
                     {
                         var cid = c.Id;
                         <button type="button" class="ft-btn @(SelCatId == cid ? "on" : "")" @onclick="@(() => ToggleCat(cid))">
                             @c.Name <span class="vid-ft-cnt">@c.Count</span>
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="mod-filter-group">
+                <div class="mfg-label">按角色筛选</div>
+                <div class="ft-opts">
+                    @foreach (var ch in Characters)
+                    {
+                        var name = ch.Name;
+                        <button type="button" class="ft-btn @(SelChar == name ? "on" : "")" @onclick="@(() => ToggleChar(name))">
+                            @name <span class="vid-ft-cnt">@ch.Count</span>
                         </button>
                     }
                 </div>
@@ -126,16 +139,34 @@
     private const int PageSize = 40;
 
     private int SelCatId { get; set; }
+    private string SelChar { get; set; } = "";
     private string Query { get; set; } = "";
     private int CurrentPage { get; set; } = 1;
     private bool IsDrawerOpen { get; set; }
     private ChatEmojiItem? Selected { get; set; }
 
     private sealed record CatOpt(int Id, string Name, int Count);
+    private sealed record CharOpt(string Name, int Count);
+
+    private static string ExtractCharName(string emojiName)
+    {
+        var idx = emojiName.IndexOfAny(['_', '·', '-']);
+        return idx > 0 ? emojiName[..idx].Trim() : "";
+    }
+
     private IReadOnlyList<CatOpt> Categories => Archive.ChatEmojis
         .GroupBy(e => e.CategoryId)
         .Select(g => new CatOpt(g.Key, g.First().CategoryName, g.Count()))
         .OrderBy(c => c.Id)
+        .ToList();
+
+    private IReadOnlyList<CharOpt> Characters => Archive.ChatEmojis
+        .Select(e => ExtractCharName(e.Name))
+        .Where(n => !string.IsNullOrEmpty(n))
+        .GroupBy(n => n)
+        .Select(g => new CharOpt(g.Key, g.Count()))
+        .OrderByDescending(c => c.Count)
+        .ThenBy(c => c.Name, StringComparer.Ordinal)
         .ToList();
 
     private List<ChatEmojiItem> FilteredEmojis
@@ -144,6 +175,7 @@
         {
             IEnumerable<ChatEmojiItem> q = Archive.ChatEmojis;
             if (SelCatId != 0) q = q.Where(e => e.CategoryId == SelCatId);
+            if (!string.IsNullOrEmpty(SelChar)) q = q.Where(e => ExtractCharName(e.Name) == SelChar);
             if (!string.IsNullOrWhiteSpace(Query))
             {
                 var s = Query.Trim();
@@ -161,6 +193,7 @@
     }
 
     private void ToggleCat(int cid) { SelCatId = SelCatId == cid ? 0 : cid; CurrentPage = 1; }
+    private void ToggleChar(string ch) { SelChar = SelChar == ch ? "" : ch; CurrentPage = 1; }
     private void OnQueryInput(ChangeEventArgs e) { Query = e.Value?.ToString() ?? ""; CurrentPage = 1; }
-    private void ResetFilters() { SelCatId = 0; Query = ""; CurrentPage = 1; }
+    private void ResetFilters() { SelCatId = 0; SelChar = ""; Query = ""; CurrentPage = 1; }
 }

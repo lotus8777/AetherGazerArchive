@@ -330,15 +330,6 @@ def main() -> None:
     emoji_dir = REPO_ROOT / "game-dump" / "emojis-webp"
     emojis_out = []
     stcfg = cfgs["ChatStickerCfg.lua"]
-    cat_first_prefix: dict[int, str] = {}
-    for eid in sorted(k for k in stcfg if isinstance(k, int)):
-        if eid == 0:
-            continue
-        ev = stcfg[eid]
-        cat_id = int(ev.get("category") or 0)
-        ename = str(ev.get("name") or "").strip()
-        if cat_id not in cat_first_prefix and "_" in ename:
-            cat_first_prefix[cat_id] = ename.split("_", 1)[0]
 
     for eid in sorted(k for k in stcfg if isinstance(k, int)):
         if eid == 0:
@@ -358,7 +349,7 @@ def main() -> None:
         if not bh:
             continue
         cat_id = int(ev.get("category") or 0)
-        cat_name = cat_first_prefix.get(cat_id, f"系列 #{cat_id}")
+        cat_name = f"第{cat_id}弹" if cat_id > 0 else "默认表情"
         tex_tasks.append((bh, emoji_dir / f"{icon_id}.webp", 240))
         emojis_out.append({
             "id": eid,
