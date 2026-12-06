@@ -1,6 +1,7 @@
 @page "/videos"
 @page "/videos.html"
 @rendermode InteractiveServer
+@implements IDisposable
 @inject ArchiveDataService Archive
 
 <PageTitle>影像馆 · 深空之眼档案馆</PageTitle>
@@ -131,7 +132,7 @@
                         <span class="mod-sb-badge">@ActiveFilterCount</span>
                     }
                 </button>
-                <input type="search" id="q" placeholder="搜索标题、章节、角色或皮肤…" value="@Query" @oninput="OnQueryInput" />
+                <input type="search" id="q" placeholder="搜索标题、章节、角色或皮肤（输入3秒后筛选）…" value="@InputQuery" @oninput="OnQueryInput" />
             </div>
             <span class="count">共 @filtered.Count / @Archive.Videos.Count 部影像</span>
         </div>
@@ -251,7 +252,9 @@
     private string SelFaction { get; set; } = "";
     private string SelAudio { get; set; } = "";
     private string SortMode { get; set; } = "chrono";
+    private string InputQuery { get; set; } = "";
     private string Query { get; set; } = "";
+    private CancellationTokenSource? _searchCts;
     private int CurrentPage { get; set; } = 1;
     private bool IsFilterDrawerOpen { get; set; }
 
@@ -272,7 +275,10 @@
         if (!string.IsNullOrWhiteSpace(ChParam))
             SelChapter = ChParam.Trim();
         if (!string.IsNullOrWhiteSpace(QParam))
-            Query = QParam.Trim();
+        {
+            InputQuery = QParam.Trim();
+            Query = InputQuery;
+        }
     }
 
     private static int ParseMainChapterNum(string chapterNum)
@@ -442,18 +448,35 @@
 
     private void ResetFilters()
     {
+        _searchCts?.Cancel();
         SelCategory = "";
         SelChapter = "";
         SelFaction = "";
         SelAudio = "";
+        InputQuery = "";
         Query = "";
         CurrentPage = 1;
     }
 
-    private void OnQueryInput(ChangeEventArgs e)
+    private async Task OnQueryInput(ChangeEventArgs e)
     {
-        Query = e.Value?.ToString() ?? "";
-        CurrentPage = 1;
+        InputQuery = e.Value?.ToString() ?? "";
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
+        var cts = _searchCts = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(3000, cts.Token);
+            Query = InputQuery;
+            CurrentPage = 1;
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    public void Dispose()
+    {
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
     }
 
     private static string FormatMb(long bytes) =>

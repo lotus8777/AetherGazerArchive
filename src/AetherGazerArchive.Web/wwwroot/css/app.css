@@ -5138,15 +5138,55 @@ body:has(.sc-shell) { padding-bottom: 0; }
   gap: 10px;
 }
 .combo-head { display: flex; align-items: center; gap: 12px; }
-.combo-icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 12px;
-  background: rgba(10, 18, 38, 0.72);
-  border: 1px solid var(--line);
-  object-fit: contain;
-  padding: 4px;
+.combo-icon-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #b8872c, #694912);
+  border: 1px solid rgba(245, 214, 123, 0.55);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  display: grid;
+  place-items: center;
+  padding: 5px;
   flex: none;
+}
+.combo-icon-badge[data-elem="ice"] {
+  background: linear-gradient(135deg, #2b89c4, #144973);
+  border-color: rgba(114, 214, 255, 0.55);
+}
+.combo-icon-badge[data-elem="fire"] {
+  background: linear-gradient(135deg, #c84b2c, #712113);
+  border-color: rgba(255, 148, 108, 0.55);
+}
+.combo-icon-badge[data-elem="thunder"] {
+  background: linear-gradient(135deg, #7449b8, #3d2170);
+  border-color: rgba(196, 158, 255, 0.55);
+}
+.combo-icon-badge[data-elem="wind"] {
+  background: linear-gradient(135deg, #27916f, #134d3c);
+  border-color: rgba(102, 232, 184, 0.55);
+}
+.combo-icon-badge[data-elem="light"] {
+  background: linear-gradient(135deg, #c79326, #704e0e);
+  border-color: rgba(255, 224, 130, 0.6);
+}
+.combo-icon-badge[data-elem="dark"] {
+  background: linear-gradient(135deg, #6b3578, #351640);
+  border-color: rgba(212, 140, 235, 0.55);
+}
+.combo-icon-badge[data-elem="water"] {
+  background: linear-gradient(135deg, #226fb5, #103a68);
+  border-color: rgba(106, 194, 255, 0.55);
+}
+.combo-icon-badge[data-elem="phys"] {
+  background: linear-gradient(135deg, #8e6c3a, #4d381b);
+  border-color: rgba(240, 204, 140, 0.55);
+}
+.combo-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
 }
 .combo-head-meta h3 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--text); }
 .combo-sid { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -5238,7 +5278,4 @@ body:has(.sc-shell) { padding-bottom: 0; }
 :root[data-theme="light"] .enemy-type-tag {
   background: rgba(255, 255, 255, 0.9);
   color: #b47812;
-}
-:root[data-theme="light"] .combo-icon {
-  background: #edf2fa;
 }

@@ -1,5 +1,6 @@
 @page "/letters"
 @rendermode InteractiveServer
+@implements IDisposable
 @inject ArchiveDataService Archive
 
 <PageTitle>特别信件 · 深空之眼档案馆</PageTitle>
@@ -13,7 +14,7 @@
 </div>
 
 <div class="combo-toolbar">
-    <input type="search" class="item-search" style="flex:1;max-width:420px" placeholder="搜索信件标题、寄件修正者或正文…" value="@Query" @oninput="OnQueryInput" />
+    <input type="search" class="item-search" style="flex:1;max-width:420px" placeholder="搜索信件标题、寄件修正者或正文（输入3秒后筛选）…" value="@InputQuery" @oninput="OnQueryInput" />
     <span class="count">共 @Filtered.Count / @Archive.SpecialLetters.Count 封官方信件</span>
 </div>
 
@@ -85,7 +86,9 @@ else
 
 @code {
     [SupplyParameterFromQuery(Name = "q")] public string? QParam { get; set; }
+    private string InputQuery { get; set; } = "";
     private string Query { get; set; } = "";
+    private CancellationTokenSource? _searchCts;
     private SpecialLetterItem? Selected { get; set; }
 
     private List<SpecialLetterItem> Filtered => string.IsNullOrWhiteSpace(Query)
@@ -97,8 +100,16 @@ else
 
     protected override void OnParametersSet()
     {
-        if (!string.IsNullOrWhiteSpace(QParam)) Query = QParam.Trim();
+        if (!string.IsNullOrWhiteSpace(QParam)) { InputQuery = QParam.Trim(); Query = InputQuery; }
     }
 
-    private void OnQueryInput(ChangeEventArgs e) => Query = e.Value?.ToString() ?? "";
+    private async Task OnQueryInput(ChangeEventArgs e)
+    {
+        InputQuery = e.Value?.ToString() ?? "";
+        _searchCts?.Cancel(); _searchCts?.Dispose();
+        var cts = _searchCts = new CancellationTokenSource();
+        try { await Task.Delay(3000, cts.Token); Query = InputQuery; }
+        catch (OperationCanceledException) { }
+    }
+    public void Dispose() { _searchCts?.Cancel(); _searchCts?.Dispose(); }
 }

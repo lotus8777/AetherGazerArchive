@@ -1,5 +1,6 @@
 @page "/combos"
 @rendermode InteractiveServer
+@implements IDisposable
 @inject ArchiveDataService Archive
 
 <PageTitle>连携奥义 · 深空之眼档案馆</PageTitle>
@@ -13,7 +14,7 @@
 </div>
 
 <div class="combo-toolbar">
-    <input type="search" class="item-search" style="flex:1;max-width:420px" placeholder="搜索连携名称、效果或参与修正者…" value="@Query" @oninput="OnQueryInput" />
+    <input type="search" class="item-search" style="flex:1;max-width:420px" placeholder="搜索连携名称、效果或参与修正者（输入3秒后筛选）…" value="@InputQuery" @oninput="OnQueryInput" />
     <span class="count">共 @Filtered.Count / @Archive.ComboSkills.Count 组连携</span>
 </div>
 
@@ -26,11 +27,14 @@ else
     <div class="combo-grid">
         @foreach (var cb in Filtered)
         {
+            var elemKey = GetComboElemKey(cb);
             <article class="combo-card">
                 <div class="combo-head">
                     @if (!string.IsNullOrEmpty(cb.Icon))
                     {
-                        <img class="combo-icon" loading="lazy" src="/@cb.Icon" alt="@cb.Name" />
+                        <div class="combo-icon-badge" data-elem="@elemKey">
+                            <img class="combo-icon" loading="lazy" src="/@cb.Icon" alt="@cb.Name" />
+                        </div>
                     }
                     <div class="combo-head-meta">
                         <h3>@cb.Name</h3>
@@ -66,7 +70,9 @@ else
 
 @code {
     [SupplyParameterFromQuery(Name = "q")] public string? QParam { get; set; }
+    private string InputQuery { get; set; } = "";
     private string Query { get; set; } = "";
+    private CancellationTokenSource? _searchCts;
 
     private List<ComboSkillItem> Filtered => string.IsNullOrWhiteSpace(Query)
         ? Archive.ComboSkills.ToList()
@@ -77,8 +83,49 @@ else
 
     protected override void OnParametersSet()
     {
-        if (!string.IsNullOrWhiteSpace(QParam)) Query = QParam.Trim();
+        if (!string.IsNullOrWhiteSpace(QParam))
+        {
+            InputQuery = QParam.Trim();
+            Query = InputQuery;
+        }
     }
 
-    private void OnQueryInput(ChangeEventArgs e) => Query = e.Value?.ToString() ?? "";
+    private async Task OnQueryInput(ChangeEventArgs e)
+    {
+        InputQuery = e.Value?.ToString() ?? "";
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
+        var cts = _searchCts = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(3000, cts.Token);
+            Query = InputQuery;
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    private string GetComboElemKey(ComboSkillItem cb)
+    {
+        var elem = cb.Heroes
+            .Select(h => string.IsNullOrEmpty(h.Slug) ? null : Archive.GetModifier(h.Slug)?.Element)
+            .FirstOrDefault(e => !string.IsNullOrEmpty(e)) ?? "";
+        return elem switch
+        {
+            var s when s.Contains("冰") => "ice",
+            var s when s.Contains("火") => "fire",
+            var s when s.Contains("雷") => "thunder",
+            var s when s.Contains("风") => "wind",
+            var s when s.Contains("光") => "light",
+            var s when s.Contains("暗") => "dark",
+            var s when s.Contains("水") => "water",
+            var s when s.Contains("物理") => "phys",
+            _ => "gold"
+        };
+    }
+
+    public void Dispose()
+    {
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
+    }
 }

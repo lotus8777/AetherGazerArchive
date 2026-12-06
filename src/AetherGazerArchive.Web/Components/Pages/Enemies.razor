@@ -1,5 +1,6 @@
 @page "/enemies"
 @rendermode InteractiveServer
+@implements IDisposable
 @inject ArchiveDataService Archive
 
 <PageTitle>视骸图鉴 · 深空之眼档案馆</PageTitle>
@@ -83,7 +84,7 @@
                 <button type="button" class="mod-drawer-toggle" @onclick="() => IsDrawerOpen = true">
                     <span>筛选</span>
                 </button>
-                <input type="search" id="q" placeholder="搜索敌对名称、生态档案或技能…" value="@Query" @oninput="OnQueryInput" />
+                <input type="search" id="q" placeholder="搜索敌对名称、生态档案或技能（输入3秒后筛选）…" value="@InputQuery" @oninput="OnQueryInput" />
             </div>
             <span class="count">共 @filtered.Count / @Archive.Enemies.Count 条</span>
         </div>
@@ -199,7 +200,9 @@
 
     private string SelType { get; set; } = "";
     private string SelRace { get; set; } = "";
+    private string InputQuery { get; set; } = "";
     private string Query { get; set; } = "";
+    private CancellationTokenSource? _searchCts;
     private int CurrentPage { get; set; } = 1;
     private bool IsDrawerOpen { get; set; }
     private EnemyItem? Selected { get; set; }
@@ -229,11 +232,19 @@
 
     protected override void OnParametersSet()
     {
-        if (!string.IsNullOrWhiteSpace(QParam)) Query = QParam.Trim();
+        if (!string.IsNullOrWhiteSpace(QParam)) { InputQuery = QParam.Trim(); Query = InputQuery; }
     }
 
     private void ToggleType(string val) { SelType = SelType == val ? "" : val; CurrentPage = 1; }
     private void ToggleRace(string val) { SelRace = SelRace == val ? "" : val; CurrentPage = 1; }
-    private void OnQueryInput(ChangeEventArgs e) { Query = e.Value?.ToString() ?? ""; CurrentPage = 1; }
-    private void ResetFilters() { SelType = ""; SelRace = ""; Query = ""; CurrentPage = 1; }
+    private async Task OnQueryInput(ChangeEventArgs e)
+    {
+        InputQuery = e.Value?.ToString() ?? "";
+        _searchCts?.Cancel(); _searchCts?.Dispose();
+        var cts = _searchCts = new CancellationTokenSource();
+        try { await Task.Delay(3000, cts.Token); Query = InputQuery; CurrentPage = 1; }
+        catch (OperationCanceledException) { }
+    }
+    private void ResetFilters() { _searchCts?.Cancel(); SelType = ""; SelRace = ""; InputQuery = ""; Query = ""; CurrentPage = 1; }
+    public void Dispose() { _searchCts?.Cancel(); _searchCts?.Dispose(); }
 }

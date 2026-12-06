@@ -1,5 +1,6 @@
 @page "/emojis"
 @rendermode InteractiveServer
+@implements IDisposable
 @inject ArchiveDataService Archive
 
 <PageTitle>表情包图鉴 · 深空之眼档案馆</PageTitle>
@@ -73,7 +74,7 @@
         <div class="list-toolbar">
             <div class="lt-left">
                 <button type="button" class="mod-drawer-toggle" @onclick="() => IsDrawerOpen = true"><span>系列</span></button>
-                <input type="search" id="q" placeholder="搜索表情名称或角色…" value="@Query" @oninput="OnQueryInput" />
+                <input type="search" id="q" placeholder="搜索表情名称或角色（输入3秒后筛选）…" value="@InputQuery" @oninput="OnQueryInput" />
             </div>
             <span class="count">共 @filtered.Count / @Archive.ChatEmojis.Count 枚表情</span>
         </div>
@@ -140,7 +141,9 @@
 
     private int SelCatId { get; set; }
     private string SelChar { get; set; } = "";
+    private string InputQuery { get; set; } = "";
     private string Query { get; set; } = "";
+    private CancellationTokenSource? _searchCts;
     private int CurrentPage { get; set; } = 1;
     private bool IsDrawerOpen { get; set; }
     private ChatEmojiItem? Selected { get; set; }
@@ -189,11 +192,19 @@
 
     protected override void OnParametersSet()
     {
-        if (!string.IsNullOrWhiteSpace(QParam)) Query = QParam.Trim();
+        if (!string.IsNullOrWhiteSpace(QParam)) { InputQuery = QParam.Trim(); Query = InputQuery; }
     }
 
     private void ToggleCat(int cid) { SelCatId = SelCatId == cid ? 0 : cid; CurrentPage = 1; }
     private void ToggleChar(string ch) { SelChar = SelChar == ch ? "" : ch; CurrentPage = 1; }
-    private void OnQueryInput(ChangeEventArgs e) { Query = e.Value?.ToString() ?? ""; CurrentPage = 1; }
-    private void ResetFilters() { SelCatId = 0; SelChar = ""; Query = ""; CurrentPage = 1; }
+    private async Task OnQueryInput(ChangeEventArgs e)
+    {
+        InputQuery = e.Value?.ToString() ?? "";
+        _searchCts?.Cancel(); _searchCts?.Dispose();
+        var cts = _searchCts = new CancellationTokenSource();
+        try { await Task.Delay(3000, cts.Token); Query = InputQuery; CurrentPage = 1; }
+        catch (OperationCanceledException) { }
+    }
+    private void ResetFilters() { _searchCts?.Cancel(); SelCatId = 0; SelChar = ""; InputQuery = ""; Query = ""; CurrentPage = 1; }
+    public void Dispose() { _searchCts?.Cancel(); _searchCts?.Dispose(); }
 }

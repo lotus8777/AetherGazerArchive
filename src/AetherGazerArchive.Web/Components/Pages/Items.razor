@@ -1,5 +1,6 @@
 @page "/items"
 @rendermode InteractiveServer
+@implements IDisposable
 @inject ArchiveDataService Archive
 
 <PageTitle>道具图鉴 · 深空之眼档案馆</PageTitle>
@@ -49,8 +50,8 @@
                 </div>
                 <input type="search"
                        class="item-search"
-                       placeholder="搜索道具名称或介绍…"
-                       value="@SearchQuery"
+                       placeholder="搜索道具名称或介绍（输入3秒后筛选）…"
+                       value="@InputQuery"
                        @oninput="OnSearchInput" />
             </div>
         </header>
@@ -148,7 +149,9 @@
 
     private string ActiveCat { get; set; } = "all";
     private int RareFilter { get; set; }
+    private string InputQuery { get; set; } = "";
     private string SearchQuery { get; set; } = "";
+    private CancellationTokenSource? _searchCts;
     private int Page { get; set; } = 1;
     private GameItem? SelectedItem { get; set; }
 
@@ -202,7 +205,10 @@
         if (!string.IsNullOrWhiteSpace(CatParam))
             ActiveCat = CatParam.Trim();
         if (!string.IsNullOrWhiteSpace(QParam))
-            SearchQuery = QParam.Trim();
+        {
+            InputQuery = QParam.Trim();
+            SearchQuery = InputQuery;
+        }
     }
 
     private void SelectCat(string key)
@@ -217,9 +223,24 @@
         Page = 1;
     }
 
-    private void OnSearchInput(ChangeEventArgs e)
+    private async Task OnSearchInput(ChangeEventArgs e)
     {
-        SearchQuery = e.Value?.ToString() ?? "";
-        Page = 1;
+        InputQuery = e.Value?.ToString() ?? "";
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
+        var cts = _searchCts = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(3000, cts.Token);
+            SearchQuery = InputQuery;
+            Page = 1;
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    public void Dispose()
+    {
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
     }
 }
