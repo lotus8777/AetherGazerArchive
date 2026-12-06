@@ -16,8 +16,8 @@
             <h1 style="margin-top:0">尚未登录档案馆账号</h1>
             <p class="auth-sub">登录后可设置管理员头像、绑定可选游戏 UID，并在留言墙展示你的专属修正者头像。</p>
             <div style="display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap">
-                <a href="/auth" class="btn-primary">立即登录</a>
-                <a href="/auth?mode=register" class="btn-ghost">注册新账号</a>
+                <a href="/auth" data-enhance-nav="false" class="btn-primary">立即登录</a>
+                <a href="/auth?mode=register" data-enhance-nav="false" class="btn-ghost">注册新账号</a>
             </div>
         </div>
     </div>
@@ -44,6 +44,7 @@ else if (CurrentUser is not null)
                 </div>
             </div>
             <div class="profile-actions">
+                <a href="https://auth.1x2y.uk/#/" target="_blank" rel="noopener noreferrer" class="btn-ghost">统一账号中心</a>
                 <a href="/guestbook" class="btn-ghost">前往留言墙</a>
                 <button type="button" class="profile-logout" @onclick="LogoutAsync">退出登录</button>
             </div>

@@ -882,6 +882,7 @@
       } else {
         var loginLink = document.createElement('a');
         loginLink.href = '/auth';
+        loginLink.setAttribute('data-enhance-nav', 'false');
         loginLink.className = 'nav-auth-btn';
         loginLink.textContent = '登录 / 注册';
         slot.appendChild(loginLink);

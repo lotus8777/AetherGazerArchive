@@ -419,6 +419,75 @@ public sealed class UserAuthService
             : new AuthResult(false, "用户不存在");
     }
 
+    public async Task<UserProfile> UpsertSsoUserAsync(string? rawEmail, string? preferredUsername, string? displayName)
+    {
+        var email = (rawEmail ?? "").Trim().ToLowerInvariant();
+        if (string.IsNullOrWhiteSpace(email))
+        {
+            var fallback = (preferredUsername ?? "user").Trim().ToLowerInvariant();
+            email = $"{fallback}@1x2y.uk";
+        }
+
+        await using var conn = new SqliteConnection(_connStr);
+        await conn.OpenAsync();
+
+        var existing = await LoadUserByEmailAsync(conn, email);
+        if (existing is not null)
+            return existing;
+
+        var pref = (preferredUsername ?? "").Trim();
+        if (!string.IsNullOrEmpty(pref))
+        {
+            await using var byNameCmd = conn.CreateCommand();
+            byNameCmd.CommandText = "SELECT Id, Email, Username, GameId, Avatar, CreatedAt FROM Users WHERE Username = $u";
+            byNameCmd.Parameters.AddWithValue("$u", pref);
+            await using var nr = await byNameCmd.ExecuteReaderAsync();
+            if (await nr.ReadAsync())
+            {
+                return new UserProfile(
+                    nr.GetInt64(0),
+                    nr.GetString(1),
+                    nr.GetString(2),
+                    nr.GetString(3),
+                    nr.GetString(4),
+                    nr.GetString(5));
+            }
+        }
+
+        var candidate = (displayName ?? pref).Trim();
+        if (candidate.Length < 2)
+            candidate = email.Split('@')[0].Trim();
+        if (candidate.Length < 2)
+            candidate = "管理员" + RandomNumberGenerator.GetInt32(100, 999);
+        if (candidate.Length > 24)
+            candidate = candidate[..24];
+
+        var username = candidate;
+        for (var suffix = 2; await UsernameExistsAsync(conn, username); suffix++)
+        {
+            var tag = $"_{suffix}";
+            var stem = candidate.Length + tag.Length > 24 ? candidate[..(24 - tag.Length)] : candidate;
+            username = stem + tag;
+        }
+
+        var pwHash = $"sso${Convert.ToHexString(RandomNumberGenerator.GetBytes(24))}";
+        var createdAt = DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(8)).ToString("yyyy-MM-dd HH:mm");
+        await using var insCmd = conn.CreateCommand();
+        insCmd.CommandText = """
+            INSERT INTO Users (Email, Username, PasswordHash, GameId, Avatar, CreatedAt)
+            VALUES ($email, $username, $hash, '', $avatar, $createdAt)
+            RETURNING Id;
+            """;
+        insCmd.Parameters.AddWithValue("$email", email);
+        insCmd.Parameters.AddWithValue("$username", username);
+        insCmd.Parameters.AddWithValue("$hash", pwHash);
+        insCmd.Parameters.AddWithValue("$avatar", _defaultAvatar);
+        insCmd.Parameters.AddWithValue("$createdAt", createdAt);
+        var id = (long)(await insCmd.ExecuteScalarAsync() ?? 0L);
+
+        return new UserProfile(id, email, username, "", _defaultAvatar, createdAt);
+    }
+
     private static async Task<bool> EmailExistsAsync(SqliteConnection conn, string email)
     {
         await using var cmd = conn.CreateCommand();

@@ -1,4 +1,8 @@
+using System.Net.Http.Headers;
 using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
 using AetherGazerArchive.Web.Components;
 using AetherGazerArchive.Web.Services;
 using Microsoft.AspNetCore.Authentication;
@@ -34,6 +38,11 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 builder.Services.Configure<SmtpOptions>(builder.Configuration.GetSection("Smtp"));
+builder.Services.AddHttpClient("sso", client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(10);
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("AetherGazerArchive/1.0");
+});
 builder.Services.AddSingleton<ArchiveDataService>();
 builder.Services.AddSingleton<MemorialDbService>();
 builder.Services.AddSingleton<EmailService>();
@@ -173,6 +182,104 @@ app.MapPost("/api/auth/logout", async (HttpContext ctx) =>
 {
     await ctx.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
     return Results.Ok(new { success = true });
+});
+
+static (string Authority, string ClientId, string ClientSecret, string RedirectUri) GetSsoConfig(IConfiguration cfg)
+{
+    var authority = (cfg["Sso:Authority"] ?? "https://auth.1x2y.uk").TrimEnd('/');
+    var clientId = cfg["Sso:ClientId"] ?? "skzy";
+    var clientSecret = cfg["Sso:ClientSecret"] ?? "";
+    var redirectUri = cfg["Sso:RedirectUri"] ?? "https://skzy.us.ci/auth/callback";
+    return (authority, clientId, clientSecret, redirectUri);
+}
+
+static string NormalizeReturnUrl(string? raw)
+{
+    var r = (raw ?? "").Trim();
+    if (!string.IsNullOrEmpty(r) && r.StartsWith('/') && !r.StartsWith("//") && !r.StartsWith("/auth", StringComparison.OrdinalIgnoreCase))
+        return r;
+    return "/home";
+}
+
+app.MapGet("/auth", (HttpContext ctx, IConfiguration cfg, string? mode, string? returnUrl) =>
+{
+    var sso = GetSsoConfig(cfg);
+    var safeReturn = NormalizeReturnUrl(returnUrl);
+    var state = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
+    ctx.Response.Cookies.Append("ag_sso_state", $"{state}|{safeReturn}", new CookieOptions
+    {
+        HttpOnly = true,
+        Secure = true,
+        SameSite = SameSiteMode.Lax,
+        MaxAge = TimeSpan.FromMinutes(10),
+        Path = "/auth",
+    });
+
+    var authorizeUrl =
+        $"{sso.Authority}/#/authorize?client_id={Uri.EscapeDataString(sso.ClientId)}" +
+        $"&redirect_uri={Uri.EscapeDataString(sso.RedirectUri)}" +
+        $"&state={Uri.EscapeDataString(state)}" +
+        $"&scope=openid+profile+email&auto=1";
+
+    var targetHash = mode == "register" ? "/register" : mode == "reset" ? "/reset" : "/login";
+    var dest = $"{sso.Authority}/#{targetHash}?return_to={Uri.EscapeDataString(authorizeUrl)}";
+    return Results.Redirect(dest, permanent: false);
+});
+
+app.MapGet("/auth/callback", async (HttpContext ctx, IConfiguration cfg, IHttpClientFactory httpFactory, UserAuthService auth, string? code, string? state) =>
+{
+    var cookieVal = ctx.Request.Cookies["ag_sso_state"];
+    ctx.Response.Cookies.Delete("ag_sso_state", new CookieOptions { Path = "/auth" });
+
+    if (string.IsNullOrWhiteSpace(code) || string.IsNullOrWhiteSpace(state) || string.IsNullOrWhiteSpace(cookieVal))
+        return Results.Redirect("/auth");
+
+    var sep = cookieVal.IndexOf('|');
+    var expectedState = sep > 0 ? cookieVal[..sep] : cookieVal;
+    var returnUrl = NormalizeReturnUrl(sep > 0 ? cookieVal[(sep + 1)..] : "/home");
+
+    if (!CryptographicOperations.FixedTimeEquals(
+            Encoding.UTF8.GetBytes(state.Trim()),
+            Encoding.UTF8.GetBytes(expectedState.Trim())))
+    {
+        return Results.Redirect("/auth");
+    }
+
+    var sso = GetSsoConfig(cfg);
+    if (string.IsNullOrWhiteSpace(sso.ClientSecret))
+        return Results.Problem("SSO ClientSecret is not configured", statusCode: 500);
+
+    var client = httpFactory.CreateClient("sso");
+    var tokResp = await client.PostAsJsonAsync($"{sso.Authority}/oauth/token", new
+    {
+        code,
+        client_id = sso.ClientId,
+        client_secret = sso.ClientSecret,
+        redirect_uri = sso.RedirectUri,
+    });
+    if (!tokResp.IsSuccessStatusCode)
+        return Results.Redirect("/auth");
+
+    using var tokDoc = JsonDocument.Parse(await tokResp.Content.ReadAsStringAsync());
+    var accessToken = tokDoc.RootElement.TryGetProperty("access_token", out var atEl) ? atEl.GetString() : null;
+    if (string.IsNullOrWhiteSpace(accessToken))
+        return Results.Redirect("/auth");
+
+    using var infoReq = new HttpRequestMessage(HttpMethod.Get, $"{sso.Authority}/oauth/userinfo");
+    infoReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+    var infoResp = await client.SendAsync(infoReq);
+    if (!infoResp.IsSuccessStatusCode)
+        return Results.Redirect("/auth");
+
+    using var infoDoc = JsonDocument.Parse(await infoResp.Content.ReadAsStringAsync());
+    var root = infoDoc.RootElement;
+    var email = root.TryGetProperty("email", out var emEl) ? emEl.GetString() : null;
+    var prefUser = root.TryGetProperty("preferred_username", out var puEl) ? puEl.GetString() : null;
+    var name = root.TryGetProperty("name", out var nmEl) ? nmEl.GetString() : null;
+
+    var profile = await auth.UpsertSsoUserAsync(email, prefUser, name);
+    await SignInUserAsync(ctx, profile);
+    return Results.Redirect(returnUrl);
 });
 
 app.MapRazorComponents<App>()
