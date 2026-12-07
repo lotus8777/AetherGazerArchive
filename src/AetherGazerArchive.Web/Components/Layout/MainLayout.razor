@@ -107,13 +107,23 @@
             <div id="nav-auth-slot" data-permanent>
                 @if (isAuthed)
                 {
-                    <a href="/profile" class="nav-user-pill" title="个人中心">
-                        @if (!string.IsNullOrEmpty(authAvatar))
-                        {
-                            <img src="/@authAvatar" alt="" />
-                        }
-                        <span>@authName</span>
-                    </a>
+                    <div class="nav-user-menu">
+                        <button type="button" class="nav-user-pill" aria-haspopup="true" aria-expanded="false" onclick="window.toggleNavUserMenu && window.toggleNavUserMenu(this)" title="账号菜单">
+                            @if (!string.IsNullOrEmpty(authAvatar))
+                            {
+                                <img src="/@authAvatar" alt="" />
+                            }
+                            <span>@authName</span>
+                            <span class="nav-user-caret" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="nav-user-dropdown" role="menu" hidden>
+                            <div class="nav-user-dd-head">@authName</div>
+                            <a href="/profile" class="nav-user-dd-item" role="menuitem" onclick="window.closeNavUserMenu && window.closeNavUserMenu()">个人中心</a>
+                            <a href="https://auth.1x2y.uk/" class="nav-user-dd-item" role="menuitem" target="_blank" rel="noopener" onclick="window.closeNavUserMenu && window.closeNavUserMenu()">统一账号中心</a>
+                            <div class="nav-user-dd-sep" role="separator"></div>
+                            <button type="button" class="nav-user-dd-item danger" role="menuitem" onclick="window.navLogout && window.navLogout()">退出登录</button>
+                        </div>
+                    </div>
                 }
                 else
                 {

@@ -26,9 +26,22 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.Cookie.Name = "ag_archive_auth";
         options.Cookie.HttpOnly = true;
         options.Cookie.SameSite = SameSiteMode.Lax;
-        options.ExpireTimeSpan = TimeSpan.FromDays(30);
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
         options.SlidingExpiration = true;
         options.LoginPath = "/auth";
+        options.Events = new CookieAuthenticationEvents
+        {
+            OnValidatePrincipal = context =>
+            {
+                var expiresUtc = context.Properties.ExpiresUtc;
+                if (expiresUtc.HasValue && expiresUtc.Value > DateTimeOffset.UtcNow.AddMinutes(31))
+                {
+                    context.RejectPrincipal();
+                    return context.HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+                }
+                return Task.CompletedTask;
+            }
+        };
     });
 builder.Services.AddAuthorization();
 builder.Services.AddCascadingAuthenticationState();
@@ -76,6 +89,7 @@ app.Use(async (ctx, next) =>
             p.StartsWithSegments("/_framework") ||
             p.StartsWithSegments("/_blazor") ||
             p.StartsWithSegments("/auth") ||
+            p.StartsWithSegments("/api/auth/me") ||
             p.StartsWithSegments("/api/auth/logout") ||
             p.Equals("/favicon.ico", StringComparison.OrdinalIgnoreCase) ||
             p.Equals("/favicon.png", StringComparison.OrdinalIgnoreCase) ||
@@ -88,11 +102,12 @@ app.Use(async (ctx, next) =>
                 var cfg = ctx.RequestServices.GetRequiredService<IConfiguration>();
                 var sso = GetSsoConfig(cfg);
                 var client = ctx.RequestServices.GetRequiredService<IHttpClientFactory>().CreateClient("sso");
-                using var req = new HttpRequestMessage(HttpMethod.Get, $"{sso.Authority}/api/me");
+                using var req = new HttpRequestMessage(HttpMethod.Get, $"{sso.Authority}/api/internal/verify?touch=0");
                 req.Headers.Add("Cookie", $"orbital_sso={ssoCookie}");
                 using var cts = CancellationTokenSource.CreateLinkedTokenSource(ctx.RequestAborted);
                 cts.CancelAfter(TimeSpan.FromSeconds(3));
                 using var resp = await client.SendAsync(req, cts.Token);
+                var signedInFromSso = false;
                 if (resp.IsSuccessStatusCode)
                 {
                     using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(cts.Token));
@@ -108,7 +123,18 @@ app.Use(async (ctx, next) =>
                         var authSvc = ctx.RequestServices.GetRequiredService<UserAuthService>();
                         var profile = await authSvc.UpsertSsoUserAsync(email, uname, dname);
                         await SignInUserAsync(ctx, profile);
+                        signedInFromSso = true;
                     }
+                }
+                if (!signedInFromSso && (resp.StatusCode == System.Net.HttpStatusCode.Unauthorized || resp.IsSuccessStatusCode))
+                {
+                    ctx.Response.Cookies.Delete("orbital_sso", new CookieOptions
+                    {
+                        Path = "/",
+                        Domain = ".1x2y.uk",
+                        Secure = true,
+                        SameSite = SameSiteMode.Lax
+                    });
                 }
             }
             catch
@@ -146,7 +172,9 @@ static Task SignInUserAsync(HttpContext ctx, UserProfile user)
         new AuthenticationProperties
         {
             IsPersistent = true,
-            ExpiresUtc = DateTimeOffset.UtcNow.AddDays(30)
+            AllowRefresh = true,
+            IssuedUtc = DateTimeOffset.UtcNow,
+            ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(30)
         });
 }
 

@@ -856,6 +856,65 @@
     return { ok: res.ok, status: res.status, data: data };
   };
 
+  window.closeNavUserMenu = function () {
+    document.querySelectorAll('.nav-user-menu.open').forEach(function (menu) {
+      menu.classList.remove('open');
+      var btn = menu.querySelector('.nav-user-pill');
+      var dd = menu.querySelector('.nav-user-dropdown');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (dd) dd.hidden = true;
+    });
+  };
+
+  window.toggleNavUserMenu = function (btn) {
+    var menu = btn && btn.closest('.nav-user-menu');
+    if (!menu) return;
+    var dd = menu.querySelector('.nav-user-dropdown');
+    var willOpen = !menu.classList.contains('open');
+    window.closeNavUserMenu();
+    if (willOpen) {
+      menu.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      if (dd) dd.hidden = false;
+    }
+  };
+
+  window.navLogout = async function () {
+    window.closeNavUserMenu();
+    try {
+      await window.agAuthPost('/api/auth/logout', {});
+    } catch (_) {}
+    await window.refreshNavAuth();
+    if (location.pathname === '/profile') {
+      location.href = '/home';
+    }
+  };
+
+  if (!window.__agNavMenuBound) {
+    window.__agNavMenuBound = true;
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('.nav-user-menu')) {
+        window.closeNavUserMenu();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        window.closeNavUserMenu();
+      }
+    });
+
+    var lastActivityAt = Date.now();
+    var touchActivity = function () { lastActivityAt = Date.now(); };
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (evt) {
+      document.addEventListener(evt, touchActivity, { passive: true });
+    });
+    setInterval(function () {
+      if (Date.now() - lastActivityAt >= 30 * 60 * 1000 && document.querySelector('#nav-auth-slot .nav-user-menu')) {
+        window.refreshNavAuth();
+      }
+    }, 60 * 1000);
+  }
+
   window.refreshNavAuth = async function () {
     var slot = document.getElementById('nav-auth-slot');
     if (!slot) return;
@@ -865,26 +924,85 @@
       slot.textContent = '';
       if (res.data.authenticated && res.data.user) {
         var u = res.data.user;
-        var a = document.createElement('a');
-        a.href = '/profile';
-        a.className = 'nav-user-pill';
-        a.title = '个人中心';
+        var displayName = u.username || '管理员';
+
+        var menu = document.createElement('div');
+        menu.className = 'nav-user-menu';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-user-pill';
+        btn.setAttribute('aria-haspopup', 'true');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.title = '账号菜单';
+        btn.onclick = function () { window.toggleNavUserMenu(btn); };
+
         if (u.avatar) {
           var img = document.createElement('img');
           img.src = '/' + String(u.avatar).replace(/^\/+/, '');
           img.alt = '';
-          a.appendChild(img);
+          btn.appendChild(img);
         }
         var sp = document.createElement('span');
-        sp.textContent = u.username || '管理员';
-        a.appendChild(sp);
-        slot.appendChild(a);
+        sp.textContent = displayName;
+        btn.appendChild(sp);
+
+        var caret = document.createElement('span');
+        caret.className = 'nav-user-caret';
+        caret.setAttribute('aria-hidden', 'true');
+        caret.textContent = '▾';
+        btn.appendChild(caret);
+
+        var dd = document.createElement('div');
+        dd.className = 'nav-user-dropdown';
+        dd.setAttribute('role', 'menu');
+        dd.hidden = true;
+
+        var head = document.createElement('div');
+        head.className = 'nav-user-dd-head';
+        head.textContent = displayName;
+        dd.appendChild(head);
+
+        var profileLink = document.createElement('a');
+        profileLink.href = '/profile';
+        profileLink.className = 'nav-user-dd-item';
+        profileLink.setAttribute('role', 'menuitem');
+        profileLink.textContent = '个人中心';
+        profileLink.onclick = function () { window.closeNavUserMenu(); };
+        dd.appendChild(profileLink);
+
+        var ssoLink = document.createElement('a');
+        ssoLink.href = 'https://auth.1x2y.uk/';
+        ssoLink.className = 'nav-user-dd-item';
+        ssoLink.setAttribute('role', 'menuitem');
+        ssoLink.target = '_blank';
+        ssoLink.rel = 'noopener';
+        ssoLink.textContent = '统一账号中心';
+        ssoLink.onclick = function () { window.closeNavUserMenu(); };
+        dd.appendChild(ssoLink);
+
+        var sep = document.createElement('div');
+        sep.className = 'nav-user-dd-sep';
+        sep.setAttribute('role', 'separator');
+        dd.appendChild(sep);
+
+        var logoutBtn = document.createElement('button');
+        logoutBtn.type = 'button';
+        logoutBtn.className = 'nav-user-dd-item danger';
+        logoutBtn.setAttribute('role', 'menuitem');
+        logoutBtn.textContent = '退出登录';
+        logoutBtn.onclick = function () { window.navLogout(); };
+        dd.appendChild(logoutBtn);
+
+        menu.appendChild(btn);
+        menu.appendChild(dd);
+        slot.appendChild(menu);
       } else {
         var loginLink = document.createElement('a');
         loginLink.href = '/auth';
         loginLink.setAttribute('data-enhance-nav', 'false');
         loginLink.className = 'nav-auth-btn';
-        loginLink.textContent = '登录 / 注册';
+        loginLink.textContent = '登录';
         slot.appendChild(loginLink);
       }
     } catch (_) {}
